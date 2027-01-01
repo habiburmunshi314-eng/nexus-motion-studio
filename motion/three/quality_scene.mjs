@@ -1,5 +1,9 @@
 /** Explicit lab renderer. No per-story scene or identity constants. */
 import * as T from 'three';
+import {planLandscaping} from './vendor/rocks/src/landscaping-planner.js';
+import {compileLandscapingV10} from './vendor/rocks/src/landscaping-compiler.js';
+import {addTriplanarProjection} from './vendor/rocks/src/landscaping-materials.js';
+import {createRockFeature} from './rocks.mjs';
 import {createGrove,growLevels,createMatureGrove} from './vendor/WeedsJS/src/grove.js';
 import {growTree} from './vendor/WeedsJS/src/trees.js';
 import {createPerson} from './vendor/roamwright/rendering/people/person.js';
@@ -11,16 +15,16 @@ let renderer,scene,camera,world,actor,speed,activeKey;
 window.setup=async(q)=>{
  if(!eligibleShot(q))throw new Error('Unverified lab shot type');
  const key=worldKey(q);
- if(activeKey===key)return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass};
+ if(activeKey===key)return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass,rocks:world.counts.rocks,rockFailures:world.counts.rockFailures};
  // Clean previous rendering resources between distinct worlds.
  if(scene){actor?.dispose();const disposed=new Set();scene.traverse(ob=>{for(const m of [ob.geometry,...(Array.isArray(ob.material)?ob.material:[ob.material])])if(m&&!disposed.has(m)){for(const val of Object.values(m))if(val?.isTexture&&!disposed.has(val)){val.dispose();disposed.add(val)}m.dispose?.();disposed.add(m)}});renderer?.dispose();renderer?.domElement.remove()}
  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
  scene=new T.Scene();camera=new T.PerspectiveCamera(47,innerWidth/innerHeight,.04,1400);
- world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove},seed:q.layout,biome:q.location,light:q.light,assetRoot:'./assets/',quality:'preview'});
+ world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed:q.layout,biome:q.location,light:q.light,assetRoot:'./assets/',quality:'preview'});
  actor=q.actor_profile?createActor({scene,THREE:T,dependency:{createPerson,todaysGarments},profile:q.actor_profile}):null;
  speed=actor?.setAction(q.scene==='walk'&&!q.parked?'walk':'stand',.85)??0;
  activeKey=key;
- return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass};
+ return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass,rocks:world.counts.rocks,rockFailures:world.counts.rockFailures};
 };
 window.drawFrame=(q,i,offset)=>{
  if(!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset<0||activeKey!==worldKey(q))throw new Error('Invalid deterministic shot frame');
