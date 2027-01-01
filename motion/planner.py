@@ -2,6 +2,7 @@
 import re,math,json,os
 from pathlib import Path
 import locations
+import scene_identity
 rules={
 'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
 'satellite':r'satellites?|upgrah|upagrah|orbiter',
@@ -50,7 +51,7 @@ def plan(raw):
     shots.append(dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked))
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')
- return locations.arrange(raw,shots)
+ return scene_identity.annotate(raw, locations.arrange(raw,shots))
 def stamp(i):
  s,ms=divmod(round(i*1000/30),1000)
  return f'00:{s//60:02}:{s%60:02},{ms:03}'
