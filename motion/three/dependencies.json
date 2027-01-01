@@ -47,5 +47,12 @@
     "version": "0.20.0",
     "license": "MIT",
     "approval": "fixed-step 4-wheel contacts, suspension, steering, rolling and braking verified; actual civilian car mesh bindings rendered; toy-like proof model not production-approved"
+  },
+  "jungle_trail": {
+    "repository": "https://github.com/StarKnightt/jungle-trail",
+    "commit": "89820b205d515dbbc1fc084b532d5d7e289ab5b1",
+    "license": "MIT",
+    "renderer": "Three.js 0.170.0 classic WebGL; pinned render-only patch",
+    "approval": "detailed jungle environment and seeded third-person medium/wide locomotion proof; independent character profiles, planted anchor errors near zero at sampled frames; source audio replaced with no-op; face and speed still insufficient for production; no waterfall actor route claim"
   }
 }
