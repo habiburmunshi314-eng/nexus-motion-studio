@@ -31,3 +31,29 @@ This is a hybrid renderer. Truck, dish and satellite use a CPU triangle rasteriz
 ## Reproducing a run
 
 The workflow lists dependencies and commands in order. Run them from motion/ on Linux with Python 3, NumPy, Pillow, DejaVu Sans, FFmpeg, g++ and Blender 4.3. Re-run with the same script to reproduce the plan. The existing Loop 100 and Library preview workflows remain separate.
+
+## Locations and actions
+
+Start with the place, then specify what moves. The planner tracks a subject and a setting separately. For example,
+
+    Registan mein ek truck chala. | Woh ruk gaya. | Shehar mein ek gaadi chali. | Samundar mein ship doob gaya.
+
+For predictable cuts, write one action per line and repeat the subject when changing places. Some transitions after commas and words like phir can split a shot. Short references like woh can carry forward the last subject. A script-specific seed controls procedural variations. Within a script, repeated visits to the same setting reuse its layout. Different names for two cities do not currently produce two independently tracked cities. Layout changes are strongest in the procedural sets. The cabin, letter and room still use their own fixed models.
+
+| Optional tag | Intended visual |
+|---|---|
+| [city] | Street with buildings, windows and lamps |
+| [village] | Smaller houses with gable roofs along a lane |
+| [desert] | Sandy ground, scattered stones and ridges |
+| [pyramid] | Sandstone stepped pyramids |
+| [ice] | Snow and ice formations against distant peaks |
+| [mountain] | Rocky alpine backdrop with foreground peaks |
+| [library] | Aisle of bookshelves |
+| [book] | A page turns on a library desk |
+| [plane] | Flight over a landscape |
+| [ship] | Vessel on waves. Use doob gaya or sinking for descent |
+| [blackhole] | Stylized accretion disk graphic |
+
+Prefer [truck] Shehar mein gaadi ruki thi. for a parked pickup in a city. A location tag alone selects a landscape. The labels day, night and twilight influence procedural sky and lights in supported locations. Weather is tracked separately. Scene tags override the subject selection. These are stylized templates, with no factual reconstruction of a named real location. The ship uses animated tilt and a water mask, not a fluid solver. Plane motion follows an authored path. The optional strict check only detects text cards, not every semantic mismatch. Inspect location, scene, layout, action, wet and parked fields in plan.json before posting.
+
+The previous three-shot input is in physics-example.txt.
