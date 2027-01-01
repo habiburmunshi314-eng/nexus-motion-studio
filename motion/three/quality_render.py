@@ -103,7 +103,7 @@ def render(plan,out):
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
     offsets[key]=offset+q['frames']
-    report={'shot':j,'frames':q['frames'],'actor':meta['actor'],'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass')}
+    report={'shot':j,'frames':q['frames'],'actor':meta['actor'],'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
    browser.close()
