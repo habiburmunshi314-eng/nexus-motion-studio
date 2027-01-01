@@ -34,5 +34,12 @@
     "renderer": "Three.js 0.187.0 classic WebGL2; own seeded terrain, path blending, rocks/grass and sky; pinned WeedsJS trees + audited CC0 textures",
     "status": "native frame proof passed; script-to-MP4 and final quality acceptance pending",
     "limitations": "dry forest/mountain only; procedural illustration, not photoreal; no production replacement or terrain IK verification"
+  },
+  "rock_geometry": {
+    "repository": "https://github.com/maxliebscher/threejs-procedural-rocks-cliffs",
+    "commit": "94629eade34721599755b22243a5b3766f59fa98",
+    "license": "MIT",
+    "renderer": "Three.js r187 verified geometry compiler + triplanar projection; CC0 Poly Haven maps only",
+    "approval": "terrain-bound rockfield/cliff lab component; three geology forms and actual camera views passed; source AI maps not used; exact geology surface matching pending"
   }
 }
