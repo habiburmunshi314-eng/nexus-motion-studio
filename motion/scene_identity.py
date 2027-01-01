@@ -65,7 +65,7 @@ def population(text, site):
     t = _normalize(text)
     if _has(t, r'empty|deserted|abandoned|akela|akeli|alone|khaali|khali|sunsaan|no people|no crowd|bina logon|koi nahi'):
         return 0
-    if _has(t, r'bheed|bheedh|crowd|crowded|busy market|marketplace|bazaar|mela|station|railway station|vyast|packed street|hundreds of people'):
+    if _has(t, r'bheed|bheedh|crowd|crowded|busy market|marketplace|market|bazaar|mela|station|railway station|vyast|packed street|hundreds of people'):
         return 32 if site in ('city','village','forest','room','library','road') else 14
     if site == 'city':
         return 10
@@ -78,7 +78,7 @@ def annotate(raw, shots):
     lead = _profile(raw)
     # The same exact descriptor object is copied into each planned actor shot;
     # never regenerate it as the camera/lighting/weather changes.
-    person_words = r'person|man|woman|girl|boy|human|people|character|aadmi|insaan|ladki|ladka|mahila|aurat|log|saathi|walk\w*|paidal'
+    person_words = r'person|man|woman|girl|boy|human|people|character|aadmi|insaan|ladki|ladka|mahila|aurat|log|saathi|walk\w*|paidal|chal\w*|guzar\w*|daud\w*|run\w*'
     continue_words = r'woh|wo|usne|she|he|they|saathi'
     last_visible = False
     for shot in shots:
