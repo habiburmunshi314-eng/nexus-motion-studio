@@ -1,6 +1,7 @@
 """Input is plain text, never evaluated. All times on a 30 fps grid."""
 import re,math,json,os
 from pathlib import Path
+import locations
 rules={
 'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
 'satellite':r'satellites?|upgrah|upagrah|orbiter',
@@ -29,9 +30,9 @@ def plan(raw):
   m=re.match(r'^\[([a-z]+)\]\s*',line)
   forced=m[1] if m else None
   if m:
-   if forced not in (*rules,'card'):raise ValueError('Unknown scene tag')
+   if forced not in (*rules,*locations.PLACES,*locations.ACTIONS,'card'):raise ValueError('Unknown scene tag')
    line=line[m.end():]
-  for sent in re.split(r'(?<=[.!?])\s+',line):
+  for sent in [part for sentence in re.split(r'(?<=[.!?])\s+',line) for part in locations.split(sentence)]:
    words=sent.split()
    if not words:continue
    if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
@@ -46,10 +47,10 @@ def plan(raw):
     if frames>180:raise ValueError('Split long line for caption readability')
     parked=has(r'parked|khad[ia]|ruki|ruka|stationary|stopped|band|nahi chali|nahi chal',sent)
     if kind in ('disc','truck') and has(r'udne|udti|flying away|takeoff|take off',sent) and not forced:kind='card'
-    shots.append(dict(text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked))
+    shots.append(dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked))
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')
- return shots
+ return locations.arrange(raw,shots)
 def stamp(i):
  s,ms=divmod(round(i*1000/30),1000)
  return f'00:{s//60:02}:{s%60:02},{ms:03}'
