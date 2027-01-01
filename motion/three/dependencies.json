@@ -1,0 +1,3 @@
+{
+  "weedsjs": {"repository":"https://github.com/maxliebscher/WeedsJS","commit":"2a9836fba9e8be45bd064ad9009c32b55ae77c96","license":"MIT","required_notices":["LICENSE","NOTICE"],"renderer":"Three.js r187 WebGPURenderer with WebGL2 fallback","approval":"grass component candidate, not full world approval"}
+}
