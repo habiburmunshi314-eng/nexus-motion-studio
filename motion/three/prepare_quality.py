@@ -25,7 +25,7 @@ def provision():
   actual=subprocess.check_output(['git','rev-parse','HEAD'],cwd=dst,text=True).strip()
   if actual!=commit:raise ValueError(f'Source revision mismatch: {name}')
   if not (dst/'LICENSE').is_file():raise ValueError(f'Missing license: {name}')
- run(['npm','install','--ignore-scripts','--no-audit','--no-fund','--save-exact','three@0.187.0','cannon-es@0.20.0'],VENDOR)
+ run(['npm','--cache',str(VENDOR/'.npm-cache'),'install','--ignore-scripts','--no-audit','--no-fund','--save-exact','three@0.187.0','cannon-es@0.20.0'],VENDOR)
  actual=json.loads((VENDOR/'node_modules/three/package.json').read_text())['version']
  if actual!='0.187.0':raise ValueError('Three version mismatch')
  if json.loads((VENDOR/'node_modules/cannon-es/package.json').read_text())['version']!='0.20.0':raise ValueError('cannon-es version mismatch')
