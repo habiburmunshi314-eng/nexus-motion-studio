@@ -1,0 +1,17 @@
+name: Library preview
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - run: apt-get update && apt-get install -y blender ffmpeg python3-pil python3-numpy fonts-dejavu-core git ca-certificates
+      - uses: actions/checkout@v4
+      - run: python3 contacts.py && blender -b --python-exit-code 1 -P study.py && python3 animate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nexus-preview
+          path: preview.mp4
+          if-no-files-found: error
