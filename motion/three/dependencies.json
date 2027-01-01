@@ -1,3 +1,33 @@
 {
-  "weedsjs": {"repository":"https://github.com/maxliebscher/WeedsJS","commit":"2a9836fba9e8be45bd064ad9009c32b55ae77c96","license":"MIT","required_notices":["LICENSE","NOTICE"],"renderer":"Three.js r187 WebGPURenderer with WebGL2 fallback","approval":"grass component candidate, not full world approval"}
+  "weedsjs": {
+    "repository": "https://github.com/maxliebscher/WeedsJS",
+    "commit": "2a9836fba9e8be45bd064ad9009c32b55ae77c96",
+    "license": "MIT",
+    "required_notices": [
+      "LICENSE",
+      "NOTICE"
+    ],
+    "renderer": "Three.js r187 WebGPURenderer with WebGL2 fallback",
+    "approval": "grass component candidate, not full world approval"
+  },
+  "roamwright": {
+    "repository": "https://github.com/enestaylan/roamwright",
+    "commit": "06a78a1dc144cd92204f5bc1b5b59cbe6f55ec92",
+    "license": "MIT",
+    "required_notices": [
+      "LICENSE"
+    ],
+    "renderer": "Three.js r187 WebGLRenderer",
+    "approval": "clothed procedural actor for medium and wide shots only; no terrain IK or realism claim"
+  },
+  "locomotion": {
+    "repository": "https://github.com/PabloMesquida/three-procedural-locomotion",
+    "commit": "55513e46e0998af456953eefc95942ba53b1b90c",
+    "license": "MIT",
+    "required_notices": [
+      "LICENSE"
+    ],
+    "renderer": "Three.js r186, explicit rig mapping",
+    "approval": "terrain locomotion backend only; 472 tests passed, 1 skipped; clothed slope render tested; asset and final video still subject to quality gate"
+  }
 }
