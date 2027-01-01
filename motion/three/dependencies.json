@@ -41,5 +41,11 @@
     "license": "MIT",
     "renderer": "Three.js r187 verified geometry compiler + triplanar projection; CC0 Poly Haven maps only",
     "approval": "terrain-bound rockfield/cliff lab component; three geology forms and actual camera views passed; source AI maps not used; exact geology surface matching pending"
+  },
+  "vehicle_physics": {
+    "repository": "https://github.com/pmndrs/cannon-es",
+    "version": "0.20.0",
+    "license": "MIT",
+    "approval": "fixed-step 4-wheel contacts, suspension, steering, rolling and braking verified; actual civilian car mesh bindings rendered; toy-like proof model not production-approved"
   }
 }
