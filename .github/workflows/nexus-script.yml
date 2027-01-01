@@ -1,0 +1,70 @@
+name: Nexus - Script to Reel
+on:
+  push:
+    branches: [main]
+    paths: ['script.txt']
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Paste Roman Hinglish script. Separate shots with | or leave blank for script.txt"
+        type: string
+        required: false
+      strict:
+        description: "Stop before render if any shot needs a text-only card"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  movie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    container: debian:trixie
+    defaults:
+      run:
+        working-directory: motion
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install tools
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 python3-pil python3-numpy g++ ffmpeg fonts-dejavu-core
+      - name: Plan shots
+        env:
+          STORY: ${{ inputs.story }}
+          STRICT: ${{ inputs.strict }}
+        run: python3 planner.py
+      - name: Prepare landscapes and 3D models
+        run: |
+          set -eu
+          g++ -O3 -ffast-math -shared -fPIC sea.cpp -o sea.so
+          python3 depth.py
+          if grep -Eq '"scene": "(house|walk|room|letter)"' output/plan.json; then
+            apt-get install -y blender
+            if grep -Eq '"scene": "(house|walk)"' output/plan.json; then
+              blender -b --python-exit-code 1 -P cabin.py
+            fi
+            if grep -Eq '"scene": "(room|letter)"' output/plan.json; then
+              blender -b --python-exit-code 1 -P interior.py
+            fi
+          fi
+          python3 verify_motion.py --test
+      - name: Render and check full MP4
+        run: |
+          python3 render.py
+          python3 verify_motion.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nexus-${{ github.run_number }}
+          path: |
+            motion/output/plan.json
+            motion/output/captions.srt
+            motion/output/checks.json
+            motion/output/Nexus.mp4
+          if-no-files-found: warn
