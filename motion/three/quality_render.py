@@ -1,0 +1,127 @@
+"""Render planned lab-supported scenes at native 1080x1920, exactly 30fps.
+No music or narration. Refuse unverified combinations before any rendering.
+Uses a local-only browser server, no web assets at render time.
+"""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+import base64, os, json, sys, subprocess, wave, io, math, time
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parent
+MOTION=ROOT.parent
+SIZE=(1080,1920)
+FPS=30
+def eligible(q):
+ return (q.get('scene') in ('walk','forest','mountain','road') and q.get('location') in ('forest','mountain') and q.get('light') in ('day','twilight') and not q.get('wet') and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and (q['scene']!='walk' or bool((q.get('actor_profile') or {}).get('id'))))
+def world_key(q):
+ return (q['layout'],q['location'],q['light'],(q.get('actor_profile') or {}).get('id'),q['scene']=='walk' and not q.get('parked'))
+def caption_overlay(text):
+ # Same clean Hinglish caption convention, lower safe margin + two-three lines.
+ W,H=SIZE
+ for size in range(64,30,-2):
+  font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',size)
+  lines=[];line=''
+  for w in text.split():
+   proposal=(line+' '+w).strip()
+   if line and font.getlength(proposal)>875:lines.append(line);line=w
+   else:line=proposal
+  if line:lines.append(line)
+  if len(lines)<=3 and all(font.getlength(l)<=875 for l in lines):break
+ else:raise ValueError('Unwrap caption')
+ layer=Image.new('RGBA',SIZE,(0,0,0,0));d=ImageDraw.Draw(layer)
+ # Keep subtitles away from face and Shorts action strip, readable on grass.
+ for y in range(1340,1670):
+  strength=int(110*max(0,1-abs(y-1510)/170))
+  d.line((0,y,W,y),fill=(3,8,10,strength))
+ for j,line in enumerate(lines):
+  y=1510+(j-(len(lines)-1)/2)*(size+10)
+  d.text((510,y),line,font=font,fill='#ffd492' if j==len(lines)-1 else 'white',anchor='mm',stroke_width=4,stroke_fill='#10171c')
+ return layer
+def sfx(plan,out):
+ # Generated wind and brief ground steps only, neither soundtrack nor music.
+ rate=48000;rng=np.random.default_rng(233)
+ with wave.open(str(out),'wb') as wav:
+  wav.setparams((1,2,rate,0,'NONE','NONE'))
+  for q in plan:
+   t=np.arange(q['frames']*(rate//FPS))/rate
+   noise=rng.standard_normal(len(t))
+   def low(k):
+    c=np.cumsum(np.r_[np.zeros(k),noise]);return (c[k:]-c[:-k])/np.sqrt(k)
+   a=low(160)*(.022+.005*np.sin(t*4))
+   if q['scene']=='walk' and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
+   a*=np.minimum(1,np.minimum(t,t[-1]-t)*25)
+   wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
+def render(plan,out):
+ if not plan or any(not eligible(q) for q in plan):raise ValueError('Quality lab refuses unsupported scenes. Existing main renderer remains separate.')
+ if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
+ out.mkdir(parents=True,exist_ok=True);(out/'plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2))
+ handler=partial(SimpleHTTPRequestHandler,directory=str(ROOT))
+ server=ThreadingHTTPServer(('127.0.0.1',0),handler);port=server.server_address[1]
+ thread=Thread(target=server.serve_forever,daemon=True);thread.start()
+ origin=f'http://127.0.0.1:{port}/';errors=[];reports=[];offsets={}
+ clips=[]
+ try:
+  with sync_playwright() as pw:
+   kwargs=dict(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--mute-audio'])
+   if os.getenv('CHROMIUM_PATH'):kwargs['executable_path']=os.environ['CHROMIUM_PATH']
+   browser=pw.chromium.launch(**kwargs)
+   page=browser.new_page(viewport={'width':SIZE[0],'height':SIZE[1]},device_scale_factor=1)
+   page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) or route.request.url.startswith(('blob:','data:')) else route.abort())
+   page.on('pageerror',lambda error:errors.append(str(error)))
+   page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
+   page.goto(origin+'quality.html',wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=120000)
+   for j,q in enumerate(plan):
+    if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
+    key=world_key(q);offset=offsets.get(key,0);meta=page.evaluate('q=>window.setup(q)',q)
+    print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} frames={q['frames']} world={meta['world']}",flush=True)
+    cap=caption_overlay(q['text']);clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
+    shot_started=time.monotonic();first=None;last=None;motion=[]
+    try:
+     for i in range(q['frames']):
+      res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset])
+      if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
+      if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
+      im=Image.open(io.BytesIO(base64.b64decode(res['jpeg']))).convert('RGB')
+      if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
+      small=np.asarray(im.resize((180,320)),dtype=np.int16)
+      if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
+      last=small
+      if i in (0,q['frames']//2,q['frames']-1):
+       im.save(out/f'proof_{j:03d}_{i:03d}.jpg',quality=91)
+      im.paste(cap,(0,0),cap);encoder.stdin.write(im.tobytes())
+      if i%30==0:print(f'  frame={i+1}/{q["frames"]} time={time.monotonic()-shot_started:.1f}s',flush=True)
+      if first is None:first=res['pos']
+     encoder.stdin.close()
+     if encoder.wait():raise RuntimeError('FFmpeg shot failed')
+    except BaseException:
+     try:encoder.stdin.close()
+     except (BrokenPipeError,OSError):pass
+     if encoder.poll() is None:encoder.terminate()
+     encoder.wait();raise
+    offsets[key]=offset+q['frames']
+    report={'shot':j,'frames':q['frames'],'actor':meta['actor'],'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass')}
+    reports.append(report);print(report,flush=True)
+    (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
+   browser.close()
+  sfx(plan,out/'fx.wav')
+  # All clips have identical encoding parameters. Concat video and attach SFX.
+  listing=out/'clips.txt';listing.write_text(''.join(f"file '{p.name}'\n" for p in clips))
+  result=out/'Nexus_Quality_Lab.mp4'
+  subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing),'-i',str(out/'fx.wav'),'-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',str(result)],check=True)
+  probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(result)]))
+  vs=next(s for s in probe['streams'] if s['codec_type']=='video');audio=next(s for s in probe['streams'] if s['codec_type']=='audio')
+  expected=sum(q['frames'] for q in plan)
+  if (vs['width'],vs['height'])!=SIZE or vs['avg_frame_rate']!='30/1' or int(vs['nb_frames'])!=expected or abs(float(vs['duration'])-float(audio['duration']))>.05:raise ValueError('Final output sync/size/frames mismatch')
+  subprocess.run(['ffmpeg','-v','error','-i',str(result),'-f','null','-'],check=True)
+  (out/'quality_manifest.json').write_text(json.dumps({'status':'rendered_lab_not_production_approved','fps':FPS,'size':SIZE,'frames':expected,'duration':expected/30,'audio':'original procedural SFX only','shots':reports},indent=2))
+  print('LAB OUTPUT:',result,flush=True)
+ finally:
+  server.shutdown();server.server_close()
+if __name__=='__main__':
+ plan_path=Path(sys.argv[1]) if len(sys.argv)>1 else MOTION/'output/plan.json'
+ output=Path(sys.argv[2]) if len(sys.argv)>2 else MOTION/'output/quality_lab'
+ render(json.loads(plan_path.read_text()),output)
