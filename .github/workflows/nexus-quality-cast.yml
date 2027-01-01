@@ -1,0 +1,73 @@
+name: NEXUS - Lab quality cast native-video proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-quality-cast.yml']
+  workflow_dispatch:
+    inputs:
+      story:
+        description: Optional Roman Hinglish test story; only supported dry forest/mountain walks
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: nexus-quality-cast-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: forest
+            story: "Subah jungle mein ladki chalti hai. | Woh paidal aage badhti hai."
+          - name: mountain
+            story: "Shaam pahaad mein aadmi chalta hai. | Woh ghati mein paidal chalta hai."
+    defaults:
+      run:
+        working-directory: motion
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      STORY: ${{ inputs.story || matrix.story }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install audited renderer tools
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Verify pinned sources and CC0 texture hashes
+        run: python three/prepare_quality.py
+      - name: Regression and plan
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test three/*.test.mjs
+          python planner.py
+      - name: Native 1080p script-to-MP4 test
+        run: python -u three/quality_render.py output/plan.json output/quality_lab
+      - name: Upload lab proof and license manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-lab-${{ matrix.name }}-${{ github.run_id }}
+          path: |
+            motion/output/plan.json
+            motion/output/quality_lab/Nexus_Quality_Lab.mp4
+            motion/output/quality_lab/quality_manifest.json
+            motion/output/quality_lab/proof_*.jpg
+            motion/three/THIRD_PARTY_NOTICES.md
+            motion/three/surface_provenance.json
+          if-no-files-found: warn
+          retention-days: 7
