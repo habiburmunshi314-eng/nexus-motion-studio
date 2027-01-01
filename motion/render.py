@@ -1,4 +1,5 @@
 from weather import *
+import worlds
 from wheels import wheel
 import subprocess,json,sys,wave,functools,textwrap
 from multiprocessing import Pool
@@ -47,11 +48,35 @@ def wrap(txt):
 def frame(q,i):
  n=q['scene'];t=i/30;duration=q['frames']/30
  f=i/max(1,q['frames']-1);f=f*f*(3-2*f)
+ if 'location' not in q:
+  q=dict(q,location=n,layout=0,camera='push',light='twilight',action='default')
+ site=q['location']
  if n=='card':im=card(t)
+ elif n=='blackhole':
+  im=universe('space',t,f);worlds.hole(im,t)
+ elif n=='ship':
+  im=scene('sea',q['layout']%100+t,t,duration,False,False)
+  worlds.transport(im,q,t,f)
+  if q['wet']:rain(im,t)
+ elif site in worlds.NEW and n not in ('wheel','letter','room','satellite'):
+  im=worlds.landscape(q,f,t)
+  if n=='plane':worlds.transport(im,q,t,f)
+  if n=='book':worlds.book(im,f)
+  if n=='walk':man(D.Draw(im,'RGBA'),t*min(1,4/duration),0)
+  if n=='house':put(im,cabin,540,1380,875)
+  if site=='ice':
+   d=D.Draw(im,'RGBA')
+   for x,y,r in stars[:650]:
+    x=(x-74*r*t)%W;y=(y+82*r*t)%H
+    d.ellipse((x,y,x+2*r,y+2*r),(236,247,255,144))
+  elif q['wet'] and site!='library':rain(im,t)
+ elif n=='plane':
+  im=scene(site,q['layout']%90+t,t,duration,q['wet'],False)
+  worlds.transport(im,q,t,f)
  elif n in ('room','letter'):im=plate(n).copy()
  elif n in ('space','satellite'):im=universe(n,t,f)
  elif n=='wheel':im=wheel(t)
- else:im=scene(n,(q['start']+i)/30,t,duration,q['wet'],q['parked'])
+ else:im=scene(n,(q['start']+i)/30,t,duration,q['wet'],q['parked'],q['layout'],q['camera'])
  if n not in ('card','wheel','truck','disc','satellite'):
   a=(.14 if n in ('room','letter','forest') else .075)*(f if q['start']%2==0 else 1-f)
   x=395*a;y=(320 if n=='forest' else 855)*a
@@ -80,7 +105,9 @@ def audio():
     a+=(.07*np.sin(2*pi*(54*t+6*t*t))+.04*low(33))*np.exp(-.39*t)
    if n=='walk':a+=low(77)*.17*np.exp(-19*((t*1.43*min(1,4/t[-1]))%1))
    if n=='wheel':a+=low(24)*.13*np.exp(-11*(t%.61))
-   if n=='sea':a+=low(20)*.067*np.sin(t*2)**2
+   if n=='plane':a+=low(52)*.064*np.sin(np.pi*t/t[-1])**2
+   if n=='book':a+=low(9)*.036*np.exp(-((t-t[-1]/2)/.24)**2)
+   if n in ('sea','ship'):a+=low(20)*.067*np.sin(t*2)**2
    if n=='letter':a+=noise*.019*np.exp(-5*t)
    a*=np.minimum(1,np.minimum(t,t[-1]-t)*22)
    wav.writeframes((np.tanh(1.7*a)*31000).astype('<i2').tobytes())
