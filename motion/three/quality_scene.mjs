@@ -11,7 +11,7 @@ let renderer,scene,camera,world,actor,speed,activeKey;
 window.setup=async(q)=>{
  if(!eligibleShot(q))throw new Error('Unverified lab shot type');
  const key=worldKey(q);
- if(activeKey===key)return {world:key,actor:actor?.id};
+ if(activeKey===key)return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass};
  // Clean previous rendering resources between distinct worlds.
  if(scene){actor?.dispose();const disposed=new Set();scene.traverse(ob=>{for(const m of [ob.geometry,...(Array.isArray(ob.material)?ob.material:[ob.material])])if(m&&!disposed.has(m)){for(const val of Object.values(m))if(val?.isTexture&&!disposed.has(val)){val.dispose();disposed.add(val)}m.dispose?.();disposed.add(m)}});renderer?.dispose();renderer?.domElement.remove()}
  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
