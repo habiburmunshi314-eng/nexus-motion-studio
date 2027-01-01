@@ -1,0 +1,64 @@
+"""Input is plain text, never evaluated. All times on a 30 fps grid."""
+import re,math,json,os
+from pathlib import Path
+rules={
+'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
+'satellite':r'satellites?|upgrah|upagrah|orbiter',
+'truck':r'pickup|pick.up truck|trucks?|gaadi|gadi|gari|cars?|jeep|tyres?|vehicle',
+'letter':r'khat|chitthi|chithi|lifafa|letters?|envelope|note',
+'room':r'chair|table|lamp|kursi|mez|kamr\w*|kamre|room|desk',
+'wheel':r'train|railway|steam engine|locomotive',
+'walk':r'walk\w*|aadmi|insaan|paidal|kad[a]?m|boots?|chal raha tha',
+'house':r'house|ghar|chimney|cabin|jhopdi|makan|makaan',
+'sea':r'samund[ae]r|samudra|ocean|sea|waves?|lah[ae]r\w*|sagar|tsunami|coast',
+'space':r'space|stars?|taare|taaron|universe|brahmand|antariksh|galaxy|cosmos',
+'road':r'road|sadak|path|raasta|rasta|tracks?|mitti',
+'forest':r'forest|jungle|jungal|ped|trees?|fog|kohra|mist|pahad\w*|mountain\w*|toofan\w*|storm|hawa|baarish|barish|rain'}
+def has(p,s):return bool(re.search(r'\b(?:'+p+r')\b',s,re.I))
+def identify(s):
+ for k,p in rules.items():
+  if has(p,s):
+   if has(r'(?:'+p+r')\s+(?:(?:wahan|kahin|bilkul|bhi|dikh|tha|thi)\s+){0,2}(?:nahi|nahin|nhi)|(?:no|without|bina)\s+(?:a |the )?(?:'+p+r')',s):continue
+   return k
+ return 'card'
+def plan(raw):
+ shots=[];frame=0;wet=False
+ for line in raw.replace('|','\n').splitlines():
+  line=line.strip()
+  if not line or line.startswith('#'):continue
+  m=re.match(r'^\[([a-z]+)\]\s*',line)
+  forced=m[1] if m else None
+  if m:
+   if forced not in (*rules,'card'):raise ValueError('Unknown scene tag')
+   line=line[m.end():]
+  for sent in re.split(r'(?<=[.!?])\s+',line):
+   words=sent.split()
+   if not words:continue
+   if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
+   if has(r'rain|rainy|storm|toofan\w*|baarish|barish|bheeg\w*|wet',sent):wet=True
+   if has(r'dry|sookh\w*|clear sky|rain stopped|(?:baarish|barish|rain) (?:ruk|band|nahi|nahin)',sent):wet=False
+   count=math.ceil(len(words)/10)
+   for i in range(count):
+    txt=' '.join(words[i*len(words)//count:(i+1)*len(words)//count])
+    kind=forced or identify(txt)
+    if kind=='card' and not forced and count>1:kind=identify(sent)
+    frames=max(51,round(30*max(.36*len(txt.split())+.35,len(txt)/16)))
+    if frames>180:raise ValueError('Split long line for caption readability')
+    parked=has(r'parked|khad[ia]|ruki|ruka|stationary|stopped|band|nahi chali|nahi chal',sent)
+    if kind in ('disc','truck') and has(r'udne|udti|flying away|takeoff|take off',sent) and not forced:kind='card'
+    shots.append(dict(text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked))
+    frame+=frames
+ if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')
+ return shots
+def stamp(i):
+ s,ms=divmod(round(i*1000/30),1000)
+ return f'00:{s//60:02}:{s%60:02},{ms:03}'
+if __name__=='__main__':
+ raw=os.getenv('STORY','').strip() or Path('../script.txt').read_text(encoding='utf-8-sig')
+ shots=plan(raw)
+ out=Path('output');out.mkdir(exist_ok=True)
+ (out/'plan.json').write_text(json.dumps(shots,ensure_ascii=False,indent=2))
+ (out/'captions.srt').write_text(''.join(f"{i+1}\n{stamp(q['start'])} --> {stamp(q['start']+q['frames'])}\n{q['text']}\n\n" for i,q in enumerate(shots)))
+ kinds=set(s['scene'] for s in shots)
+ print(len(shots),'shots. Text-only cards:',[i+1 for i,x in enumerate(shots) if x['scene']=='card'])
+ if os.getenv('STRICT')=='true' and 'card' in kinds:raise SystemExit('Unmatched line. See plan.json')
