@@ -1,0 +1,98 @@
+[
+  {
+    "asset": "aerial_grass_rock",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+    "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
+    "file": "aerial_grass_rock_Diffuse.jpg"
+  },
+  {
+    "asset": "aerial_grass_rock",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+    "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78",
+    "file": "aerial_grass_rock_nor_gl.jpg"
+  },
+  {
+    "asset": "aerial_grass_rock",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg",
+    "sha256": "b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a",
+    "file": "aerial_grass_rock_Rough.jpg"
+  },
+  {
+    "asset": "rocky_terrain",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_terrain",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain/rocky_terrain_diff_1k.jpg",
+    "sha256": "429315865fd89c150272592f6d93def174c6f69804a565ff08e53627a885579b",
+    "file": "rocky_terrain_Diffuse.jpg"
+  },
+  {
+    "asset": "rocky_terrain",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_terrain",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain/rocky_terrain_nor_gl_1k.jpg",
+    "sha256": "a6556e1220c6e6c822e68ceeb9589719e4db8c87340199657cc705fea6ecf391",
+    "file": "rocky_terrain_nor_gl.jpg"
+  },
+  {
+    "asset": "rocky_terrain",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_terrain",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_terrain/rocky_terrain_rough_1k.jpg",
+    "sha256": "b37dfff29fff10a219bfe73886940625df63b345289ea6b71ec5f6ddadc8adcb",
+    "file": "rocky_terrain_Rough.jpg"
+  },
+  {
+    "asset": "forest_floor",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/forest_floor",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_floor/forest_floor_diff_1k.jpg",
+    "sha256": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+    "file": "forest_floor_Diffuse.jpg"
+  },
+  {
+    "asset": "forest_floor",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/forest_floor",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_floor/forest_floor_nor_gl_1k.jpg",
+    "sha256": "681f3de8c756c4d19bcda33039f953295498f38b1425ce9d56b37d6f97f6e518",
+    "file": "forest_floor_nor_gl.jpg"
+  },
+  {
+    "asset": "forest_floor",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/forest_floor",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_floor/forest_floor_rough_1k.jpg",
+    "sha256": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
+    "file": "forest_floor_Rough.jpg"
+  },
+  {
+    "asset": "rocky_trail",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_trail",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_diff_1k.jpg",
+    "sha256": "7f20d83cd4a67f9c38abf72f39f5a3749a962e90bdc156998be027b1227a5bd6",
+    "file": "rocky_trail_Diffuse.jpg"
+  },
+  {
+    "asset": "rocky_trail",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_trail",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_nor_gl_1k.jpg",
+    "sha256": "087b8912c8cf40a528965c4282a5b3e4be011da5790273ffcdb5bd2697bde7dd",
+    "file": "rocky_trail_nor_gl.jpg"
+  },
+  {
+    "asset": "rocky_trail",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_trail",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_rough_1k.jpg",
+    "sha256": "aa17fcfe3be8fa4d79316d1c7e7a3e32e8522849fb4811e7009aec7762275caa",
+    "file": "rocky_trail_Rough.jpg"
+  }
+]
