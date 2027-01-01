@@ -4,11 +4,11 @@ PLACES={
  'pyramid':r'pyramids?|piramid|giza|misr|egypt',
  'desert':r'desert|registaan|registan|sahara|dunes?|ret ke teele',
  'ice':r'icebergs?|glaciers?|antarctic\w*|arctic|baraf|barf\w*|snow\w*|ice wall|hima?lay\w*',
- 'city':r'city|cities|shehar|shahar|shaher|shahr|nagar|skyscrapers?|buildings?|skyline|metropolis',
+ 'city':r'city|cities|shehar|shahar|shaher|shahr|nagar|skyscrapers?|buildings?|skyline|metropolis|marketplace|busy market|market|bazaar|station|mela|crowded street',
  'village':r'village|gaon|gaav|gaanv|gaao?n|kasba',
  'library':r'library|libraries|kitabghar|bookshelves|pustakalaya',
  'mountain':r'mountains?|pahad\w*|pahaad\w*|valley|ghati',
- 'forest':r'forest|jungle|jungal|woods|jangal|cedar|ped|trees?',
+ 'forest':r'forest|jungle|jungal|woods|jangal|cedar|ped|trees?|woods|rainforest|van',
  'sea':r'samund[ae]r|samudra|ocean|sea|coast|sagar|waves?|leh?re?in|lahar\w*',
  'space':r'space|antariksh|galaxy|universe|orbit|stars?|taare|taaron|cosmos|brahmand',
  'room':r'kamra|kamre|room|desk|table|mez'
