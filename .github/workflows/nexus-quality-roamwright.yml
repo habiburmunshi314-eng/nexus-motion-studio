@@ -59,9 +59,9 @@ jobs:
           for(const view of ['overview','market','pasture']){
             await page.locator('button[data-view="'+view+'"]').click({timeout:30000});
             await page.waitForTimeout(4000);
-            await page.locator('canvas').first.screenshot({path:'proof/'+view+'-a.png',timeout:60000});
+            await page.locator('canvas').first().screenshot({path:'proof/'+view+'-a.png',timeout:60000});
             await page.waitForTimeout(1500);
-            await page.locator('canvas').first.screenshot({path:'proof/'+view+'-b.png',timeout:60000});
+            await page.locator('canvas').first().screenshot({path:'proof/'+view+'-b.png',timeout:60000});
             console.log('CAPTURE',view);
           }
           fs.writeFileSync('proof/browser-errors.json',JSON.stringify(errors));
