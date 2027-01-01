@@ -90,5 +90,19 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  // stones rooted in same h. Low poly but actual textured geometry and silhouettes.
  const rockG=new T.IcosahedronGeometry(1,1),rp=rockG.attributes.position;for(let i=0;i<rp.count;i++){const x=rp.getX(i),y=rp.getY(i),z=rp.getZ(i),k=.8+.2*noise(x*8+3,z*8+5);rp.setXYZ(i,x*k,y*k*.67,z*k)}rockG.computeVertexNormals();rockG.setAttribute('color',new T.Float32BufferAttribute(Array(rp.count*3).fill(1),3));
  const rocks=new T.InstancedMesh(rockG,rockMat,85);for(let i=0;i<85;i++){const z=15-r()*55,x=trail(z)+(r()<.5?-1:1)*(1.05+r()*13),s=.07+Math.pow(r(),3)*.8;o.position.set(x,h(x,z)+s*.14,z);o.rotation.set(r()*.3,r()*6.28,r()*.3);o.scale.set(s,s*(.55+r()*.4),s*(.7+r()*.6));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);rocks.setColorAt(i,new T.Color().setScalar(.7+r()*.28))}rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks);
- return {...field,counts:{trees:places.length,grass:j},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
+ let features=0,rockFailures=0;
+ if(dependency.createRockFeature&&dependency.addTriplanarProjection){
+  const solid=rockMat.clone();dependency.addTriplanarProjection(solid,{metresPerTile:2.1,normalStrength:.95,strata:0});
+  const talusMaterial=new T.MeshStandardMaterial({color:0x77756b,roughness:1});
+  const ranges=[{z:-8,side:1,radius:1.4,kind:'rockfield',type:'granite'},{z:-24,side:-1,radius:2.1,kind:'rockfield',type:'limestone'}];
+  if(biome==='mountain')ranges.push({z:-44,side:1,radius:4,kind:'cliff',type:'limestone'});
+  for(const [i,feature] of ranges.entries()){
+   const x=trail(feature.z)+feature.side*(feature.radius+3.2);
+   for(let attempt=0;attempt<3;attempt++){try{
+    dependency.createRockFeature({scene,THREE:T,dependency,heightAt:h,material:solid,talusMaterial,seed:(seed+i*23+193+attempt*7919)>>>0,rockType:feature.type,kind:feature.kind,center:[x,feature.z],radius:feature.radius*(1-attempt*.12),height:3});
+    features++;break;
+   }catch(e){if(!String(e).includes('topology validation failed'))throw e;rockFailures++;}}
+  }
+ }
+ return {...field,counts:{trees:places.length,grass:j,rocks:features,rockFailures},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
 }
