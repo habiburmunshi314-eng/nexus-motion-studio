@@ -17,6 +17,16 @@ def tests():
  for k in ('disc','truck','satellite','sea','space','forest','road','wheel','card'):
   q=plan('['+k+'] Test scene.')[0]
   assert frame(q,23).size==(1080,1920)
+ a=plan('Registan mein truck chal raha tha. Woh ruk gaya. Phir shehar mein gaadi chali.')
+ assert a[0]['location']=='desert' and a[0]['layout']==a[1]['layout']
+ assert a[1]['parked'] and a[1]['scene']=='truck' and a[2]['location']=='city'
+ assert a[0]['layout']!=plan('Registan mein truck.')[0]['layout']
+ assert plan('Ship nahi dooba.')[0]['action']!='sink'
+ assert plan('Samundar mein ship doob gaya.')[0]['action']=='sink'
+ assert plan('Jungle mein baarish. Phir orbit mein satellite.')[-1]['wet']==False
+ for k in ('library','book','plane','pyramid','ice','mountain','city','village','desert','ship','blackhole'):
+  q=plan('['+k+'] Test scene.')[0]
+  assert frame(q,19).size==(1080,1920)
  print('Motion and routing checks passed')
 def check_output():
  out=Path('output');film=str(out/'Nexus.mp4')
