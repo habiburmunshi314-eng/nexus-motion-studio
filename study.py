@@ -6,7 +6,7 @@ b.ops.wm.read_factory_settings(use_empty=True)
 r.seed(32)
 s=b.context.scene
 s.render.engine='CYCLES'
-s.cycles.samples=18
+s.cycles.samples=24
 s.cycles.max_bounces=4
 s.cycles.use_denoising=False
 s.render.resolution_x=1080
@@ -88,16 +88,14 @@ for i in range(24):
 for rad in [.065,.118]:
  b.ops.mesh.primitive_torus_add(major_radius=rad,minor_radius=.002,location=(0,-.49,.096));obj(gold)
 # brass candlestick
-for rad,z,h,m in [(.119,0,.025,gold),(.071,.025,.04,gold),(.028,.065,.118,gold),(.066,.183,.036,gold),(.046,.219,.26,paper),(.003,.479,.021,dark)]:disk(-.565,.045,z+h/2,rad,h,m).name="candle" if z==0 else "stem"
-flame=mat((1,.3,.02));p=flame.node_tree.nodes.get('Principled BSDF');p.inputs['Emission Color'].default_value=(1,.28,.024,1);p.inputs['Emission Strength'].default_value=12
-b.ops.mesh.primitive_uv_sphere_add(location=(-.565,.045,.531));obj(flame).scale=(.017,.017,.045)
+for rad,z,h,m in [(.119,0,.025,gold),(.071,.025,.04,gold),(.028,.065,.118,gold),(.066,.183,.036,gold),(.046,.219,.26,paper),(.003,.479,.021,dark)]:disk(-.426,-.17,z+h/2,rad,h,m).name="candle" if z==0 else "stem"
 for j in range(3):
  for z,h,m in [(0,.012,ink),(.012,.079,paper),(.091,.012,ink)]:box(.66,.04,.103*j+z+h/2,.38,.56,h,m).name="stack" if j==z==0 else "stackLayer"
 def light(pos,power,color,size,kind='AREA'):
  b.ops.object.light_add(type=kind,location=pos);l=b.context.object;l.data.energy=power;l.data.color=color
  if kind=='AREA':l.data.size=size;l.rotation_euler=(Vector((0,0,.3))-l.location).to_track_quat('-Z','Y').to_euler()
  else:l.data.shadow_soft_size=size
-light((-.534,.01,.54),15,(1,.37,.072),.052,'POINT')
+light((-.417,-.17,.54),9,(1,.37,.072),.052,'POINT')
 light((-.95,-.7,1.6),55,(1,.57,.27),1)
 light((1.2,.81,1.55),82,(.22,.54,1),.8)
 b.ops.object.camera_add(location=(.13,-2.12,1.36));s.camera=c=b.context.object
@@ -106,6 +104,8 @@ c.data.dof.use_dof=True;c.data.dof.focus_distance=2.42;c.data.dof.aperture_fstop
 b.context.view_layer.update()
 def proj(x,z):
  v=world_to_camera_view(s,c,Vector((x,.2,Z+z)));return [1080*v.x,1920*(1-v.y)]
+v=world_to_camera_view(s,c,Vector((-.426,-.17,.496)))
+json.dump([1080*v.x,1920*(1-v.y)],open("wick.json","w"))
 json.dump([proj(x,z) for x,z in [(-.35,.35),(.35,.35),(.35,-.35),(-.35,-.35)]],open('face.json','w'))
 import sys,os
 sys.path.insert(0,os.getcwd())
