@@ -1,0 +1,101 @@
+name: NEXUS quality lab - Roamwright
+on:
+  push:
+    branches: [quality-roamwright-lab-20270102]
+    paths: ['.github/workflows/nexus-quality-roamwright.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch pinned MIT source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init candidate
+          git -C candidate remote add origin https://github.com/enestaylan/roamwright.git
+          git -C candidate fetch --depth=1 origin 06a78a1dc144cd92204f5bc1b5b59cbe6f55ec92
+          git -C candidate checkout --detach FETCH_HEAD
+          test "$(git -C candidate rev-parse HEAD)" = 06a78a1dc144cd92204f5bc1b5b59cbe6f55ec92
+          grep -q 'MIT License' candidate/LICENSE
+          cd candidate
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test terrain and feet
+        working-directory: candidate
+        run: |
+          node --test test/feet-on-ground.test.js test/feet-on-the-ground.test.js test/crowd-walk.test.js test/far-terrain.test.js test/film-guide.test.js test/film-places.test.js
+      - name: Test rendered world in software Chromium
+        working-directory: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proof
+          python3 -m http.server 8871 --bind 127.0.0.1 >proof/server.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          cat > quality-proof.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import fs from 'node:fs';
+          import { execSync } from 'node:child_process';
+          let binary;
+          try { binary=execSync('command -v google-chrome || command -v chromium',{encoding:'utf8'}).trim(); } catch {}
+          const browser=await chromium.launch({executablePath:binary||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio']});
+          const page=await browser.newPage({viewport:{width:540,height:960},deviceScaleFactor:1});
+          const errors=[];
+          page.on('pageerror',err=>errors.push(String(err)));
+          await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:8871/')||route.request().url().startsWith('data:')?route.continue():route.abort());
+          await page.goto('http://127.0.0.1:8871/examples/small-world.html',{waitUntil:'domcontentloaded',timeout:60000});
+          await page.waitForTimeout(10000);
+          for(const view of ['overview','market','pasture']){
+            await page.locator('button[data-view="'+view+'"]').click({timeout:30000});
+            await page.waitForTimeout(4000);
+            await page.locator('canvas').first.screenshot({path:'proof/'+view+'-a.png',timeout:60000});
+            await page.waitForTimeout(1500);
+            await page.locator('canvas').first.screenshot({path:'proof/'+view+'-b.png',timeout:60000});
+            console.log('CAPTURE',view);
+          }
+          fs.writeFileSync('proof/browser-errors.json',JSON.stringify(errors));
+          console.log('BROWSER_ERRORS',JSON.stringify(errors));
+          await browser.close();
+          if(errors.length)process.exitCode=1;
+          JS
+          node quality-proof.mjs
+      - name: Measure motion and build contact sheet
+        if: always()
+        working-directory: candidate
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageChops, ImageStat
+          import pathlib, json, base64
+          p=pathlib.Path('proof')
+          sheet=Image.new('RGB',(720,854))
+          scores={}
+          for i,view in enumerate(['overview','market','pasture']):
+              a=Image.open(p/f'{view}-a.png').convert('RGB')
+              b=Image.open(p/f'{view}-b.png').convert('RGB')
+              assert a.size==b.size
+              assert max(ImageStat.Stat(a).stddev)>12, view
+              d=ImageChops.difference(a,b).convert('L')
+              scores[view]={'size':a.size,'mean_abs_pixel_change':ImageStat.Stat(d).mean[0],'changed_pct':100*sum(d.histogram()[8:])/(d.width*d.height)}
+              for j,img in enumerate([a,b]):
+                  img.thumbnail((240,427))
+                  sheet.paste(img,(240*i,427*j))
+          sheet.save(p/'contact.jpg',quality=78)
+          (p/'motion.json').write_text(json.dumps(scores,indent=2))
+          print('MOTION',json.dumps(scores))
+          data=base64.b64encode((p/'contact.jpg').read_bytes()).decode()
+          for i in range(0,len(data),1600):print('CONTACT64',data[i:i+1600])
+          assert any(v['changed_pct']>1.0 for v in scores.values()), 'No measurable motion'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Roamwright-motion-proof
+          path: candidate/proof/
