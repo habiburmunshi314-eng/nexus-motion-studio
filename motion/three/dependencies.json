@@ -29,5 +29,10 @@
     ],
     "renderer": "Three.js r186, explicit rig mapping",
     "approval": "terrain locomotion backend only; 472 tests passed, 1 skipped; clothed slope render tested; asset and final video still subject to quality gate"
+  },
+  "landscape_lab": {
+    "renderer": "Three.js 0.187.0 classic WebGL2; own seeded terrain, path blending, rocks/grass and sky; pinned WeedsJS trees + audited CC0 textures",
+    "status": "native frame proof passed; script-to-MP4 and final quality acceptance pending",
+    "limitations": "dry forest/mountain only; procedural illustration, not photoreal; no production replacement or terrain IK verification"
   }
 }
