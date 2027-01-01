@@ -101,16 +101,17 @@ def firs(t,cam):
   x=dx(y);u=dx(y+40)
   patches.append(((0,y,1080,y+40),(x,y,u,y+40,u+1080,y+40,x+1080,y)))
  return cedar.transform((1080,1240),I.Transform.MESH,patches,I.Resampling.BILINEAR)
-def scene(n,t,l,duration,wet,parked):
+def scene(n,t,l,duration,wet,parked,seed=0,camera="push"):
  dur=duration
  f=min(1,l/dur);cam=90*(f*f*(3-2*f)-.5)
- off=int(95+(74 if n in ('disc','road') else 0)+cam*.22)
+ cam*=(-1 if camera=="pull" else 1)
+ off=int(15+seed%285+cam*.22)
  im=I.new('RGB',(W,H));im.paste(vista,(-off,0))
  fog(im,l,168,.39);fog(im,l+1,503,.62)
  d=D.Draw(im,'RGBA')
- if n=='sea':water(im,l)
+ if n=='sea':water(im,l+seed%16)
  else:
-  q=firs(l+1.7,cam)
+  q=firs(l+1.7+(seed%100)/10,cam+(seed%35)-17)
   im.paste(q,(0,0),q);im.paste(ground,(0,1210))
   fog(im,l,862,.72)
   if n in ["house","walk"]:
