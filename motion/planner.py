@@ -10,7 +10,7 @@ rules={
 'letter':r'khat|chitthi|chithi|lifafa|letters?|envelope|note',
 'room':r'chair|table|lamp|kursi|mez|kamr\w*|kamre|room|desk',
 'wheel':r'train|railway|steam engine|locomotive',
-'walk':r'walk\w*|aadmi|insaan|paidal|kad[a]?m|boots?|chal raha tha',
+'walk':r'walk\w*|aadmi|insaan|ladki|ladka|mahila|aurat|person|man|woman|girl|boy|paidal|kad[a]?m|boots?|chal(?:ta|ti|te|na|ne)\b|chal rah[aiye]+|chal pad[aiye]+|guzar(?:ta|ti|te|na|ne|gayi|gaya)|daud\w*|run(?:s|ning)?',
 'house':r'house|ghar|chimney|cabin|jhopdi|makan|makaan',
 'sea':r'samund[ae]r|samudra|ocean|sea|waves?|lah[ae]r\w*|sagar|tsunami|coast',
 'space':r'space|stars?|taare|taaron|universe|brahmand|antariksh|galaxy|cosmos',
