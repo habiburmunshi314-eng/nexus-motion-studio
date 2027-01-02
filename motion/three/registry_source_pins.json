@@ -1,0 +1,105 @@
+{
+  "scope": "Ideas inspected only; original Python code; no imported source or media",
+  "files": [
+    {
+      "repo": "vacancy/SceneGraphParser",
+      "ref": "1b3d5fcacbf6bae5d4f6dc2672c77027df0a733f",
+      "path": "LICENSE",
+      "sha256": "59ab000b2b5f64e7fd8ccb998406c3c8a893abf1c8ccc2be23a4b1d7f88143bb",
+      "bytes": 1068,
+      "license": "MIT",
+      "url": "https://github.com/vacancy/SceneGraphParser/blob/1b3d5fcacbf6bae5d4f6dc2672c77027df0a733f/LICENSE",
+      "git_blob_sha1": "b1d20a6bad1d2beb2f8d90acfe91d04cc1cccb53"
+    },
+    {
+      "repo": "nnrj/threejson",
+      "ref": "ea4a3655f4fa943b2829bc8586a4f7c178c0ceac",
+      "path": "LICENSE",
+      "sha256": "f2b6fedb0b4e87520c50f5d270c6cffd66040941680985510c53d40efd793960",
+      "bytes": 1061,
+      "license": "MIT",
+      "url": "https://github.com/nnrj/threejson/blob/ea4a3655f4fa943b2829bc8586a4f7c178c0ceac/LICENSE",
+      "git_blob_sha1": "c6e1dde509207c0ef9f95f28476dcb728968a419"
+    },
+    {
+      "repo": "gizatt/spatial_scene_grammars",
+      "ref": "46d85219b116ce0abbb9d73306046518e124593f",
+      "path": "LICENSE",
+      "sha256": "e49143035254c8f10967fcfa18c4c49ae5626e22c4ea4248a4d5738708c467f2",
+      "bytes": 1067,
+      "license": "MIT",
+      "url": "https://github.com/gizatt/spatial_scene_grammars/blob/46d85219b116ce0abbb9d73306046518e124593f/LICENSE",
+      "git_blob_sha1": "3d144f630daad01556c48a2c2ce6cb253623437c"
+    },
+    {
+      "repo": "pytransitions/transitions",
+      "ref": "bd42b38f3627e6bca7274fb4d9af2e105f75da7c",
+      "path": "LICENSE",
+      "sha256": "fd7115fc5517d1d2d042a80a33d92033532236830a9c25866112299fe33c036b",
+      "bytes": 1098,
+      "license": "MIT",
+      "url": "https://github.com/pytransitions/transitions/blob/bd42b38f3627e6bca7274fb4d9af2e105f75da7c/LICENSE",
+      "git_blob_sha1": "7702c8602705c8dd6b06b6d7860c347fd28c5666"
+    },
+    {
+      "repo": "vacancy/SceneGraphParser",
+      "ref": "1b3d5fcacbf6bae5d4f6dc2672c77027df0a733f",
+      "path": "sng_parser/parser.py",
+      "sha256": "f2c4641a99366b96da1351e07ec7cb02ef5e6e92f807a9d48c2094697dfa8402",
+      "bytes": 3819,
+      "license": "MIT",
+      "url": "https://github.com/vacancy/SceneGraphParser/blob/1b3d5fcacbf6bae5d4f6dc2672c77027df0a733f/sng_parser/parser.py",
+      "git_blob_sha1": "6d5204fc92dff0757076936f33f3905b0c399002"
+    },
+    {
+      "repo": "vacancy/SceneGraphParser",
+      "ref": "1b3d5fcacbf6bae5d4f6dc2672c77027df0a733f",
+      "path": "sng_parser/backends/spacy_parser.py",
+      "sha256": "89cc714aab378a2ce50e77b1cc4706158cfe8cef9d332bbf7f6203dc1d4533a6",
+      "bytes": 13396,
+      "license": "MIT",
+      "url": "https://github.com/vacancy/SceneGraphParser/blob/1b3d5fcacbf6bae5d4f6dc2672c77027df0a733f/sng_parser/backends/spacy_parser.py",
+      "git_blob_sha1": "3d0c1cd7be282cdcab3aa5ffff0d84b71ce456ec"
+    },
+    {
+      "repo": "gizatt/spatial_scene_grammars",
+      "ref": "46d85219b116ce0abbb9d73306046518e124593f",
+      "path": "spatial_scene_grammars/rules.py",
+      "sha256": "361226244c4de661281b672ae8655b6dfbb1eab4c5884493e77066d5c4040a54",
+      "bytes": 66472,
+      "license": "MIT",
+      "url": "https://github.com/gizatt/spatial_scene_grammars/blob/46d85219b116ce0abbb9d73306046518e124593f/spatial_scene_grammars/rules.py",
+      "git_blob_sha1": "1a64b5367a7e909deb04c47fdea86e762e370a6b"
+    },
+    {
+      "repo": "nnrj/threejson",
+      "ref": "ea4a3655f4fa943b2829bc8586a4f7c178c0ceac",
+      "path": "core/capabilities/scenePreparationRegistry.js",
+      "sha256": "58bae2854caa3fdd1cfd1cad207c3c955b999ce6f39704ec47bd09ae140e00f3",
+      "bytes": 2022,
+      "license": "MIT",
+      "url": "https://github.com/nnrj/threejson/blob/ea4a3655f4fa943b2829bc8586a4f7c178c0ceac/core/capabilities/scenePreparationRegistry.js",
+      "git_blob_sha1": "51c00185365578fdcc26456b1cd11cb143f8adac"
+    },
+    {
+      "repo": "nnrj/threejson",
+      "ref": "ea4a3655f4fa943b2829bc8586a4f7c178c0ceac",
+      "path": "core/handler/businessDomainRegistry.js",
+      "sha256": "0784486fc34a6396ba7a7436f0f05320ed1095770c3a5e9541f3aaa146cfe921",
+      "bytes": 20197,
+      "license": "MIT",
+      "url": "https://github.com/nnrj/threejson/blob/ea4a3655f4fa943b2829bc8586a4f7c178c0ceac/core/handler/businessDomainRegistry.js",
+      "git_blob_sha1": "3a4b50ea56b47be3c7c4bfee6d17169dcb7d66d2"
+    },
+    {
+      "repo": "pytransitions/transitions",
+      "ref": "bd42b38f3627e6bca7274fb4d9af2e105f75da7c",
+      "path": "transitions/core.py",
+      "sha256": "1c853307f29709a7136bf0d8634b255fe769ecbe4ed06a4fa2d038b7a7f9963c",
+      "bytes": 61931,
+      "license": "MIT",
+      "url": "https://github.com/pytransitions/transitions/blob/bd42b38f3627e6bca7274fb4d9af2e105f75da7c/transitions/core.py",
+      "git_blob_sha1": "3d469ac522cdfec097c2b34a5fbfa61e229cd41e"
+    }
+  ]
+}

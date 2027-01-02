@@ -12,3 +12,4 @@ jobs:
     with:
       script: "Imagined empty medieval market awnings sway in daylight."
       smoke_frames: 1
+# Re-run the independently verified market smoke after separating lab proof concurrency.

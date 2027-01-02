@@ -1,0 +1,12 @@
+[
+  {
+    "artifact": "ocean_native/quality_manifest.json",
+    "sha256": "97b8f7356a00db7bd7490121018656caa927cdd0923fc23edee9bcb263465eef",
+    "frames": 1
+  },
+  {
+    "artifact": "ocean_native_b/quality_manifest.json",
+    "sha256": "bfb0c77fd326a8f2ab1585d7a584dc3ac233a45b234684363422d65c9c1e54af",
+    "frames": 1
+  }
+]

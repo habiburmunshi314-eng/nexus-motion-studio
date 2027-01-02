@@ -42,7 +42,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: nexus-auto-lab-${{ github.ref }}
+  # Different proof wrappers may execute independently; repeated same-script jobs stay serialized.
+  group: nexus-auto-lab-${{ github.ref }}-${{ github.workflow }}
   cancel-in-progress: false
 jobs:
   plan:

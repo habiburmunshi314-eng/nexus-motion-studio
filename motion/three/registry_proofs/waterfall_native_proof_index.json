@@ -1,0 +1,17 @@
+[
+  {
+    "artifact": "waterfall_native_a/quality_manifest.json",
+    "sha256": "54f92034f9f4053103d3d9fb6b7037f79ba26494267149ae5c3d58345cf49cdf",
+    "frames": 1
+  },
+  {
+    "artifact": "waterfall_native_b/quality_manifest.json",
+    "sha256": "d9052d66436a30df1276da1692354428317c9189b15a61d7ba9694469b38d7b1",
+    "frames": 1
+  },
+  {
+    "artifact": "joined/joined_manifest.json",
+    "sha256": "43fff2c87feb6e8cba3569e6a36c42d523944d26a093e03f84393869e68e6c95",
+    "frames": 1
+  }
+]

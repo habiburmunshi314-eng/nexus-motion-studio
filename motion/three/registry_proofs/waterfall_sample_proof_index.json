@@ -1,0 +1,12 @@
+[
+  {
+    "artifact": "waterfall_final_seed1/manifest.json",
+    "sha256": "48dd65ca4deb7be66e27997b65258be232a6ce6adef5065dcb453dfb95e97deb",
+    "actual_frames": 5
+  },
+  {
+    "artifact": "waterfall_final_seed2/manifest.json",
+    "sha256": "f6c26f7bcae87576d22339020f5f0e340ac99cf608fcc6ced22b4b3696bbdf86",
+    "actual_frames": 5
+  }
+]
