@@ -95,7 +95,7 @@ def plan(raw,*,stationary=False):
    track=[{'frame':20,'action':'crouch','amount':.82},{'frame':durations[0]+10,'action':'stand'},{'frame':durations[0]+durations[1]+10,'action':'jump','height':.28}]
    group=frame
    for part,duration in zip(parts,durations):
-    shots.append(dict(clause=part,forced='forest',text=part,scene='forest',start=frame,frames=duration,wet=False,parked=True,stationary_group=group,stationary_version='backdrop-v1',stationary_frames=n,stationary_track=track))
+    shots.append(dict(clause=part,forced='forest',text=part,scene='forest',start=frame,frames=duration,wet=False,parked=True,stationary_group=group,stationary_version='backdrop-v2',ground_cover='curl-v1',stationary_frames=n,stationary_track=track))
     frame+=duration
    wet=False
    continue

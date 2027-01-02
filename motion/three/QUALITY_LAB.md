@@ -521,3 +521,38 @@ tests pass; no-run and no-opt-in prior plans retain identical hash.
   exactly; this verifies a real landing shard boundary, not all future
   transitions. 36 Python / 32 JavaScript tests pass; full public 205-frame
   proof queued by dedicated lab workflow after source-only integration.
+
+### 2027-01-02 — targeted landing replay and adapted curled grass
+- Public run 53251083096 completed all eight 205-frame shards, but the
+  final join rejected one seam (174→175). The seven-boundary audit found
+  six exact matches, one mismatched rig; the old join remains rejected.
+  All 205 physics ticks passed ground/crouch/jump checks. Reproduction:
+  raw sole heights differed by about 0.02128m and 17 quantized rig
+  components differed between rendered sequential and skipped replay.
+- Fix: in full-skinned-v2, refresh the full skinned model matrix at every
+  physics tick before sole measurement/IK. This makes skipped and
+  displayed ticks identical. Preserve legacy-v1 for immutable older plans;
+  version the planner/world key as backdrop-v2. Fourteen real sampled
+  frames (10 sequential, four independent replay) at 540×960, evaluating
+  all physics ticks without rendering the others: exact boundary pose
+  equality, exact same-frame pose across replay, zero quantized mismatch;
+  frame174 planted sole gaps .001189/.001116m, correction .079154m within
+  .080735m limit, all sampled depth visibility 1.0. No full public rerender
+  or joined-video claim.
+- Adapted MIT GrassSystemThreeJS circular blade curl, normals and wind
+  shader to seeded exact triangle terrain roots and path/actor clearance.
+  First sparse proof rejected; adjusted cluster size, subdued colors and
+  backdrop placement. Eleven actual comparison samples (five existing
+  baseline frames reused, six candidate frames); 263026 blades, 110 tile
+  draw groups, 132 independent raycast checks, max error 4.44e-16m,
+  foreground clearance .180036m, 55458 backdrop blades. Pose arrays
+  unchanged and sampled depth visibility 1.0. Triangle draw cost +0.62%
+  on sampled frame0. Improvement is incremental, not premium completion.
+- Auto stationary route ground_cover=curl-v1 validated directly on one
+  native 1080×1920/30fps H264 actual frame174, full decode, SHA256
+  db3558f6da6662f194dac643b099568d929fbbc11d8f23b0bb29ae7dfe2586a9;
+  same frame pose digest 12ce838d395c3943d0e290a6bc6c5cec0e266c8c06b00f77d2ad705155daa706,
+  actual actor depth ratio 1.0 and exact-root metrics unchanged. Twelve
+  total real feature comparison samples including this route proof.
+  Old plans without ground_cover remain supported. 37 Python / 34 JS
+  tests passed. Source-only quality lab integration; main untouched.

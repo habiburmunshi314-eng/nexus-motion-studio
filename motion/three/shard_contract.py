@@ -71,6 +71,7 @@ def validate_manifests(plan,manifests):
                     if r.get('stationaryBackdropTrees',0)<32 or r.get('stationaryBackdropGrass',0)<8000 or r.get('backdropGroundSamples',0)<16 or not isinstance(r.get('backdropGroundError'),(int,float)) or not 0<=r['backdropGroundError']<=.08:raise ValueError('Missing stationary backdrop evidence')
                     limit=min(.085,.075*q['actor_profile']['height_m']/1.70)
                     if not isinstance(r.get('correctionLimit'),(float,int)) or abs(r['correctionLimit']-limit)>1e-8:raise ValueError('Stationary scale-relative correction contract mismatch')
+                    if q.get('ground_cover')=='curl-v1' and (r.get('curlGrassBlades',0)<10000 or r.get('curlGrassGroundSamples',0)<5 or not isinstance(r.get('curlGrassGroundError'),(int,float)) or not 0<=r['curlGrassGroundError']<=.00002 or r.get('curlGrassMinClearance',0)<.1799):raise ValueError('Missing curled ground contact proof')
                     rows=r.get('stationary_rows');begin=seg['offset']+seg['start'];end=seg['offset']+seg['end']
                     if not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing stationary per-frame evidence')
                     def numeric(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)

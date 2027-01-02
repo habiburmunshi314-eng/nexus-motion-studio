@@ -20,8 +20,9 @@ export function validateStationaryActions(track,frames){
  return Object.freeze(out);
 }
 
-export async function createStationaryActionCast({scene,world,record,T,dependency,GLTFLoader,track,frames,startZ=9,correctionMode='fixed-v1',assetRoot='./vendor/ara-human/profile_tests/'}){
+export async function createStationaryActionCast({scene,world,record,T,dependency,GLTFLoader,track,frames,startZ=9,correctionMode='fixed-v1',matrixMode='legacy-v1',assetRoot='./vendor/ara-human/profile_tests/'}){
  const events=validateStationaryActions(track,frames),profile=record?.profile;if(!profile||profile.id!==record.id||typeof record.sha256!=='string'||!/^[a-f0-9]{64}$/.test(record.sha256)||profile.age<18||profile.wardrobe!=='modern_neutral'||!world.walkMeshes?.length)throw Error('Unverified stationary cast');
+ if(!['legacy-v1','full-skinned-v2'].includes(matrixMode))throw Error('Unsupported stationary matrix mode');
  if(!['fixed-v1','height-relative-v2'].includes(correctionMode)||!Number.isFinite(profile.height_m)||profile.height_m<1.45||profile.height_m>1.95)throw Error('Unsupported stationary body/correction mode');
  // A fixed metre limit unfairly excludes taller bodies: keep the same
  // correction as a proportion of body height, with a strict 8.5cm cap.
@@ -63,7 +64,10 @@ export async function createStationaryActionCast({scene,world,record,T,dependenc
  return {model,modelSha256:sha,id:record.id,calibration,correctionLimit,poseFingerprint,frame(frame){
   if(!Number.isInteger(frame)||frame<n||frame>=frames)throw Error('Invalid immutable action tick');
   while(n<frame){restore();n++;const event=events.find(e=>e.frame===n);if(event?.action==='crouch')ctrl.human.targetCrouch=event.amount;else if(event?.action==='stand')ctrl.human.targetCrouch=0;else if(event?.action==='jump'){accepted=ctrl.human.jump({height:event.height});if(!accepted)throw Error('Planned stationary jump not accepted');}
-   ctrl.renderFrame(15+n);const p=ctrl.human.position,hip=model.getObjectByName('Hips').getWorldPosition(new T.Vector3()),{report,fixes}=correct();
+   // The controller updates selected bones, not every SkinnedMesh bind
+   // matrix. A real render updates those matrices; skipped replay ticks
+   // must do the exact same before visible sole measurement/IK.
+   ctrl.renderFrame(15+n);if(matrixMode==='full-skinned-v2')model.updateMatrixWorld(true);const p=ctrl.human.position,hip=model.getObjectByName('Hips').getWorldPosition(new T.Vector3()),{report,fixes}=correct();
    if(Object.values(report).some(v=>v.minGap<-.014||(v.phase==='PLANTED'&&Math.abs(v.minGap)>.03))||Math.hypot(p.x-x,p.z-startZ)>.08||ctrl.human.speed>.05)throw Error('Actual stationary contact or bounded root physics failed at '+n);
    last={frame:n,position:p.toArray(),hip:hip.toArray(),speed:ctrl.human.speed,crouch:ctrl.human.crouch,phase:ctrl.human.jumpPhase,airborne:ctrl.human.airborne,sole:report,fixes,accepted};}
   return last;

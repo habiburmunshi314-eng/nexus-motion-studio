@@ -424,3 +424,15 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
 
 ### Poly Haven additional moss forest PBR textures
 - Rob Tuytel, Forest Leaves 02: https://polyhaven.com/a/forest_leaves_02 ; official individually CC0 source and https://api.polyhaven.com/files/forest_leaves_02 1K JPG Diffuse, nor_gl, Rough. Exact SHA256/URLs in surface_provenance.json; API MD5 and byte sizes checked before pinning. No HDRI, audio or bundled edition imported.
+
+### GrassSystemThreeJS source adaptation
+- https://github.com/achrefelouafi/GrassSystemThreeJS, exact commit
+  b236b2a38d9f35daa2ddc7b0152544b10e635d0c; MIT ©2026
+  mohamedachrefelouafi. Exact upstream src/grass.js SHA256
+  07097da17f68f27253e42833d060c4de9485838cc59c6c307ee4b1cb65fdf859;
+  upstream LICENSE SHA256 fa655f413edefb7d5416d743714e4cdd7899134b2fb4003732b2ef9eecac4fd4
+  preserved in licenses/GrassSystemThreeJS-LICENSE. Adapted circular
+  blade arc, analytic normals, wind gust/flutter, color gradient and
+  backlight in curl_grass.mjs. Host world uses original explicit seeded
+  roots and exact terrain triangles; no source textures, imagery, audio,
+  branding or other assets imported.
