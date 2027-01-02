@@ -1,0 +1,1 @@
+{"seed": 2138, "info": {"calls": 150, "triangles": 370371}, "bytes": 1924122, "sha256": "cc8bb9505213b246dd24eba572d365ae5541c92b456ef5099f0f676f39fed163", "errors": []}

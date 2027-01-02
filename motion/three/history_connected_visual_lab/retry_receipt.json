@@ -1,0 +1,18 @@
+{
+  "schema": "dormant-connected-visual-retry-receipt-v1",
+  "supersedesInitialPilotInterruptedStatus": true,
+  "seed": 2138,
+  "rasterFramesTotal": 1,
+  "visualHold": true,
+  "geometryReceiptSHA": "fb902072f1ed50bb116bfb8bbf344ea6f8d00908b61fa9134b870fcc54b95f1b",
+  "renderReceiptSHA": "0c7a9395de4018c748cdc890a62dbf6fc1c714ecf0656e09fa781e4e336884a6",
+  "rasterSHA": "cc8bb9505213b246dd24eba572d365ae5541c92b456ef5099f0f676f39fed163",
+  "renderInfo": {
+    "calls": 150,
+    "triangles": 370371
+  },
+  "noBrowserErrors": true,
+  "sourceIntegrityManifestSHA": "6fb3080366381a35dc3552d6349167617dbc981fbd15705613c41fa4efe8e2a6",
+  "sourceGuardSHA": "5ff0344d5d6af1a16cfbb5f217d06cd81fbd79b97a2159eac8127e8b4b563ecb",
+  "notes": "Visual improvement connected frames, finer paving and green landscape; hold uniform artificial tree forms, repeating stone, flat sky/lighting and empty street. No production route or visual acceptance."
+}
