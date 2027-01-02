@@ -39,5 +39,5 @@ def provision():
    if len(data)>12_000_000 or hashlib.sha256(data).hexdigest()!=row['sha256']:raise ValueError(f'Surface hash mismatch: {name}')
    dst.write_bytes(data)
   if hashlib.sha256(dst.read_bytes()).hexdigest()!=row['sha256']:raise ValueError(f'Surface hash mismatch: {name}')
- print('Verified 3 pinned source repositories, Three.js 0.187.0 and 12 CC0 texture maps.')
+ print('Verified 3 pinned source repositories, Three.js 0.187.0 and 15 CC0 texture maps.')
 if __name__=='__main__':provision()

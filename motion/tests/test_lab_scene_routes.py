@@ -185,3 +185,15 @@ class SceneRoutes(unittest.TestCase):
         self.assertEqual(validate_manifests(q,[a]),[a])
         a['shots'][0]['town_house_gap_m']=0
         with self.assertRaises(ValueError):validate_manifests(q,[a])
+
+    def test_moss_forest_preserves_single_world_and_requires_explicit_material(self):
+        from plan_lab_job import build
+        from scene_route import validate_plan_routes
+        s='Subah aadmi kaai wale jungle mein chalta hai. | Woh jungle mein daudta hai. | Woh jungle mein paidal chalta hai.'
+        q,t,m=build(s,3,textured_lead=True,textured_forest=True)
+        self.assertTrue(all(x.get('moss_forest') is True for x in q))
+        self.assertTrue(all(x['tevy'] for x in t))
+        self.assertFalse(any(x.get('moss_forest') for x in build(s,3,textured_lead=True,textured_forest=False)[0]))
+        self.assertFalse(any(x.get('moss_forest') for x in build('Subah aadmi jungle mein daudta hai.',3,textured_lead=True,textured_forest=True)[0]))
+        q[0]['tevy_forest']=False
+        with self.assertRaises(ValueError):validate_plan_routes(q,'mixed')

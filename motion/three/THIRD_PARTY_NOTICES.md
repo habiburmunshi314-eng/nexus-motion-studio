@@ -421,3 +421,6 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
 
 ### Roamwright civilian historical street modules
 - MIT source already pinned in dependencies.json: Enes TAYLAN ©2026, `enestaylan/roamwright` commit `06a78a1dc144cd92204f5bc1b5b59cbe6f55ec92`, v62.3.0. Exact codeload SHA256 `c7d79ae015d8237271e6ef4fac5c3b5239fd8dfd45af5a26308dd84529ccee33`. `roamwright_town_pins.json` verifies the 196 actual loaded generic JS modules and four notices (MIT, bundled Three, baking-lab, fidelityfx). Only original fictional layouts, generic old house shapes, procedural building/road materials and civilian barrel geometry are invoked. No named or third-party example worlds, real map data, ODbL files, audiovisual assets, combat, source audio or branding. Exact source modules already provisioned by the existing pinned dependency; new pin verifier rejects changed source bytes.
+
+### Poly Haven additional moss forest PBR textures
+- Rob Tuytel, Forest Leaves 02: https://polyhaven.com/a/forest_leaves_02 ; official individually CC0 source and https://api.polyhaven.com/files/forest_leaves_02 1K JPG Diffuse, nor_gl, Rough. Exact SHA256/URLs in surface_provenance.json; API MD5 and byte sizes checked before pinning. No HDRI, audio or bundled edition imported.

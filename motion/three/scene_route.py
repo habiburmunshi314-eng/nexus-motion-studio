@@ -17,6 +17,7 @@ def adult(q):
     a=q.get('actor_profile')
     return bool(a and a.get('age',0)>=18 and a.get('wardrobe')=='modern_neutral')
 def resolve_route(q,backend):
+    if q.get('moss_forest') and (not q.get('tevy_forest') or not q.get('gait_track') or q.get('location')!='forest'):raise ValueError('Moss forest is verified only for a textured solo gait world')
     if q.get('tevy_forest') and (backend not in ('mixed','grounded') or q.get('location')!='forest' or not outdoor_eligible(q) or not adult(q)):raise ValueError('Textured forest kit is verified only with solo adult forest route')
     if q.get('gait')=='run' and (backend not in ('mixed','grounded') or not outdoor_eligible(q) or not adult(q) or not q.get('gait_track')):raise ValueError('Running is only verified for a solo adult on a bounded dry trail')
     if q.get('gait_camera_version') is not None and (q.get('gait_camera_version')!='clearance-v1' or not q.get('gait_track')):raise ValueError('Unknown or unpaired gait camera contract')
@@ -68,5 +69,6 @@ def validate_plan_routes(plan,backend):
         expected=[];start=0
         for q in shots:
             end=start+q['frames'];expected.append({'start':start,'end':end,'gait':q.get('gait','walk')});start=end
+        if len({bool(q.get('moss_forest')) for q in shots})!=1:raise ValueError('Moss material changed inside gait world')
         if start>240 or any(q.get('gait_track')!=expected for q in shots):raise ValueError('Incomplete or divergent gait track')
     return routes

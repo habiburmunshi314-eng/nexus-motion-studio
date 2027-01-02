@@ -10,7 +10,7 @@ import {createTevyForest} from './tevy_tree_kit.mjs';
 const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,innerWidth/innerHeight,.04,1400);
 const seed=Number(new URLSearchParams(location.search).get('seed')||3074300917);
-const world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed,biome:'forest',light:'day',assetRoot:'./assets/',quality:'preview',wrap:true,trailHalfWidth:1.5,forestKit:o=>createTevyForest({...o,renderer})});
+const world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed,biome:'forest',light:'day',assetRoot:'./assets/',quality:'preview',wrap:true,mossForest:new URLSearchParams(location.search).has('moss'),trailHalfWidth:1.5,forestKit:o=>createTevyForest({...o,renderer})});
 window.meta=world.counts;let last=-1;
 window.frame=(n,view)=>{
  if(!Number.isInteger(n)||n<=last||n>180)throw Error('Invalid scene clock');last=n;const t=n/30;

@@ -2,7 +2,7 @@
 The source script is data, never evaluated as shell or executable code.
 """
 from pathlib import Path
-import sys,json,os
+import sys,json,os,re
 ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
 from planner import plan
 from scene_route import validate_plan_routes, route_world_key, outdoor_eligible, adult
@@ -35,7 +35,10 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
         for q in group:
             end=start+q['frames'];track.append({'start':start,'end':end,'gait':q.get('gait','walk')});start=end
         if start>240:raise ValueError('Running trail world supports at most eight seconds before an explicit new world')
-        for q in group:q.update(gait_track=track,gait_camera_version='clearance-v1')
+        moss=all(q.get('tevy_forest') for q in group) and any(re.search(r'\b(?:mossy|moss|kaai|kayi)\b',q['text'],re.I) for q in group)
+        for q in group:
+            q.update(gait_track=track,gait_camera_version='clearance-v1')
+            if moss:q['moss_forest']=True
     routes=validate_plan_routes(shots,'mixed')
     tasks=[];start=0
     for j,(q,route) in enumerate(zip(shots,routes)):

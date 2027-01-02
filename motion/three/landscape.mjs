@@ -31,7 +31,8 @@ export function landscapeField(seed,biome='forest',wrap=false,site=null){
  const h=site?(x,z)=>mix(site.y,rawHeight(x,z),smooth(distance(x,z)/site.margin)):rawHeight;
  return {trail,heightAt:h,noise,fbm,pathPhase:[a,b],excluded,spurDistance,isSpur};
 }
-export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false}){
+export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false,mossForest=false}){
+ if(mossForest&&biome!=='forest')throw Error('Moss forest material requires forest biome');
  if(!Number.isFinite(trailHalfWidth)||trailHalfWidth<.8||trailHalfWidth>4.7)throw Error('Unsupported trail width');
  const field=landscapeField(seed,biome,wrap,site),{trail,heightAt:h,noise,fbm,excluded,isSpur}=field,r=random(seed^0x17A35);
  const color=light==='twilight'?0xe5b984:0xc3d5e4;
@@ -42,7 +43,7 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  const sky=new T.Mesh(new T.SphereGeometry(1000,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{low:{value:new T.Color(color)},high:{value:new T.Color(light==='twilight'?0x677f9e:0x6c9ccd)},time:{value:0},warm:{value:new T.Color(light==='twilight'?0xffd6b5:0xfbfbf3)}},vertexShader:`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 vDir;uniform vec3 low,high,warm;uniform float time;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}void main(){vec3 d=normalize(vDir);float y=max(d.y,0.);vec3 col=mix(low,high,smoothstep(.02,.8,y));vec2 p=d.xz/(y+.24)*2.8+vec2(time*.006,0.);float f=.52*n(p)+.25*n(p*2.07)+.13*n(p*4.14)+.06*n(p*8.28)+.03*n(p*16.56);float cloud=smoothstep(.55,.72,f)*smoothstep(.025,.22,y);col=mix(col,warm,cloud*.85);gl_FragColor=vec4(col,1.); #include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` .replace('; #include',';\n#include') }));scene.add(sky);
  const loader=new T.TextureLoader();
  async function material(asset,color,roughness=.9){const [diff,norm,rough]=await Promise.all(['Diffuse','nor_gl','Rough'].map(k=>loader.loadAsync(assetRoot+asset+'_'+k+'.jpg')));diff.colorSpace=T.SRGBColorSpace;for(const t of [diff,norm,rough]){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;}return new T.MeshStandardMaterial({map:diff,normalMap:norm,normalScale:new T.Vector2(.65,.65),roughnessMap:rough,roughness,color,vertexColors:true});}
- const [ground,path,far,rockMat]=await Promise.all([material(biome==='forest'?'forest_floor':'aerial_grass_rock',0x91a37c),material('rocky_trail',0xb9b49d),material('aerial_grass_rock',0xa6ae9b),material('rocky_terrain',0x9c9987)]);
+ const [ground,path,far,rockMat]=await Promise.all([material(biome==='forest'?(mossForest?'forest_leaves_02':'forest_floor'):'aerial_grass_rock',mossForest?0x82966c:0x91a37c),material('rocky_trail',0xb9b49d),material('aerial_grass_rock',mossForest?0x82996c:0xa6ae9b),material('rocky_terrain',0x9c9987)]);
  // Continuous, irregular transition from trail stone to dirt and leaf litter.
  // The same shader and world coordinate are used for all three adjacent strips.
  ground.onBeforeCompile=shader=>{
@@ -63,6 +64,7 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
   for(let j=0;j<zs.length;j++)for(let i=0;i<n;i++){
    const z=zs[j],x=trail(z)+widths[i],y=h(x,z);verts.push(x,y,z);uv.push(x/(farBand?7.5:3.2),z/(farBand?7.5:3.2));
    const tint=new T.Color(0xffffff).multiplyScalar(.72+.28*noise(x*.15,z*.15));
+   if(mossForest&&Math.abs(x-trail(z))>trailHalfWidth+2&&y<55)tint.lerp(new T.Color(0x758d5d),.25+.20*noise(x*.055,z*.055));
    if(farBand){const stony=smooth((Math.abs(h(x+1,z)-h(x-1,z))-.6)/2.8);const snow=smooth((y-70)/70);tint.lerp(new T.Color(0xb1afa3),stony*.5).lerp(new T.Color(0xd3dadd),snow*.55);}
    cols.push(tint.r,tint.g,tint.b);
    if(j<zs.length-1&&i<n-1){let k=j*n+i;idx.push(k,k+1,k+n,k+1,k+n+1,k+n)}
@@ -101,6 +103,23 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  grassMat.onBeforeCompile=s=>{s.uniforms.uTime=windTime;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime;').replace('#include <begin_vertex>',`#include <begin_vertex>\nfloat sway=sin(uTime*2.0+instanceMatrix[3].x*.43+instanceMatrix[3].z*.55)*.19; transformed.x+=sway*position.y*position.y*2.; transformed.z+=sway*position.y*position.y;`)};
  const N=quality==='preview'?24000:40000,o=new T.Object3D(),tiles=new Map();let j=0;
  for(let i=0;i<N*2&&j<N;i++){const z=18-r()*(i%3===0?65:36),x=(r()-.5)*(i%3===0?45:25);if(excluded(x,z)||isSpur(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.03+r()*.22||noise(x*.6,z*.6)<.19)continue;o.position.set(x,h(x,z)-.01,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.55+r()*.75);o.updateMatrix();const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.67+r()*.63)]);j++}
+ // The original grass pass was one-sided (z<=18); the front camera
+ // exposed a bare midground. Add rooted, scattered patches on the fine
+ // terrain grid only, keeping the existing travel/camera corridor empty.
+ let mossUnderstory=0,mossGroundSamples=0,mossGroundError=0;const mossRay=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0));
+ function probeMoss(x,z){if(mossUnderstory%500!==0)return;scene.updateMatrixWorld(true);mossRay.ray.origin.set(x,h(x,z)+2,z);const hit=mossRay.intersectObjects(walkMeshes,false)[0];if(!hit)throw Error('Moss patch outside fine terrain');mossGroundSamples++;mossGroundError=Math.max(mossGroundError,Math.abs(hit.point.y-h(x,z)));}
+ if(mossForest){
+  for(let i=0;i<24000&&mossUnderstory<10500;i++){
+   const z=17+r()*12,x=(r()-.5)*68;if(excluded(x,z)||isSpur(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.7||noise(x*.39,z*.48)<.37)continue;
+   probeMoss(x,z);o.position.set(x,h(x,z)-.015,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.7+r()*.72);o.updateMatrix();
+   const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setRGB(.65+r()*.3,.81+r()*.18,.65+r()*.3)]);mossUnderstory++;
+  }
+  for(let i=0;i<18000&&mossUnderstory<15000;i++){
+   const z=10-r()*69,x=(i%2?1:-1)*(15+r()*27);if(excluded(x,z)||isSpur(x,z)||noise(x*.39,z*.48)<.43)continue;
+   probeMoss(x,z);o.position.set(x,h(x,z)-.015,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.6+r()*.65);o.updateMatrix();
+   const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.66+r()*.3)]);mossUnderstory++;
+  }
+ }
  for(const entries of tiles.values()){const grass=new T.InstancedMesh(grassG,grassMat,entries.length);entries.forEach(([a,c],i)=>{grass.setMatrixAt(i,a);grass.setColorAt(i,c)});grass.computeBoundingSphere();grass.boundingSphere.radius+=.4;grass.receiveShadow=true;scene.add(grass);}
  // stones rooted in same h. Low poly but actual textured geometry and silhouettes.
  const rockG=new T.IcosahedronGeometry(1,1),rp=rockG.attributes.position;for(let i=0;i<rp.count;i++){const x=rp.getX(i),y=rp.getY(i),z=rp.getZ(i),k=.8+.2*noise(x*8+3,z*8+5);rp.setXYZ(i,x*k,y*k*.67,z*k)}rockG.computeVertexNormals();rockG.setAttribute('color',new T.Float32BufferAttribute(Array(rp.count*3).fill(1),3));
@@ -120,5 +139,5 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
    }catch(e){if(!String(e).includes('topology validation failed'))throw e;rockFailures++;}}
   }
  }
- return {...field,walkMeshes,terrainMeshes,trailHalfWidth,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,rocks:features,rockFailures,...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
+ return {...field,walkMeshes,terrainMeshes,trailHalfWidth,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,...(mossForest?{mossUnderstory,mossGroundSamples,mossGroundError}:{}),rocks:features,rockFailures,...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
 }
