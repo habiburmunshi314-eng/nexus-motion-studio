@@ -12,3 +12,5 @@ jobs:
     with:
       script: "Medaka rice fish swim in a clear shallow freshwater stream in daylight."
       smoke_frames: 1
+
+# Retry after calibrated native camera position receipt fix.

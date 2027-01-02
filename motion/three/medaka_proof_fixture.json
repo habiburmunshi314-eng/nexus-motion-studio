@@ -195,6 +195,21 @@
       "actualVertexEvaluations": 35994
     },
     "frame": 0,
-    "actor": null
-  }
+    "actor": null,
+    "pos": {
+      "x": -0.006429907028613339,
+      "y": 0.13774143250281246,
+      "z": 0.18340103791827522
+    },
+    "cameraDirection": [
+      0.06749459537574211,
+      -0.16311193882471006,
+      -0.9842961825629059
+    ],
+    "cameraBed": 0.1335775855065614,
+    "cameraWater": 0.09322094513687118,
+    "cameraBedErr": 2.162646684997216e-10,
+    "cameraWaterErr": 5.009588022186762e-09
+  },
+  "cameraEvidenceNote": "Camera fields measured directly by the same exact native prepareFrame routine on the identical frame-0 pose, without new raster."
 }

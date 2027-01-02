@@ -38,9 +38,24 @@ async function hash(q){return Array.from(new Uint8Array(await crypto.subtle.dige
 const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0));scene.updateMatrixWorld(true);function rayCheck(t,p){let bedErr=0,waterErr=0;for(const q of p){ray.ray.origin.set(q.x,.60,q.z);let hit=ray.intersectObject(bed,false)[0];if(!hit)throw Error('missing actual bed');bedErr=Math.max(bedErr,Math.abs(hit.point.y-bedTriangle(q.x,q.z)));hit=ray.intersectObject(surf,false)[0];if(!hit)throw Error('missing actual water');waterErr=Math.max(waterErr,Math.abs(hit.point.y-waterTriangle(q.x,q.z,t)));}if(bedErr>1e-5||waterErr>1e-5)throw Error('Mesh height mismatch '+bedErr+' '+waterErr);return{bedErr,waterErr};}
 window.setupInfo={seed,assetHash,vertices:position.count,triangles:sourceMesh.geometry.index.count/3,bones:sourceMesh.skeleton.bones.length,tracks:clip.tracks.length,clipDuration:clip.duration,fishCount:subjects.length,tailVertices:tailIdx.length,finVertices:finIdx.length,headVertices:headIdx.length,bedTriangles:bedG.index.count/3,stoneCount:stones.length,plants:plants.length,plantCorridor,exactPins:pins,flow:CURRENT};
 window.poseOnly=async n=>{const q=seek(n*4);return {...q,pose:await hash(q),global:{...global}};};
-window.frame=async (n,view=0,fixed=false)=>{const q=seek(n*4),p=q.p[0];animateScene(q.t);let base=new T.Vector3(p.x,p.y,p.z);const d=view===0?.175:view===1?.18:.25,xx=view===0?-.009:view===1?-.045:-.026;camera.position.set(base.x+xx,base.y+.006,base.z+d);camera.lookAt(base.x+.003,base.y-.023,base.z);if(camera.position.y>waterHeight(camera.position.x,camera.position.z,q.t)-.025||camera.position.y<bedTriangle(camera.position.x,camera.position.z)+.04)throw Error('camera outside water');const actual=rayCheck(q.t,q.p);ren.render(scene,camera);return{...q,...actual,pose:await hash(q),triangles:ren.info.render.triangles,global:{...global}};};window.ready=true;
+// Shared by actual native rendering and no-raster camera verification. Never synthesize a report position.
+function prepareFrame(n,view=0){
+ const q=seek(n*4),p=q.p[0];animateScene(q.t);const d=view===0?.175:view===1?.18:.25,xx=view===0?-.009:view===1?-.045:-.026;
+ camera.position.set(p.x+xx,p.y+.006,p.z+d);camera.lookAt(p.x+.003,p.y-.023,p.z);camera.updateMatrixWorld(true);
+ const pos=camera.getWorldPosition(new T.Vector3()),direction=camera.getWorldDirection(new T.Vector3()),actual=rayCheck(q.t,q.p);
+ ray.ray.origin.set(pos.x,.60,pos.z);
+ const floorHit=ray.intersectObject(bed,false)[0],waterHit=ray.intersectObject(surf,false)[0];
+ if(!floorHit||!waterHit)throw Error('Camera missing actual bed/water mesh');
+ const cameraBed=pos.y-floorHit.point.y,cameraWater=waterHit.point.y-pos.y,cameraBedErr=Math.abs(floorHit.point.y-bedTriangle(pos.x,pos.z)),cameraWaterErr=Math.abs(waterHit.point.y-waterTriangle(pos.x,pos.z,q.t));
+ if(cameraBed<.04||cameraWater<.025||cameraBedErr>1e-5||cameraWaterErr>1e-5)throw Error('Camera outside actual triangulated freshwater');
+ return {q,actual:{...actual,pos:{x:pos.x,y:pos.y,z:pos.z},cameraDirection:direction.toArray(),cameraBed,cameraWater,cameraBedErr,cameraWaterErr}};
+}
+window.frame=async(n,view=0,fixed=false)=>{const {q,actual}=prepareFrame(n,view);ren.render(scene,camera);return{...q,...actual,pose:await hash(q),triangles:ren.info.render.triangles,global:{...global}};};window.ready=true;
 
 const routeMeta={...window.setupInfo,world:JSON.stringify(['medaka-freshwater-stream-v1',seed]),actor:null};
 window.setup=q=>{if(q.medaka_route!=='medaka-freshwater-stream-v1'||q.scene!=='medaka'||q.location!=='freshwater'||q.light!=='day'||q.wet||q.parked||q.actor_profile||q.crowd_count!==0||q.layout!==seed||!Number.isInteger(q.frames)||q.frames<1||q.frames>181||q.action!=='default')throw Error('Unsupported medaka freshwater context');return routeMeta;};
 window.medakaPose=window.poseOnly;
-window.drawFrame=async(q,i,offset=0)=>{window.setup(q);const row=await window.frame(i+offset,q.camera==='arc'?1:q.camera==='pull'?2:0,false);return {...row,n:i+offset,frame:i+offset,seed,actor:null,jpeg:ren.domElement.toDataURL('image/jpeg',.94).split(',')[1]};};
+const nativeView=q=>q.camera==='arc'?1:q.camera==='pull'?2:0;
+// Exposes exactly the common camera-placement/geometry routine, without a new raster or fabricated draw-call counts.
+window.measureCameraForFrame=async(q,i,offset=0)=>{window.setup(q);const {q:state,actual}=prepareFrame(i+offset,nativeView(q));return {...actual,frame:i+offset,seed,pose:await hash(state)};};
+window.drawFrame=async(q,i,offset=0)=>{window.setup(q);const row=await window.frame(i+offset,nativeView(q),false);return {...row,n:i+offset,frame:i+offset,seed,actor:null,jpeg:ren.domElement.toDataURL('image/jpeg',.94).split(',')[1]};};

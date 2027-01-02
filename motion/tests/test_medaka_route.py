@@ -7,7 +7,7 @@ from plan_lab_job import build
 from planner import plan
 from scene_route import resolve_route,route_world_key
 from medaka_selector import requested,eligible,ROUTE
-from medaka_contract import verify_meta,verify_state,render_row
+from medaka_contract import verify_meta,verify_state,render_row,verify_camera_position
 class MedakaRoute(unittest.TestCase):
  def test_scripts(self):
   for s,seed,n in [('Medaka rice fish swim in a clear shallow freshwater stream in daylight.',2340757839,157),('Din mein saaf meethe paani ki chhoti dhaara mein medaka machhliyan tairti hain.',2554336858,167)]:
@@ -24,7 +24,8 @@ class MedakaRoute(unittest.TestCase):
   self.assertTrue(verify_meta(q,m));self.assertTrue(verify_state(q,0,r));self.assertTrue(render_row(q,0,r,m))
   for k,v in [('bones',38),('assetHash','bad'),('plants',0),('fishCount',1)]:
    with self.assertRaises(ValueError):verify_meta(q,{**m,k:v})
-  for k,v in [('minPairs',0),('minWater',0),('bedErr',.1),('pose','bad')]:
+  self.assertEqual(verify_camera_position(q,r),r['pos'])
+  for k,v in [('minPairs',0),('minWater',0),('bedErr',.1),('pose','bad'),('pos',None),('pos',{'x':0,'y':0,'z':0}),('cameraWater',.01),('cameraBedErr',.1),('cameraDirection',[0,0,0])]:
    with self.assertRaises(ValueError):render_row(q,0,{**r,k:v},m)
   rr=deepcopy(r);rr['global']['actualVertexEvaluations']=1
   with self.assertRaises(ValueError):verify_state(q,0,rr)

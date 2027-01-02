@@ -33,7 +33,7 @@ from autumn_contract import verify_meta as autumn_meta,verify_state as autumn_po
 from rain_contract import verify_meta as rain_meta,verify_state as rain_pose,step as rain_step
 from rbc_contract import verify_meta as rbc_meta,verify_state as rbc_pose,step as rbc_step,verify_boundary as rbc_boundary
 from volcano_contract import verify_meta as volcano_meta,verify_state as volcano_pose,step as volcano_step
-from medaka_contract import verify_meta as medaka_meta,verify_state as medaka_pose,step as medaka_step
+from medaka_contract import verify_meta as medaka_meta,verify_state as medaka_pose,step as medaka_step,verify_camera_position as medaka_camera
 def plan_id(plan):
     return sha256(json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def ranges(plan,limit=150):
@@ -217,8 +217,10 @@ def validate_manifests(plan,manifests):
                     if g['sig']!=signature:raise ValueError('Medaka source habitat or asset changed across shards')
                     prev=r.get('medaka_previous_pose')
                     if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last']['pose'])):raise ValueError('Medaka skin/path pose discontinuity')
+                    if r.get('first_position')!=rows[0].get('pos') or r.get('last_position')!=rows[-1].get('pos'):raise ValueError('Medaka camera report differs from actual frame rows')
                     for row,f in zip(rows,range(begin,end)):
                         medaka_pose(q,f,row)
+                        medaka_camera(q,row)
                         if g['last'] is not None:medaka_step(g['last'],row)
                         g['last']=row
                 elif route=='volcano':
