@@ -20,6 +20,10 @@ class ContinuityHold(unittest.TestCase):
         self.assertEqual(sum(x['reason']=='unverified_persistent_chair_anchor_and_approach' for x in reasons),1)
         self.assertFalse(r['scene_continuity']['persistent_world_proven'])
         self.assertFalse(r['scene_continuity']['object_lifetimes_proven'])
+        gate=r['scene_state_ledger']
+        self.assertEqual(gate['status'],'visual_continuity_held')
+        self.assertFalse(gate['full_story_verified'])
+        self.assertTrue(any(x.get('kind')=='persistent_interaction_object' and x.get('object_kind')=='chair' for x in gate['requirements']))
 
     def test_no_false_full_story_hold_on_single_exact_action(self):
         r=preflight(FIRST,semantic_context=True)

@@ -87,6 +87,14 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
                 report['plan_status']=report['status'];report['status']='visual_review_held'
             else:
                 report['scene_continuity']={'status':'no_inherited_action_chain','persistent_world_proven':False}
+        if semantic_context or strict_subject_coverage:
+            from three.scene_state_ledger import continuity_gate
+            ledger_gate=continuity_gate(shots)
+            if semantic_context or ledger_gate['status']=='visual_continuity_held':
+                report['scene_state_ledger']=ledger_gate
+            if ledger_gate['status']=='visual_continuity_held':
+                report.setdefault('plan_status',report['status'])
+                report['status']='visual_review_held'
         if strict_subject_coverage:
             from three.strict_subject_coverage import coverage_report
             coverage=coverage_report(raw,shots,meta)
