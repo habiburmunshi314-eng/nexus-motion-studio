@@ -10,11 +10,11 @@ from shard_contract import plan_id
 from scenic_mist_contract import select_scenic_mist
 from far_fir_contract import select_far_fir
 LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'city_bus':15,'market_cloth':12,'rocketbox':12,'rocketbox_walk':12,'schwarzschild':24}
-def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
+def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semantic_synonyms=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
     if not isinstance(smoke_frames,int) or smoke_frames<0 or smoke_frames>12:raise ValueError('Proof frame limit 0..12')
-    shots=plan(raw,stationary=True)
+    shots=plan(raw,stationary=True,semantic_synonyms=semantic_synonyms)
     if any(q.get('stationary_track') for q in shots):
         if smoke_frames:raise ValueError('Stationary tracks cannot be shortened by smoke_frames')
         if not textured_lead:raise ValueError('Stationary route requires the audited high-detail textured lead')
@@ -80,7 +80,9 @@ def main():
     if mode not in ('true','false'):raise ValueError('Invalid wardrobe mode')
     forest_mode=os.getenv('NEXUS_TEXTURED_FOREST','false').lower()
     if forest_mode not in ('true','false'):raise ValueError('Invalid textured forest mode')
-    shots,tasks,meta=build(raw,smoke,textured_lead=mode=='true',textured_forest=forest_mode=='true')
+    synonym_mode=os.getenv('NEXUS_SEMANTIC_SYNONYMS','false').lower()
+    if synonym_mode not in ('true','false'):raise ValueError('Invalid semantic synonym mode')
+    shots,tasks,meta=build(raw,smoke,textured_lead=mode=='true',textured_forest=forest_mode=='true',semantic_synonyms=synonym_mode=='true')
     dest=ROOT.parent/'output';dest.mkdir(exist_ok=True)
     (dest/'script.txt').write_text(raw,encoding='utf-8')
     (dest/'plan.json').write_text(json.dumps(shots,ensure_ascii=False,indent=2))

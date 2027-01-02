@@ -279,7 +279,17 @@ class RouteSpec:
 PROTECTED_KEYS=frozenset(('text','start','frames','actor_profile','crowd_count','scene','location','layout','light','camera','action','wet','parked'))
 # Existing primary motions are mutually exclusive. Additional future primary
 # capabilities are added here once by the code owner or registered by spec.
-PRIMARY_ROUTE_FLAGS=frozenset(('waterfall_route','waterfall_group','ocean_route','ocean_group','steam_rail','rail_group','road_vehicle','road_vehicle_group','road_vehicle_mode','stationary_track','stationary_group'))
+PRIMARY_ROUTE_FLAGS=frozenset((
+    'waterfall_route','waterfall_group','ocean_route','ocean_group',
+    'steam_rail','rail_group','road_vehicle','road_vehicle_group','road_vehicle_mode',
+    'stationary_track','stationary_group','civilian_aircraft','aircraft_group',
+    'market_cloth_route','market_cloth_roles','market_cloth_group',
+    'rocketbox_version','rocketbox_group','rocketbox_clip','rocketbox_asset',
+    'rocketbox_prop','rocketbox_source_start',
+    # Environmental overlays are not part of these two primary route proofs.
+    'scenic_mist','far_fir','scenic_forest','distant_stands','distant_relief','landscape_camera',
+    'schwarzschild_route','blackhole_group','blackhole_style','city_bus','bus_group',
+))
 
 
 @dataclass(frozen=True)

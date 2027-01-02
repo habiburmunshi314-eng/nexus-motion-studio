@@ -130,7 +130,8 @@ def stationary_parts(line):
   m=re.fullmatch(pattern,line,re.I)
   if m:return list(m.groups())
  return None
-def plan(raw,*,stationary=False):
+def plan(raw,*,stationary=False,semantic_synonyms=False):
+ if type(semantic_synonyms) is not bool:raise ValueError('Invalid semantic synonym mode')
  shots=[];frame=0;wet=False
  for line in raw.replace('|','\n').splitlines():
   line=line.strip()
@@ -155,7 +156,16 @@ def plan(raw,*,stationary=False):
    if forced not in (*rules,*locations.PLACES,*locations.ACTIONS,'card'):raise ValueError('Unknown scene tag')
    line=line[m.end():]
   sentences=re.split(r'(?<=[.!?])\s+',line)
-  for sent in [part for sentence in sentences for part in ([sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence)) else locations.split(sentence))]:
+  def scene_parts():
+   # Preserve a complete, narrowly verified alias clause through an ordinary
+   # comma after its time/location cue. Keep original splitting otherwise.
+   for sentence in sentences:
+    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence)) else locations.split(sentence)
+    if len(parts)>1 and stationary and semantic_synonyms and not wet:
+     from three.semantic_aliases import select_exact_alias
+     if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat):parts=[sentence]
+    yield from parts
+  for sent in scene_parts():
    gesture=generic_gesture(sent) if stationary and forced in (None,'forest') else None
    if gesture:
     # Explicit generic adult and daylight dry forest only. Caption cuts share
@@ -187,6 +197,13 @@ def plan(raw,*,stationary=False):
    civilian_aircraft=mountain_coastal_turboprop(sent) if stationary and forced in (None,'plane','mountain') else False
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
    city_bus=quiet_city_bus(sent) if stationary and forced in (None,'truck','city') else False
+   # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
+   # Preserve all prior route precedence, original clauses and captions.
+   if stationary and semantic_synonyms and not wet and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus)):
+    from three.semantic_aliases import select_exact_alias
+    alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
+    waterfall=alias=='waterfall'
+    ocean=alias=='ocean'
    if stationary and has(CITY_BUS_WORDS,sent) and not city_bus:raise ValueError('City bus route verifies generic quiet dry daylight driving only')
    if stationary and has(STEAM_RAIL_WORDS,sent) and not steam_rail:raise ValueError('Steam railway route verifies generic dry actor-free daylight mountain locomotive only')
    if stationary and has(WATERFALL_WORDS,sent) and not waterfall:raise ValueError('Waterfall route verifies generic actor-free dry daylight mountain waterfall only')

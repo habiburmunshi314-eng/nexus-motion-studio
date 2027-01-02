@@ -18,6 +18,10 @@ on:
         type: boolean
         required: false
         default: false
+      semantic_synonyms:
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
     inputs:
       script:
@@ -34,6 +38,10 @@ on:
         default: true
       textured_forest:
         description: 'Opt-in detailed CC0 forest trees and ferns (lab)'
+        type: boolean
+        default: false
+      semantic_synonyms:
+        description: 'Opt-in exact generic waterfall/fishing vessel synonyms (lab)'
         type: boolean
         default: false
   push:
@@ -68,6 +76,7 @@ jobs:
         env:
           NEXUS_LAB_SCRIPT: ${{ inputs.script }}
           NEXUS_TEXTURED_FOREST: ${{ inputs.textured_forest || false }}
+          NEXUS_SEMANTIC_SYNONYMS: ${{ inputs.semantic_synonyms || false }}
           NEXUS_SMOKE_FRAMES: ${{ inputs.smoke_frames || 0 }}
           NEXUS_TEXTURED_LEAD: ${{ (github.event_name == 'push' && github.workflow == 'NEXUS - Automatic native script lab') || inputs.textured_lead }}
         run: python three/plan_lab_job.py
