@@ -1,0 +1,130 @@
+"""Narrow offline subject/action coverage gate; no renderer or general NLP.
+
+Known high-risk requirements are detected in original clauses (not caption
+fragments). A valid generic background plan is not proof that requested
+subjects or actions exist. No raw script excerpts are included in reports.
+"""
+from collections import Counter
+import re
+
+MAX_FINDINGS=64
+GENERIC_ROUTES=frozenset(('procedural','grounded','crowd'))
+# Each rule is deliberately narrow. None of these five capabilities currently
+# has an exact approved route+clause guard. Future route integrations must add
+# a reviewed requirement-specific same-clause proof, not clear a requirement
+# because some unrelated route exists elsewhere in the plan.
+RULES={
+ 'horse_or_carriage':(r'horse(?:s)?(?!\s+chestnut)|horse-drawn|carriages?(?!\s+(?:return|bolt))|chariots?|ghod[aei]|ghor[aei]|rath|tanga|tonga',),
+ 'volcano_eruption':(r'volcano(?:es)?|volcanic|jwala ?mukhi|jwalamukhi',
+                     r'erupt\w*|eruption\w*|lava\s+(?:flows?|spews?|bursts?|nikal\w*)|phat\w*|visphot'),
+ 'fish_swimming':(r'fish(?:es)?|machh?li|machhali|machhliyan|machliyan',
+                  r'swim\w*|tair\w*'),
+ 'object_pickup':(r'pick(?:s|ed|ing)?\s+up|lift(?:s|ed|ing)?|grab(?:s|bed|bing)?|uthat\w*|utha\s+(?:liya|leti|leta|raha|rahi)|uthay\w*',
+                  r'box(?:es)?|crates?|bottles?|cups?|mugs?|books?|phones?|bags?|stones?|rocks?|tools?|objects?|sticks?|baskets?|packages?|suitcases?|backpacks?|keys?|lamps?|glass|dabba|dabbe|peti|kitaab|kitab|botal|thaila|patthar|pathar|chabi|chaabi|kursi'),
+ 'bridge_crossing':(r'bridges?|pul|setu',
+                     r'cross(?:es|ed|ing)?|walk(?:s|ed|ing)?\s+(?:on|over|across)|(?:goes|go|went|pass(?:es|ed|ing)?|step(?:s|ped|ping)?)\s+(?:over|across|onto)|paar\s+(?:karta|karti|karte|kiya|kar\w*|gaya|gayi)|pul\s+(?:par|se)\s+chal\w*'),
+}
+# A small local negation check, not unrestricted meaning inference. No negated
+# subject/action is promoted to exact support. Conjunctions break local scope.
+NEG_BEFORE=re.compile(r'\b(?:no|not|without|never|bina|nahi|nahin|nhi)\s+(?:(?:a|an|the|any|ek|kisi|koi|old|small|large|wooden|real|actual|white|black|visible|little|single|red|brown|big)\s+){0,3}$',re.I)
+NEG_AFTER=re.compile(r'^\s+(?:(?:bhi|bilkul|kahin|dikh|tha|thi|hai)\s+){0,2}(?:nahi|nahin|nhi|absent|none)\b',re.I)
+
+def _positive(pattern,text):
+    for m in re.finditer(r'\b(?:'+pattern+r')\b',text,re.I):
+        if NEG_BEFORE.search(text[max(0,m.start()-70):m.start()]) or NEG_AFTER.search(text[m.end():m.end()+50]):continue
+        yield m
+
+# A co-occurrence anywhere in a lengthy sentence is not enough to assert
+# that a given action applies to that subject. Require a short local span,
+# no clause connector, and reject explicit alternative motion/object idioms.
+PAIR_BREAK=re.compile(r'[,;:]|\b(?:and|but|while|then|however|aur|lekin|magar|phir|speed|pace|momentum|near|past|beside|toward|by)\b',re.I)
+
+def _requested(patterns,clause):
+    hits=[list(_positive(p,clause)) for p in patterns]
+    if not all(hits):return False
+    if len(hits)==1:return True
+    # Both regex match lists are ordered; only scan the bounded nearby
+    # window, not every possible pair in a long repeated-word clause.
+    j=0
+    for a in hits[0]:
+        while j<len(hits[1]) and hits[1][j].end()<a.start()-70:j+=1
+        k=j
+        while k<len(hits[1]) and hits[1][k].start()<=a.end()+70:
+            b=hits[1][k];k+=1
+            lo,hi=(a.end(),b.start()) if a.start()<=b.start() else (b.end(),a.start())
+            between=clause[lo:hi] if hi>=lo else ''
+            if len(between)<=70 and len(between.split())<=8 and not PAIR_BREAK.search(between):
+                return True
+    return False
+
+def find_requirements(raw):
+    """Return bounded requirement IDs/location indices, never source quotes."""
+    if not isinstance(raw,str) or len(raw)>30000:return [],0,False
+    rows=[];total=0
+    for line_no,line in enumerate(raw.replace('|','\n').splitlines(),1):
+        if not line.strip() or line.lstrip().startswith('#'):continue
+        # Keep commas and words spanning caption cuts in the same clause.
+        for clause_no,clause in enumerate(re.split(r'(?<=[.!?])\s+',line.strip()),1):
+            for requirement,patterns in RULES.items():
+                if _requested(patterns,clause):
+                    total+=1
+                    if len(rows)<MAX_FINDINGS:
+                        rows.append({'line':line_no,'clause':clause_no,'requirement':requirement,
+                                     'status':'visual_review_held','reason':'no_verified_exact_subject_action_capability'})
+    return rows,total,True
+
+def route_evidence(shots,meta):
+    """Classify what the actual existing route guard proves, not scene quality.
+
+    Generic terrain/actor/crowd remain generic even if a registered overlay is
+    present. Explicit metadata is independently checked where available.
+    """
+    from scene_route import resolve_route
+    from registry_examples import REGISTRY
+    from three.registry_metadata import describe_existing
+    counts={}
+    checked={}
+    routes=meta['routes']
+    if len(routes)!=len(shots):raise ValueError('Route evidence count mismatch')
+    for q,route in zip(shots,routes):
+        record=counts.setdefault(route,{'shots':0,'frames':0,'evidence':Counter(),'registered_contracts':set()})
+        record['shots']+=1;record['frames']+=q['frames']
+        if resolve_route(q,'mixed')!=route:raise ValueError('Route evidence mismatch')
+        contracts=[]
+        try:
+            if route in ('waterfall','ocean'):
+                spec=REGISTRY.resolve_plan(q)
+                if spec is not None:contracts.append(spec.route)
+            else:
+                for d in describe_existing(q,resolve_route=resolve_route):
+                    if d.name not in checked:
+                        try:d.verify_provenance()
+                        except (ValueError,OSError):checked[d.name]=False
+                        else:checked[d.name]=True
+                    if checked[d.name]:contracts.append(d.name)
+        except ValueError:
+            # A separate catalog cannot authorize a live route. Report
+            # missing independent registry evidence rather than claiming it.
+            contracts=[]
+        record['registered_contracts'].update(contracts)
+        if route in GENERIC_ROUTES:
+            label='generic_environment_or_actor_only'
+        elif contracts:
+            label='registered_exact_route_contract_checked'
+        else:
+            label='explicit_route_guard_checked_not_catalog_verified'
+        record['evidence'][label]+=1
+    return {r:{'shots':v['shots'],'frames':v['frames'],'evidence':dict(sorted(v['evidence'].items())),
+               'registered_contracts':sorted(v['registered_contracts'])} for r,v in sorted(counts.items())}
+
+def coverage_report(raw,shots=None,meta=None):
+    findings,total,scanned=find_requirements(raw)
+    routes=route_evidence(shots,meta) if shots is not None and meta is not None else {}
+    if total:status='visual_review_held'
+    elif not scanned or not routes:status='not_planned'
+    elif any(r in GENERIC_ROUTES for r in routes):status='generic_environment_or_mixed_route_only'
+    else:status='bounded_route_contracts_checked_not_rendered'
+    report={'status':status,'scope':'five known unsupported subject/action families only; not comprehensive semantic or rendered visual validation',
+            'scanned_original_clauses':scanned,'known_requirements_held':total,'findings':findings,'route_evidence':routes}
+    if total>len(findings):report['omitted_findings']=total-len(findings)
+    return report
