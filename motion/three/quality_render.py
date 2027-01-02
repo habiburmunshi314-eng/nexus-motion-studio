@@ -249,7 +249,7 @@ def render(plan,out,frame_range=None):
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
       if res.get('scenic_mist')!=q.get('scenic_mist'):raise ValueError('Rendered scenic mist version differs from plan')
       if res.get('far_fir')!=q.get('far_fir'):raise ValueError('Rendered distant fir version differs from plan')
-      if res.get('woodland_dressing')!=q.get('woodland_dressing') or res.get('woodland_focus')!=q.get('woodland_focus'):raise ValueError('Rendered woodland focus/version differs from plan')
+      if res.get('woodland_dressing')!=q.get('woodland_dressing') or res.get('woodland_focus')!=q.get('woodland_focus') or res.get('woodland_daylight')!=q.get('woodland_daylight'):raise ValueError('Rendered woodland focus/version differs from plan')
       if q.get('scenic_forest'):
        row=rail_row(res.get('railRow'),i)
        if res.get('railPathHash')!=meta['rail']['railPathHash'] or res.get('view')!=row['eye']:raise ValueError('Rendered camera differs from audited rail')
@@ -403,6 +403,7 @@ def render(plan,out,frame_range=None):
     if q.get('scenic_mist'):report.update(scenic_mist=q['scenic_mist'],mist=meta['mist'])
     if q.get('far_fir'):report.update(far_fir=q['far_fir'],fir=meta['fir'])
     if q.get('woodland_dressing'):report.update(woodland_dressing=q['woodland_dressing'],woodland_focus=q['woodland_focus'],dressing=meta['dressing'])
+    if q.get('woodland_daylight'):report.update(woodland_daylight=q['woodland_daylight'])
     if q.get('distant_stands'):report.update(distant_stands=q['distant_stands'],stands=meta['stands'])
     if q.get('distant_relief'):report.update(distant_relief=q['distant_relief'],relief=meta['relief'])
     reports.append(report);print(report,flush=True)

@@ -1,6 +1,9 @@
 """Opt-in actor-free dry daylight woodland scanning route; no generic replacement."""
 import math,re
 VERSION='woodland-scans-v1'
+DAYLIGHT='woodland-daylight-sh-v1'
+DAY_COEFF=[[1.40494345, 1.57377669, 2.09539249], [0.5066664, 0.84584851, 1.58750646], [0.16641861, 0.19050135, 0.24947605], [0.13295321, 0.15517828, 0.21907019], [0.14745525, 0.17292225, 0.24766077], [0.17121569, 0.20507891, 0.28319886], [-0.01771699, -0.05423324, -0.14226427], [0.08774425, 0.09202962, 0.10416565], [-0.06956432, -0.13137042, -0.28121365]]
+DAY_SHA='e27abb53a2e14b1d791b43c182a7e86261e16cf4a284becb8904cf335c34a624'
 PATTERNS={
  'log':r'fallen (?:logs?|trunks?|trees?)|deadwood|dead (?:tree )?trunks?|gire hue ped|gira hua tana',
  'rock':r'mossy (?:rocks?|stones?|boulders?)|kaai wale patthar',
@@ -23,15 +26,22 @@ def select_woodland_dressing(shots,key):
   text=' '.join(q.get('text','') for q in group)
   first=focus(text)
   if first and not NEG.search(text):
-   for q in group:q.update(woodland_dressing=VERSION,woodland_focus=focus(q.get('text','')) or first)
+   for q in group:q.update(woodland_dressing=VERSION,woodland_daylight=DAYLIGHT,woodland_focus=focus(q.get('text','')) or first)
  return shots
 def validate_woodland_dressing(q,backend):
+ if q.get('woodland_daylight') is not None and (q.get('woodland_daylight')!=DAYLIGHT or q.get('woodland_dressing')!=VERSION or not woodland_eligible(q)):raise ValueError('Unsupported woodland daylight route')
  if q.get('woodland_dressing') is not None or q.get('woodland_focus') is not None:
   if not woodland_eligible(q) or q.get('woodland_dressing')!=VERSION or q.get('woodland_focus') not in POS or backend not in ('mixed','procedural'):raise ValueError('Unsupported woodland scan route')
 def _num(v,lo,hi):
  return type(v) in (float,int) and math.isfinite(v) and lo<=v<=hi
 def verify_woodland_dressing(q,meta):
  validate_woodland_dressing(q,'mixed')
+ if meta.get('woodland_daylight')!=q.get('woodland_daylight'):raise ValueError('Missing or unrequested woodland daylight')
+ if q.get('woodland_daylight'):
+  cfg=(meta.get('dressing') or {}).get('dressingDaylightConfig') or {}
+  expected={'version':DAYLIGHT,'hemi':1.38,'sun':2.65,'groundHex':'8a806c','probe':1,'fog':.007,'baseHemi':2.1,'baseSun':3.3,'baseFog':.004,'coeff':DAY_COEFF,'sourceSha':DAY_SHA,'shadowMap':[1024,1024]}
+  if cfg!=expected:raise ValueError('Missing exact bounded woodland daylight configuration')
+ elif (meta.get('dressing') or {}).get('dressingDaylightConfig') is not None:raise ValueError('Unrequested woodland daylight configuration')
  if not q.get('woodland_dressing'):
   if any(meta.get(k) is not None for k in ('woodland_dressing','woodland_focus','dressing')):raise ValueError('Unrequested woodland dressing')
   return None
