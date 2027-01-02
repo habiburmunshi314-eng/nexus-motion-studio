@@ -1,0 +1,108 @@
+{
+  "version": "procedural-scene-intent-v1",
+  "story_id": "story-53f3bc0e1108bd0f25bc32c4",
+  "fps": 30,
+  "total_ticks": 90,
+  "input_sha256": "5d4edcd0774d9932ace33aaab91ad3ed35a456330b05d2ca66ac1847a3745519",
+  "worlds": {
+    "world-01": {
+      "id": "world-01",
+      "seed": 2376415332,
+      "biome": "tropical_forest",
+      "era": "prehistoric",
+      "extent_m": 180,
+      "distance_m": 5200,
+      "relief_m": 54.0,
+      "vegetation_cover": 0.89,
+      "water": "none",
+      "sky": "day",
+      "objects": []
+    }
+  },
+  "actors": {
+    "actor-5fc50872b1b1e388": {
+      "id": "actor-5fc50872b1b1e388",
+      "style": "realistic",
+      "body": "stocky",
+      "height_m": 1.641,
+      "age_band": "older_adult",
+      "palette": "charcoal",
+      "hair": "short",
+      "face_detail": "fine",
+      "seed": 663713619
+    }
+  },
+  "shots": [
+    {
+      "id": "shot-001",
+      "world_id": "world-01",
+      "world_sha256": "24397541b992808c4843d4ee14ee03a6c1d5ad0465666f61a8f4152d83161976",
+      "transition": "cut",
+      "caption": "In a vast prehistoric tropical forest, Arin waits for 3 seconds.",
+      "start_tick": 0,
+      "end_tick": 90,
+      "world_start_tick": 0,
+      "world_end_tick": 90,
+      "cast": [
+        {
+          "actor_id": "actor-5fc50872b1b1e388",
+          "design_sha256": "abb9c119a8d057d06f406671c343ccfcad105cc1bf278871270717dfe4a0d92e",
+          "actions": [
+            {
+              "kind": "idle",
+              "ticks": 90,
+              "start": {
+                "xz_m": [
+                  0,
+                  0
+                ],
+                "yaw_rad": 0
+              },
+              "end": {
+                "xz_m": [
+                  0,
+                  0
+                ],
+                "yaw_rad": 0
+              },
+              "start_tick": 0,
+              "end_tick": 90
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "kind": "dolly",
+        "focal_mm": 35,
+        "start_m": [
+          3.3,
+          2.0,
+          -4.5
+        ],
+        "end_m": [
+          2.9,
+          1.9,
+          -4.0
+        ],
+        "look_at_m": [
+          0,
+          1.05,
+          0
+        ]
+      }
+    }
+  ],
+  "status": "intent_compiled_native_review_required",
+  "render_authorized": false,
+  "required_native_evidence": [
+    "procedural_geometry_and_material_manifest",
+    "actual_terrain_surface_and_object_support",
+    "stable_actor_mesh_wardrobe_and_rig_hashes",
+    "actual_world_object_persistence",
+    "actor_motion_ground_contact_and_collision",
+    "native_pose_transition_and_no_teleport",
+    "camera_target_visibility_and_clearance",
+    "representative_frame_visual_review",
+    "source_and_asset_license_manifest"
+  ]
+}

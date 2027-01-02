@@ -1,0 +1,28 @@
+{
+  "seed": 2376415332,
+  "programs": [
+    {
+      "linked": true,
+      "log": "",
+      "fragmentLog": "",
+      "vertexLog": ""
+    }
+  ],
+  "glError": 0,
+  "maxFragmentSamplers": 32,
+  "boundTextureMaps": 9,
+  "actualGeometry": {
+    "vertices": 25281,
+    "triangles": 48672,
+    "seamVertices": 632
+  },
+  "pathMode": "none",
+  "rootSamples": 91,
+  "rootMaxSlope": 0.005310174166948758,
+  "actualRigVerified": false,
+  "elapsedMs": 2614.100000000035,
+  "renderCalls": 0,
+  "productionEligible": false,
+  "qualityHold": true,
+  "errors": []
+}

@@ -1,0 +1,11 @@
+{"seed":2376415332,"worldId":"world-01","actualGeometry":{"vertices":25281,"triangles":48672,"seamVertices":632},"bounds":{"minX":-5200,"maxX":5200,"minZ":-5200,"maxZ":5200,"minY":0,"maxY":54},"relief":54,"rays":14,"rayHeights":[0.4209783375263214,0.27418213486671306,0.16928382217884064,1.722231149673462,1.722246553947592,1.7222192029809946,34.61301679870249,48.18968404993928,27.30548100581542,37.85624109013244,40.7009579916561,40.92130317689196,42.6170002825349,36.74385734186146],"pathMode":"none","geometrySHA":"5aa4c891469545e0f68548f37fcc99b2770d8b89d27ef740c84a659252fec710","unchangedGeometryAndRays":true,"scope":"actual nine-tile topology and material data gate only; no native placement or raster"}
+✔ exact no-trail normalized weights, measured green source and source refusal (3.474718ms)
+✔ actual generated nine-tile world guards, rays, unchanged geometry, seam normals and material restore (499.222202ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 751.880236

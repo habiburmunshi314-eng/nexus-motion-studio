@@ -1,0 +1,47 @@
+{
+  "apiSha256": "feeb86c424939e524ebf020922f763258f254d08b6064adc50e03d6b8005e2f7",
+  "selected": [
+    {
+      "asset": "ambientcg_grass002",
+      "license": "CC0",
+      "source": "https://ambientcg.com/view?id=Grass002",
+      "officialFileApi": "https://ambientcg.com/api/v2/full_json?id=Grass002&include=downloadData",
+      "archiveUrl": "https://ambientcg.com/get?file=Grass002_1K-JPG.zip",
+      "archiveBytes": 10641927,
+      "archiveSha256": "d9ec8ebccf8f9e352582da488eadcfc2dfdb885fdbc6054084d1322f25997d42",
+      "archiveMember": "Grass002_1K-JPG_Color.jpg",
+      "archiveMemberCRC32": "ea4908dc",
+      "file": "ambientcg_grass002_Diffuse.jpg",
+      "bytes": 1698232,
+      "sha256": "9d6d920f27a38376747e0ac9458ee6449a94d382d2626b3d215d769231a023fd"
+    },
+    {
+      "asset": "ambientcg_grass002",
+      "license": "CC0",
+      "source": "https://ambientcg.com/view?id=Grass002",
+      "officialFileApi": "https://ambientcg.com/api/v2/full_json?id=Grass002&include=downloadData",
+      "archiveUrl": "https://ambientcg.com/get?file=Grass002_1K-JPG.zip",
+      "archiveBytes": 10641927,
+      "archiveSha256": "d9ec8ebccf8f9e352582da488eadcfc2dfdb885fdbc6054084d1322f25997d42",
+      "archiveMember": "Grass002_1K-JPG_NormalGL.jpg",
+      "archiveMemberCRC32": "48e35b06",
+      "file": "ambientcg_grass002_nor_gl.jpg",
+      "bytes": 2332954,
+      "sha256": "23ab371ce30f33f54fca8d4c9a0a35d7e70f54ad910e6e7eb5f747b989ab9889"
+    },
+    {
+      "asset": "ambientcg_grass002",
+      "license": "CC0",
+      "source": "https://ambientcg.com/view?id=Grass002",
+      "officialFileApi": "https://ambientcg.com/api/v2/full_json?id=Grass002&include=downloadData",
+      "archiveUrl": "https://ambientcg.com/get?file=Grass002_1K-JPG.zip",
+      "archiveBytes": 10641927,
+      "archiveSha256": "d9ec8ebccf8f9e352582da488eadcfc2dfdb885fdbc6054084d1322f25997d42",
+      "archiveMember": "Grass002_1K-JPG_Roughness.jpg",
+      "archiveMemberCRC32": "20e6c57a",
+      "file": "ambientcg_grass002_Rough.jpg",
+      "bytes": 844685,
+      "sha256": "3fd5990ed6677e8dde54d4e56e99697a770ccafcedaea74bd538eeb6cef4cf6b"
+    }
+  ]
+}

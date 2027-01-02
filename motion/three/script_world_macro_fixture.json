@@ -1,0 +1,16 @@
+{
+  "script": "In a vast prehistoric tropical forest, Arin waits for 3 seconds.",
+  "world": {
+    "id": "world-01",
+    "seed": 2376415332,
+    "biome": "tropical_forest",
+    "era": "prehistoric",
+    "extent_m": 180,
+    "distance_m": 5200,
+    "relief_m": 54.0,
+    "vegetation_cover": 0.89,
+    "water": "none",
+    "sky": "day",
+    "objects": []
+  }
+}

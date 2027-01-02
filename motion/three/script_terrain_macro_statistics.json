@@ -1,0 +1,80 @@
+{
+  "algorithm": "sRGB IEC transfer function then linear RGB mean; 16x16 nonoverlap 64x64 block average luminance ratios, Rec709 luma coefficients, P10/P90",
+  "layers": [
+    {
+      "layer": "forest_floor",
+      "diffSha256": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+      "linearMean": [
+        0.38229583,
+        0.23680501,
+        0.11133481
+      ],
+      "blockLuminanceRatioP10P90": [
+        0.83447354,
+        1.1655322
+      ],
+      "samplePixels": 1048576,
+      "blockSizePixels": 64
+    },
+    {
+      "layer": "forest_leaves_02",
+      "diffSha256": "2bac85cdc76927fa7dc311037bbbc4dfa2633ea56eb0a24c9cabe163a68c9aa5",
+      "linearMean": [
+        0.29450006,
+        0.17880916,
+        0.05702618
+      ],
+      "blockLuminanceRatioP10P90": [
+        0.75206843,
+        1.25935336
+      ],
+      "samplePixels": 1048576,
+      "blockSizePixels": 64
+    },
+    {
+      "layer": "rocky_terrain",
+      "diffSha256": "429315865fd89c150272592f6d93def174c6f69804a565ff08e53627a885579b",
+      "linearMean": [
+        0.15339525,
+        0.08632319,
+        0.0351661
+      ],
+      "blockLuminanceRatioP10P90": [
+        0.67525976,
+        1.43481532
+      ],
+      "samplePixels": 1048576,
+      "blockSizePixels": 64
+    },
+    {
+      "layer": "leafy_grass",
+      "diffSha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+      "linearMean": [
+        0.31976367,
+        0.23574174,
+        0.10614275
+      ],
+      "blockLuminanceRatioP10P90": [
+        0.93201877,
+        1.07218203
+      ],
+      "samplePixels": 1048576,
+      "blockSizePixels": 64
+    },
+    {
+      "layer": "ambientcg_grass002",
+      "diffSha256": "9d6d920f27a38376747e0ac9458ee6449a94d382d2626b3d215d769231a023fd",
+      "linearMean": [
+        0.04177361,
+        0.07338167,
+        0.01814103
+      ],
+      "blockLuminanceRatioP10P90": [
+        0.93954089,
+        1.05836257
+      ],
+      "samplePixels": 1048576,
+      "blockSizePixels": 64
+    }
+  ]
+}

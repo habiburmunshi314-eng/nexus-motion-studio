@@ -1,0 +1,18 @@
+{
+  "seed": 2376415332,
+  "status": "geometry_root_path_pass",
+  "samples": 91,
+  "maxSlope": 0.005310174166948758,
+  "actualSoleOrRigVerified": false,
+  "renderAuthorized": false,
+  "firstRoot": [
+    0,
+    0.4209783375263214,
+    0
+  ],
+  "lastRoot": [
+    0,
+    0.4209783375263214,
+    0
+  ]
+}

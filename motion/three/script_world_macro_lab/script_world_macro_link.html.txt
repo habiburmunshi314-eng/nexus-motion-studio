@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">{"imports":{"three":"./vendor/node_modules/three/build/three.module.js"}}</script><script type="module" src="./script_world_macro_link.mjs"></script>
