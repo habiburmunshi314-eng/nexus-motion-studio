@@ -1,0 +1,322 @@
+{
+  "status": "exact narrow source draft; actual native physics and 15 preview images checked, no shared production integration or public dispatch",
+  "source": {
+    "upstream_actor": {
+      "repository": "https://github.com/microsoft/Microsoft-Rocketbox",
+      "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+      "license": "MIT",
+      "notice": "MICROSOFT-ROCKETBOX-MIT.md"
+    },
+    "converted_actor": {
+      "repository": "https://github.com/ch-bas/rocketbox-threejs",
+      "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+      "release": "v0.3.1",
+      "license": "MIT",
+      "notice": "ROCKETBOX-THREEJS-MIT.md"
+    },
+    "pickup_donor": {
+      "repository": "https://github.com/Kinemiq/free-game-animations",
+      "commit": "647fcdbad15e19de4b05c384896deeae81061f83",
+      "archive_repository_commit": "6a6edb571a1be3441d777298aa0e6eb078228d94",
+      "archive_sha256": "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc",
+      "license": "CC0-1.0",
+      "notice": "KINEMIQ-CC0-NOTICE.txt"
+    }
+  },
+  "exact_inputs": [
+    {
+      "file": "Male_Adult_01.mid.glb",
+      "sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+      "bytes": 1169500
+    },
+    {
+      "file": "rocketbox-anims-male.glb",
+      "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+      "bytes": 1532740
+    },
+    {
+      "file": "Action_pick_up_from_a_table.glb",
+      "sha256": "5fdd3c2a8476c74119b4a5f1e56c74f5b3410338d8103144052a0fa7de41e2c4",
+      "bytes": 86132
+    },
+    {
+      "file": "KinemIQ_Mannequin.glb",
+      "sha256": "3d1306e089f6374dc48fa6eb1354e94bd2ef4a8b1a90886ae23821cbfda93d3d",
+      "bytes": 804836
+    }
+  ],
+  "actual_native_metadata": {
+    "world": "woodland-prop-chain-proof-01",
+    "actor": "87e0b964a8ff1452",
+    "modelSha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+    "waveAnimationSha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+    "donorSha256": "5fdd3c2a8476c74119b4a5f1e56c74f5b3410338d8103144052a0fa7de41e2c4",
+    "mannequinSha256": "3d1306e089f6374dc48fa6eb1354e94bd2ef4a8b1a90886ae23821cbfda93d3d",
+    "motionRecipeSha256": "2ff0376b29758ebf7d1f683c98fca61d522e5694bc99df4278eee2ce892c19ff",
+    "maxFrames": 182,
+    "stageEnds": [
+      85,
+      145,
+      181
+    ],
+    "graspFrame": 161,
+    "bridge": {
+      "frames": 60,
+      "shift1": 8,
+      "leftEnd": 23,
+      "shift2": 32,
+      "rightEnd": 47,
+      "weightRight": 0.12,
+      "weightLeft": 0.16,
+      "weightZ": 0.09,
+      "sag": 0.095,
+      "lift": 0.085
+    },
+    "objects": {
+      "table": {
+        "id": "table-01",
+        "geometrySha256": "6283a0c87241c952b8a1a3605b055e13a8714adeb425dcc2ae96346448ddf1df",
+        "anchor": [
+          0.2650198128914565,
+          0,
+          0.7644494228787088
+        ],
+        "groundedLegs": 4
+      },
+      "carton": {
+        "id": "carton-01",
+        "geometrySha256": "77d924ca6e18985f5238a48ab9c2a48ddf62ac1b0e0cffc5bb24edd089ed0d6c",
+        "restPosition": [
+          0.06584912786516153,
+          0.7767106722781135,
+          0.5721773052808249
+        ],
+        "restQuaternion": [
+          0,
+          -0.8919915111242068,
+          0,
+          0.4520521475254309
+        ],
+        "dimensions": [
+          0.011170335052158139,
+          0.1,
+          0.042
+        ]
+      }
+    },
+    "actualProof": {
+      "ticks": 182,
+      "maxSlip": 0.003588293546774766,
+      "sourceSeamsExact": true
+    },
+    "trees": 48,
+    "treeTriangles": 317298,
+    "grassClusters": 8500,
+    "environment": "woodland-clearing-v1",
+    "license": "CC0",
+    "terrainMeshes": 3
+  },
+  "source_files": {
+    "route_draft/rocketbox_wave_pickup_chain_scene.mjs": {
+      "sha256": "e01c0b6aa4d29c0da4624f11a870cc631cb125f63206d7f058c384712a9f372b",
+      "bytes": 52519
+    },
+    "route_draft/rocketbox_wave_pickup_chain.html": {
+      "sha256": "ecd700e6daaf897d4c95e1bb912e7551177cbedb52d899ae69268993268a3634",
+      "bytes": 372
+    },
+    "route_draft/normalize_grasp.py": {
+      "sha256": "004934fea5f9a04270f71563015b34a055ff7339763b0ccb957e2133f4013d62",
+      "bytes": 2457
+    },
+    "route_draft/README.md": {
+      "sha256": "3b3cf8a018088f10f172103c5a5c0a591dc2e80fb55f2f42ce0d111a15d39731",
+      "bytes": 6502
+    }
+  },
+  "evidence_files": {
+    "combined_records.json.gz": {
+      "sha256": "c60f4e9148f63bf46028e62ee3cb5eb1dfe0ca2e0373b2061a0925e9b4923b88",
+      "bytes": 4712680
+    },
+    "camera_records.json.gz": {
+      "sha256": "5236ba04672a4fa0543dd8312f9a22bb65103e71ef129eb9679aac3888021c13",
+      "bytes": 39265
+    },
+    "camera_revised_records.json.gz": {
+      "sha256": "d30cd7eb7d208dad5275239a40b3898c7d5d5cddb974f8545ad36b056d9efccc",
+      "bytes": 37736
+    },
+    "route_draft/native_draft_records.json.gz": {
+      "sha256": "9a7b92e123a3cd1ba56167bc6b3b5ebc4cebebbe601554c3603706aa984695f8",
+      "bytes": 1658873
+    },
+    "route_draft/native_grasp_evidence.json": {
+      "sha256": "2f096e080593e67199a9e343f88000fdbb225c024ccd7f9ddebc19324788b49a",
+      "bytes": 176819
+    }
+  },
+  "actual_rasters": [
+    {
+      "path": "proof/000_wave_00.jpg",
+      "sha256": "14ab9fbda0963ab69db2f5f9129ed6abce74f7d99dab1d51b951614e6f173c74",
+      "bytes": 134171,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/040_wave_40.jpg",
+      "sha256": "c1ea27b2d415befa8bb44e4149f94f4c99c5eb1d05deb55a5afaa880407be169",
+      "bytes": 137234,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/085_wave_85.jpg",
+      "sha256": "b4eb60c2e26535b170a0a2b667fec2f43e7a117d380b31b85ea0bf8b73d0ac59",
+      "bytes": 134181,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/095_bridge_10.jpg",
+      "sha256": "272f4f85a91c569cdcbab1051cbc15a2af8c9f5daac0a445137683712eb19248",
+      "bytes": 134989,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/102_bridge_17.jpg",
+      "sha256": "922f7bb8ff326dab8a97938ecdd8b60fa0aacfb516cb0166452f74b20886de8c",
+      "bytes": 136116,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/117_bridge_32.jpg",
+      "sha256": "504fb8c765eedd7385a8f34c8969e0c8b86b37f74bc9a991a3973535d01a1cb5",
+      "bytes": 140919,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/125_bridge_40.jpg",
+      "sha256": "0fd81457226fe759b8f48a3936f2edaa4b13632f2a1e08a7227e2d63000baf32",
+      "bytes": 143718,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/145_bridge_60.jpg",
+      "sha256": "076bf2d200c6e333ba9d9548a5a28733001a7d9d83281f4d9b216ef3789dda99",
+      "bytes": 147133,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/153_pickup_08.jpg",
+      "sha256": "965d50be8913832d0c636dc88f332f5617b45bdaa0bcc34abad20294ee6a3d35",
+      "bytes": 149281,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/161_pickup_16.jpg",
+      "sha256": "5bdce9eadde36ccc1e4cccd221b4cbcd17c7900a8a57a39598212557bc34aa4c",
+      "bytes": 152383,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/170_pickup_25.jpg",
+      "sha256": "e0706a515d3c3fbf98aa77a7a1d2f2a01b3e177b56782cc804c5db4fdb311d31",
+      "bytes": 157635,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof/181_pickup_36.jpg",
+      "sha256": "6b144790fd79a40d65062f696868fbc1933e060a237de8642d1a878984ddc735",
+      "bytes": 156710,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof_revised/000_wave_00.jpg",
+      "sha256": "d49211fa0119dbda292e8e8eefe1b05e6e7be7d54baf35aaa7ef76f72eaa9891",
+      "bytes": 175366,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof_revised/125_bridge_40.jpg",
+      "sha256": "6388f2784b88bd36aacfdf9023a86bbc7422d11952c0a0d9ed63b9623011a5d9",
+      "bytes": 175784,
+      "width": 432,
+      "height": 768
+    },
+    {
+      "path": "proof_revised/181_pickup_36.jpg",
+      "sha256": "811ed728cdf1d44df5aa7746476ca29c3a6808dab704778ebfb1e27e59e128f2",
+      "bytes": 167119,
+      "width": 432,
+      "height": 768
+    }
+  ],
+  "camera": {
+    "baselineSamples": 12,
+    "revisedSamples": 3,
+    "allFrameProjectionChecks": 182,
+    "revisedMinimumCartonWidthPx432": 12.165547702174301,
+    "revisedMinCartonHeightPx768": 28.42962791927897
+  },
+  "genericGraspReceipt": {
+    "status": "reviewed_native_single_grasp_track_checked",
+    "full_story_verified": false,
+    "worldId": "woodland-prop-chain-proof-01",
+    "objectId": "carton-01",
+    "frames": 182,
+    "graspFrame": 161,
+    "maxStepM": 0.05242006149175293,
+    "maxRotationRad": 0.10846571374447783,
+    "maxGripLocalDriftM": 4.590171412005913e-16,
+    "specSha256": "73d3649413e59e2e6b967f189f4c675eaa63a9dd255bdea3f4fbecde32c2f20b",
+    "statesSha256": "53d8d7321b58a510c775a88c2d9e8a007ad9647a6ca1ce0146b97d25213c9703",
+    "scope": "actual normalized fixed support to one hand; route-specific source geometry/contact/collision and visual verification still required"
+  },
+  "genericGraspSpec": {
+    "version": "native-support-to-grip-track-v1",
+    "worldId": "woodland-prop-chain-proof-01",
+    "frames": 182,
+    "actorId": "87e0b964a8ff1452",
+    "objectId": "carton-01",
+    "geometrySha256": "77d924ca6e18985f5238a48ab9c2a48ddf62ac1b0e0cffc5bb24edd089ed0d6c",
+    "supportId": "table-01",
+    "gripId": "87e0b964a8ff1452:left-hand",
+    "graspFrame": 161,
+    "rest": {
+      "pos": [
+        0.06584912786516153,
+        0.7767106722781135,
+        0.5721773052808249
+      ],
+      "quat": [
+        0,
+        -0.8919915111242068,
+        0,
+        0.4520521475254309
+      ]
+    },
+    "maxStepM": 0.055,
+    "maxRotationRad": 0.115,
+    "minThumb": 4,
+    "minFingers": 6
+  },
+  "limitations": [
+    "exact male M01 same-world three-stage literal sequence only",
+    "slim carton existing geometry; wide authored pickup stance and known shadow",
+    "no release, carrying or general dynamic physics",
+    "all 182 native compact rows + 6 seek proof, not full raster video",
+    "dynamic ledger route not activated"
+  ]
+}
