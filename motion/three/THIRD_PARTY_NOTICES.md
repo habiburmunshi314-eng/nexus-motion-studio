@@ -603,3 +603,5 @@ SOFTWARE.
 - Microsoft Rocketbox avatars and animations MIT, upstream commit `0943055db6ec570bcef9f2c8b41c9e5467c808f9`; ch-bas/rocketbox-threejs MIT release v0.3.1 pin `f0203b991d1ec3267fd05284efdf3f16c5f256f5`. Individual model and animation bytes and both upstream license hashes pinned in `rocketbox_pins.json`; notices preserved in `notice/MICROSOFT-ROCKETBOX-MIT.md`, `notice/ROCKETBOX-THREEJS-MIT.md`, and `notice/ROCKETBOX-CREDITS.md`. No source audio or video.
 
 - Held-cup route: original cup mesh and calibrated rigid grip, exact MIT Rocketbox hand-frame reference pinned in `rocketbox_prop_provenance.json` and preserved `rocketbox_prop_hand_MIT.txt`; no source prop media.
+
+- Distant alternate fir: yomotsu/vegetation MIT © 2026 Akihiro Oyamada exact commit `aade61cb2eec00aa8297df683ebe2cd10d085504`, mechanically transpiled minimal source modules with exact SHA manifest and MIT notice under `vendor/vegetation-fir/`; no imported media, deterministic original placement and existing terrain.

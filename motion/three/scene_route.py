@@ -1,5 +1,6 @@
 """Explicit lab-only routing; never replace an unsupported story with random visuals."""
 from scenic_mist_contract import validate_scenic_mist
+from far_fir_contract import validate_far_fir
 from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
 from market_cloth_selector import market_eligible
 def interior_eligible(q):
@@ -35,6 +36,7 @@ def civilian_aircraft_eligible(q):
     return q.get('scene')=='plane' and q.get('location')=='mountain' and q.get('civilian_aircraft')=='regional-turboprop-v1' and isinstance(q.get('aircraft_group'),int) and not isinstance(q['aircraft_group'],bool) and q['aircraft_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def resolve_route(q,backend):
     validate_scenic_mist(q,backend)
+    validate_far_fir(q,backend)
     if q.get('rocketbox_version') is not None:
         if backend in ('rocketbox','mixed') and rocketbox_eligible(q):return 'rocketbox'
         raise ValueError('Unsupported stationary Rocketbox gesture route')
@@ -98,7 +100,7 @@ def route_world_key(q):
     if q.get('ocean_route') is not None:return ('ocean',q.get('layout'),q.get('ocean_group'),q.get('ocean_route'))
     if q.get('road_vehicle') is not None:return ('road_vehicle',q.get('layout'),q.get('road_vehicle_group'),q.get('road_vehicle'),q.get('road_vehicle_mode'))
     if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('stationary_version'),q.get('ground_cover'),q.get('camera_version'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
-    return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0),*([q['distant_relief']] if q.get('distant_relief') else []),*([q['distant_stands']] if q.get('distant_stands') else []),*([q['scenic_forest']] if q.get('scenic_forest') else []),*([q['scenic_mist']] if q.get('scenic_mist') else []))
+    return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0),*([q['distant_relief']] if q.get('distant_relief') else []),*([q['distant_stands']] if q.get('distant_stands') else []),*([q['scenic_forest']] if q.get('scenic_forest') else []),*([q['scenic_mist']] if q.get('scenic_mist') else []),*([q['far_fir']] if q.get('far_fir') else []))
 def crowd_world_id(q):
     if not crowd_eligible(q):raise ValueError('Unsupported crowd world')
     return '-'.join(map(str,(q['layout'],q['location'],q['light'],q['crowd_count'],(q.get('actor_profile') or {}).get('id','none'))))

@@ -3,7 +3,7 @@
 export function eligibleShot(q){
  return !!q&&['walk','forest','mountain','road'].includes(q.scene)&&['forest','mountain'].includes(q.location)&&['day','twilight'].includes(q.light)&&!q.wet&&q.crowd_count===0&&Number.isInteger(q.layout)&&Number.isInteger(q.frames)&&q.frames>0&&(q.scene!=='walk'||q.actor_profile?.id);
 }
-export function worldKey(q){return JSON.stringify([q.layout,q.location,q.light,q.actor_profile?.id??null,q.scene==='walk'&&!q.parked,...(q.gait_track?[q.gait_track]:[]),...(q.tevy_forest?['tevy-cc0-v1']:[]),...(q.moss_forest?['moss-cc0-v1']:[]),...(q.distant_relief?[q.distant_relief]:[]),...(q.distant_stands?[q.distant_stands]:[]),...(q.scenic_forest?[q.scenic_forest]:[]),...(q.scenic_mist?[q.scenic_mist]:[])]);}
+export function worldKey(q){return JSON.stringify([q.layout,q.location,q.light,q.actor_profile?.id??null,q.scene==='walk'&&!q.parked,...(q.gait_track?[q.gait_track]:[]),...(q.tevy_forest?['tevy-cc0-v1']:[]),...(q.moss_forest?['moss-cc0-v1']:[]),...(q.distant_relief?[q.distant_relief]:[]),...(q.distant_stands?[q.distant_stands]:[]),...(q.scenic_forest?[q.scenic_forest]:[]),...(q.scenic_mist?[q.scenic_mist]:[]),...(q.far_fir?[q.far_fir]:[])]);}
 export function actorPosition(world,speed,t){const z=7-speed*t,x=world.trail(z);return{x,y:world.heightAt(x,z),z};}
 export function cameraPosition(world,p,style,progress,hasActor){
  const f=Math.max(0,Math.min(1,progress)),x=p.x,z=p.z;

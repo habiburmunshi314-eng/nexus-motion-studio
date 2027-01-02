@@ -705,3 +705,6 @@ Verified Rocketbox adult cast: five distinct textured real-proportion models (th
 
 ### Held-cup interaction (lab)
 An explicit adult already holding/sipping from a cup in a dry daylight woodland selects the verified Rocketbox held-cup clip, e.g. “Subah sookhe jungle mein ek aadmi cup se peeta hai.” Two exact compatible adults (one male, one female); intersection of supported clips prevents changing actor identity mid-story. Original hollow cup/rigid hand attachment, actual deformed hand mesh contact and rim-to-head clearance checked in source motion. 10 contextual actual frames and 182 continuous native source-window contact ticks; independent 12-frame/332-tick calibration also passed. No literal pickup, fluid, or lip-sync claim; see rocketbox_prop_provenance.json.
+
+### Optional distant fir stands (lab)
+Explicit generic conifer/fir daylight mountain panorama selects the textured layered LOD2 fir species, leaving near Tevy trees and broadleaf/default unchanged; explicit mist takes priority until combined proof. 12 actual A/B frames across two seeds, same terrain/camera/roots and stand placements, distant stand triangles 22–24% lower. This is measured geometry reduction, not a universal speed or photoreal claim. Source-only deterministic MIT vegetation generator exact pin and proof scope in far_fir_provenance.md.

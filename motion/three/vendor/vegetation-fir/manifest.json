@@ -1,0 +1,78 @@
+{
+  "repo": "https://github.com/yomotsu/vegetation",
+  "commit": "aade61cb2eec00aa8297df683ebe2cd10d085504",
+  "license": "MIT",
+  "licenseSha256": "810016299aa7b64e4514f89b7bdff65f7a46895716c7a75ff4d5c7b15f4685c0",
+  "files": [
+    {
+      "source": "trees/fir.ts",
+      "sourceSha256": "e9cb5c2ecc672941790373e9df1113d7ee2208fbc82329c1bf65d092bee7b5d2",
+      "output": "trees/fir.mjs",
+      "outputSha256": "652846f04f613103e5fc28db67c7bd33c6d080cb2b6a682818486c3bebbdf58c",
+      "bytes": 15115
+    },
+    {
+      "source": "meshBuilder.ts",
+      "sourceSha256": "060621c038352b81401c7ffb0529dd81ce3e32a7fd30d4bfaf1f6cbc17cfaacb",
+      "output": "meshBuilder.mjs",
+      "outputSha256": "8dcde8429eec45b07a66ad537aae0d8696fa25b2c17d3e6b120ef456e716f367",
+      "bytes": 2173
+    },
+    {
+      "source": "primitives.ts",
+      "sourceSha256": "e6d644e4414e805b745779bd57be3410cec7d241c55516e58e5f7c2528f02766",
+      "output": "primitives.mjs",
+      "outputSha256": "2fcb427229b0030d498f4003960a2cca85ebfb379db08756c7598d716d71c834",
+      "bytes": 13749
+    },
+    {
+      "source": "random.ts",
+      "sourceSha256": "3eceb4ddfa0f14f5ec73b1032fda3cda3e568df02405fe4735f3356d7b730137",
+      "output": "random.mjs",
+      "outputSha256": "32040548aa9ba82f70fb2c9ac017fa94be6d429158c5a3d8f20ee523a863c5c2",
+      "bytes": 1595
+    },
+    {
+      "source": "textureRegenerator.ts",
+      "sourceSha256": "2a3080c100fb3a52e882d9a7c06ee7453c1756d60eefd0cc38485a784a8f40c5",
+      "output": "textureRegenerator.mjs",
+      "outputSha256": "998f8d3044374310edab71326a2ada65447c1c91d0291c396dfe64bbff836cfc",
+      "bytes": 1280
+    },
+    {
+      "source": "trees/stylizedTextures.ts",
+      "sourceSha256": "e7b894133c45853f70723943a6dcbc344b23afc2a4b666892eb1e9acef3dd83c",
+      "output": "trees/stylizedTextures.mjs",
+      "outputSha256": "9e1dc60ede34fac9a1387ab4e70b9cbe5a096edcfbe1454b3542e78e42dcf89c",
+      "bytes": 34553
+    },
+    {
+      "source": "trees/stylized.ts",
+      "sourceSha256": "0ba4aeba2c9902da88501a0b2fc6d051696701a0dbd9e84a22ff4343404e0ae4",
+      "output": "trees/stylized.mjs",
+      "outputSha256": "87a252efe638c2345759c7a86654976c35bfa9fb4adeb9391bfdc1f81cf940f0",
+      "bytes": 17399
+    },
+    {
+      "source": "impostor.ts",
+      "sourceSha256": "fe18c5fd4111006d60e96c59723feab77492c02549537e22d3c344bf99adc23b",
+      "output": "impostor.mjs",
+      "outputSha256": "ba79a5d461bfd1d878750aab0ce3c04fce37e9acd0cae4ecd75d3c30049a37ad",
+      "bytes": 29697
+    },
+    {
+      "source": "color.ts",
+      "sourceSha256": "951be226a31b0bdb06f6bffffeb667b4e3f4fc1fe874ac6f456eb7ca349ad47a",
+      "output": "color.mjs",
+      "outputSha256": "b765c2d82b54b8b9045f257fffa50616144e09d03586a577e7981e49b602d38d",
+      "bytes": 919
+    },
+    {
+      "source": "textureMipmaps.ts",
+      "sourceSha256": "23dc343d7b56aa43f4b4465a61d60572d146b653af63e0b8c6cfe5e1e8a5bc81",
+      "output": "textureMipmaps.mjs",
+      "outputSha256": "eb024425ecdb94052140db9c05f9e1c50d52cfdef5253e785a2d1b8f9b39cbd0",
+      "bytes": 16083
+    }
+  ]
+}
