@@ -370,3 +370,37 @@ The same Unlicense applies. Only procedural geometry and vehicle physics,
 no reference photos, track texture art, source sound or game services used.
 Vehicle color/decals overridden; unoccupied test only, not a named vehicle
 or automatic narrative route.
+
+## Water World — isolated fictional lagoon water-component proof
+
+Source: https://github.com/iamtechartist/water-world at
+4be5224ef6499d76f15793216e5f34e3921a02bd. The upstream README explicitly
+licenses code and models under MIT, but excludes the Techartist name and logo.
+Only pinned visual module sources, layout, original GLB and baked lightmap,
+package manifests and license are provisioned; no logo, audio modules,
+source app or sound is imported. Source file hashes are in
+prepare_water_world.py. Actual model contains six meshes and no external
+URI/image dependency, 382381 indexed triangles, EXT_meshopt_compression.
+The original license file is retained in the isolated source checkout.
+
+MIT License
+
+Copyright (c) 2026 Techartist
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -343,3 +343,16 @@ dispatched lab jobs; old known recovery proof retains the false workflow-call de
 for comparability. This is route/cast continuity proof, *not* a 40-second
 premium quality or performance approval. City native software render
 cost is still high (205.93s for three frames including setup).
+
+### Standalone water/caustic and falling-water component
+An original MIT fictional lagoon with procedural wave response, light
+caustics, waterfall spray, analytical water depth and sailboat motion from
+the pinned Water World source. No original audio or logo, no source app.
+Four actual 540x960 images in two fixed camera views over three seconds.
+Same-camera motion 29.33%/30.11% pixels above 12 intensity levels;
+boat travel 3.086m and 3.747m; water depth exceeds 1m at both boats; actual
+wave height range .0331m. This is not a full naval or fluid simulation.
+Water and light behavior are useful; the fixed pavilion/rock/vegetation
+art is stylized and is HELD for general realistic narrative use. The
+component is available for further isolated integration, not an automatic
+route or premium environment. No claims of a real location.
