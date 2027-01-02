@@ -1,4 +1,5 @@
 name: NEXUS - Road and ocean public smoke
+# Official Blender build bytes may differ; retain rejected CC0 candidate for QA.
 on:
   push:
     branches: [quality-cast-lab-20270102]

@@ -125,6 +125,16 @@ jobs:
           sudo apt-get install -y --no-install-recommends libgl1 libx11-6 libxi6 libxrender1 libxfixes3 libxkbcommon0 libsm6
           python -u three/prepare_road_vehicle.py
       - uses: actions/upload-artifact@v4
+        if: failure() && needs.plan.outputs.needs_vehicle == 'true'
+        with:
+          name: nexus-lab-road-vehicle-candidate-${{ github.run_id }}
+          path: |
+            motion/three/vendor/civilian-vehicle-source/out/evsedan24/evsedan24.glb
+            motion/three/vendor/civilian-vehicle-source/out/evsedan24/report.json
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
         if: needs.plan.outputs.needs_vehicle == 'true'
         with:
           name: nexus-lab-road-vehicle-${{ github.run_id }}
