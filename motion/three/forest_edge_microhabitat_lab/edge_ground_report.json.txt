@@ -1,0 +1,121 @@
+{
+  "seed": 248671,
+  "microhabitat": true,
+  "scope": "native procedural forest trees and exact diagnostic indexed terrain, simple vertex-colored ground only; no premium/production claim",
+  "width": 1080,
+  "height": 1920,
+  "setupAndRenderMs": 12344.100000000093,
+  "renderMs": 582.3000000000466,
+  "triangles": 944366,
+  "calls": 128,
+  "counts": {
+    "viewForest": {
+      "qualityLabel": "ground-level-lab-preview-not-premium",
+      "productionEligible": false,
+      "all": 660,
+      "rootRejected": 237,
+      "visible": 238,
+      "tiers": [
+        20,
+        48,
+        170
+      ],
+      "selected": 348,
+      "hero": 14,
+      "mid": 32,
+      "ferns": 110,
+      "philodendron": 19,
+      "actualSelected": 348,
+      "actualHero": 14,
+      "actualMid": 32,
+      "triangles": 617360,
+      "shadowTriangles": 198886,
+      "impostors": 192,
+      "geometryBatches": 57,
+      "batches": 98,
+      "maxRootError": 2.2737367544323206e-13,
+      "probes": 195,
+      "maxRootBurial": 1.283030257613626,
+      "rootSurfaceProbes": 48359,
+      "pruned": 237,
+      "upperTriangles": 617360,
+      "upperShadowTriangles": 198886,
+      "preflightMs": 6860,
+      "bakeMs": 3610.1999999999534,
+      "rootRatio": 0.9433962264150946,
+      "models": [
+        {
+          "name": "Kapok",
+          "height": 25.95916748046875,
+          "base": 0,
+          "foot": 5.904696443837847,
+          "triangles": 22794
+        },
+        {
+          "name": "Wild Fig",
+          "height": 23.13319969177246,
+          "base": 0,
+          "foot": 3.690413306078335,
+          "triangles": 19664
+        },
+        {
+          "name": "A\u00e7a\u00ed Palm",
+          "height": 12.454466819763184,
+          "base": 0,
+          "foot": 0.6311768093960025,
+          "triangles": 8334
+        },
+        {
+          "name": "Boston Fern",
+          "height": 0.5535000218078494,
+          "base": -0.013500000350177288,
+          "foot": 0,
+          "triangles": 6
+        },
+        {
+          "name": "Split Leaf Philodendron",
+          "height": 1.7308801375329494,
+          "base": 0.0005154646933078766,
+          "foot": 0,
+          "triangles": 2642
+        }
+      ],
+      "midModels": [
+        {
+          "name": "Kapok",
+          "height": 26.441219329833984,
+          "base": 0,
+          "foot": 5.904696443837847,
+          "triangles": 11088
+        },
+        {
+          "name": "Wild Fig",
+          "height": 23.32068634033203,
+          "base": 0,
+          "foot": 3.690413306078335,
+          "triangles": 9818
+        },
+        {
+          "name": "A\u00e7a\u00ed Palm",
+          "height": 12.536237716674805,
+          "base": 0,
+          "foot": 0.465594371739308,
+          "triangles": 3404
+        }
+      ]
+    }
+  },
+  "glError": 0,
+  "eye": [
+    -0.24666282392006106,
+    1.9231863218979615,
+    9
+  ],
+  "target": [
+    0.7803528551099903,
+    4.578082980307834,
+    -45
+  ],
+  "wallSeconds": 14.801543283,
+  "errors": []
+}

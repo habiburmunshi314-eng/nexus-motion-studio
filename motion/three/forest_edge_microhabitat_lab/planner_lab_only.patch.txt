@@ -1,0 +1,55 @@
+--- view_forest_plan.mjs
++++ view_forest_plan.mjs
+@@ -5,11 +5,12 @@
+  */
+ import {poissonDisk} from './view_forest_sources/poisson.mjs';
+ import {hash} from './view_forest_sources/random.mjs';
++import {generateEdgeHabitat,overlapsEdgeHabitat} from './forest_edge_microhabitat.mjs';
+ const cap=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const unit=(i,j,k)=>hash(i,j,k)/4294967296;
+ const species=['Kapok','Wild Fig','Açaí Palm'];
+ const defaults={xmin:-220,xmax:220,zmin:-510,zmax:25};
+-export function buildCanopyPlan({THREE:T,seed,surface,trail,views,bounds=defaults,exclude=()=>false,density=.91,tileSize=64,spacing=10.6,maxTrees=780,heroCap=18,midCap=32,fernCap=110,footRatios=[.23,.17,.06],protectedRoutes=[],protectedAreas=[],seat=()=>({sink:.035})}){
++export function buildCanopyPlan({THREE:T,seed,surface,trail,views,bounds=defaults,exclude=()=>false,density=.91,tileSize=64,spacing=10.6,maxTrees=780,heroCap=18,midCap=32,fernCap=110,footRatios=[.23,.17,.06],protectedRoutes=[],protectedAreas=[],seat=()=>({sink:.035}),microhabitat=false,diagnostics}){
+  if(typeof seat!=='function'||!Array.isArray(protectedAreas)||protectedAreas.length>64||protectedAreas.some(a=>!Array.isArray(a.center)||a.center.length!==2||a.center.some(n=>!Number.isFinite(n))||!Number.isFinite(a.radius)||a.radius<.25)||!Array.isArray(footRatios)||footRatios.length!==3||footRatios.some(n=>!Number.isFinite(n)||n<0||n>.5)||!Array.isArray(protectedRoutes)||protectedRoutes.length>16||protectedRoutes.some(r=>!Array.isArray(r.points)||r.points.length<2||r.points.length>100||!Number.isFinite(r.clearance)||r.clearance<.25||r.points.some(p=>!Array.isArray(p)||p.length!==2||p.some(n=>!Number.isFinite(n))))||!Number.isInteger(seed)||seed<0||seed>0xffffffff||typeof surface!=='function'||typeof trail!=='function'||typeof exclude!=='function'||!Array.isArray(views)||!views.length||views.length>40||!Object.values(bounds).every(Number.isFinite)||bounds.xmax-bounds.xmin>600||bounds.zmax-bounds.zmin>600||bounds.xmax<=bounds.xmin||bounds.zmax<=bounds.zmin||tileSize!==64||spacing<7||spacing>20||density<.2||density>1||!Number.isInteger(maxTrees)||maxTrees<20||maxTrees>1400||!Number.isInteger(heroCap)||heroCap<4||heroCap>24||!Number.isInteger(midCap)||midCap<0||midCap>36||!Number.isInteger(fernCap)||fernCap<0||fernCap>128)throw Error('Invalid forest plan contract');
+  const cameras=views.map(v=>{
+   if(!v.eye||!v.target||v.eye.length!==3||v.target.length!==3||![...v.eye,...v.target,v.fov,v.aspect].every(Number.isFinite)||v.fov<30||v.fov>85||v.aspect<.4||v.aspect>2.1)throw Error('Invalid forest camera');
+@@ -17,7 +18,7 @@
+   const f=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));
+   return {c,f,eye:c.position.clone(),target:new T.Vector3(...v.target)};
+  });
+- const p3=new T.Vector3(),sphere=new T.Sphere(),rows=[],all=[],tileCounts={};let rootRejected=0;
++ const p3=new T.Vector3(),sphere=new T.Sphere(),rows=[],all=[],tileCounts={};let rootRejected=0; const dbg={nearRaw:0,nearTerrainDensityRejected:0,nearRouteRejected:0,nearRootRejected:0,nearBurialRejected:0,nearScoreRejected:0,nearHeroCandidates:0,edgeAccepted:0,baseReplaced:0};const isNear=(x,z)=>cameras.some(({eye})=>Math.hypot(x-eye.x,z-eye.z)<45);
+  function score(x,y,z,h,r=h*.65){let score=0,dist=Infinity,near=Infinity; sphere.center.set(x,y+h*.54,z);sphere.radius=r+1;
+   for(const {c,f,eye} of cameras){const d=eye.distanceTo(sphere.center);near=Math.min(near,Math.hypot(x-eye.x,z-eye.z));if(!f.intersectsSphere(sphere))continue;dist=Math.min(dist,d);score=Math.max(score,r/Math.max(1,d)*c.projectionMatrix.elements[5]);}return{score,dist,near};
+  }
+@@ -26,15 +27,18 @@
+   return !near&&Math.abs(x-trail(z))>r+1.15&&!exclude(x,z,r);
+  }
+  const source=(x,z)=>{try{return surface(x,z)}catch{return NaN}};
++ const edge=microhabitat?generateEdgeHabitat({seed,bounds,trail,surface,safe,seat,footRatios,mode:'edge-habitat-lab-preview'}):{rows:[],rejected:{}};
++ for(const placement of edge.rows){all.push(placement);const q=score(placement.x,placement.y,placement.z,placement.height);if(q.score>.009)rows.push({...placement,...q});dbg.edgeAccepted++;}
++ rootRejected+=edge.rejected.root??0;
+  for(let ti=Math.floor(bounds.xmin/tileSize);ti<Math.ceil(bounds.xmax/tileSize);ti++)for(let tj=Math.floor(bounds.zmin/tileSize);tj<Math.ceil(bounds.zmax/tileSize);tj++){
+   const points=poissonDisk(ti*tileSize,tj*tileSize,tileSize,spacing,seed),tile=ti+':'+tj;tileCounts[tile]=0;
+   for(let j=0;j<points.length;j+=3){let x=points[j],z=points[j+1];if(x<bounds.xmin||x>bounds.xmax||z<bounds.zmin||z>bounds.zmax)continue;
+    const i=Math.round(x*100),k=Math.round(z*100),r=points[j+2],y=source(x,z),slope=Math.hypot(source(x+1,z)-source(x-1,z),source(x,z+1)-source(x,z-1))/2;
+-   if(!Number.isFinite(y)||!Number.isFinite(slope)||slope>1.05||r>density*(1-.24*slope)||y>166)continue;
++   const near0=isNear(x,z);if(near0)dbg.nearRaw++;if(!Number.isFinite(y)||!Number.isFinite(slope)||slope>1.05||r>density*(1-.24*slope)||y>166){if(near0)dbg.nearTerrainDensityRejected++;continue;}
+    const type=unit(i,k,seed+33)<(.16+.38*cap((slope-.18)/.65,0,1))?2:unit(i,k,seed+17)<.52?0:1,h=(type===2?13:24)*(.7+.48*unit(i,k,seed+66)),foot=Math.max(.55,footRatios[type]*h*1.06);
+-   if(!safe(x,z,foot))continue;
++   if(!safe(x,z,foot)){if(near0)dbg.nearRouteRejected++;continue;}if(overlapsEdgeHabitat(x,z,foot,spacing,edge.rows)){dbg.baseReplaced++;continue;}
+    const key=i+':'+k,placement={id:key,x,y,z,height:h,foot,species:species[type],model:type,tile,yaw:unit(i,k,seed+81)*Math.PI*2,tone:.80+.18*unit(i,k,seed+107),rank:unit(i,k,seed+133),slope};
+-   const contact=seat(placement);if(!contact){rootRejected++;continue;}Object.assign(placement,contact);all.push(placement);const q=score(x,y,z,h);if(q.score>.009)rows.push({...placement,...q});tileCounts[tile]++;
++   const contact=seat(placement);if(!contact){rootRejected++;if(near0)dbg.nearRootRejected++;continue;}Object.assign(placement,contact);all.push(placement);const q=score(x,y,z,h);if(near0){if(placement.sink>.45)dbg.nearBurialRejected++;else if(q.score<=.13)dbg.nearScoreRejected++;else dbg.nearHeroCandidates++;}if(q.score>.009)rows.push({...placement,...q});tileCounts[tile]++;
+   }
+  }
+  // Round-robin across cells in each projected-distance tier; avoid one
+@@ -48,6 +52,7 @@
+   let q=[...cells.values()].sort((a,b)=>b[0].score-a[0].score||a[0].tile.localeCompare(b[0].tile)),count=0;
+   while(q.length&&count<limits[t]){const tail=[];for(const a of q){if(count>=limits[t])break;selected.push({...a.shift(),tier:t});count++;if(a.length)tail.push(a)}q=tail;}
+  }
++ diagnostics?.({...dbg,edgeRejected:edge.rejected,allHeroEligible:selected.filter(r=>r.near<45&&r.score>.13&&r.sink<=.45).length,edgeHeroEligible:selected.filter(r=>r.microhabitat&&r.near<45&&r.score>.13&&r.sink<=.45).length});
+  const hero=new Set(selected.filter(r=>r.near<45&&r.score>.13&&r.sink<=.45).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,heroCap).map(q=>q.id));
+  const mid=new Set(selected.filter(r=>!hero.has(r.id)&&r.dist<150&&r.score>.055&&r.sink<=Math.min(1.35,r.height*.065)).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)).slice(0,midCap).map(r=>r.id));
+  selected.forEach(r=>r.geometry=hero.has(r.id)?'mesh':mid.has(r.id)?'mid':'impostor');

@@ -1,0 +1,24 @@
+import * as T from './vendor/node_modules/three/build/three.module.js';
+import {landscapeField} from './landscape.mjs';
+import {preflightViewCanopy} from './view_forest_native.mjs';
+import {terrainGridHeight} from './road_extension.mjs';
+const seed=248671,field=landscapeField(seed,'forest'),{trail,heightAt:h}=field;
+const n=229,m=282,verts=[],ids=[];
+for(let j=0;j<m;j++)for(let i=0;i<n;i++){let x=-228+i*2,z=34-j*2;verts.push(x,h(x,z),z);if(i<n-1&&j<m-1){let k=j*n+i;ids.push(k,k+1,k+n,k+1,k+n+1,k+n)}}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setIndex(ids);g.computeVertexNormals();
+const terrain=new T.Mesh(g,new T.MeshStandardMaterial());terrain.userData.nexusGrid={rows:m,cols:n};terrain.updateMatrixWorld(true);
+const surface=(x,z)=>terrainGridHeight([terrain],x,z);
+const views=[{eye:[trail(9)+.3,surface(trail(9)+.3,9)+1.8,9],target:[trail(-45),surface(trail(-45),-45)+3.2,-45],fov:52,aspect:9/16},{eye:[trail(-3)+1.7,surface(trail(-3)+1.7,-3)+2.1,-3],target:[trail(-38)-2,surface(trail(-38)-2,-38)+3.5,-38],fov:52,aspect:9/16},{eye:[11,surface(11,15)+45,15],target:[0,surface(0,-245)+16,-245],fov:40,aspect:9/16}];
+const options={protectedAreas:views.map(v=>({center:[v.eye[0],v.eye[2]],radius:1.6})),protectedRoutes:[{points:Array.from({length:12},(_,i)=>{let z=17-i*3.4;return [trail(z),z]}),clearance:1.8}]};
+console.log(JSON.stringify({seed,terrainVertices:verts.length/3,terrainTriangles:ids.length/3,views}));
+for(const microhabitat of [false,true]){
+ const begin=performance.now();
+ try{
+  const pf=preflightViewCanopy({THREE:T,seed,terrainMeshes:[terrain],trail,views,options:{...options,microhabitat,diagnostics:stats=>console.log(JSON.stringify({microhabitat,diagnosis:stats}))}});
+  const edges=pf.plan.all.filter(r=>r.microhabitat),all=pf.plan.all;let minEdgeRootGap=Infinity,minEdgeTrailGap=Infinity;
+  for(const a of edges){minEdgeTrailGap=Math.min(minEdgeTrailGap,Math.abs(a.x-trail(a.z))-a.foot);for(const b of all)if(a.id!==b.id)minEdgeRootGap=Math.min(minEdgeRootGap,Math.hypot(a.x-b.x,a.z-b.z)-a.foot-b.foot);}
+  console.log(JSON.stringify({microhabitat,counts:pf.plan.counts,edges:edges.length,minEdgeRootGap,minEdgeTrailGap,triangles:pf.upperTriangles,shadowTriangles:pf.upperShadowTriangles,rootProbes:pf.probes,maxRootError:pf.maxRootError,rootSurfaceProbes:pf.rootSurfaceProbes,maxRootBurial:pf.maxRootBurial,preflightMs:pf.preflightMs,heroEdge:pf.plan.rows.filter(r=>r.microhabitat&&r.geometry==='mesh').length,rootRatio:pf.validation.rootRatio,nativeHeroTriangles:pf.validation.models.map(m=>m.triangles),nativeMidTriangles:pf.midValidation.models.map(m=>m.triangles)}));
+  if(microhabitat){const q=preflightViewCanopy({THREE:T,seed,terrainMeshes:[terrain],trail,views:[...views].reverse(),options:{...options,microhabitat}});const equal=JSON.stringify(q.plan.all)===JSON.stringify(pf.plan.all);console.log(JSON.stringify({worldStableReversedViews:equal,rowsStable:JSON.stringify(q.plan.rows)===JSON.stringify(pf.plan.rows)}));if(!equal)throw Error('World canonical placement changed');[...q.models,...q.midModels].forEach(x=>x.dispose());}
+  [...pf.models,...pf.midModels].forEach(x=>x.dispose());
+ }catch(e){console.log(JSON.stringify({microhabitat,HOLD:e.message,elapsedMs:performance.now()-begin}));}
+}
