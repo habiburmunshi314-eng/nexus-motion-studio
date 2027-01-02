@@ -249,7 +249,7 @@ def assign_story_assets(plan,story_key,used_assets=()):
         # the verified ordinary talk/wave routes as well.
         clips={q['rocketbox_clip'] for q in shots}
         candidates=actor_choices(story_key=story_key,actor_id=name,clip='drink' if 'drink' in clips else shots[0]['rocketbox_clip'],sex='female' if profile['female'] else 'male',used_assets=seen)
-        choices=[a for a in candidates if clips.issubset(PINS['approvedPairs'][a])]
+        choices=[a for a in candidates if clips.issubset(PINS['approvedPairs'][a]) and (not any(q.get('bridge_version') for q in shots) or a in ('Female_Adult_01','Male_Adult_01'))]
         if not choices:raise ValueError('No single verified source actor supports every shot')
         sel=choices[0]
         chosen[name]=sel;seen.add(sel)

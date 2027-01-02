@@ -1,5 +1,6 @@
 """Explicit lab-only routing; never replace an unsupported story with random visuals."""
 from scenic_mist_contract import validate_scenic_mist
+from bridge_selector import verify_group as verify_bridge_group
 from far_fir_contract import validate_far_fir
 from woodland_dressing_contract import validate_woodland_dressing
 from rocketbox_backdrop_contract import validate_tag as validate_backdrop_tag
@@ -61,6 +62,7 @@ def civilian_aircraft_eligible(q):
 def schwarzschild_eligible(q):
     return q.get('scene')=='blackhole' and q.get('location')=='space' and q.get('schwarzschild_route')=='schwarzschild-disk-v1' and type(q.get('blackhole_group')) is int and q['blackhole_group']>=0 and q.get('blackhole_style') in ('push','arc','pull') and q.get('action')=='default' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=180
 def resolve_route(q,backend):
+    if (q.get('bridge_version') is not None or q.get('bridge_clause') is not None) and q.get('rocketbox_version')!=WALK_VERSION:raise ValueError('Unrequested bridge route marker')
     if q.get('tropical_version') is not None or q.get('tropical_fictional') is not None:
         if backend in ('mixed','tropical_valley') and tropical_eligible(q) and q.get('tropical_version')==TROPICAL_VERSION and q.get('tropical_fictional') is True:return 'tropical_valley'
         raise ValueError('Unsupported fictional tropical panorama')
@@ -212,6 +214,7 @@ def validate_plan_routes(plan,backend):
     for q,r in zip(plan,routes):
         if r in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup'):rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
     for shots in rocketbox_groups.values():
+        verify_bridge_group(shots)
         start=shots[0]['rocketbox_group']
         for q in shots:
             if q['start']!=start:raise ValueError('Discontinuous Rocketbox story clip')

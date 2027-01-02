@@ -1,0 +1,14 @@
+name: NEXUS - Exact Rocketbox wooden-footbridge crossing native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-rocketbox-bridge-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "A woman crosses a wooden footbridge in dry woodland daylight."
+      smoke_frames: 1

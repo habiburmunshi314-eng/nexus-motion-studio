@@ -21,7 +21,7 @@ RULES={
                   r'swim\w*|tair\w*'),
  'object_pickup':(r'pick(?:s|ed|ing)?\s+up|lift(?:s|ed|ing)?|grab(?:s|bed|bing)?|uthat\w*|utha\s+(?:liya|leti|leta|raha|rahi)|uthay\w*',
                   r'box(?:es)?|cartons?|dibba|dibbe|crates?|bottles?|cups?|mugs?|books?|phones?|bags?|stones?|rocks?|tools?|objects?|sticks?|baskets?|packages?|suitcases?|backpacks?|keys?|lamps?|glass|dabba|dabbe|peti|kitaab|kitab|botal|thaila|patthar|pathar|chabi|chaabi|kursi'),
- 'bridge_crossing':(r'bridges?|pul|setu',
+ 'bridge_crossing':(r'(?:foot)?bridges?|pul|setu',
                      r'cross(?:es|ed|ing)?|walk(?:s|ed|ing)?\s+(?:on|over|across)|(?:goes|go|went|pass(?:es|ed|ing)?|step(?:s|ped|ping)?)\s+(?:over|across|onto)|paar\s+(?:karta|karti|karte|kiya|kar\w*|gaya|gayi)|pul\s+(?:par|se)\s+chal\w*'),
 }
 # A small local negation check, not unrestricted meaning inference. No negated
@@ -210,9 +210,36 @@ def _clear_exact_horse_carts(raw,findings,shots,meta,routes):
         else:kept.append(f)
     return kept,cleared
 
+def _clear_exact_bridges(raw,findings,shots,meta,routes):
+    if not shots or not meta or not isinstance(raw,str):return findings,0
+    if 'rocketbox_walk' not in routes.get('rocketbox_walk',{}).get('registered_contracts',[]):return findings,0
+    from bridge_selector import requested,eligible_tag,DURATION
+    from rocketbox_walk_contract import eligible_walk
+    groups={}
+    for q,route in zip(shots,meta['routes']):
+        if route=='rocketbox_walk' and q.get('bridge_version') and eligible_tag(q) and eligible_walk(q):
+            groups.setdefault(q['rocketbox_group'],[]).append(q)
+    norm=lambda text:' '.join(text.strip().rstrip('.!?').casefold().split())
+    tokens=Counter()
+    for group in groups.values():
+        ordered=sorted(group,key=lambda q:q['start'])
+        if sum(q['frames'] for q in ordered)!=DURATION or any(a['start']+a['frames']!=b['start'] for a,b in zip(ordered,ordered[1:])):continue
+        original=' '.join(q['text'] for q in ordered)
+        if requested(original) and all(norm(q['bridge_clause'])==norm(original) for q in ordered):tokens[norm(original)]+=1
+    clauses={(line_no,clause_no):c for line_no,line in enumerate(raw.replace('|','\n').splitlines(),1)
+             if line.strip() and not line.lstrip().startswith('#')
+             for clause_no,c in enumerate(re.split(r'(?<=[.!?])\s+',line.strip()),1)}
+    kept=[];cleared=0
+    for f in findings:
+        c=clauses.get((f['line'],f['clause']),'');k=norm(c)
+        if f['requirement']=='bridge_crossing' and requested(c) and tokens[k]>0:tokens[k]-=1;cleared+=1
+        else:kept.append(f)
+    return kept,cleared
+
 def coverage_report(raw,shots=None,meta=None):
     findings,total,scanned=find_requirements(raw)
     routes=route_evidence(shots,meta) if shots is not None and meta is not None else {}
+    findings,cleared=_clear_exact_bridges(raw,findings,shots,meta,routes);total-=cleared
     findings,cleared=_clear_exact_pickups(raw,findings,shots,meta,routes);total-=cleared
     findings,cleared=_clear_exact_volcanoes(raw,findings,shots,meta,routes);total-=cleared
     findings,cleared=_clear_exact_horse_carts(raw,findings,shots,meta,routes);total-=cleared
@@ -220,7 +247,7 @@ def coverage_report(raw,shots=None,meta=None):
     elif not scanned or not routes:status='not_planned'
     elif any(r in GENERIC_ROUTES for r in routes):status='generic_environment_or_mixed_route_only'
     else:status='bounded_route_contracts_checked_not_rendered'
-    report={'status':status,'scope':'five known subject/action families; exact carton pickup, fictional volcano and generic wooden horse cart only when same literal clause and pinned route checked; not comprehensive semantic or rendered visual validation',
+    report={'status':status,'scope':'five known subject/action families; exact carton pickup, fictional volcano, generic wooden horse cart and exact wooden-footbridge crossing only when same literal clause and pinned route checked; not comprehensive semantic or rendered visual validation',
             'scanned_original_clauses':scanned,'known_requirements_held':total,'findings':findings,'route_evidence':routes}
     if total>len(findings):report['omitted_findings']=total-len(findings)
     return report

@@ -243,6 +243,9 @@ jobs:
       - name: Verify exact prepared Rocketbox woodland environment
         if: matrix.route == 'rocketbox' || matrix.route == 'rocketbox_walk' || matrix.route == 'rocketbox_seat' || matrix.route == 'rocketbox_sit' || matrix.route == 'rocketbox_pickup'
         run: python three/prepare_rocketbox.py --environment-only
+      - name: Prepare exact wooden-footbridge when requested
+        if: matrix.bridge == true
+        run: python three/prepare_bridge.py
       - name: Prepare one audited civilian fishing boat
         if: matrix.route == 'ocean'
         run: python three/prepare_ocean.py

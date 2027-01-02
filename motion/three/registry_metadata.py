@@ -100,7 +100,8 @@ METADATA = MappingProxyType({r.name:r for r in (
         ('prepare_quality.py','prepare_rocketbox.py'),12,181,
         (('rocketbox_pins.json','328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642'),
         ('rocketbox_environment_pins.json','b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94'),
-        ('rocketbox_walk_provenance.json','d1e19fb30dd16be69d7d76bc40b2177c3a005baaf351583eb3930fa43072a830')),
+        ('rocketbox_walk_provenance.json','d1e19fb30dd16be69d7d76bc40b2177c3a005baaf351583eb3930fa43072a830'),
+        ('rocketbox_bridge_provenance.json','b3c72c7fed9c8434027223d2d2e5a50e32cde00c8d4506688650656ab666f82c')),
         'rocketbox_walk_contract.eligible_walk','rocketbox_walk_contract.verify_walk_meta','rocketbox_walk_contract.verify_walk_row','advanceRocketboxWalk'),
     RouteMetadata('rocketbox_seat','rocketbox-seat-v1','rocketbox_version','rocketbox_group','rocketbox_seat','rocketbox_seat.html',
         ('prepare_quality.py','prepare_rocketbox.py'),12,120,
@@ -173,7 +174,7 @@ OTHER_PRIMARY=('waterfall_route','waterfall_group','ocean_route','ocean_group',
                'road_vehicle','road_vehicle_group','road_vehicle_mode','stationary_track','stationary_group','autumn_route','autumn_group')
 # A flag family can have multiple verified versions (stationary, walk, already-seated and male sit transition).
 # Select only one already-tagged version; never infer it from auxiliary data.
-AUXILIARY={'rocketbox_version':('rocketbox_clip','rocketbox_asset','rocketbox_prop','rocketbox_source_start'),
+AUXILIARY={'rocketbox_version':('rocketbox_clip','rocketbox_asset','rocketbox_prop','rocketbox_source_start','bridge_version','bridge_clause'),
            'market_cloth_route':('market_cloth_roles',),
            'schwarzschild_route':('blackhole_style',),
            'fort_version':('fort_fictional','fort_alias',),'library_version':('library_fictional',)}

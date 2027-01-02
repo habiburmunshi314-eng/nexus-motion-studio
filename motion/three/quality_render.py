@@ -60,6 +60,7 @@ def route_url(q,route):
  # Choose the route before evaluating its inputs. A dictionary of eagerly
  # evaluated f-strings would require market-only roles on every other route.
  static={'rocketbox_pickup':'rocketbox_pickup.html','rocketbox_sit':'rocketbox_sit.html','rocketbox_seat':'rocketbox_seat.html','rocketbox_walk':'rocketbox_walk.html','rocketbox':'rocketbox_route.html','stationary':'stationary_route.html','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html'}
+ if route=='rocketbox_walk' and q.get('bridge_version'):return 'rocketbox_bridge.html'
  if route in static:return static[route]
  if route=='crowd':return 'crowd_route_scene.html?world='+crowd_world_id(q)
  if route=='city':raise ValueError('City uses its dedicated session')

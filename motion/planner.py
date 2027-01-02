@@ -10,6 +10,7 @@ from three.rbc_selector import requested as rbc_requested,claim as rbc_claim,fie
 from three.volcano_selector import requested as volcano_requested,claim as volcano_claim,fields as volcano_fields
 from three.fort_contract import fort_requested
 from three.historic_library_contract import requested as library_requested
+from three.bridge_selector import requested as bridge_requested,VERSION as BRIDGE_VERSION,DURATION as BRIDGE_DURATION
 from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, held_device_claim, sit_transition_claim, pickup_carton_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
@@ -200,7 +201,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
     yield from parts
   for sent in scene_parts():
    wet=scoped_weather(wet,sent)
-   gesture=generic_gesture(sent) if stationary and forced in (None,'forest') else None
+   bridge=stationary and forced in (None,'forest') and not wet and bridge_requested(sent)
+   gesture='walk' if bridge else generic_gesture(sent) if stationary and forced in (None,'forest') else None
    binding=None
    if semantic_context and is_actor_pronoun(sent):
     if forced not in (None,'forest') or wet:raise ValueError('Inherited actor continuation requires same dry woodland context')
@@ -211,14 +213,14 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
     sex=binding['sex'] if binding else 'female' if has(r'woman|mahila|aurat',sent) else 'male'
     words=sent.split();count=math.ceil(len(words)/10)
     duration=101 if gesture=='phone_text' else 71 if gesture=='phone_talk' else 95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
-    if gesture=='walk':duration=min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
+    if gesture=='walk':duration=BRIDGE_DURATION if bridge else min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='seat_idle':duration=min(120,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='sit_idle':duration=118
     if gesture=='pickup_carton':duration=37
     group=frame;wet=False
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
-     shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
+     shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration,**({'bridge_version':BRIDGE_VERSION,'bridge_clause':sent} if bridge else {})))
      if binding:shots[-1]['context_binding']=binding
      frame+=n
     lead_context=next_context(sent,group,binding,generic_gesture,gesture) if semantic_context else None

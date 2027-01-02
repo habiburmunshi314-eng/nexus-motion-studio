@@ -1,0 +1,492 @@
+{
+  "version": "woodland-footbridge-v1",
+  "status": "Actual exact bridge crossing physical/action gate and native adapter sample passed, original woodland illustrative backdrop, not premium photoreal or real location. No rail grabbing or running claim. 15 representative actual WebGL renders (12 research, 3 native final), each exact 320x544; complete 155 ticks for each F01/M01 in both contexts.",
+  "bridgeSource": {
+    "slug": "wooden-footbridge",
+    "name": "Wooden Footbridge",
+    "category": "props",
+    "tags": [
+      "bridge",
+      "footbridge",
+      "plank",
+      "wood",
+      "ditch",
+      "stream",
+      "crossing",
+      "path",
+      "rural",
+      "nordic",
+      "prop"
+    ],
+    "description": "Small wooden plank footbridge, 4 m long and 1.2 m wide, for crossing a ditch or stream. Grey weathered planks on two log stringers resting on log sills, with a simple handrail along one side. Drying checks, moss on the ends and damp dark undersides.",
+    "license": "CC0-1.0",
+    "version": 1,
+    "changes": "First release.",
+    "created": "2026-10-26",
+    "updated": "2026-10-26",
+    "units": "meters",
+    "up": "+Y",
+    "forward": "+Z",
+    "dimensions": {
+      "x": 4.002,
+      "y": 1.445,
+      "z": 1.507
+    },
+    "parts": [],
+    "animations": [],
+    "wind": false,
+    "preview": "/models/wooden-footbridge/v1/preview.webp",
+    "files": [
+      {
+        "lod": 0,
+        "path": "/models/wooden-footbridge/v1/lod0.glb",
+        "bytes": 964532,
+        "sha256": "db29a777f138da421350b15dfb3fbbcaa95c24e8a6650ab0837475ac152c5359",
+        "triangles": 2906
+      },
+      {
+        "lod": 1,
+        "path": "/models/wooden-footbridge/v1/lod1.glb",
+        "bytes": 281796,
+        "sha256": "2bb6057c4e50dd7f0f3245accf8a2d6c01de4b1b9b0bc02ed70a172995d347ca",
+        "triangles": 612
+      },
+      {
+        "lod": 2,
+        "path": "/models/wooden-footbridge/v1/lod2.glb",
+        "bytes": 84568,
+        "sha256": "7cb2f18eccc4976f59540f163660f23e9c963032d60b3cbc7ef437d170a38db2",
+        "triangles": 136
+      }
+    ]
+  },
+  "bridgeAssetURL": "https://tevy.dev/models/wooden-footbridge/v1/lod0.glb",
+  "bridgeOfficialPage": "https://tevy.dev/models/wooden-footbridge",
+  "bridgeSourceOfficialManifestSHA256": "0155e23379bd690e3556eb0c1b57eac0b3984300d85d15e1fa1376b5f256447c",
+  "bridgeGeometryProbeSHA256": "57a0412135898d66dceb5454caa85a23bb958f6af997a5964e17cf751497f3de",
+  "license": "CC0-1.0 Tevy official model, existing exact Poly Haven CC0 woodland textures and Tevy vegetation pins; Microsoft Rocketbox upstream MIT existing pinned authored gait and same immutable source actor, Three.js Reflector existing MIT dependency.",
+  "proof": {
+    "fixtureSHA256": "f2ba8239d4542e2eaa923e2c13503dec5e1edb5c1193fc94201d7814b24d222d",
+    "researchSamples": [
+      {
+        "asset": "Female_Adult_01",
+        "file": "Female_Adult_01_0.jpg",
+        "sha256": "e20482edfc2d7edc8abe1b9fe4223c9d2b6162ae1c56f9ef0600a9da4c7cedec",
+        "camera": [
+          2.832709412005298,
+          2.45,
+          2.3144201538616183
+        ],
+        "target": [
+          0,
+          0.8,
+          -2.4
+        ],
+        "triangles": 512612
+      },
+      {
+        "asset": "Female_Adult_01",
+        "file": "Female_Adult_01_25.jpg",
+        "sha256": "c0ec5d8a9acf84fe6adb26a5bc764bd7d295551608c86e327ee6625acdcc2260",
+        "camera": [
+          2.8464889488091165,
+          2.45,
+          3.3344335361166366
+        ],
+        "target": [
+          0.01377953680381852,
+          0.8,
+          -1.3799866177449815
+        ],
+        "triangles": 512612
+      },
+      {
+        "asset": "Female_Adult_01",
+        "file": "Female_Adult_01_53.jpg",
+        "sha256": "5c4954f0e553f8e8b7e28bf47f8e1a47cc014c835f9e6fe3657458581d2df87b",
+        "camera": [
+          -3.1356559122368575,
+          2.45,
+          4.3348014663897425
+        ],
+        "target": [
+          0.019014487693895694,
+          0.8,
+          -0.17053477719971288
+        ],
+        "triangles": 512612
+      },
+      {
+        "asset": "Female_Adult_01",
+        "file": "Female_Adult_01_85.jpg",
+        "sha256": "240b6cecda1030f024ffc5d6d61076f008a0dccb27bc6c9c64a10aef379dd0c4",
+        "camera": [
+          -3.1380759784254755,
+          2.45,
+          5.707811025420663
+        ],
+        "target": [
+          0.016594421505277703,
+          0.8,
+          1.2024747818312083
+        ],
+        "triangles": 512612
+      },
+      {
+        "asset": "Female_Adult_01",
+        "file": "Female_Adult_01_123.jpg",
+        "sha256": "eb6dca6a1e8fdf8a095d41c3ede5b2bd1420948709ee05e0905d77202babdb94",
+        "camera": [
+          6.5964725156580215,
+          2.45,
+          4.56381094793864
+        ],
+        "target": [
+          0.02817689689235675,
+          0.8,
+          2.803841441241499
+        ],
+        "triangles": 454352
+      },
+      {
+        "asset": "Female_Adult_01",
+        "file": "Female_Adult_01_154.jpg",
+        "sha256": "954d2640de4245b9e74a0aebc358fb9e1483308f6a4aa94932c5789e47fe4191",
+        "camera": [
+          6.588440217830145,
+          2.45,
+          5.882976159196798
+        ],
+        "target": [
+          0.02014459906448074,
+          0.8,
+          4.123006652499657
+        ],
+        "triangles": 454352
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "Male_Adult_01_0.jpg",
+        "sha256": "8d4f8a3f3fceceb96372db6d16b2b61d4ff2bab6e9d3de606fb1e930398e1c26",
+        "camera": [
+          2.832709412005298,
+          2.45,
+          2.3144201538616183
+        ],
+        "target": [
+          0,
+          0.8,
+          -2.4
+        ],
+        "triangles": 509680
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "Male_Adult_01_25.jpg",
+        "sha256": "2a82f39e7eb13b63fb7c1b9f6f1729d54c3d70561ef3c1d9f25c433911f1894d",
+        "camera": [
+          2.8273609910855075,
+          2.45,
+          3.2062895994823246
+        ],
+        "target": [
+          -0.005348420919790202,
+          0.8,
+          -1.5081305543792936
+        ],
+        "triangles": 509680
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "Male_Adult_01_53.jpg",
+        "sha256": "9d259ec3057d36f2c6e58391049f542f851e223dd13c4bbd08e760745522b3dd",
+        "camera": [
+          -3.14761420163473,
+          2.45,
+          3.9266428336600234
+        ],
+        "target": [
+          0.007056198296023029,
+          0.8,
+          -0.5786934099294317
+        ],
+        "triangles": 509680
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "Male_Adult_01_85.jpg",
+        "sha256": "201ba6bdc33c2e2e8539882a7b753a2463f4120e7adbe93c7ab4fc1eacdd7fb8",
+        "camera": [
+          -3.1481572722098874,
+          2.45,
+          5.007715763854998
+        ],
+        "target": [
+          0.0065131277208656906,
+          0.8,
+          0.5023795202655432
+        ],
+        "triangles": 509680
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "Male_Adult_01_123.jpg",
+        "sha256": "d2e031afb99508dbcc65e54582692c554e2312431e0d7a4b9270111356b525e4",
+        "camera": [
+          6.585070023111075,
+          2.45,
+          3.5495814201282
+        ],
+        "target": [
+          0.01677440434541077,
+          0.8,
+          1.789611913431059
+        ],
+        "triangles": 451420
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "Male_Adult_01_154.jpg",
+        "sha256": "4498cd76c4ea77dafe06c0eadf4f81a7fa3a057d35327216073a03d3cf366c40",
+        "camera": [
+          6.586047374080384,
+          2.45,
+          4.58897844484133
+        ],
+        "target": [
+          0.017751755314719446,
+          0.8,
+          2.829008938144189
+        ],
+        "triangles": 451420
+      }
+    ],
+    "nativeSamples": [
+      {
+        "asset": "Female_Adult_01",
+        "file": "woman_65.jpg",
+        "sha256": "c2fb8b99c9aced47ea7b545dacc0bb8ec13cf8d0e14637cd69e45d68cde1fb97",
+        "i": 65,
+        "camera": {
+          "position": [
+            2.844615900419572,
+            2.45,
+            5.0508806363765935
+          ],
+          "target": [
+            0.01190648841427408,
+            0.8,
+            0.3364604825149753
+          ],
+          "maxBoneX": 0.16420778358899843,
+          "maxBoneY": 0.3304696750338152,
+          "visibleBones": 80
+        },
+        "triangles": 582842
+      },
+      {
+        "asset": "Female_Adult_01",
+        "file": "woman_154.jpg",
+        "sha256": "15b7bf24be7c92abaac6e2d29efa6fc646cf91acc6b68fb4f5145fc90b9f8da6",
+        "i": 154,
+        "camera": {
+          "position": [
+            6.588440217830145,
+            2.45,
+            5.882976159196798
+          ],
+          "target": [
+            0.02014459906448074,
+            0.8,
+            4.123006652499657
+          ],
+          "maxBoneX": 0.22397973681250372,
+          "maxBoneY": 0.25612355944026477,
+          "visibleBones": 80
+        },
+        "triangles": 582842
+      },
+      {
+        "asset": "Male_Adult_01",
+        "file": "man_77.jpg",
+        "sha256": "ff46f1e7a35fda71ec503cf32c8e7d3946a1d597b11b2fe2785d932810fb6b37",
+        "i": 77,
+        "camera": {
+          "position": [
+            -3.142797547916128,
+            2.45,
+            4.699523003526922
+          ],
+          "target": [
+            0.01187285201462528,
+            0.8,
+            0.1941867599374672
+          ],
+          "maxBoneX": 0.2254701273229621,
+          "maxBoneY": 0.3321832729701629,
+          "visibleBones": 80
+        },
+        "triangles": 579910
+      }
+    ],
+    "actualSourceTickRecords": [
+      {
+        "context": "research",
+        "asset": "Female_Adult_01",
+        "sha256": "0a347cda9d7b8b469fd6dcf1e7cbe4b12a1537aecd65b8802904c3bcc3a23ca2",
+        "ticks": 155,
+        "audit": {
+          "ticks": 155,
+          "maxSwingGap": 0.059022582774444166,
+          "minGap": -1.9114484300919443e-16,
+          "maxCorrection": 0.017909176478241744,
+          "maxRootHorizontalCorrection": 0.31954070366568077,
+          "maxSupportGap": 1.8648277366750676e-16,
+          "contactFrames": {
+            "left": 75,
+            "right": 98
+          },
+          "swingFrames": {
+            "left": 80,
+            "right": 57
+          },
+          "doubleSupport": 18,
+          "singleSupport": 137,
+          "maxStep": 0.05553019946150246,
+          "maxSlip": 0.016906085724568896,
+          "maxContactDrift": 0.017032617868481002,
+          "commonContactSamples": 4224,
+          "contactDriftP95": 0.001745204369519713,
+          "slipP95": 0.0006095700866896517,
+          "slipMean": 0.0003181474262034041,
+          "hip": [
+            0.02014459906448074,
+            0.8877897025051907,
+            4.123006652499657
+          ],
+          "stabilize": true
+        }
+      },
+      {
+        "context": "research",
+        "asset": "Male_Adult_01",
+        "sha256": "54fc5bbf4416780d5b05fbd003c0b3f12cb572d696caf62208199661420181ee",
+        "ticks": 155,
+        "audit": {
+          "ticks": 155,
+          "maxSwingGap": 0.06179329188952787,
+          "minGap": -2.0426368929626904e-16,
+          "maxCorrection": 0.005164552869112811,
+          "maxRootHorizontalCorrection": 0.028824076795408285,
+          "maxSupportGap": 1.8496489062602706e-16,
+          "contactFrames": {
+            "left": 95,
+            "right": 89
+          },
+          "swingFrames": {
+            "left": 60,
+            "right": 66
+          },
+          "doubleSupport": 29,
+          "singleSupport": 126,
+          "maxStep": 0.042357016059736734,
+          "maxSlip": 0.0077363276703889166,
+          "maxContactDrift": 0.012494229108365833,
+          "commonContactSamples": 4525,
+          "contactDriftP95": 0.006842240031424195,
+          "slipP95": 0.0010071778205454208,
+          "slipMean": 0.0004178215606466368,
+          "hip": [
+            0.017751755314719446,
+            0.8622949846886256,
+            2.829008938144189
+          ],
+          "stabilize": true
+        }
+      },
+      {
+        "context": "native",
+        "asset": "Female_Adult_01",
+        "sha256": "16d63f4a4ea303064c5f3a994319030e3fd24767287675be99f65e63bee53858",
+        "ticks": 155,
+        "audit": {
+          "ticks": 155,
+          "maxSwingGap": 0.059022582774444166,
+          "minGap": -1.9114484300919443e-16,
+          "maxCorrection": 0.017909176478241744,
+          "maxRootHorizontalCorrection": 0.31954070366568077,
+          "maxSupportGap": 1.8648277366750676e-16,
+          "contactFrames": {
+            "left": 75,
+            "right": 98
+          },
+          "swingFrames": {
+            "left": 80,
+            "right": 57
+          },
+          "doubleSupport": 18,
+          "singleSupport": 137,
+          "maxStep": 0.05553019946150246,
+          "maxSlip": 0.016906085724568896,
+          "maxContactDrift": 0.017032617868481002,
+          "commonContactSamples": 4224,
+          "contactDriftP95": 0.001745204369519713,
+          "slipP95": 0.0006095700866896517,
+          "slipMean": 0.0003181474262034041,
+          "hip": [
+            0.02014459906448074,
+            0.8877897025051907,
+            4.123006652499657
+          ],
+          "stabilize": true
+        }
+      },
+      {
+        "context": "native",
+        "asset": "Male_Adult_01",
+        "sha256": "74ef1963e5ef653299cb4f5d8c2e8695667ca75203b1f2ff37bb34220dd807cd",
+        "ticks": 155,
+        "audit": {
+          "ticks": 155,
+          "maxSwingGap": 0.06179329188952787,
+          "minGap": -2.0426368929626904e-16,
+          "maxCorrection": 0.005164552869112811,
+          "maxRootHorizontalCorrection": 0.028824076795408285,
+          "maxSupportGap": 1.8496489062602706e-16,
+          "contactFrames": {
+            "left": 95,
+            "right": 89
+          },
+          "swingFrames": {
+            "left": 60,
+            "right": 66
+          },
+          "doubleSupport": 29,
+          "singleSupport": 126,
+          "maxStep": 0.042357016059736734,
+          "maxSlip": 0.0077363276703889166,
+          "maxContactDrift": 0.012494229108365833,
+          "commonContactSamples": 4525,
+          "contactDriftP95": 0.006842240031424195,
+          "slipP95": 0.0010071778205454208,
+          "slipMean": 0.0004178215606466368,
+          "hip": [
+            0.017751755314719446,
+            0.8622949846886256,
+            2.829008938144189
+          ],
+          "stabilize": true
+        }
+      }
+    ]
+  },
+  "modules": {
+    "rocketbox_bridge_cast.mjs": "a4cf492a47b09606ced8e70fbccd420ccb6f0059a8c63d57b442561da7813d4c",
+    "rocketbox_bridge_environment.mjs": "7a96caa8203df3a323f436a7815cb81cecf67ce2ab11d5fb95ea47abe1f3be3f",
+    "rocketbox_bridge_scene.mjs": "2ede58ef67232cf96e48f30e8fb628154186322dd11e81bc3289a55d9990923e"
+  },
+  "sourcePins": {
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "rocketbox_environment_pins.json": "b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94"
+  }
+}

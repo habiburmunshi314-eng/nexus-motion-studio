@@ -80,7 +80,7 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semanti
     for j,(q,route) in enumerate(zip(shots,routes)):
         end=start+q['frames']
         for a in range(start,end,LIMITS[route]):
-            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'woodland_scans':True} if q.get('woodland_dressing') else {}),**({'tevy':True} if q.get('tevy_forest') or q.get('scenic_forest') or route in ('historical','road_vehicle','waterfall','steam_rail','market_cloth','windmill','bicycle','horse_cart') else {})})
+            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'bridge':True} if q.get('bridge_version') else {}),**({'woodland_scans':True} if q.get('woodland_dressing') else {}),**({'tevy':True} if q.get('tevy_forest') or q.get('scenic_forest') or route in ('historical','road_vehicle','waterfall','steam_rail','market_cloth','windmill','bicycle','horse_cart') else {})})
         start=end
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)

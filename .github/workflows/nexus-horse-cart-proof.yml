@@ -12,3 +12,5 @@ jobs:
     with:
       script: "Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti."
       smoke_frames: 1
+
+# Retry after strict fail-closed regression update.
