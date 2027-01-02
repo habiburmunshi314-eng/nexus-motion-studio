@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script></head><body><script type="module">
+import * as T from 'three';import {build} from './native_scene.mjs';
+try{
+ let rejected=false;try{await build(null,new T.Scene())}catch(e){rejected=String(e).includes('labOnly opt-in');}
+ if(!rejected)throw Error('Missing lab-only negative gate');
+ const data=await (await fetch('./native_input.json')).json(),scene=new T.Scene();
+ const {metrics}=await build(data,scene,{labOnly:true});
+ window.proofMetrics={...metrics,labOptInNegative:true};window.pilotReady=true;
+}catch(e){window.pilotError=String(e.stack||e);console.error(e)}
+</script></body></html>

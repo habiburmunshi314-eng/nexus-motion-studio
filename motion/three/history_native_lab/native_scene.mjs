@@ -1,0 +1,96 @@
+/* Isolated dormant native test; no route or production import. */
+import * as T from 'three';
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const req=(ok,msg)=>{if(!ok)throw Error(msg)};
+const length=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const smooth=(a,b,x)=>{const v=T.MathUtils.clamp((x-a)/(b-a),0,1);return v*v*(3-2*v)};
+function randomHash(x,z,seed){return ((Math.imul(x,374761393)+Math.imul(z,668265263)+Math.imul(seed,1274126177))>>>0)/4294967296;}
+function noise(x,z,seed){const i=Math.floor(x),j=Math.floor(z),u=smooth(0,1,x-i),v=smooth(0,1,z-j);return T.MathUtils.lerp(T.MathUtils.lerp(randomHash(i,j,seed),randomHash(i+1,j,seed),u),T.MathUtils.lerp(randomHash(i,j+1,seed),randomHash(i+1,j+1,seed),u),v);}
+function height(x,z,seed){const r=Math.hypot(x,z),env=smooth(48,118,r);return env*(5+36*noise(x/115,z/115,seed)+16*noise(x/53,z/53,seed+15)+4*noise(x/18,z/18,seed+33));}
+function materialMaps(meta,key,basePath,tint=0xffffff){const l=new T.TextureLoader(),set=meta.sets[key];req(set,'Missing pinned PBR '+key);const promises=[];function map(s){const name=key+'_'+s+'.png';req(meta.output[name],'Missing proven map');return new Promise((resolve,reject)=>l.load(basePath+name,t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.colorSpace=s==='BC'?T.SRGBColorSpace:T.NoColorSpace;resolve(t)},undefined,reject));}return Promise.all(['BC','N','R'].map(map)).then(([map,normalMap,roughnessMap])=>new T.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:1,color:tint,normalScale:new T.Vector2(.55,.55),side:T.DoubleSide}));}
+function packedMesh(entries,mat){
+ const pos=[],norm=[],uv=[];
+ for(const g0 of entries){const g=g0.index?g0.toNonIndexed():g0;pos.push(...g.attributes.position.array);norm.push(...g.attributes.normal.array);uv.push(...g.attributes.uv.array);g.dispose();if(g!==g0)g0.dispose();}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(norm,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));const m=new T.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m;
+}
+function meshGeometry(vertices,faces,uvs){const p=[],uv=[];for(const f of faces)for(const id of f){p.push(...vertices[id]);uv.push(...uvs[id]);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;}
+function sidePoint(f,x,y,d){let u=[(f.b[0]-f.a[0])/f.width,(f.b[1]-f.a[1])/f.width];return [f.a[0]+u[0]*x+f.normal[0]*d,y,f.a[1]+u[1]*x+f.normal[1]*d]}
+function box(f,r,d0,d1,tile){const w=r.x1-r.x0,h=r.y1-r.y0,dep=d1-d0;req(w>0&&h>0&&dep>0,'box size');const g=new T.BoxGeometry(w,h,dep);g.translate((r.x0+r.x1)/2,(r.y0+r.y1)/2,(d0+d1)/2);const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),d=p.getZ(i);const nx=n.getX(i),ny=n.getY(i),nz=n.getZ(i);const a=sidePoint(f,x,y,d);p.setXYZ(i,...a);const ux=(f.b[0]-f.a[0])/f.width,uz=(f.b[1]-f.a[1])/f.width;n.setXYZ(i,ux*nx+f.normal[0]*nz,ny,uz*nx+f.normal[1]*nz);uv.setXY(i,(Math.abs(nx)>.5?d:x)/tile,(Math.abs(ny)>.5?d:y)/tile);}
+ // The facade tangent/outward basis reverses handedness: reverse index triangle winding.
+ const ids=g.index.array;for(let i=0;i<ids.length;i+=3){const temp=ids[i+1];ids[i+1]=ids[i+2];ids[i+2]=temp;}g.index.needsUpdate=true;return g;}
+function roofTransform(p,[x,y,z]){const c=Math.cos(p.yaw),s=Math.sin(p.yaw);return [p.x+c*x+s*z,y,p.z-s*x+c*z];}
+function roofVertices(p,roof){return roof.vertices_local.map(v=>roofTransform(p,v))}
+function terrainMesh(seed,meta,soil){
+ const n=181,size=860;const g=new T.PlaneGeometry(size,size,n-1,n-1);g.rotateX(-Math.PI/2);
+ const p=g.attributes.position,uv=g.attributes.uv,colors=[];
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),h=height(x,z,seed);p.setY(i,h);uv.setXY(i,x/5,z/5);
+ const mixVal=smooth(0.28,.78,noise(x/21,z/21,seed+6));const col=new T.Color().lerpColors(new T.Color('#594f35'),new T.Color('#566047'),mixVal);colors.push(col.r,col.g,col.b);}
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();const mat=soil.clone();mat.vertexColors=true;mat.color.set('#c1b89c');const m=new T.Mesh(g,mat);m.receiveShadow=true;return m;
+}
+export async function build(data,scene,{labOnly=false,basePath='./maps/'}={}){
+ req(labOnly===true,'Dormant history geometry requires explicit labOnly opt-in');
+ const {plan,facade,density,materials:meta}=data;req(plan.seed===facade.seed&&plan.seed===density.seed,'Seed mismatch');req(density.after.frontage_ratio>=.6&&density.after.route_length_m>=25,'Dense source route gate');
+ const names=['Plaster','Wood','Stone','Planks','RoofRed','RoofGreen','RoofBlue','Soil'];
+ const mm=Object.fromEntries(await Promise.all(names.map(async n=>[n,await materialMaps(meta,'T_VK_'+n,basePath)])));
+ mm.Wood.color.set('#4c2c18');mm.Planks.color.set('#68442a');mm.Stone.color.set('#ac9b82');
+ const black=new T.MeshStandardMaterial({color:'#231911',roughness:1,side:T.DoubleSide});
+ const glaze=new T.MeshStandardMaterial({color:'#263b39',roughness:.8,metalness:.05,side:T.DoubleSide});
+ const groups=new Map(),wallGroups=new Map(),openings=[];let nativePanels=0,trim=0,doors=0,windows=0,roofCount=0;
+ function add(g,m){if(!groups.has(m))groups.set(m,[]);groups.get(m).push(g);}
+ for(let i=0;i<facade.buildings.length;i++){
+ const b=facade.buildings[i],p=plan.plots.find(p=>p.id===b.id);req(p,'Missing authoritative plot');
+ const wall=mm.Plaster.clone();wall.color.set([0xe4d5bb,0xdbcbad,0xa99c7f,0xccb69d,0xcdba9d][i%5]);const wallEntries=[];
+ for(const f of b.facades){
+ for(const r of f.wall_panels){const g=box(f,r,-f.wall_thickness_m,0,1.5);wallEntries.push(g);nativePanels++;}
+ for(const t of f.trim){const mat=t.role==='plinth'||t.role==='window_sill'||t.role==='door_threshold'?mm.Stone:mm.Wood;add(box(f,t.rect,0,t.outward_depth_m,1.6),mat);trim++;}
+ for(const o of f.preexisting_openings){
+ const r={x0:o.x0,y0:o.y0,x1:o.x1,y1:o.y1};
+ const samples=[];for(const u of [.22,.5,.78])for(const v of [.25,.55,.8])samples.push({x:T.MathUtils.lerp(r.x0,r.x1,u),y:T.MathUtils.lerp(r.y0,r.y1,v)});
+ openings.push({b:b.id,f,samples});
+ if(o.kind==='door'){doors++;add(box(f,r,-.27,-.20,1.6),mm.Planks);
+ const mx=(r.x0+r.x1)/2;for(const y of [r.y0+.42,r.y1-.45])add(box(f,{x0:r.x0+.035,x1:r.x1-.035,y0:y,y1:y+.065},-.20,-.16,1.6),mm.Wood);}
+ else {windows++;add(box(f,r,-.28,-.245,1.6),black);const inset={x0:r.x0+.055,y0:r.y0+.055,x1:r.x1-.055,y1:r.y1-.055};add(box(f,inset,-.245,-.23,1.6),glaze);
+ const mid=(r.x0+r.x1)/2,my=(r.y0+r.y1)/2;
+ add(box(f,{x0:mid-.023,x1:mid+.023,y0:r.y0,y1:r.y1},-.23,-.17,1.6),mm.Wood);
+ add(box(f,{x0:r.x0,x1:r.x1,y0:my-.02,y1:my+.02},-.23,-.17,1.6),mm.Wood);}
+ }
+ }
+ const walls=packedMesh(wallEntries,wall);wallGroups.set(p.id,walls);scene.add(walls);
+ const v=roofVertices(p,b.roof);const uv=b.roof.vertices_local.map(([x,y,z])=>[z/3,x/3]);
+ const rm=[mm.RoofRed,mm.RoofGreen,mm.RoofBlue][p.roofVariant%3];
+ const faces=b.roof.faces.flatMap(f=>[[f[0],f[1],f[2]],[f[0],f[2],f[3]]]);add(meshGeometry(v,faces,uv),rm);roofCount+=2;
+ // Gable triangles terminate on actual front/back wall tops; no fake blank rectangular backs.
+ for(const z of [-p.depth/2,p.depth/2]){
+ const gverts=[[-p.width/2,p.height,z],[p.width/2,p.height,z],[0,b.roof.ridge_m,z]].map(x=>roofTransform(p,x));
+ add(meshGeometry(gverts,[[0,1,2]],[[0,0],[p.width/1.5,0],[p.width/3,p.gable/1.5]]),wall);
+ }
+ // Real fascia follows every eave/ridge. Gabled end faces are still windows on each actual rectangular wall.
+ for(const [a,c] of [[0,1],[1,4],[0,3],[4,5],[3,2],[2,5]]){
+ const q=V(...v[a]),end=V(...v[c]),d=end.clone().sub(q);const geo=new T.BoxGeometry(.11,d.length(),.11);geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),d.clone().normalize()));geo.translate(...q.add(end).multiplyScalar(.5));add(geo,mm.Wood);}
+ }
+ for(const [mat,items] of groups)scene.add(packedMesh(items,mat));
+ // Native wall-only ray preflight proves actual scene holes in all orientations.
+ scene.updateMatrixWorld(true);let rays=0;const ray=new T.Raycaster();
+ for(const a of openings){const mesh=wallGroups.get(a.b);for(const s of a.samples){const src=sidePoint(a.f,s.x,s.y,.30);ray.set(V(...src),V(-a.f.normal[0],0,-a.f.normal[1]));ray.near=0;ray.far=.56;req(ray.intersectObject(mesh,false).length===0,'Native wall occludes aperture '+a.b);rays++;}}
+ const road=facade.road_data.pavement_mesh;const v=road.vertices_xz.map(([x,z])=>[x,.014,z]);const roadG=meshGeometry(v,road.triangles,road.global_paving_uv);const roadM=mm.Stone.clone();roadM.color.set('#a89a87');const pavement=new T.Mesh(roadG,roadM);pavement.receiveShadow=true;scene.add(pavement);
+ let uvChecks=0,uvMax=0;for(const tri of road.triangles)for(let i=0;i<3;i++){const a=tri[i],b=tri[(i+1)%3];const x=road.global_paving_uv[a],y=road.global_paving_uv[b];const d=length(road.vertices_xz[a],road.vertices_xz[b]);const e=Math.abs(Math.hypot((y[0]-x[0])*1.12,(y[1]-x[1])*.96)-d)/d;uvChecks++;uvMax=Math.max(uvMax,e);}req(uvMax<1e-5,'UV scale mismatch');
+ for(const [x,z] of road.vertices_xz)req(Math.abs(height(x,z,plan.seed))<1e-6,'Road not supported by flat terrain');
+ for(const p of plan.plots)for(const [x,z] of p.footprint)req(Math.abs(height(x,z,plan.seed))<1e-6,'Building not grounded');
+ const terrain=terrainMesh(plan.seed,meta,mm.Soil);scene.add(terrain);scene.updateMatrixWorld(true);let supportChecks=0;for(const [x,z] of [...road.vertices_xz,...plan.plots.flatMap(p=>p.footprint)]){ray.set(V(x,3,z),V(0,-1,0));ray.far=4;const h=ray.intersectObject(terrain,false)[0];req(h&&Math.abs(h.point.y)<.0001,'Actual mesh support gap');supportChecks++;}
+ scene.updateMatrixWorld(true);
+ // Candidate camera survey along authoritative dense route. Score genuine front doors visible by ray + frustum.
+ const cam=new T.PerspectiveCamera(63,16/9,.1,850),candidates=[];
+ for(const seg of density.route)for(const t of [.10,.25,.45,.65,.82])for(const rev of [false,true])for(const skew of [-.28,0,.28]){
+ const p=mix(seg.a,seg.b,t),a=rev?seg.b:seg.a,b=rev?seg.a:seg.b;
+ const u=[(b[0]-a[0])/seg.length,(b[1]-a[1])/seg.length];cam.position.set(p[0],1.78,p[1]);cam.lookAt(p[0]+u[0]*10-u[1]*10*skew,2.65,p[1]+u[1]*10+u[0]*10*skew);cam.updateMatrixWorld(true);
+ let visible=[];for(const bld of facade.buildings){const f=bld.facades[bld.frontage_index],door=f.preexisting_openings.find(o=>o.kind==='door'),dest=V(...sidePoint(f,(door.x0+door.x1)/2,1.25,.04));const delta=dest.clone().sub(cam.position),dist=delta.length();if(dist>42||dist<2||delta.x*f.normal[0]+delta.z*f.normal[1]>=-.7)continue;
+ const v=dest.clone().project(cam);if(Math.abs(v.x)>.92||Math.abs(v.y)>.88||v.z<-1||v.z>1)continue;
+ ray.set(cam.position,delta.normalize());ray.far=dist-.08;if(ray.intersectObjects([...wallGroups.values()],false).length===0)visible.push({id:bld.id,distance:dist});}
+ candidates.push({position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),visible,score:visible.length*10+visible.reduce((n,x)=>n+Math.min(2,9/x.distance),0)});
+ }
+ candidates.sort((a,b)=>b.score-a.score);req(candidates[0].visible.length>=3,'Actual camera sees fewer than three front doors');
+ const best=candidates[0],second=candidates.find(c=>length([c.position[0],c.position[2]],[best.position[0],best.position[2]])>6&&c.visible.length>=3);
+ const metrics={nativeWallPanels:nativePanels,trim,doors,windows,roofCount,actualWallRayChecks:rays,uvChecks,uvMax,buildingCount:facade.buildings.length,terrainSupport:true,supportChecks,best,candidateCount:candidates.length,second:second||null};
+ return {metrics,cameras:[best,...(second?[second]:[])]};
+}
