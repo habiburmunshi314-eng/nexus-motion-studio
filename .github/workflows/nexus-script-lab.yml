@@ -30,6 +30,10 @@ on:
         type: string
         required: false
         default: ''
+      synthetic_batch_first_frame_only:
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
     inputs:
       script:
@@ -59,7 +63,7 @@ permissions:
   contents: read
 concurrency:
   # Different proof wrappers may execute independently; repeated same-script jobs stay serialized.
-  group: nexus-auto-lab-${{ github.ref }}-${{ github.workflow }}
+  group: nexus-auto-lab-${{ github.ref }}-${{ github.workflow }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-synthetic-{0}', inputs.synthetic_batch_story) || '' }}
   cancel-in-progress: false
 jobs:
   plan:
@@ -85,6 +89,7 @@ jobs:
           NEXUS_LAB_SCRIPT: ${{ inputs.script }}
           NEXUS_SYNTHETIC_BATCH_JSON: ${{ inputs.synthetic_batch_json }}
           NEXUS_SYNTHETIC_BATCH_STORY: ${{ inputs.synthetic_batch_story }}
+          NEXUS_SYNTHETIC_BATCH_FIRST_FRAME_ONLY: ${{ inputs.synthetic_batch_first_frame_only || false }}
           NEXUS_TEXTURED_FOREST: ${{ inputs.textured_forest || false }}
           NEXUS_SEMANTIC_SYNONYMS: ${{ inputs.semantic_synonyms || false }}
           NEXUS_SMOKE_FRAMES: ${{ inputs.smoke_frames || 0 }}
@@ -92,7 +97,7 @@ jobs:
         run: python three/plan_lab_job.py
       - uses: actions/upload-artifact@v4
         with:
-          name: nexus-lab-plan-${{ github.run_id }}
+          name: nexus-lab-plan-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: |
             motion/output/script.txt
             motion/output/plan.json
@@ -102,7 +107,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: inputs.synthetic_batch_json != ''
         with:
-          name: nexus-lab-batch-handoff-${{ github.run_id }}
+          name: nexus-lab-batch-handoff-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/output/batch_handoff.json
           retention-days: 7
   cast:
@@ -124,7 +129,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: nexus-lab-plan-${{ github.run_id }}
+          name: nexus-lab-plan-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/output
       - uses: actions/cache@v4
         if: needs.plan.outputs.needs_cast == 'true'
@@ -140,7 +145,7 @@ jobs:
         run: python three/prepare_story_assets.py output/script.txt output/plan.json
       - uses: actions/upload-artifact@v4
         with:
-          name: nexus-lab-roster-${{ github.run_id }}
+          name: nexus-lab-roster-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/vendor/ara-human/profile_tests/
           retention-days: 7
           compression-level: 0
@@ -151,7 +156,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: needs.plan.outputs.needs_rocketbox == 'true'
         with:
-          name: nexus-lab-rocketbox-${{ github.run_id }}
+          name: nexus-lab-rocketbox-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/assets/rocketbox/
           retention-days: 7
           compression-level: 0
@@ -165,7 +170,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure() && needs.plan.outputs.needs_vehicle == 'true'
         with:
-          name: nexus-lab-road-vehicle-candidate-${{ github.run_id }}
+          name: nexus-lab-road-vehicle-candidate-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: |
             motion/three/vendor/civilian-vehicle-source/out/evsedan24/evsedan24.glb
             motion/three/vendor/civilian-vehicle-source/out/evsedan24/report.json
@@ -175,7 +180,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: needs.plan.outputs.needs_vehicle == 'true'
         with:
-          name: nexus-lab-road-vehicle-${{ github.run_id }}
+          name: nexus-lab-road-vehicle-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: |
             motion/three/assets/road/evsedan24.glb
             motion/three/assets/road/evsedan24.json
@@ -209,21 +214,21 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: nexus-lab-plan-${{ github.run_id }}
+          name: nexus-lab-plan-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/output/
       - uses: actions/download-artifact@v4
         with:
-          name: nexus-lab-roster-${{ github.run_id }}
+          name: nexus-lab-roster-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/vendor/ara-human/profile_tests/
       - uses: actions/download-artifact@v4
         if: matrix.route == 'road_vehicle'
         with:
-          name: nexus-lab-road-vehicle-${{ github.run_id }}
+          name: nexus-lab-road-vehicle-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/assets/road/
       - uses: actions/download-artifact@v4
         if: matrix.route == 'rocketbox' || matrix.route == 'rocketbox_walk'
         with:
-          name: nexus-lab-rocketbox-${{ github.run_id }}
+          name: nexus-lab-rocketbox-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/assets/rocketbox/
       - name: Verify the same prepared CC0 civilian asset
         if: matrix.route == 'road_vehicle'
@@ -302,7 +307,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: nexus-lab-shard-${{ matrix.index }}-${{ github.run_id }}
+          name: nexus-lab-shard-${{ matrix.index }}-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: |
             motion/output/shard/Nexus_Quality_Shard.mp4
             motion/output/shard/quality_manifest.json
@@ -313,7 +318,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: nexus-lab-failed-${{ matrix.index }}-${{ github.run_id }}
+          name: nexus-lab-failed-${{ matrix.index }}-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: |
             motion/output/shard/quality_manifest.json
             motion/output/shard/proof_*.jpg
@@ -334,11 +339,11 @@ jobs:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
         with:
-          name: nexus-lab-plan-${{ github.run_id }}
+          name: nexus-lab-plan-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/output
       - uses: actions/download-artifact@v4
         with:
-          pattern: nexus-lab-shard-*-${{ github.run_id }}
+          pattern: nexus-lab-shard-*-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/output/shards
       - name: Verify complete timeline, source identity and final output
         run: |
@@ -347,8 +352,15 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           python -u three/join_quality_shards.py output/plan.json output/joined output/shards/nexus-lab-shard-*
       - uses: actions/upload-artifact@v4
+        if: inputs.synthetic_batch_first_frame_only
         with:
-          name: NEXUS-Lab-1080p-${{ github.run_id }}
+          name: nexus-lab-batch-native-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
+          path: motion/output/joined/joined_manifest.json
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Lab-1080p-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: |
             motion/output/joined/Nexus_Quality_Lab.mp4
             motion/output/joined/joined_manifest.json

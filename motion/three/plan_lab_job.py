@@ -80,6 +80,9 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semanti
 def main():
     batch=os.getenv('NEXUS_SYNTHETIC_BATCH_JSON','')
     selected=os.getenv('NEXUS_SYNTHETIC_BATCH_STORY','')
+    first_mode=os.getenv('NEXUS_SYNTHETIC_BATCH_FIRST_FRAME_ONLY','false').lower()
+    if first_mode not in ('true','false'):raise ValueError('Invalid synthetic first-frame proof mode')
+    if first_mode=='true' and not (batch and selected):raise ValueError('First-frame proof requires synthetic batch and story')
     raw=os.getenv('NEXUS_LAB_SCRIPT','').strip()
     if not (batch or selected):raw=raw or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
     smoke=int(os.getenv('NEXUS_SMOKE_FRAMES','0'))
@@ -94,7 +97,7 @@ def main():
         if not batch or not selected or os.getenv('NEXUS_LAB_SCRIPT','').strip() or any(x!='false' for x in (mode,forest_mode,synonym_mode)):
             raise ValueError('Synthetic batch proof cannot combine ordinary script or optional planning modes')
         from three.synthetic_batch_worker import build_synthetic_worker
-        raw,shots,tasks,meta,handoff=build_synthetic_worker(batch,selected,smoke)
+        raw,shots,tasks,meta,handoff=build_synthetic_worker(batch,selected,smoke,first_frame_only=first_mode=='true')
     else:
         shots,tasks,meta=build(raw,smoke,textured_lead=mode=='true',textured_forest=forest_mode=='true',semantic_synonyms=synonym_mode=='true')
     dest=ROOT.parent/'output';dest.mkdir(exist_ok=True)

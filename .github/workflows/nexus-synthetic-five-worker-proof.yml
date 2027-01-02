@@ -1,0 +1,50 @@
+name: NEXUS - Five synthetic distinct source workers
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-synthetic-five-worker-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        story: [male-cup, male-walk, female-cup, female-door, male-wave]
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      synthetic_batch_json: >-
+        {"male-cup":"In a dry forest in daylight, an adult man sips from a cup.","male-walk":"In a dry forest in daylight, an adult man walks along the trail.","female-cup":"In a dry forest in daylight, an adult woman sips from a cup.","female-door":"In a dry forest in daylight, an adult woman knocks on a closed wooden cabin door.","male-wave":"In a dry forest in daylight, an adult man waves."}
+      synthetic_batch_story: ${{ matrix.story }}
+      synthetic_batch_first_frame_only: true
+      smoke_frames: 1
+  audit:
+    needs: proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexus-lab-batch-handoff-${{ github.run_id }}-attempt-${{ github.run_attempt }}-synthetic-*
+          path: motion/output/five-receipts
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexus-lab-batch-native-${{ github.run_id }}-attempt-${{ github.run_attempt }}-synthetic-*
+          path: motion/output/five-native
+      - name: Verify common batch ledger and all five actual native source identities
+        working-directory: motion
+        run: python -m three.synthetic_batch_audit --receipts output/five-receipts --native output/five-native --output output/five-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-lab-five-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/five-audit.json
+          if-no-files-found: error
+          retention-days: 7
