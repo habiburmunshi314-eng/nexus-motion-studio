@@ -1,0 +1,62 @@
+name: NEXUS - Explicit distinct five-script cast planning
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-distinct-cast-plan.yml']
+  workflow_dispatch:
+    inputs:
+      scripts_json:
+        description: "JSON object of 1–5 script IDs to texts; optionally leave empty for synthetic proof"
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Allocate distinct exact actor sources before rendering
+        env:
+          NEXUS_BATCH_SCRIPTS: ${{ inputs.scripts_json }}
+        run: |
+          mkdir -p output
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          raw=os.environ.get('NEXUS_BATCH_SCRIPTS','').strip()
+          if not raw:
+              raw=json.dumps({
+                  'male-wave':'In a dry forest in daylight, an adult man waves.',
+                  'male-talk':'In a dry forest in daylight, an adult man makes conversational hand gestures.',
+                  'male-cup':'In a dry forest in daylight, an adult man sips from a cup.',
+                  'female-wave':'In a dry forest in daylight, an adult woman waves.',
+                  'female-cup':'In a dry forest in daylight, an adult woman sips from a cup.',
+              })
+          Path('output/distinct-input.json').write_text(raw,encoding='utf-8')
+          PY
+          python -m unittest discover -s tests -p test_distinct_cast_batch.py
+          python -m three.distinct_cast_batch --input output/distinct-input.json --output output/distinct-cast
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          l=json.loads(Path('output/distinct-cast/cast_ledger.json').read_text())
+          assets=[v['asset'] for v in l['stories'].values()]
+          shas=[v['asset_sha256'] for v in l['stories'].values()]
+          assert len(assets)==len(set(assets))==len(set(shas))
+          print('Unique source models:',len(assets),assets)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-distinct-cast-plans-${{ github.run_id }}
+          path: motion/output/distinct-cast/
+          retention-days: 7
+          if-no-files-found: error
