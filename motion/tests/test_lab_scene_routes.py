@@ -144,7 +144,13 @@ class SceneRoutes(unittest.TestCase):
         from shard_contract import ranges,validate_manifests
         q,_,_=build('Subah aadmi jungle mein daudta hai.',3)
         a=ranges(q,3)[0];a.update(status='shard_rendered_lab',frames=3,size=[1080,1920],fps=30,backend='mixed',shots=[dict(shot=0,global_start=0,global_end=3,world_offset=0,world_frame_start=0,world_frame_end=3,route='grounded',actor=q[0]['actor_profile']['id'],modelSha256='a'*64,gait='run',gait_speed_start=0.,gait_speed_end=.2,gait_speed_max=.2,gait_min_sole_gap=-.009,gait_max_trail_offset=.003,gait_flight_frames=0)])
+        self.assertEqual(q[0].get('gait_camera_version'),'clearance-v1')
+        with self.assertRaises(ValueError):validate_manifests(q,[a])
+        a['shots'][0].update(gait_visibility_samples=[dict(world_frame=i,visiblePixels=100,actorPixels=100,ratio=1) for i in range(3)],gait_min_visibility=1)
         self.assertEqual(validate_manifests(q,[a]),[a])
+        a['shots'][0]['gait_visibility_samples'][1].update(visiblePixels=45,ratio=.45)
+        with self.assertRaises(ValueError):validate_manifests(q,[a])
+        a['shots'][0]['gait_visibility_samples'][1].update(visiblePixels=100,ratio=1)
         a['shots'][0]['gait_min_sole_gap']=-.021
         with self.assertRaises(ValueError):validate_manifests(q,[a])
         a['shots'][0]['gait_min_sole_gap']=-.009;a['shots'][0]['gait']='walk'
@@ -161,3 +167,21 @@ class SceneRoutes(unittest.TestCase):
         self.assertNotIn('tevy_forest',build(s,3)[0][0])
         q[1]['tevy_forest']=True
         with self.assertRaises(ValueError):validate_plan_routes(q,'mixed')
+
+    def test_historical_town_is_narrow_illustrative_route(self):
+        from plan_lab_job import build
+        q,t,m=build('Subah kalpanik khaali madhyakaleen shehar ki gali.',3)
+        self.assertEqual(m['routes'],['historical'])
+        self.assertTrue(q[0]['historical_town']);self.assertIsNone(q[0]['actor_profile'])
+        self.assertTrue(t[0]['tevy']);self.assertEqual(t[0]['route'],'historical')
+        for text in ('Subah asli madhyakaleen shehar ki gali.','Subah kalpanik madhyakaleen shehar ki bheed bhari gali.','Subah kalpanik khaali madhyakaleen shehar ki gali mein aadmi.','Raat ko kalpanik khaali madhyakaleen shehar ki gali.','Subah kalpanik khaali modern shehar ki gali.'):
+            with self.assertRaises(ValueError):build(text,3)
+
+    def test_historical_shard_requires_actual_contact_evidence(self):
+        from plan_lab_job import build
+        from shard_contract import ranges,validate_manifests
+        q,_,_=build('Subah kalpanik khaali madhyakaleen shehar ki gali.',3)
+        a=ranges(q,3)[0];a.update(status='shard_rendered_lab',frames=3,size=[1080,1920],fps=30,backend='mixed',shots=[dict(shot=0,global_start=0,global_end=3,world_offset=0,world_frame_start=0,world_frame_end=3,route='historical',actor=None,townSeed=q[0]['layout'],town_houses=8,town_props=4,town_footprints=32,town_door_error_m=.001,town_house_gap_m=2.,town_door_clearance_m=3.4,town_barrel_error_m=.01,town_time=2/30,fictional=True)])
+        self.assertEqual(validate_manifests(q,[a]),[a])
+        a['shots'][0]['town_house_gap_m']=0
+        with self.assertRaises(ValueError):validate_manifests(q,[a])

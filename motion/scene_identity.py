@@ -86,9 +86,9 @@ def annotate(raw, shots):
         site = shot['location']
         scene = shot['scene']
         visible = scene == 'walk' or _has(text, person_words) or (last_visible and _has(text, continue_words))
-        if site == 'space' or scene in ('card','blackhole','satellite') or shot.get('quiet_city') is True or shot.get('dune_illustration') is True:
+        if site == 'space' or scene in ('card','blackhole','satellite') or shot.get('quiet_city') is True or shot.get('dune_illustration') is True or shot.get('historical_town') is True:
             visible = False
-        count=0 if shot.get('quiet_city') is True or shot.get('dune_illustration') is True else population(text,site)
+        count=0 if shot.get('quiet_city') is True or shot.get('dune_illustration') is True or shot.get('historical_town') is True else population(text,site)
         # Generic group narration is background pedestrians only, unless an
         # individual or story pronoun is actually mentioned.
         if count and _has(text,r'bheed|bheedh|crowd|people|log') and not _has(text,r'person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|character|woh|wo|she|he|usne|saathi'):

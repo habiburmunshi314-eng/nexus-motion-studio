@@ -62,7 +62,7 @@ def sfx(plan,out):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -90,13 +90,13 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['layout'] if route in ('interior','planet','city','dune') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
-      href={'grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
-      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune') else 120000)
+      href={'historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
@@ -104,9 +104,9 @@ def render(plan,out,frame_range=None):
      if meta.get('wardrobeMode')!='textured_full_v1' or meta.get('modelDetail')!='high' or meta.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05'):raise ValueError('Missing planned textured lead evidence')
     if q.get('tevy_forest') and (meta.get('tevyTrees',0)<100 or meta.get('tevyFerns',0)<25 or meta.get('tevyAnchorError',1)>.026 or meta.get('tevyWindVertices',0)<10000 or len(meta.get('tevyLODs',[]))!=3 or not all(meta['tevyLODs'])):raise ValueError('Missing exact textured forest evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
-    cap=caption_overlay(q['text'],fictional=route=='planet');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    cap=caption_overlay(q['text'],fictional=route in ('planet','historical'));clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
-    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0
+    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0;camera_vis=[]
     try:
      for i in range(lo,hi):
       if route=='city':
@@ -131,6 +131,12 @@ def render(plan,out,frame_range=None):
         gait_speeds.append(res['speed']);gait_offsets.append(res['trailOffset']);gait_min_gaps.extend(v['minGap'] for v in sole.values())
         if min(gait_min_gaps)<-.014:raise ValueError('Gait shoe penetrated displayed terrain')
         if all(v['phase']!='PLANTED' and v['minGap']>.015 for v in sole.values()):flight_frames+=1
+        # At the actual first/middle/last frame of this rendered range, use
+        # the depth buffer to detect hidden lead, not a camera-angle guess.
+        if i in (lo,(lo+hi)//2,hi-1):
+         v=page.evaluate('window.measureCameraVisibility()')
+         if errors or not isinstance(v.get('actorPixels'),int) or v['actorPixels']<35 or not .90<=v.get('ratio',-1)<=1:raise ValueError('Grounded gait subject visibility failed: '+str(v))
+         camera_vis.append({'world_frame':offset+i,**v})
        contacts=res.get('contactCount',0)
       if route=='crowd':
        h=res.get('rosterSha256');expected=q['crowd_count']+bool(q.get('actor_profile'))
@@ -144,11 +150,12 @@ def render(plan,out,frame_range=None):
        contacts=res.get('crowdContacts',0)
       if route=='planet' and (res.get('preset')!=q['space_preset'] or res.get('stats',{}).get('pending')!=0 or res.get('stats',{}).get('planets')!=meta.get('bodies')):raise ValueError('Celestial view/preset mismatch')
       if route=='dune' and (res.get('duneSeed')!=q['layout'] or res.get('clearance',0)<2 or abs(res.get('time',-1)-(i+offset)/30)>1e-7 or res.get('triangles',0)<1000):raise ValueError('Dune seed, camera clearance or clock mismatch')
+      if route=='historical' and (res.get('townSeed')!=q['layout'] or res.get('townHouses')!=8 or res.get('townProps')!=4 or abs(res.get('time',-1)-(i+offset)/30)>1e-7 or res.get('triangles',0)<1000):raise ValueError('Historical town route/clock mismatch')
       if route=='interior' and (res.get('room')!=q['interior_kind'] or res.get('clearance',0)<.15):raise ValueError('Interior room or camera mismatch')
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -169,11 +176,12 @@ def render(plan,out,frame_range=None):
     if route=='dune':report.update(duneSeed=meta['duneSeed'],dune_time=res['time'],dune_clearance=res['clearance'],dune_triangles=res['triangles'],dune_height_span=res['heightSpan'])
     if route=='city':report.update(citySeed=meta['citySeed'],city_clock=res['clock'],city_collisions=0,city_triangles=res['renderInfo']['triangles'])
     if route=='planet':report.update(preset=q['space_preset'],celestial_bodies=meta.get('bodies'),fictional=True)
+    if route=='historical':report.update(townSeed=meta['townSeed'],town_houses=meta['townHouses'],town_props=meta['townProps'],town_footprints=meta['footprints'],town_door_error_m=meta['maxDoorError'],town_house_gap_m=meta['minHouseGap'],town_door_clearance_m=meta['minDoorClearance'],town_barrel_error_m=meta['barrelError'],town_time=res['time'],fictional=True)
     if route=='interior':report.update(room=q['interior_kind'],camera_clearance_m=res['clearance'])
     if route=='grounded':
      report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
      if q.get('tevy_forest'):report.update(**{k:meta[k] for k in ('tevyTrees','tevyFerns','tevyLODs','tevyTriangles','tevyWindVertices','tevyAnchorError','tevyExactTerrainDelta','tevySpecies')})
-     if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames)
+     if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames,gait_visibility_samples=camera_vis,gait_min_visibility=min(v['ratio'] for v in camera_vis))
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))

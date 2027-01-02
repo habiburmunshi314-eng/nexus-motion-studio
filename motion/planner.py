@@ -43,6 +43,13 @@ def quiet_city(sent):
   r'shaam|sunset|evening|golden hour')):return False
  if has(r'person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|people|log|bheed|crowd|market|bazaar|traffic|moving|running|chalti|chalta|gaadi|gari|car|vehicle|rain|baarish|barish|storm|night|raat|morning|subah|snow|barf|historic|historical|prachin|ancient|purana|nahi|nahin|no|without',sent):return False
  return True
+def historical_town(sent):
+ # Original empty civilian temperate historical street illustration, not a
+ # reconstruction of a named city or actual people. The renderer is daylight.
+ if not all(has(words,sent) for words in (r'fictional|imagined|kalpanik|kalpnik',r'empty|khaali|khali|sunsaan|deserted',r'medieval|madhyakaleen|madhyakalin|old historical',r'city|town|shehar|shahar|nagar|kasba',r'street|gali|sadak|road',r'subah|daylight|morning|din')):
+  return False
+ if has(r'asli|real|modern|aadhunik|night|raat|shaam|sunset|rain|baarish|storm|snow|war|battle|crowd|bheed|log|people|aadmi|insaan|ladki|ladka|man|woman|girl|boy|vehicle|gaadi|car|nahi|nahin|no|without',sent):return False
+ return True
 def quiet_dune(sent):
  # Invented, unoccupied sand-dune illustration at golden hour, not a
  # real identified desert or a survivor/action reconstruction.
@@ -75,6 +82,7 @@ def plan(raw):
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None
    city=quiet_city(sent) if forced in (None,'city') else False
+   historical=historical_town(sent) if forced in (None,'city') else False
    dunes=quiet_dune(sent) if forced in (None,'desert') else False
    words=sent.split()
    if not words:continue
@@ -101,6 +109,8 @@ def plan(raw):
      shot.update(forced='space',scene='space',fictional_space=True,space_preset=space)
     if city:
      shot.update(forced='city',scene='city',quiet_city=True)
+    if historical:
+     shot.update(forced='city',scene='city',historical_town=True)
     if dunes:
      shot.update(forced='desert',scene='desert',dune_illustration=True)
     shots.append(shot)

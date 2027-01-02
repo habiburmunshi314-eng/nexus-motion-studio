@@ -19,7 +19,7 @@ function windPatch(mat,time){
  mat.customProgramCacheKey=()=> 'nexus-tevy-tree-wind-v1';
  mat.needsUpdate=true;
 }
-export async function createTevyForest({renderer,scene,places,seed,heightAt,trail,trailHalfWidth=1,terrainMeshes,excluded=()=>false,root='./assets/tevy/'}){
+export async function createTevyForest({renderer,scene,places,seed,heightAt,trail,trailHalfWidth=1,terrainMeshes,excluded=()=>false,gaitCameraCorridor=false,root='./assets/tevy/'}){
  const rows=await fetch('./tevy_tree_pins.json').then(r=>r.json());if(rows.length!==13||rows.some(r=>r.license!=='CC0-1.0'||![...names,...ferns].includes(r.slug)))throw Error('Invalid CC0 tree manifest');
  const ktx=new KTX2Loader().setTranscoderPath('./vendor/node_modules/three/examples/jsm/libs/basis/').detectSupport(renderer);
  const loader=new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);await MeshoptDecoder.ready;
@@ -46,8 +46,14 @@ export async function createTevyForest({renderer,scene,places,seed,heightAt,trai
  // Middle side valleys also need actual trees, especially on side/front
  // character cameras; do not leave the sparse original terrain exposed.
  const cap=all.length+60;for(let i=0;i<1400&&all.length<cap;i++){const z=25-r()*92,x=(i%2?1:-1)*(15+r()*35);if(excluded(x,z,4)||Math.abs(x-trail(z))<trailHalfWidth+7||all.some(a=>Math.hypot(a.at[0]-x,a.at[2]-z)<4.85))continue;all.push({at:[x,heightAt(x,z),z],scale:.57+r()*.45,turn:r()*6.283,tone:.9,kind:i%3});}
+ // The front-facing walking camera looks toward positive Z. Fill its
+ // mid- and far-distance valley only inside the bounded wrapped terrain.
+ if(gaitCameraCorridor){
+  const farCap=all.length+78;for(let i=0;i<1600&&all.length<farCap;i++){const z=29+r()*168,x=(r()-.5)*138;if(excluded(x,z,4)||Math.abs(x-trail(z))<trailHalfWidth+6||all.some(a=>Math.hypot(a.at[0]-x,a.at[2]-z)<5.2))continue;all.push({at:[x,heightAt(x,z),z],scale:.55+r()*.55,turn:r()*6.283,tone:.9,kind:i%3});}
+  const midCap=all.length+40;for(let i=0;i<900&&all.length<midCap;i++){const z=18+r()*66,x=(i%2?1:-1)*(13+r()*37);if(excluded(x,z,4)||Math.abs(x-trail(z))<trailHalfWidth+8||all.some(a=>Math.hypot(a.at[0]-x,a.at[2]-z)<4.85))continue;all.push({at:[x,heightAt(x,z),z],scale:.58+r()*.45,turn:r()*6.283,tone:.9,kind:i%3});}
+ }
  // A close grove frames the path without placing trunks on it.
- for(let i=0;i<18;i++){const z=17-i*2.8,side=i%2?1:-1,x=trail(z)+side*(trailHalfWidth+3.3+r()*1.8);if(excluded(x,z,4)||all.some(a=>Math.hypot(a.at[0]-x,a.at[2]-z)<3.6))continue;all.push({at:[x,heightAt(x,z),z],scale:.65+r()*.28,turn:r()*6.283,tone:1,kind:i%3});}
+ for(let i=0;i<18;i++){const z=17-i*2.8,side=i%2?1:-1,x=trail(z)+side*(Math.max(trailHalfWidth+3.3,gaitCameraCorridor?9:0)+r()*1.8);if(excluded(x,z,4)||all.some(a=>Math.hypot(a.at[0]-x,a.at[2]-z)<3.6))continue;all.push({at:[x,heightAt(x,z),z],scale:.65+r()*.28,turn:r()*6.283,tone:1,kind:i%3});}
  const groups=new Map(),obj=new T.Object3D(),ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0));let count=0,triangles=0,lods=[0,0,0],heightRange=[Infinity,0],windVertices=0,rootError=0,terrainDelta=0,fernCount=0;
  if(!Array.isArray(terrainMeshes)||terrainMeshes.length<3)throw Error('Missing actual terrain mesh for asset placement');scene.updateMatrixWorld(true);
  function surface(x,z){ray.ray.origin.set(x,500,z);const q=ray.intersectObjects(terrainMeshes,false)[0];if(!q)throw Error('Vegetation root outside rendered terrain');terrainDelta=Math.max(terrainDelta,Math.abs(q.point.y-heightAt(x,z)));return q.point.y;}

@@ -1,0 +1,1009 @@
+{
+  "repository": "enestaylan/roamwright",
+  "commit": "06a78a1dc144cd92204f5bc1b5b59cbe6f55ec92",
+  "version": "62.3.0",
+  "archive_sha256": "c7d79ae015d8237271e6ef4fac5c3b5239fd8dfd45af5a26308dd84529ccee33",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "geometry/animals/animal-skin.js",
+      "bytes": 16232,
+      "sha256": "ce0c82292205c28b8113da6bba8c3945cc67a39c1a976c06af7ec373da3b5064"
+    },
+    {
+      "path": "geometry/animals/coat-paint.js",
+      "bytes": 8330,
+      "sha256": "f1e120857c265434ed6862b7baf72bb8b88363824cde23812411adc74ec9fbe1"
+    },
+    {
+      "path": "geometry/animals/coat-shares.js",
+      "bytes": 8609,
+      "sha256": "967192838ca0790f5de2f366d55695693b49a3be375014ad617daf43f338b000"
+    },
+    {
+      "path": "geometry/animals/coat-tags.js",
+      "bytes": 5200,
+      "sha256": "7a07e7fff479266ff12dab91d92df36fa30e978de61982e38f2b6b0a0ae180c1"
+    },
+    {
+      "path": "geometry/animals/hide-tags.js",
+      "bytes": 3538,
+      "sha256": "7b72e305408f79659e00fe6281230a25b800a77cf907c9d9369abeaef61ebf96"
+    },
+    {
+      "path": "geometry/bodies/creature-field.js",
+      "bytes": 21181,
+      "sha256": "b61460f99f99dc9ac207c5e20f7283ac91d18027755888eb219962092f23c3d2"
+    },
+    {
+      "path": "geometry/bodies/creature-net.js",
+      "bytes": 8821,
+      "sha256": "a16a8eaa637e88fec4a952d1724963c9f5ce06e7e680d4c30676ef5b94f55b16"
+    },
+    {
+      "path": "geometry/bodies/eye-tags.js",
+      "bytes": 680,
+      "sha256": "89b373430df916cc3e261af76be5cecd65b01809c56c0c02d04e2a218067db0b"
+    },
+    {
+      "path": "geometry/bodies/figure-bones.js",
+      "bytes": 6108,
+      "sha256": "98ef0eb8ce1184d3cd12bcafce4de0868df5e8ebf5d7655b0c99428f56b9f70a"
+    },
+    {
+      "path": "geometry/bodies/garment-tags.js",
+      "bytes": 1636,
+      "sha256": "8bdee2c338a12a99ecd21aae00c476670b94f986a2087c74786a0a783e05f7d3"
+    },
+    {
+      "path": "geometry/builder/assemble.js",
+      "bytes": 13652,
+      "sha256": "13e52eaa5c5907222f60af6c1610f7d7a50d7c8046a00ee79369b224c41c6445"
+    },
+    {
+      "path": "geometry/builder/builder-frame.js",
+      "bytes": 3551,
+      "sha256": "60bc10a3c03232e20cdd2bd570ef7dedf43ad15daaebc4ecda60e11425427281"
+    },
+    {
+      "path": "geometry/builder/builder.js",
+      "bytes": 23399,
+      "sha256": "c5fe524abea348c7d124cef086ea7222272492af7977e207e728947204416b50"
+    },
+    {
+      "path": "geometry/builder/clip-sculpt.js",
+      "bytes": 4664,
+      "sha256": "c3c10b1be4a77a02f2ad9a92501dcea6000ca91e0af5d289c8c2691c18d64081"
+    },
+    {
+      "path": "geometry/builder/defaults.js",
+      "bytes": 1130,
+      "sha256": "e501ea18ec48d3f439c88a7d03a11186bb063a3bfca12db1b483363762e69823"
+    },
+    {
+      "path": "geometry/builder/filled-parts.js",
+      "bytes": 4786,
+      "sha256": "0202dc9f5fdca094fac9a49122dd2dad7e71692ef003298075d3bafcdfe3d322"
+    },
+    {
+      "path": "geometry/builder/house-kit-palette.js",
+      "bytes": 5288,
+      "sha256": "432434ff175eae24e060b66ca7a12e3ccaf0f268296a4ae49378dc6fa03dc6c8"
+    },
+    {
+      "path": "geometry/builder/instance-color.js",
+      "bytes": 906,
+      "sha256": "1d49af5c50f9c9b9dd706d8e099e053d9bb51f774fbd7fde83892e9a85a8f61a"
+    },
+    {
+      "path": "geometry/builder/placed-part.js",
+      "bytes": 9519,
+      "sha256": "c71b71df68ce8fbcec420b9e241aa3e60800e5c5dcef146103a32c576e5bfdf1"
+    },
+    {
+      "path": "geometry/builder/primitives.js",
+      "bytes": 16737,
+      "sha256": "a38f517a687cc13813dbf0b12a321f53989d242fd3b6ae4bcad16e4634954d50"
+    },
+    {
+      "path": "geometry/builder/stuff.js",
+      "bytes": 2230,
+      "sha256": "4e420320c112f865664059728092f428cdfd59bdd11461eb83652f74aad6e10a"
+    },
+    {
+      "path": "geometry/cloth/banner-line.js",
+      "bytes": 6555,
+      "sha256": "4d7ce7f7c8beac096d9ccedce17ad214868ae4acb925ba0ed5179dac7808edd4"
+    },
+    {
+      "path": "geometry/cloth/cloth-tags.js",
+      "bytes": 2603,
+      "sha256": "9f493a371fc802265e11c833b8a0bff7c4f2867a271f0563195afbcdbe3d8c9c"
+    },
+    {
+      "path": "geometry/cloth/hung-cloth.js",
+      "bytes": 13403,
+      "sha256": "3b8cfbc94cd311e73c9ae5e5d1aadbceeec2b3d18ae77e84c33c1988e30ffdd1"
+    },
+    {
+      "path": "geometry/ground/standing-ground.js",
+      "bytes": 3709,
+      "sha256": "48b06b23086e0462dd7a913f01f43d535c9e435a5e22d9607fa2a7797bb973e1"
+    },
+    {
+      "path": "geometry/meshes/convex-cut.js",
+      "bytes": 4389,
+      "sha256": "b3f414d03da5655f5ee36a46a6f0bb6a4292fadfa6619dfed1e365c1d6b2fab0"
+    },
+    {
+      "path": "geometry/meshes/dropped-arrays.js",
+      "bytes": 3278,
+      "sha256": "a9c95da38188b491b467f8a3378ee56d90977957dd4ec0d8dd051e628800eb1f"
+    },
+    {
+      "path": "geometry/meshes/geometry-view.js",
+      "bytes": 17896,
+      "sha256": "3e507e99b52cd8b53b871d481e8121c82da2a40705bf81d1cceb95afddc19f7b"
+    },
+    {
+      "path": "geometry/meshes/index-parts.js",
+      "bytes": 4036,
+      "sha256": "6c9a6d75ce47e1f515f2303678974f700e1bdfbcb85741dcc0b3bf8094a264b3"
+    },
+    {
+      "path": "geometry/meshes/mesh-even.js",
+      "bytes": 4545,
+      "sha256": "18d5fb922d0f612de7c812de070b5f89d4bc9b51af99336bc1ea7b135141336a"
+    },
+    {
+      "path": "geometry/meshes/mesh-thin.js",
+      "bytes": 14718,
+      "sha256": "d9e706f41cfe1b9e119bf949a8280e1f9db8c419e23805966e767fa19827e461"
+    },
+    {
+      "path": "geometry/meshes/part-ops.js",
+      "bytes": 5972,
+      "sha256": "fa137a31fe1e39a78a76040ff17a2d0818f7700a9816f090d84512af66e1718a"
+    },
+    {
+      "path": "geometry/meshes/quad-parts.js",
+      "bytes": 6937,
+      "sha256": "5c4d5e1b61ef75140e4e8a765bcb6134e6d69c4174db4fcb809de1dbfbf55a1d"
+    },
+    {
+      "path": "geometry/meshes/round-sides.js",
+      "bytes": 1322,
+      "sha256": "938892ee97b1905e50262572847e0fe662c7710ea166bada02fe9a7c99595f3c"
+    },
+    {
+      "path": "geometry/meshes/still-mark.js",
+      "bytes": 636,
+      "sha256": "4ccac67c07e7132f769cd361c08d9c2d53b125b7e3283534afd72e3e11087b7b"
+    },
+    {
+      "path": "geometry/meshes/still-mesh.js",
+      "bytes": 1790,
+      "sha256": "101854ee3e746fe4a226fee3712083a821159246ebdaf6dc7f4e84887d417e35"
+    },
+    {
+      "path": "geometry/meshes/worn-parts.js",
+      "bytes": 8279,
+      "sha256": "3d0d35e6a1a2f4cf0d3ad6a0a4003ea1c1fed595b326a6636682ad7a68d2d3f5"
+    },
+    {
+      "path": "geometry/meshes/worn-sides.js",
+      "bytes": 9261,
+      "sha256": "7795dc7888df84dac39e3181ea1859a34699400288856c243f142307a14eacd4"
+    },
+    {
+      "path": "geometry/people/cloth-cut.js",
+      "bytes": 6155,
+      "sha256": "99a1a9fdea6eb27420bf7897f8d72af0a44326aab1629cd4cbad27f305f10818"
+    },
+    {
+      "path": "geometry/people/cloth-drape.js",
+      "bytes": 10308,
+      "sha256": "c866156286ab603067f123a723e8bba899e0074aac4f1033fd3729207ddae793"
+    },
+    {
+      "path": "geometry/people/face-depths.js",
+      "bytes": 11635,
+      "sha256": "cdccd8f112a54bb92cacba82bc318438493b0fc32a52b763edf294262e502e75"
+    },
+    {
+      "path": "geometry/people/face-marks.js",
+      "bytes": 4616,
+      "sha256": "95af326e6deeef0189e11cc8e135a159a72fbc028c7646b7fffa33efeb2c80d3"
+    },
+    {
+      "path": "geometry/people/flesh-mesh.js",
+      "bytes": 5591,
+      "sha256": "0fc7949e04ba1223bd695fe8cc6594d3bd5760df603788f212b808ff4490c363"
+    },
+    {
+      "path": "geometry/people/hair-tags.js",
+      "bytes": 1660,
+      "sha256": "ea53acac243bc782dfcee5de309f909f819bfee2286e01b658e0e203ecf80dfb"
+    },
+    {
+      "path": "geometry/people/hand-bones.js",
+      "bytes": 11580,
+      "sha256": "86e2e4a4e3c024a278407b0486e7c0bea58208bcffe53ef2bce9a10403cddd0a"
+    },
+    {
+      "path": "geometry/people/hand-form.js",
+      "bytes": 15898,
+      "sha256": "4ee7c7bde8b6cfb1fb15cdb74447673f82c2efad17b8b027123fbfb6be5628af"
+    },
+    {
+      "path": "geometry/people/hand-places.js",
+      "bytes": 12952,
+      "sha256": "fd54a929c4ecd46cde893c45def8661fb503fd11bcd26a10bd7a7f539a0360f9"
+    },
+    {
+      "path": "geometry/people/hand-plain.js",
+      "bytes": 4984,
+      "sha256": "851af662ab593fbd20e4057edae9c45372b41e937979dd967dc459e56ad7fa73"
+    },
+    {
+      "path": "geometry/people/hand-skin.js",
+      "bytes": 14681,
+      "sha256": "33c24519f64b108a34c34cca8a52d37781cf1b2f76905807a0408c91621343ca"
+    },
+    {
+      "path": "geometry/people/hand-solid.js",
+      "bytes": 15908,
+      "sha256": "2c5ff7e2f70796a32705e9ed3416b64488905a316fdfc4690b1a87de0ebb3bd2"
+    },
+    {
+      "path": "geometry/people/head-form.js",
+      "bytes": 8365,
+      "sha256": "7bd28198c26f556b9b195d32db1b53caf20deeb825eb998774a85caafa99649e"
+    },
+    {
+      "path": "geometry/people/head-mesh-folds.js",
+      "bytes": 4006,
+      "sha256": "51ed63d73a27759816879be5274250b7b72b6d433156c580b10e950ac0dc1d94"
+    },
+    {
+      "path": "geometry/people/limb-end.js",
+      "bytes": 4251,
+      "sha256": "91b95b50ccedf8692597aa37d44ac08b1cd8bfe07d0ae3aeaba5f170ef214b3f"
+    },
+    {
+      "path": "geometry/people/neck-form.js",
+      "bytes": 12803,
+      "sha256": "e62f4e2820ec76cedf721c027dcaa5718ad0283fa0700672df09886a6f2cd5ed"
+    },
+    {
+      "path": "geometry/people/person-skin-colour.js",
+      "bytes": 4162,
+      "sha256": "af454d3c51e84d6c77751e5d6e879cb9c761d3ab5282e6fa7c8253ab8a51bf9c"
+    },
+    {
+      "path": "geometry/people/skin-pattern-tags.js",
+      "bytes": 2956,
+      "sha256": "d5abb42733b5c0c6e6ce01a9b750a601fbf5535f21340f16e41f0ad534a1e6f4"
+    },
+    {
+      "path": "geometry/plants/bark-atlas.js",
+      "bytes": 14209,
+      "sha256": "7acca5599cb80eccaace13187606bf79b73563b8cc9b7730f74773587c7fbf74"
+    },
+    {
+      "path": "geometry/plants/leaf-atlas.js",
+      "bytes": 12865,
+      "sha256": "6cd9473ed051fdff36a208f3b9ee0ebb9dfc00f2211895455786abf3fe9ca459"
+    },
+    {
+      "path": "geometry/plants/leaf-cards.js",
+      "bytes": 17382,
+      "sha256": "4603c484d1493ece0e867007128394d2ee729765277403a54f18336e6d094031"
+    },
+    {
+      "path": "geometry/plants/leaf-tiles.js",
+      "bytes": 19057,
+      "sha256": "459895e5e78202e0167314c20a29b46ef6d80d666a9015e4cbca2fbc6ecc6cac"
+    },
+    {
+      "path": "geometry/plants/plant-pixels.js",
+      "bytes": 1085,
+      "sha256": "dfb347755efd867809000909699debaa009de40c04d4d9aa21ab0bd379858040"
+    },
+    {
+      "path": "geometry/plants/plant-ways.js",
+      "bytes": 11784,
+      "sha256": "c6f7b13b8ffacffc0448bf92db49bfbe0015b753cdb9f3eae5d11ab2ba504606"
+    },
+    {
+      "path": "geometry/props/barrel-kind.js",
+      "bytes": 2407,
+      "sha256": "c9e02a1137928ea0c0c833ec28459e0edf5e2f50823052d6cb236ea45e5a6414"
+    },
+    {
+      "path": "geometry/props/chamber-parts.js",
+      "bytes": 12247,
+      "sha256": "8e12999e7fa18cab10094dc0cdff767329e27f395e00dac344adb40bf84f587f"
+    },
+    {
+      "path": "geometry/props/craft.js",
+      "bytes": 10456,
+      "sha256": "45dae9c3c5fb0060a077aaa57dc4fab52226b99d01a1ec69b1465019122c547d"
+    },
+    {
+      "path": "geometry/props/plank-top.js",
+      "bytes": 4659,
+      "sha256": "7d4339199e0889bd544eec2ab806c69e7cf625e8b7ca257e49cc20fa29ff5aa4"
+    },
+    {
+      "path": "geometry/props/prop-door.js",
+      "bytes": 1723,
+      "sha256": "0c956173dbd65483e3ea326403827fac32b006878305f81e5ba9482f83802b24"
+    },
+    {
+      "path": "geometry/props/prop-scaffold.js",
+      "bytes": 7997,
+      "sha256": "79eb375567d54e1ee32fe9a0f85e8a92f9fb06fd16f8c3b249d628747871ed41"
+    },
+    {
+      "path": "geometry/props/shared-corners.js",
+      "bytes": 5078,
+      "sha256": "c3c382ebdebaa5eedfddca4bc616442849e8e0e13e9bff0ea7e62122cbf570f6"
+    },
+    {
+      "path": "geometry/props/timber-deck.js",
+      "bytes": 4793,
+      "sha256": "024842be7511ce8ea41bd193be46c2bf61194234f1b85519c044ac539fbbf938"
+    },
+    {
+      "path": "geometry/props/timber.js",
+      "bytes": 13847,
+      "sha256": "faea7acf5adfe6ac51da3fafe92a4ab11ae90770fe9a123dd55dfa9c66ed982d"
+    },
+    {
+      "path": "geometry/props/turned.js",
+      "bytes": 14009,
+      "sha256": "233da4f6760bb69d621a22b04c0ace928bbcbe2e37a3c6ebb9b76fffc9702712"
+    },
+    {
+      "path": "geometry/props/vessel-parts.js",
+      "bytes": 11619,
+      "sha256": "eda190513de1455776950a6c22f9e6062397b8685e0e9289d750bc0168d8201f"
+    },
+    {
+      "path": "geometry/props/worked-stone.js",
+      "bytes": 4544,
+      "sha256": "fbb3ecfedb66e292ff181cc35b7c507376c1ee10ede0d5780e785524d7eec008"
+    },
+    {
+      "path": "geometry/shapes/sampled-surface.js",
+      "bytes": 8791,
+      "sha256": "39542eb97c4640fdb804ffb1ecdccf74f83b9f9fc2444e707a280f76e32fa5e0"
+    },
+    {
+      "path": "geometry/ships/ship-timber.js",
+      "bytes": 9152,
+      "sha256": "d65da9c500a705c528a802590f2894b1da3605427aad91cbd576585bb2cf8dee"
+    },
+    {
+      "path": "geometry/stones/loose-stones.js",
+      "bytes": 6274,
+      "sha256": "6c36bfe67c05044ee20ab49d4521df98b241d996c9af7718d6553b4afbbbf1bf"
+    },
+    {
+      "path": "geometry/stones/stone-body.js",
+      "bytes": 10322,
+      "sha256": "345e3f63f68c44d7eedcef283788a4dc4ff4e9625726ea564d5600dc59a9ed95"
+    },
+    {
+      "path": "geometry/stones/stone-edges.js",
+      "bytes": 5157,
+      "sha256": "899b092a9d34508d0527b06a987354ffd8312f500278919c9e32324d2116337d"
+    },
+    {
+      "path": "geometry/stones/stone-family.js",
+      "bytes": 5176,
+      "sha256": "719ef2f19b83659ab8986f2bd61c23c4ede473b02cfba0703aad208258196b30"
+    },
+    {
+      "path": "geometry/stones/stones.js",
+      "bytes": 3873,
+      "sha256": "b56bb0acc8787a85e107febb08f5f15ed8cbd267228adb53d4908706f77e2799"
+    },
+    {
+      "path": "geometry/towns/arch-line.js",
+      "bytes": 1207,
+      "sha256": "4833066e8cbebd50eb69400995a3e3345525641077763090aa0c2329f399f21e"
+    },
+    {
+      "path": "geometry/towns/courtyard-parts.js",
+      "bytes": 16959,
+      "sha256": "279712a8cc4f7f22d8d0faa2fd57f678aaecbc0f066126556b6fae491cae01c5"
+    },
+    {
+      "path": "geometry/towns/drum-openings.js",
+      "bytes": 4771,
+      "sha256": "0d9833855a2d7081c8a571cb24fe8fa3457d6da9bc038aebc2efd9e3be621d79"
+    },
+    {
+      "path": "geometry/towns/front-parts.js",
+      "bytes": 17956,
+      "sha256": "2cd0af81768b2befe3274f6c8096d40fb84c809f2ad05791feca252e00b75cef"
+    },
+    {
+      "path": "geometry/towns/house-kinds.js",
+      "bytes": 8912,
+      "sha256": "d8b67f3ea6e7a7f0f14eaa256b1bd0422b57314b3d5a8d4de0f1332176400263"
+    },
+    {
+      "path": "geometry/towns/house-kit-boards.js",
+      "bytes": 1773,
+      "sha256": "758819bfe1e3fcee573556e28a4aa1ea17ad5fecf435f4446bd03b5633be5e58"
+    },
+    {
+      "path": "geometry/towns/house-kit-body.js",
+      "bytes": 18711,
+      "sha256": "5291883783ef88db04164317242512884236f168b0f43351dfb4c165fd60b70f"
+    },
+    {
+      "path": "geometry/towns/house-kit-charred.js",
+      "bytes": 13081,
+      "sha256": "0b07a7cdae501840c45e66ddb676b89d9eb657a38af2d6c0515631283aac7ae1"
+    },
+    {
+      "path": "geometry/towns/house-kit-courtyard-parts.js",
+      "bytes": 22102,
+      "sha256": "b3ace2266b01e510b0f58272f43bc53d64e3189c5b225b044be5c47c89348c8f"
+    },
+    {
+      "path": "geometry/towns/house-kit-courtyard-roof.js",
+      "bytes": 13182,
+      "sha256": "e8f1938af0668e195f2dfdebae13cff2adc0d3bb6c6d3ca0f9b49ede152624ce"
+    },
+    {
+      "path": "geometry/towns/house-kit-courtyard.js",
+      "bytes": 19751,
+      "sha256": "b62877e35b6eabc310ac0c5e87c55da5c84117c67f3eafac22b1e0dde46e9ed7"
+    },
+    {
+      "path": "geometry/towns/house-kit-dome.js",
+      "bytes": 17708,
+      "sha256": "0797ae92260642e5761eaebfa97e229ff7bd6956bd0d18373c901aa6366369c2"
+    },
+    {
+      "path": "geometry/towns/house-kit-doorstep.js",
+      "bytes": 11191,
+      "sha256": "54e47cec3fe39d440afebf08d37c04f668691f5cac9a62d0170cb72164e3af21"
+    },
+    {
+      "path": "geometry/towns/house-kit-extras.js",
+      "bytes": 11089,
+      "sha256": "319c6decbbb0d8de33d3bbdef12081f3cf93f57b6f1e0f80aac778720e2d3937"
+    },
+    {
+      "path": "geometry/towns/house-kit-forms.js",
+      "bytes": 9207,
+      "sha256": "2ea1bd760a9df9d499adfc986f76e8fe48b14ffdc9f0eec5e3c2f7d02c0aa408"
+    },
+    {
+      "path": "geometry/towns/house-kit-frame.js",
+      "bytes": 10811,
+      "sha256": "4ac248e67918eb086a05922f7a8b4a88aae24c10999e6d85fd227858373f25af"
+    },
+    {
+      "path": "geometry/towns/house-kit-marks.js",
+      "bytes": 5529,
+      "sha256": "2839cfd89b4fcb7559f59e12a7a0ffcea111ca0c60103a144229eeafab40b661"
+    },
+    {
+      "path": "geometry/towns/house-kit-openings.js",
+      "bytes": 20051,
+      "sha256": "370383a3dc785ef9f87ccbae3693f071205fc262def6fa657da8a069912c8921"
+    },
+    {
+      "path": "geometry/towns/house-kit-roofs.js",
+      "bytes": 7858,
+      "sha256": "c153e9e95c05aca15701293dc310471e2cd0d4c9847e79d35545c7da23372047"
+    },
+    {
+      "path": "geometry/towns/house-kit-towers.js",
+      "bytes": 1728,
+      "sha256": "276fc10d4f849c406c43205ddd8509fab933ddc653ff48465357fd7dc96222ee"
+    },
+    {
+      "path": "geometry/towns/house-kit-wear.js",
+      "bytes": 4995,
+      "sha256": "16c856e63ceb5ce0edb0777ce5b913b08ea1a8f42d1b4a8a5113956ea1b8eabf"
+    },
+    {
+      "path": "geometry/towns/house-kit.js",
+      "bytes": 26100,
+      "sha256": "89dea36f4f597f7595d9589c55079b3ef8651335f8630f0a9062ff697d7b21f6"
+    },
+    {
+      "path": "geometry/towns/house-measures.js",
+      "bytes": 1033,
+      "sha256": "38e9af7a3dc16ae59820abed946b31ea38940e7cf2dd2c8554c347ead5ba5e00"
+    },
+    {
+      "path": "geometry/towns/house-parts.js",
+      "bytes": 23188,
+      "sha256": "dd6eabedf4b226b55ebcca44a901afbb33dd5927015ad81f09af117c54bb126a"
+    },
+    {
+      "path": "geometry/towns/house-shapes.js",
+      "bytes": 6832,
+      "sha256": "d3c8d000f95737dbb9377e4736b0089f49194adbb7a4cd134d67219b96906f56"
+    },
+    {
+      "path": "geometry/towns/house-site.js",
+      "bytes": 4304,
+      "sha256": "50a8f78b0655b801eb1cdff214a8d097048af35ae9a54eadc7445d4727318a9e"
+    },
+    {
+      "path": "geometry/towns/old-town-mix.js",
+      "bytes": 5481,
+      "sha256": "ef695e040f6a12632d12614b9cf8ddf45152dee5c0ceb10806cbe48419a8ec37"
+    },
+    {
+      "path": "geometry/towns/overhung-houses.js",
+      "bytes": 4401,
+      "sha256": "509b973dc0ce294f93da852ecd2585a5ca5594b64046e8e73acc399b004e9b31"
+    },
+    {
+      "path": "geometry/towns/overhung-parts.js",
+      "bytes": 28476,
+      "sha256": "b2f09744ca94eb75d0e848607a7051bedee6d423aef1a454910fe46a258eb33c"
+    },
+    {
+      "path": "geometry/towns/rampart.js",
+      "bytes": 19456,
+      "sha256": "e0f69a0f1e74bb5e385afd4393d2d8e6169f65b12e2234520410baf2f3ba3ea3"
+    },
+    {
+      "path": "geometry/towns/ridged-cover.js",
+      "bytes": 2934,
+      "sha256": "40601d034060e18010f3eda05d4ab224e9e2ee157e4c83ea9003e9bd3b83c36c"
+    },
+    {
+      "path": "geometry/towns/roof-age.js",
+      "bytes": 10828,
+      "sha256": "da522a08df63098b74517f3c768c53aebf133b448dfff273c67ff8ca4b25b49b"
+    },
+    {
+      "path": "geometry/towns/roof-parts.js",
+      "bytes": 13769,
+      "sha256": "aed3a15dcbad009b1446b3e2b4feed2861e70bb4c18b002d5028dafc0db2d95e"
+    },
+    {
+      "path": "geometry/towns/ruins-rubble.js",
+      "bytes": 7935,
+      "sha256": "948818d2ef574481f6b572fd68dbf046a05df5795ff4963b173923b50aaabda7"
+    },
+    {
+      "path": "geometry/towns/stonework-parts.js",
+      "bytes": 21133,
+      "sha256": "d7cdc7ee5cbd23688873f83a6900bc84bbde8bcdaa76af79d47b9f04ba717217"
+    },
+    {
+      "path": "geometry/towns/town-burned.js",
+      "bytes": 9833,
+      "sha256": "20c4aecd4751cd11ed08fccc453fcf89fefa110a4b1600eee2cebea72b45ae38"
+    },
+    {
+      "path": "geometry/towns/town-minaret.js",
+      "bytes": 11991,
+      "sha256": "905fbbbfba2fb5b33f5b9cddfb4f0bcb74b99cd8a03a86cfc74747d72952cf9a"
+    },
+    {
+      "path": "geometry/towns/window-dress.js",
+      "bytes": 18808,
+      "sha256": "c0f3238cd3630649c44a41ada17637e0401530e061ffa5a551cf3222b6b32ee9"
+    },
+    {
+      "path": "math/light/lit-share.js",
+      "bytes": 1419,
+      "sha256": "86c06fd3381907b86738df37addb48f6c43d5e8eff2c2fe5cf974ae8f284de03"
+    },
+    {
+      "path": "math/numbers/array-room.js",
+      "bytes": 2535,
+      "sha256": "f965510676f875a8526721aa7b4afb2f6717523df8bac041da29845b17fc5563"
+    },
+    {
+      "path": "math/numbers/color.js",
+      "bytes": 2938,
+      "sha256": "c2946975d8b5185dfc7fa11494ce383a65878b5eef15972ec2c6fca35a070e41"
+    },
+    {
+      "path": "math/numbers/noise.js",
+      "bytes": 5077,
+      "sha256": "00e8d98ba9137a66eb14673754b72fcb7be074bffac3d47f52f1b191e03cbf46"
+    },
+    {
+      "path": "math/numbers/random.js",
+      "bytes": 4818,
+      "sha256": "5ccc42740da1fb9b2535d26a973b9f1c6d66e7fb3019e2b7072634acb833c5f3"
+    },
+    {
+      "path": "math/numbers/scalar.js",
+      "bytes": 4753,
+      "sha256": "5345d63914ff99a3615b074c9044a8d4827a072039e280129c6b837819e86a29"
+    },
+    {
+      "path": "math/numbers/vectors.js",
+      "bytes": 4149,
+      "sha256": "c1e3c42f6da196299c728a294cb21042095e3c90f194854b566a8729f35c5865"
+    },
+    {
+      "path": "math/people/hand-chart.js",
+      "bytes": 9767,
+      "sha256": "c7fc74d820d36affcb9c5e0148b16bb9b36a473ace6a5407c4cc95f277d96ae9"
+    },
+    {
+      "path": "math/people/skin-lines.js",
+      "bytes": 3431,
+      "sha256": "ce087cd03afe3424781cdaab42d3bfe8f7b94f802a2e96141a985d711e5a9c2d"
+    },
+    {
+      "path": "math/people/skin-textures.js",
+      "bytes": 8636,
+      "sha256": "614febceb8bf6c3844e7cc55f7905961bc2bcc118f2ae4e57f0ce030826f0635"
+    },
+    {
+      "path": "math/people/slope-map.js",
+      "bytes": 1212,
+      "sha256": "7f0e68eb2764848d4d82b3521fb4db6253aba25e74889db567bb8a1d81b6ae6c"
+    },
+    {
+      "path": "math/plane/curve.js",
+      "bytes": 10999,
+      "sha256": "18f41b544e0e9fb07096322728e23d4ff88ed1840a996daf571d9e97246335a6"
+    },
+    {
+      "path": "math/plane/slopes.js",
+      "bytes": 2557,
+      "sha256": "7267b6b2cee653b8156923c9e93f96bf69e7a8c577ed877f4a3701d64758f11a"
+    },
+    {
+      "path": "math/textures/building-textures.js",
+      "bytes": 2675,
+      "sha256": "f02013d12799df6a012407c6f86f706b1b7701945833a04b4901943243048c07"
+    },
+    {
+      "path": "math/textures/cell-edge.js",
+      "bytes": 2127,
+      "sha256": "f9a1280cdc3481bfa2f910ecb432c6ea2c6b95b2a2dd47702b2e4670af0019f2"
+    },
+    {
+      "path": "math/textures/cloth-textures.js",
+      "bytes": 7403,
+      "sha256": "7d325099a4f4c82e84bddc4ba68933598976e1d05b6d8c285139779d5b89244e"
+    },
+    {
+      "path": "math/textures/fractured-rock.js",
+      "bytes": 5499,
+      "sha256": "ea0a765871c9b8d0da544f8f96cf4733aef56b249fd2c587c9247f8b77b21c0a"
+    },
+    {
+      "path": "math/textures/surface-textures.js",
+      "bytes": 22563,
+      "sha256": "8158f36a8480d7e37a6bb134bdc52255e69879cd7e6e99538f8ae86d76cc215d"
+    },
+    {
+      "path": "motion/weather/cloth-wind.js",
+      "bytes": 6199,
+      "sha256": "ba2958774875773813588bef5dc9885544ef2b82c89c911baa7225a9e9f108be"
+    },
+    {
+      "path": "motion/weather/wind.js",
+      "bytes": 9555,
+      "sha256": "00d477591de67c5276856fc618ca03381e0cbfe289f880b4cd6d7cd512d971e5"
+    },
+    {
+      "path": "rendering/batches/batch-runs.js",
+      "bytes": 2396,
+      "sha256": "999dd0699b886701d71e65e5bd2df1ff135c958479240d070a197d81d0e82b61"
+    },
+    {
+      "path": "rendering/batches/cell-batch.js",
+      "bytes": 2092,
+      "sha256": "fcf2c5e0f227f884c9061f4e7fdba8238c2988f332a59b8835b8f8e24fbc6f77"
+    },
+    {
+      "path": "rendering/batches/piece-batch-pack.js",
+      "bytes": 9489,
+      "sha256": "dce00a2c4b046d34bd58fe751873cc5b0aaff334592b9b1712e63402c7392d9b"
+    },
+    {
+      "path": "rendering/gpu/glsl-literal.js",
+      "bytes": 1120,
+      "sha256": "f5e84ec619ca73836d534f9bf198f54ac5b2e2ff9e6f5dd6850ed0036cfb3b5b"
+    },
+    {
+      "path": "rendering/gpu/texture-fills.js",
+      "bytes": 4410,
+      "sha256": "98a13f1d430d55176a60a17a0f40f5cc096fde18611ac4b1b77bb7e36d076bde"
+    },
+    {
+      "path": "rendering/gpu/textures.js",
+      "bytes": 8199,
+      "sha256": "0ab33d87444b0b158aed71a22a6990ae02511ba52fa6fd4049330ffef4056f2d"
+    },
+    {
+      "path": "rendering/land/landscape-grain.js",
+      "bytes": 2322,
+      "sha256": "cf9bf0b4fd48987be85d6c6ea9da663a67130df59c5d88414346b3055d749f59"
+    },
+    {
+      "path": "rendering/land/paved-ground.js",
+      "bytes": 16256,
+      "sha256": "582756afc4aca50d07281fbf65054518629b5be6427f3de2b4d926a93411fd77"
+    },
+    {
+      "path": "rendering/materials/bark-color.js",
+      "bytes": 2070,
+      "sha256": "69271b96accd3d14dd19ba0378ba8f7470310dc5c21be4afb1385b5ddae51c36"
+    },
+    {
+      "path": "rendering/materials/cloth-material.js",
+      "bytes": 12836,
+      "sha256": "5b22a94362e9abbb97db9d641d5c067c5e4136d3cfe0b0ad558b5b1ab85786fd"
+    },
+    {
+      "path": "rendering/materials/coat-hairs.js",
+      "bytes": 23920,
+      "sha256": "6912fb5362b5061856a00a2d81356597458f3d620c4e9d7f06eaca6605a8e471"
+    },
+    {
+      "path": "rendering/materials/coat-marks.js",
+      "bytes": 9132,
+      "sha256": "52cf6532b62d000c808768f697d3bf302634dfd27a972449d91877670ea6088b"
+    },
+    {
+      "path": "rendering/materials/creature-hide.js",
+      "bytes": 29220,
+      "sha256": "55347e296aa710725cf7e29b0b565b017cf9edeb461e49891e2c3c1c128c4e19"
+    },
+    {
+      "path": "rendering/materials/eye-dark.js",
+      "bytes": 1580,
+      "sha256": "81a784c8e37860187ead3bc0eb90f8dfbac968f978498af6cc7432f7f7c08acb"
+    },
+    {
+      "path": "rendering/materials/facade-body-dress.js",
+      "bytes": 9257,
+      "sha256": "2364cb24f51aad023403f93e8d33b8ae587a3ad2508eceff9fb46bd4a5f652fc"
+    },
+    {
+      "path": "rendering/materials/facade-color.js",
+      "bytes": 22585,
+      "sha256": "f3a6b531ae7020ac62359c8cb5fbaa829abd94af5f695360e5ba04aa334c67d8"
+    },
+    {
+      "path": "rendering/materials/facade-courtyard.js",
+      "bytes": 7711,
+      "sha256": "fa891a31979527f3cbf7ba79b95caeb9f300ab5ec67ae555ba5bd3adc6f8dc9a"
+    },
+    {
+      "path": "rendering/materials/facade-drum.js",
+      "bytes": 4996,
+      "sha256": "e6f25f1ebbdbde4341e242db6b4e0f602b78ca1860c1d275dab59e9de01a8af0"
+    },
+    {
+      "path": "rendering/materials/facade-glass-material.js",
+      "bytes": 8535,
+      "sha256": "a665e9eb6d9d8b986c9331e65a2bc876088cade502042cae825f216d0d9e590c"
+    },
+    {
+      "path": "rendering/materials/figure-stages.js",
+      "bytes": 6421,
+      "sha256": "551d942e4f1c0d22a734280d6a322057ede259a568eb139fef3486167a80cadc"
+    },
+    {
+      "path": "rendering/materials/figure-wounds.js",
+      "bytes": 4432,
+      "sha256": "adeec88fdc5f10fd7eb0ef837dddcf3f10c0a9ec328584203623dbc4496c5e15"
+    },
+    {
+      "path": "rendering/materials/garment-material.js",
+      "bytes": 22552,
+      "sha256": "dd5fa659dd4ab7267681a2e87961ac01e8bfc08449ebd900a6dcec9ee1127f2d"
+    },
+    {
+      "path": "rendering/materials/hair-strands.js",
+      "bytes": 6708,
+      "sha256": "ede7a3d0e2c267d520199141b37e81d68ca7ad87e0603c892c5a88c71cddc2ad"
+    },
+    {
+      "path": "rendering/materials/hide-leather.js",
+      "bytes": 10108,
+      "sha256": "7d6275a771c609e06c537fd20da643d8109e5291e422e789f864386218d42c1e"
+    },
+    {
+      "path": "rendering/materials/interior-mapping.js",
+      "bytes": 2179,
+      "sha256": "7b261f42d77b2dcf63001b70a126017cc9fa47d1660ea60016ee17f53e506a19"
+    },
+    {
+      "path": "rendering/materials/land-variants.js",
+      "bytes": 6538,
+      "sha256": "1735f8adeab469981dae1c03def8f5caae85783eab9048fae9909c38a766d1b8"
+    },
+    {
+      "path": "rendering/materials/leaf-card-texture.js",
+      "bytes": 10273,
+      "sha256": "6ee128e9ebd032ee97e00bad442987e00e5ce41d7be24c1a5c888c31aac3da8b"
+    },
+    {
+      "path": "rendering/materials/light-through-cloth.js",
+      "bytes": 1220,
+      "sha256": "179a5ab14f09ffb8550c63200623d237c639d4b4157fa2c6c65d5eff3fd01037"
+    },
+    {
+      "path": "rendering/materials/living-surface.js",
+      "bytes": 13364,
+      "sha256": "12969b96e67c0a45d9160601f3075b802a7b08cadd7fa02b339c229663738828"
+    },
+    {
+      "path": "rendering/materials/low-light.js",
+      "bytes": 915,
+      "sha256": "82c657dbce9cf7734e025ac38fe78f25a81193151f3a35d6b9bdeb2ebedac7ca"
+    },
+    {
+      "path": "rendering/materials/old-plaster.js",
+      "bytes": 6816,
+      "sha256": "e6389bb7a87d70c55ada5bfd8b990609b841dc02852ec556e9a83c2ac3d1fb6a"
+    },
+    {
+      "path": "rendering/materials/person-skin.js",
+      "bytes": 32884,
+      "sha256": "927f879b53b8f9849179265715d4d08d896e2be6f5a7f9bdf2aeab34639883f0"
+    },
+    {
+      "path": "rendering/materials/person-strands.js",
+      "bytes": 13990,
+      "sha256": "996d3ec95ce422a31a8bab566466a4e5443d8332de7ecae71224547f66242ead"
+    },
+    {
+      "path": "rendering/materials/person-textures.js",
+      "bytes": 3651,
+      "sha256": "bb0829c4d75142c544b44e6dc331d7b8bb1b29913c6d15e3b7c49dec02b1a8bf"
+    },
+    {
+      "path": "rendering/materials/plant-textures.js",
+      "bytes": 5124,
+      "sha256": "4062e6babb7bb5d83187612802ed780c4bb6404b097479c7ae87ea767ccd9b4c"
+    },
+    {
+      "path": "rendering/materials/returned-light.js",
+      "bytes": 5641,
+      "sha256": "4228c323957552010a54956176d37b9c6762515c3a9c8bc97621eb15f0313f7b"
+    },
+    {
+      "path": "rendering/materials/rock-surface.js",
+      "bytes": 10879,
+      "sha256": "fcd19622ce7f12265ad513ef1b218c317f6a2c9acd54b935f3e4600d238d9ec7"
+    },
+    {
+      "path": "rendering/materials/shadow-depth.js",
+      "bytes": 13204,
+      "sha256": "f4a98fa8ff446f1d6c09184137202732716b994fb3b0aec206c2a77458ee1aba"
+    },
+    {
+      "path": "rendering/materials/skin-pattern.js",
+      "bytes": 9841,
+      "sha256": "3457a85cd564b07579302a1638d95bfceaaa7e54a0bb433767e1a678f39b8cc5"
+    },
+    {
+      "path": "rendering/materials/stain-material.js",
+      "bytes": 5974,
+      "sha256": "3e8e1607c89b25d313ab3b39ea355414b7fa9137b05ed2880d8df87f408ec8ee"
+    },
+    {
+      "path": "rendering/materials/still-casters.js",
+      "bytes": 3420,
+      "sha256": "e5d7f85b20b84e04e38fb0e87620d56c36b6187beb0d195b335549569bdfe535"
+    },
+    {
+      "path": "rendering/materials/surface-light.js",
+      "bytes": 21490,
+      "sha256": "793bbc4b7c15744cb8f0e90d36f7e782994667a82fb5df0afa282e172aae071f"
+    },
+    {
+      "path": "rendering/materials/surface-material.js",
+      "bytes": 26793,
+      "sha256": "e44838b27d3c290573b1bbfe797480fee5d65e0e63e18502b742b0dbbd798fb9"
+    },
+    {
+      "path": "rendering/materials/surface-projection.js",
+      "bytes": 12232,
+      "sha256": "263590ab11546ea7c36cc4ba601c660a9f8748f27ba85be2f4c63e0b3418041d"
+    },
+    {
+      "path": "rendering/materials/surface-snippets.js",
+      "bytes": 19977,
+      "sha256": "1e854d239fa4efafed57faf846b039cfefc5e1875efe7fdf7f8df3e2d10c146e"
+    },
+    {
+      "path": "rendering/materials/timber-surface.js",
+      "bytes": 8268,
+      "sha256": "416690ee62a34611ccb2ea54a594f9ae698296d3579673eeffa1f766eafbab7a"
+    },
+    {
+      "path": "rendering/materials/under-head.js",
+      "bytes": 3958,
+      "sha256": "817163fd0a02f5e59b0f608a8c82e7fa5f9072cef5078e69881822cd8bc062fb"
+    },
+    {
+      "path": "rendering/materials/worn-edges.js",
+      "bytes": 4380,
+      "sha256": "5df068d188d56e205520a4ce19462c47f8918cf200da02e4d7d1919e6c83b441"
+    },
+    {
+      "path": "rendering/towns/building-stuffs.js",
+      "bytes": 7450,
+      "sha256": "213145b871cc160111dbc0f553f40f2d0451e3a3713aab4c0fd9f1cb7c3df6b2"
+    },
+    {
+      "path": "rendering/towns/house-kit-meshes.js",
+      "bytes": 16020,
+      "sha256": "b725153ccfaccd96c2866bf35929513de8aa9eec4ee3f4cc06e6acd8f48cc34a"
+    },
+    {
+      "path": "runtime/frames/frame-share.js",
+      "bytes": 3070,
+      "sha256": "6932ed655b950c0c368bf4ec5b8621f751eab43ac001d4bd51d17954f420036b"
+    },
+    {
+      "path": "runtime/frames/frame-yield.js",
+      "bytes": 2646,
+      "sha256": "c9f3d219b2afa25a06bd21d7ddd65c98934696f1a7e5095479fd9b88f5fa5744"
+    },
+    {
+      "path": "runtime/frames/in-steps.js",
+      "bytes": 3904,
+      "sha256": "b11c9aa71e85dbf03605212e78c9df50678a442044c26c8d099f35ed0751632c"
+    },
+    {
+      "path": "runtime/kinds/kinds.js",
+      "bytes": 7739,
+      "sha256": "667ed7a98073235e67b6ed7cf531b3e3525cbdcf64fdde69cd88f2651afc9bf9"
+    },
+    {
+      "path": "runtime/kinds/nearest-word.js",
+      "bytes": 3850,
+      "sha256": "78c61c7f558d555b713af0f4aa62898f36558e4c1d3c4d538c146bcffb33e68c"
+    },
+    {
+      "path": "runtime/workers/hand-over.js",
+      "bytes": 6154,
+      "sha256": "deb6963a5cc3ce4dc146225c51cfa77cc6b42218bc5d37e8e2d7da19c42e87eb"
+    },
+    {
+      "path": "runtime/workers/kept-once.js",
+      "bytes": 1967,
+      "sha256": "7c79b4aa921acb27f09af45b91b10e8bfacc0c08e864eb106b95d764f3fc6e88"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "sha256": "3aa24b01206761d19d9322edad2951e41699c664f2d0add8c52c72f07790e955"
+    },
+    {
+      "path": "licenses/three.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "licenses/baking-lab.txt",
+      "bytes": 1060,
+      "sha256": "751878625007bd944c6f0b8b43e1bbdf47da639975d49c358832043a31f1f3e8"
+    },
+    {
+      "path": "licenses/fidelityfx-fsr.txt",
+      "bytes": 1094,
+      "sha256": "db089274ce766da70f5b7d791029c3486f9f9e27c8c79c652689603d3192e802"
+    }
+  ]
+}

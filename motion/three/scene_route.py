@@ -7,6 +7,8 @@ def dune_eligible(q):
     return (q.get('scene')=='desert' and q.get('location')=='desert' and q.get('dune_illustration') is True and q.get('light')=='twilight' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=180)
 def city_eligible(q):
     return (q.get('scene')=='city' and q.get('location')=='city' and q.get('quiet_city') is True and q.get('light')=='twilight' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=120)
+def historical_eligible(q):
+    return (q.get('scene')=='city' and q.get('location')=='city' and q.get('historical_town') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=120)
 def crowd_eligible(q):
     return (q.get('gait')!='run' and not q.get('gait_track') and q.get('scene')=='walk' and q.get('crowd_terrain_explicit') is True and q.get('location') in ('forest','mountain') and q.get('light') in ('day','twilight') and not q.get('wet') and not q.get('parked') and isinstance(q.get('crowd_count'),int) and 2<=q['crowd_count']<=32 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and 1<=q['frames']<=150 and (q.get('actor_profile') is None or adult(q)))
 def outdoor_eligible(q):
@@ -17,9 +19,11 @@ def adult(q):
 def resolve_route(q,backend):
     if q.get('tevy_forest') and (backend not in ('mixed','grounded') or q.get('location')!='forest' or not outdoor_eligible(q) or not adult(q)):raise ValueError('Textured forest kit is verified only with solo adult forest route')
     if q.get('gait')=='run' and (backend not in ('mixed','grounded') or not outdoor_eligible(q) or not adult(q) or not q.get('gait_track')):raise ValueError('Running is only verified for a solo adult on a bounded dry trail')
+    if q.get('gait_camera_version') is not None and (q.get('gait_camera_version')!='clearance-v1' or not q.get('gait_track')):raise ValueError('Unknown or unpaired gait camera contract')
     if q.get('gait_track') and (not outdoor_eligible(q) or not adult(q) or q.get('scene')!='walk' or q.get('parked')):raise ValueError('Unexpected gait-track route')
     if backend=='dune' and dune_eligible(q):return 'dune'
     if backend=='city' and city_eligible(q):return 'city'
+    if backend=='historical' and historical_eligible(q):return 'historical'
     if backend=='crowd' and crowd_eligible(q):return 'crowd'
     if backend=='planet' and planet_eligible(q):return 'planet'
     if backend=='interior' and interior_eligible(q):return 'interior'
@@ -28,6 +32,7 @@ def resolve_route(q,backend):
     if backend=='mixed':
         if dune_eligible(q):return 'dune'
         if city_eligible(q):return 'city'
+        if historical_eligible(q):return 'historical'
         if interior_eligible(q):return 'interior'
         if planet_eligible(q):return 'planet'
         if crowd_eligible(q):return 'crowd'
@@ -48,9 +53,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune'):
+        if r in ('crowd','city','dune','historical'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

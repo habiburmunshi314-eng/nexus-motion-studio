@@ -1,0 +1,10 @@
+import * as T from 'three';
+import {createCameraVisibility} from './camera_visibility.mjs';
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(47,96/170,.1,100);camera.position.set(0,1,6);camera.lookAt(0,1,0);
+const renderer=new T.WebGLRenderer({antialias:false});renderer.setSize(96,170);
+const model=new T.Group();model.add(new T.Mesh(new T.BoxGeometry(1,2,.7),new T.MeshBasicMaterial({color:0x126840})));model.position.y=1;scene.add(model);
+const wall=new T.Mesh(new T.BoxGeometry(.6,2.3,.1),new T.MeshBasicMaterial({color:0x333333}));wall.position.set(-.28,1,2);scene.add(wall);
+const probe=createCameraVisibility(T,renderer,scene,camera,model);
+const blocked=probe.measure();wall.position.x=5;const clear=probe.measure();
+if(!(blocked.ratio<.75&&clear.ratio>.98&&wall.visible&&model.visible&&wall.material.colorWrite&&model.children[0].material.colorWrite))throw Error('Visibility regression '+JSON.stringify({blocked,clear}));
+window.result={blocked,clear};window.ready=true;

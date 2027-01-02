@@ -14,3 +14,14 @@ export function cameraPosition(world,p,style,progress,hasActor){
  if(!hasActor){cx=x+1.05;cz=z+3.3-f*1.1;h=1.65;lookZ=z-13;}
  return{eye:[cx,world.heightAt(cx,cz)+h,cz],target:[x,p.y+(hasActor?1.12:1.35),lookZ]};
 }
+
+/** Continuous camera route stays inside the cleared foot-trail corridor.
+ * Rear, front-quarter and front approaches remain distinct; no sideways path
+ * through the close canopy. This is not a general collision solver. */
+export function gaitCameraPosition(world,p,style,progress){
+ const f=Math.max(0,Math.min(1,progress));
+ const d=style==='push'?5.3-.4*f:style==='run'?-4.1-.3*f:style==='arc'?-4.6+.35*f:-4.5-.5*f;
+ const z=p.z+d,side=style==='push'?.9:style==='run'?2.15:style==='arc'?1.85:-1.55;
+ const x=world.trail(z)+side,h=style==='run'?1.85:style==='push'?1.8:1.75;
+ return {eye:[x,Math.max(world.heightAt(x,z)+h,p.y+h),z],target:[p.x,p.y+1.05,p.z+(style==='push'?-1.15:0)]};
+}

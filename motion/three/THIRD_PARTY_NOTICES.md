@@ -418,3 +418,6 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
 
 ### Tevy individually CC0 medieval tavern
 - Source metadata: https://tevy.dev/models/medieval-tavern.json ; exact GLB https://tevy.dev/models/medieval-tavern/v1/lod0.glb ; individually labeled CC0-1.0. Exact SHA256 eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67. No site branding, audio, other model or map data included. This is a fictional styled building, not an identified real landmark.
+
+### Roamwright civilian historical street modules
+- MIT source already pinned in dependencies.json: Enes TAYLAN ©2026, `enestaylan/roamwright` commit `06a78a1dc144cd92204f5bc1b5b59cbe6f55ec92`, v62.3.0. Exact codeload SHA256 `c7d79ae015d8237271e6ef4fac5c3b5239fd8dfd45af5a26308dd84529ccee33`. `roamwright_town_pins.json` verifies the 196 actual loaded generic JS modules and four notices (MIT, bundled Three, baking-lab, fidelityfx). Only original fictional layouts, generic old house shapes, procedural building/road materials and civilian barrel geometry are invoked. No named or third-party example worlds, real map data, ODbL files, audiovisual assets, combat, source audio or branding. Exact source modules already provisioned by the existing pinned dependency; new pin verifier rejects changed source bytes.

@@ -1,0 +1,15 @@
+name: NEXUS - Civilian historical street native proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-historical-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah kalpanik khaali madhyakaleen shehar ki gali."
+      smoke_frames: 3
+      textured_lead: false

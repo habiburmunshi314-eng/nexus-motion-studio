@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
 from planner import plan
 from scene_route import validate_plan_routes, route_world_key, outdoor_eligible, adult
 from shard_contract import plan_id
-LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60}
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15}
 def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
@@ -35,13 +35,13 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
         for q in group:
             end=start+q['frames'];track.append({'start':start,'end':end,'gait':q.get('gait','walk')});start=end
         if start>240:raise ValueError('Running trail world supports at most eight seconds before an explicit new world')
-        for q in group:q['gait_track']=track
+        for q in group:q.update(gait_track=track,gait_camera_version='clearance-v1')
     routes=validate_plan_routes(shots,'mixed')
     tasks=[];start=0
     for j,(q,route) in enumerate(zip(shots,routes)):
         end=start+q['frames']
         for a in range(start,end,LIMITS[route]):
-            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'tevy':True} if q.get('tevy_forest') else {})})
+            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'tevy':True} if q.get('tevy_forest') or route=='historical' else {})})
         start=end
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)
