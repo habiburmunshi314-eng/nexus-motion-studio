@@ -1,0 +1,100 @@
+{
+  "status": "dormant-fixed-candidate",
+  "live_route_authorized": false,
+  "sourceModelSha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+  "sourceAnimationSha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+  "files": {
+    "rocketbox_door_push_chain.mjs": {
+      "sha256": "a9aefe818460e4a3eed7b81146a59b34d97a856e0ee486a888d9ffa8274f71cb",
+      "bytes": 19068
+    },
+    "rocketbox_door_push_far_grove.mjs": {
+      "sha256": "b6ebee4f74ca50927f476c51bc90ebfc36ff99fe20f0534d1639ed42e6ba6dec",
+      "bytes": 4999
+    },
+    "rocketbox_door_push_chain_scene.mjs": {
+      "sha256": "c84abb6044bd02f52b660ccba5e73c207715fcdd65fa232247f92dc5e0b572e6",
+      "bytes": 3178
+    },
+    "rocketbox_door_push_chain.html": {
+      "sha256": "24c0582a0f1b63344ebd01505b9ad5e59fecd3b94c8e66688fa01b7afc72bc05",
+      "bytes": 370
+    },
+    "representative_native_door_push_chain.py": {
+      "sha256": "5d8d46fe4dbdedd1e13e9bcf3cb42282b7aa14303eb6fde4e7eb3bc1132d105e",
+      "bytes": 8496
+    },
+    "verify_door_push_candidate_sources.py": {
+      "bytes": 669,
+      "sha256": "55925c7f0a4f2314a1500ac4bbaa10b0ad545e91f51a5959056c27281deacf92"
+    },
+    "rocketbox_chair_chain_actor.mjs": {
+      "sha256": "834477bfe3bf3724be7afdbe201223ba96fb60a5d62ccda1345fef7fbeba3c41",
+      "bytes": 17016
+    },
+    "rocketbox_cast.mjs": {
+      "sha256": "016e0adeff7c6d995065949f5e60a04829e96a335c278c4c4781908976232ec1",
+      "bytes": 17803
+    },
+    "prop_attach.mjs": {
+      "sha256": "4236e788c27caec2b5870e3fa425117669faef463000bdc21300390dcbf7cbea",
+      "bytes": 7602
+    },
+    "phone_hold.mjs": {
+      "sha256": "dfeba4cca1b06d1ec4865918bf06349f404f3e5873584eec3e5314b0f706d126",
+      "bytes": 3691
+    },
+    "phone_text_hold.mjs": {
+      "sha256": "7d0a13de8ae1bcaf0fd2fe5659ef2b171c8db2571a9aaa81718a9be0bb508c91",
+      "bytes": 8391
+    },
+    "door_contact.mjs": {
+      "sha256": "d59e3f81c6a8f0cd5e1ea89239eb4e4bd0c8a03a8ea5230ba38bd4d0ee96d119",
+      "bytes": 8423
+    },
+    "camera_visibility.mjs": {
+      "sha256": "91b9cb05571feaf59724066b81e03300037e03084235becd2c3c9119edf1674d",
+      "bytes": 2717
+    },
+    "rocketbox_environment.mjs": {
+      "sha256": "f58a5e942647b41f65892bf6222232330a1343840fd9c796b404d31e4bb8a978",
+      "bytes": 9267
+    },
+    "rocketbox_background_depth.mjs": {
+      "sha256": "58ef4de814dc7691855542294dbe9a2688bb10c16b8b9adab2bda1d5752b5598",
+      "bytes": 4829
+    },
+    "rocketbox_pins.json": {
+      "sha256": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+      "bytes": 5462
+    },
+    "rocketbox_environment_pins.json": {
+      "sha256": "b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94",
+      "bytes": 3378
+    },
+    "prepare_quality.py": {
+      "sha256": "3ee308f08a6355325f898a6154b4ddbb96725468a2a157c0f41b54cb86ac5693",
+      "bytes": 3637
+    },
+    "prepare_rocketbox.py": {
+      "sha256": "8afc0d03caf3361f2cbb3ed578613844b461133ddf71ee5e9d9a825f9ad85751",
+      "bytes": 9824
+    },
+    "vendor/package-lock.json": {
+      "sha256": "4f5f2dbd33aad3e60d0a38ee371a2210fb615a248dd80797bae1aa75b9bc3f55",
+      "bytes": 760
+    },
+    "vendor/package.json": {
+      "sha256": "36fc23dee1a3130ad289602912f8f6c2fb96d34ea8e2eb0474b1e800f9495269",
+      "bytes": 78
+    },
+    "woodland_continuity.mjs": {
+      "bytes": 13876,
+      "sha256": "762178bada878f398ef70f30e9c40b828158998d908ae8acc5efd3d1bd1d1bfa"
+    },
+    "continuity_woodland_pins.json": {
+      "bytes": 2539,
+      "sha256": "c08aff7a7486010949d6fd5fc0e2ebf1f4bf6c0fccc05ced233dbff0d2bdee04"
+    }
+  }
+}

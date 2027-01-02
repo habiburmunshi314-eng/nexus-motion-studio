@@ -1,0 +1,75 @@
+name: NEXUS - dormant shared-world door push native proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-native-door-push-chain-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-native-door-push-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact source closure and provision pinned existing dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1' 'playwright==1.52.0'
+          echo "398f78ea27abec4def323f2532650d9ec84470bf04aa7ec1aa6f1397f2461cdf  three/rocketbox_door_push_chain_candidate_sources.json" | sha256sum -c -
+          python three/verify_door_push_candidate_sources.py
+          python -m playwright install --with-deps chromium
+          NEXUS_LOCKED_VENDOR_CI=1 python three/prepare_quality.py
+          python three/prepare_rocketbox.py --avatar Male_Adult_01
+      - name: All 176 actual native ticks plus only two sampled rasters
+        run: python -u three/representative_native_door_push_chain.py render output/door-push-proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-door-push-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/door-push-proof/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+  independent-audit:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-door-push-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/door-push-audit-input
+      - name: Independent physical-state and raster hash audit
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          echo "398f78ea27abec4def323f2532650d9ec84470bf04aa7ec1aa6f1397f2461cdf  three/rocketbox_door_push_chain_candidate_sources.json" | sha256sum -c -
+          python three/verify_door_push_candidate_sources.py
+          python three/representative_native_door_push_chain.py audit output/door-push-audit-input --receipt output/door-push-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-door-push-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/door-push-audit.json
+          retention-days: 7
+          if-no-files-found: error
