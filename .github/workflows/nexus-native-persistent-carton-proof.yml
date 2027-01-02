@@ -1,0 +1,88 @@
+name: NEXUS - Fixed persistent table to hand carton native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-native-persistent-carton-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-native-persistent-carton-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact dormant source, candidate plan and evidence adapter
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python -m unittest discover -s tests -p 'test_native_grasp_track.py'
+          python -m unittest discover -s tests -p 'test_native_continuous_scene.py'
+          python -m unittest discover -s tests -p 'test_wave_pickup_chain_candidate.py'
+          python -m unittest discover -s tests -p 'test_representative_native_wave_pickup_chain.py'
+          python three/representative_native_wave_pickup_chain.py plan output/persistent-carton-plan
+      - name: Provision exact existing cast, CC0 donor and woodland assets once
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0'
+          python -m playwright install --with-deps chromium
+          NEXUS_LOCKED_VENDOR_CI=1 python three/prepare_quality.py
+          python three/prepare_rocketbox.py --avatar Male_Adult_01
+          python -c "import sys; sys.path.insert(0,'three'); import prepare_rocketbox as p; p.prepare_pickup(p.ROOT/'assets'/'rocketbox',p.ROOT/'.rocketbox_cache')"
+      - name: Measure 182 original native states, six actual seeks and only two smoke JPEGs
+        run: python -u three/representative_native_wave_pickup_chain.py render output/persistent-carton-proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-persistent-carton-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-carton-proof/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nexus-persistent-carton-held-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-carton-proof/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: ignore
+  independent-audit:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-persistent-carton-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-carton-audit-input
+      - name: Independently audit actual source pose, support, ownership and two original-clock smoke rasters
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python three/representative_native_wave_pickup_chain.py audit output/persistent-carton-audit-input output/persistent-carton-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-persistent-carton-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-carton-audit.json
+          retention-days: 7
+          if-no-files-found: error
