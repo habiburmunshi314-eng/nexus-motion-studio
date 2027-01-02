@@ -3,6 +3,7 @@ from hashlib import sha256
 import json,math
 from pathlib import Path
 from shot_camera_contract import verify_camera
+from distant_stand_contract import verify_stands
 from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
 from ocean_contract import verify_meta as ocean_meta,verify_row as ocean_row
 def plan_id(plan):
@@ -25,7 +26,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};stand_hashes={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -50,6 +51,10 @@ def validate_manifests(plan,manifests):
                 if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route or r.get('world_offset')!=seg['offset'] or r.get('world_frame_start')!=seg['offset']+seg['start'] or r.get('world_frame_end')!=seg['offset']+seg['end']:
                     raise ValueError('Shard shot route/range mismatch')
                 if q.get('textured_lead') and (r.get('wardrobeMode')!='textured_full_v1' or r.get('modelDetail')!='high' or r.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05')):raise ValueError('Missing planned textured actor proof')
+                if q.get('distant_stands'):
+                    if r.get('distant_stands')!=q['distant_stands']:raise ValueError('Missing distant stand version')
+                    signature=verify_stands(r.get('stands'));stand_key=route_world_key(q)
+                    if stand_hashes.setdefault(stand_key,signature)!=signature:raise ValueError('Distant stand layout changed across shards')
                 if q.get('distant_relief'):
                     ev=r.get('relief',{});
                     if r.get('distant_relief')!=q['distant_relief'] or ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not isinstance(ev.get('reliefMassError'),(int,float)) or not 0<=ev['reliefMassError']<=.001 or not isinstance(ev.get('reliefMoved'),(int,float)) or ev['reliefMoved']<=0 or not isinstance(ev.get('reliefPeakDelta'),(int,float)) or ev['reliefPeakDelta']<=0:raise ValueError('Invalid distant relief report')

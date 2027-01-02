@@ -46,6 +46,15 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
             if moss:q['moss_forest']=True
     for q in shots:
         if outdoor_eligible(q) and q.get('location')=='mountain' and q.get('scene') in ('mountain','forest','road') and q.get('actor_profile') is None and q.get('light')=='day':q['distant_relief']='thermal-slope-v1'
+    # A forested mountain world may use the verified temperate distant stands.
+    # Explicit barren, snow and tropical wording must not trigger temperate trees.
+    mountain_groups={}
+    for q in shots:
+        if q.get('distant_relief'):mountain_groups.setdefault(route_world_key(q),[]).append(q)
+    for group in mountain_groups.values():
+        words=' '.join(q['text'] for q in group)
+        if re.search(r'\b(?:forested|forest|woods|woodland|trees?|pine|conifers?|hara bhara|hare bhare|ped|pedon|jangal|jungle)\b',words,re.I) and not re.search(r'\b(?:barren|treeless|arid|desert|snow|snowy|banjar|registan|tropical|amazon|barf)\b',words,re.I):
+            for q in group:q['distant_stands']='temperate-stand-v1'
     routes=validate_plan_routes(shots,'mixed')
     tasks=[];start=0
     for j,(q,route) in enumerate(zip(shots,routes)):

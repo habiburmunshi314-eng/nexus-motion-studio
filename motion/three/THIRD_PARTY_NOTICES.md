@@ -516,3 +516,28 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
   no source file bytes from either imported.
 
 - Official Blender 4.3.2 generated sedan variant (same pinned standalone source and CC0 output metadata): SHA-256 92d5e1b8768f5c36b2d72daf867ca59656b71b9cce8e8b1aedf6f8c5ec877a7e; validated independently from public runner artifact 18451473668 with exact rendered pixel parity and physical contact checks. No third-party binary is committed.
+
+### SeedThree distant forest scattering (adapted)
+SkyeShark/SeedThree, exact commit `9724261220eea1030db78ad8dcce3031335a1015`; source `src/core/forest-scatter.js` SHA-256 `62b66aec67b5606b71ff6d2a209261a6815ca6a02817d6ba6c3a61ed59345c7e`. Adapted integer hash, deterministic jittered cells, patch-weighted species and density; original bounded terrain-aware WebGL implementation in `forest_stands.mjs`. Existing WeedsJS 3D conifer and oak geometry, not SeedThree textures or demonstration assets. Upstream LICENSE SHA-256 `5a72dfb2ced9d5f11ef95116b8af4b7c191cfd6bb2c011c9c0c89770067b71bf`.
+
+MIT License
+
+Copyright (c) 2026 SkyeShark
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -16,6 +16,7 @@ from shard_contract import segments, plan_id
 from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, route_world_key, crowd_world_id
 from shot_camera_contract import verify_camera
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
+from distant_stand_contract import verify_stands
 from ocean_contract import pose as ocean_pose,render_row as ocean_row,verify_meta as ocean_meta
 ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
@@ -124,6 +125,7 @@ def render(plan,out,frame_range=None):
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
     if route=='road_vehicle':vehicle_meta(meta)
     if route=='ocean':ocean_meta(meta)
+    if q.get('distant_stands'):verify_stands(meta.get('stands'))
     if q.get('distant_relief'):
      ev=meta.get('relief',{});
      if ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not 0<=ev.get('reliefMassError',1)<=.001 or ev.get('reliefMoved',0)<=0 or ev.get('reliefPeakDelta',0)<=0:raise ValueError('Missing validated distant relief evidence')
@@ -239,6 +241,7 @@ def render(plan,out,frame_range=None):
      if q.get('moss_forest'):report.update(mossUnderstory=meta['mossUnderstory'],mossGroundSamples=meta['mossGroundSamples'],mossGroundError=meta['mossGroundError'])
      if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames,gait_visibility_samples=camera_vis,gait_min_visibility=min(v['ratio'] for v in camera_vis))
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
+    if q.get('distant_stands'):report.update(distant_stands=q['distant_stands'],stands=meta['stands'])
     if q.get('distant_relief'):report.update(distant_relief=q['distant_relief'],relief=meta['relief'])
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
