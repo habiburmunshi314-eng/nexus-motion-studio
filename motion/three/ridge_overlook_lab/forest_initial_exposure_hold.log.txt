@@ -1,0 +1,22 @@
+FOREST {"geometryPass":false,"seed":2559739818,"requestedCover":0.83,"localProjectedCircularEnvelope":0,"localHabitableEnvelope":0,"localSamples":1089,"habitableSamples":39,"nearRows":208,"native":5,"hero":1,"mid":4,"nativeTris":13634,"proxyTriangles":357350,"actualTriangles":419656,"shadow":0,"rootProbes":46401,"rayErr":1.1368683772161603e-13,"rayCount":127,"maxProxyRootFloat":0,"regionCount":[203,1806,3096],"habitat":{"candidates":2837,"steep":268,"accepted":2520},"rejected":{"clearing":100,"slope":342,"seat":153,"cover":61},"profiles":[{"height":27.23000144958496,"rad":15.165442457057186,"sourceLeafVertices":21560,"opaquePixels":4335,"color":[0.020874334613998475,0.0510408768384066,0.00761878597301891],"angularSectors":10},{"height":23.49493980407715,"rad":14.955209325836693,"sourceLeafVertices":17004,"opaquePixels":9826,"color":[0.024089322043694367,0.057842740095412425,0.01881123956146232],"angularSectors":10},{"height":12.571338653564453,"rad":6.23302560042242,"sourceLeafVertices":5012,"opaquePixels":9546,"color":[0.0207057281112069,0.07293401827674639,0.016777350001383518],"angularSectors":10}],"canonicalWindExposedCrest":true,"crestY":125.38764953613281,"habitatRule":"radius<52 and terrain elevation>=crestY-7; exclude crown contacts before generation; steep slopes excluded; independent of camera","sourceActorVerified":false,"qualityHold":true}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(forest.stats.geometryPass)
+
+    at file:///workspace/scratch/51a7b77f337f/nexus_source_profile_lab/motion/three/ridge_overlook_lab/forest_probe.mjs:7:59
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
