@@ -1,0 +1,36 @@
+{
+  "source": {
+    "repo": "https://github.com/Kinemiq/free-game-animations",
+    "commit": "647fcdbad15e19de4b05c384896deeae81061f83",
+    "dataset": "https://huggingface.co/datasets/Kinemiq/free-game-animations",
+    "datasetCommit": "6a6edb571a1be3441d777298aa0e6eb078228d94",
+    "license": "CC0-1.0",
+    "notice": "Quaternius Universal Animation Library, converted and exported by KinemIQ. Source license text retained from exact ZIP README.txt."
+  },
+  "archive": {
+    "file": "KinemIQ_Free_Animations_CC0_GLB.zip",
+    "url": "https://huggingface.co/datasets/Kinemiq/free-game-animations/resolve/6a6edb571a1be3441d777298aa0e6eb078228d94/KinemIQ_Free_Animations_CC0_GLB.zip",
+    "bytes": 2224141,
+    "sha256": "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc"
+  },
+  "members": [
+    {
+      "path": "GLB/Action_pick_up_from_a_table.glb",
+      "file": "Action_pick_up_from_a_table.glb",
+      "bytes": 86132,
+      "sha256": "5fdd3c2a8476c74119b4a5f1e56c74f5b3410338d8103144052a0fa7de41e2c4"
+    },
+    {
+      "path": "KinemIQ_Mannequin.glb",
+      "file": "KinemIQ_Mannequin.glb",
+      "bytes": 804836,
+      "sha256": "3d1306e089f6374dc48fa6eb1354e94bd2ef4a8b1a90886ae23821cbfda93d3d"
+    },
+    {
+      "path": "README.txt",
+      "file": "KINEMIQ-CC0-NOTICE.txt",
+      "bytes": 1623,
+      "sha256": "52b2a2ad3ffd1dc670b56fc175d83d71124e8f926af9c176d0509ba2ee208170"
+    }
+  ]
+}

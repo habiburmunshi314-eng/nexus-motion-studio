@@ -10,6 +10,7 @@ from rocketbox_contract import eligible as rocketbox_eligible, world_key as rock
 from rocketbox_walk_contract import eligible_walk as rb_walk_eligible, WALK_VERSION
 from rocketbox_seat_contract import eligible_seat as rb_seat_eligible,SEAT_VERSION
 from rocketbox_sit_contract import eligible_sit as rb_sit_eligible,SIT_VERSION
+from rocketbox_pickup_contract import eligible_pickup as rb_pickup_eligible,PICKUP_VERSION
 from market_cloth_selector import market_eligible
 from windmill_selector import windmill_eligible
 from autumn_selector import eligible as autumn_eligible
@@ -73,6 +74,9 @@ def resolve_route(q,backend):
         if backend in ('mixed','schwarzschild') and schwarzschild_eligible(q):return 'schwarzschild'
         raise ValueError('Unsupported generic Schwarzschild disk illustration')
     if q.get('rocketbox_version') is not None:
+        if q.get('rocketbox_version')==PICKUP_VERSION:
+            if backend in ('rocketbox_pickup','mixed') and rb_pickup_eligible(q):return 'rocketbox_pickup'
+            raise ValueError('Unsupported exact M01 carton pickup')
         if q.get('rocketbox_version')==SIT_VERSION:
             if backend in ('rocketbox_sit','mixed') and rb_sit_eligible(q):return 'rocketbox_sit'
             raise ValueError('Unsupported exact male sit transition')
@@ -186,7 +190,7 @@ def validate_plan_routes(plan,backend):
     validate_story_identity(plan)
     rocketbox_groups={}
     for q,r in zip(plan,routes):
-        if r in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit'):rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
+        if r in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup'):rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
     for shots in rocketbox_groups.values():
         start=shots[0]['rocketbox_group']
         for q in shots:

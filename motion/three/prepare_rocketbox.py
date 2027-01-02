@@ -105,6 +105,19 @@ def prepare_group(name,records,dest,cache):
     file=verified_archive(cache,name,rec)
     with zipfile.ZipFile(file) as z:extract_verified(z,missing,dest)
     return rec['bytes']
+def prepare_pickup(dest,cache):
+    # Donor pack is small; exact full ZIP verification once in preparation, then
+    # only two audited GLBs + source CC0 notice enter the cast artifact.
+    spec=json.loads((ROOT/'rocketbox_pickup_pins.json').read_text())
+    records=spec['members'];missing=[r for r in records if not valid(dest/r['file'],r)]
+    if not missing:return
+    archive=spec['archive'];local=verified_archive(cache,archive['file'],archive)
+    with zipfile.ZipFile(local) as z:
+        for rec in missing:
+            if Path(rec['file']).name!=rec['file']:raise ValueError('Unsafe pickup target path')
+            info=z.getinfo(rec['path'])
+            if info.file_size!=rec['bytes'] or info.flag_bits&1 or info.compress_type not in (zipfile.ZIP_STORED,zipfile.ZIP_DEFLATED):raise ValueError('Unexpected pickup archive member')
+            atomic_verified(z.read(info),dest/rec['file'],rec)
 def prepare_environment(root):
     for r in json.loads((ROOT/'rocketbox_environment_pins.json').read_text()):
         p=root/r['file']
@@ -134,12 +147,14 @@ def prepare(dest,cache,selected=None,environment=True):
     return n
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--assets',type=Path,default=ROOT/'assets'/'rocketbox');p.add_argument('--cache',type=Path,default=ROOT/'.rocketbox_cache');p.add_argument('--avatar',action='append');p.add_argument('--plan',type=Path);p.add_argument('--no-environment',action='store_true');p.add_argument('--environment-only',action='store_true')
-    a=p.parse_args();selected=a.avatar
+    a=p.parse_args();selected=a.avatar;pickup_needed=False
     if a.environment_only:
         prepare_environment(a.assets.parent);print('Verified exact clearing environment');raise SystemExit(0)
     if a.plan:
         plan=json.loads(a.plan.read_text());shots=plan if isinstance(plan,list) else plan.get('shots') or plan.get('plan')
         if not isinstance(shots,list):raise ValueError('Unrecognized plan shape')
-        selected=sorted({q['rocketbox_asset'] for q in shots if q.get('rocketbox_version') in ('rocketbox-stationary-v1','rocketbox-walk-v1','rocketbox-seat-v1','rocketbox-sit-idle-v1')})
+        selected=sorted({q['rocketbox_asset'] for q in shots if q.get('rocketbox_version') in ('rocketbox-stationary-v1','rocketbox-walk-v1','rocketbox-seat-v1','rocketbox-sit-idle-v1','rocketbox-pickup-v1')})
+        pickup_needed=any(q.get('rocketbox_version')=='rocketbox-pickup-v1' for q in shots)
         if not selected:print('No Rocketbox route in plan; skipping');raise SystemExit(0)
     prepare(a.assets,a.cache,selected,not a.no_environment)
+    if pickup_needed:prepare_pickup(a.assets,a.cache)

@@ -20,7 +20,7 @@ RULES={
  'fish_swimming':(r'fish(?:es)?|machh?li|machhali|machhliyan|machliyan',
                   r'swim\w*|tair\w*'),
  'object_pickup':(r'pick(?:s|ed|ing)?\s+up|lift(?:s|ed|ing)?|grab(?:s|bed|bing)?|uthat\w*|utha\s+(?:liya|leti|leta|raha|rahi)|uthay\w*',
-                  r'box(?:es)?|crates?|bottles?|cups?|mugs?|books?|phones?|bags?|stones?|rocks?|tools?|objects?|sticks?|baskets?|packages?|suitcases?|backpacks?|keys?|lamps?|glass|dabba|dabbe|peti|kitaab|kitab|botal|thaila|patthar|pathar|chabi|chaabi|kursi'),
+                  r'box(?:es)?|cartons?|dibba|dibbe|crates?|bottles?|cups?|mugs?|books?|phones?|bags?|stones?|rocks?|tools?|objects?|sticks?|baskets?|packages?|suitcases?|backpacks?|keys?|lamps?|glass|dabba|dabbe|peti|kitaab|kitab|botal|thaila|patthar|pathar|chabi|chaabi|kursi'),
  'bridge_crossing':(r'bridges?|pul|setu',
                      r'cross(?:es|ed|ing)?|walk(?:s|ed|ing)?\s+(?:on|over|across)|(?:goes|go|went|pass(?:es|ed|ing)?|step(?:s|ped|ping)?)\s+(?:over|across|onto)|paar\s+(?:karta|karti|karte|kiya|kar\w*|gaya|gayi)|pul\s+(?:par|se)\s+chal\w*'),
 }
@@ -117,14 +117,41 @@ def route_evidence(shots,meta):
     return {r:{'shots':v['shots'],'frames':v['frames'],'evidence':dict(sorted(v['evidence'].items())),
                'registered_contracts':sorted(v['registered_contracts'])} for r,v in sorted(counts.items())}
 
+def _clear_exact_pickups(raw,findings,shots,meta,routes):
+    # Only same literal clause + complete exact route group, never unrelated
+    # pickup elsewhere. Preserve all generic/unknown pickup findings.
+    if not shots or not meta or not isinstance(raw,str):return findings,0
+    coverage=routes.get('rocketbox_pickup',{})
+    if 'rocketbox_pickup' not in coverage.get('registered_contracts',[]):return findings,0
+    from rocketbox_contract import generic_gesture
+    from rocketbox_pickup_contract import eligible_pickup
+    groups={}
+    for q,route in zip(shots,meta['routes']):
+        if route=='rocketbox_pickup' and eligible_pickup(q):
+            groups.setdefault(q['rocketbox_group'],[]).append(q)
+    norm=lambda text:' '.join(text.strip().rstrip('.!?').casefold().split())
+    tokens=Counter(norm(' '.join(q['text'] for q in sorted(v,key=lambda q:q['start']))) for v in groups.values()
+                   if sum(q['frames'] for q in v)==37)
+    clauses={(line_no,clause_no):c for line_no,line in enumerate(raw.replace('|','\n').splitlines(),1)
+             if line.strip() and not line.lstrip().startswith('#')
+             for clause_no,c in enumerate(re.split(r'(?<=[.!?])\s+',line.strip()),1)}
+    kept=[];cleared=0
+    for f in findings:
+        c=clauses.get((f['line'],f['clause']),'');k=norm(c)
+        if f['requirement']=='object_pickup' and generic_gesture(c)=='pickup_carton' and tokens[k]>0:
+            tokens[k]-=1;cleared+=1
+        else:kept.append(f)
+    return kept,cleared
+
 def coverage_report(raw,shots=None,meta=None):
     findings,total,scanned=find_requirements(raw)
     routes=route_evidence(shots,meta) if shots is not None and meta is not None else {}
+    findings,cleared=_clear_exact_pickups(raw,findings,shots,meta,routes);total-=cleared
     if total:status='visual_review_held'
     elif not scanned or not routes:status='not_planned'
     elif any(r in GENERIC_ROUTES for r in routes):status='generic_environment_or_mixed_route_only'
     else:status='bounded_route_contracts_checked_not_rendered'
-    report={'status':status,'scope':'five known unsupported subject/action families only; not comprehensive semantic or rendered visual validation',
+    report={'status':status,'scope':'five known subject/action families; exact carton pickup only when same literal clause and pinned route checked; not comprehensive semantic or rendered visual validation',
             'scanned_original_clauses':scanned,'known_requirements_held':total,'findings':findings,'route_evidence':routes}
     if total>len(findings):report['omitted_findings']=total-len(findings)
     return report

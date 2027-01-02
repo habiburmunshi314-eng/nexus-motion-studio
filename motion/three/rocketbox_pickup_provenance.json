@@ -1,0 +1,158 @@
+{
+  "status": "PASS narrow literal pickup candidate - not integrated",
+  "source": {
+    "repo": "https://github.com/Kinemiq/free-game-animations",
+    "gitCommit": "647fcdbad15e19de4b05c384896deeae81061f83",
+    "dataset": "https://huggingface.co/datasets/Kinemiq/free-game-animations",
+    "datasetCommit": "6a6edb571a1be3441d777298aa0e6eb078228d94",
+    "license": "CC0-1.0; source Quaternius Universal Animation Library, conversion KinemIQ, README.txt permission for commercial use",
+    "zipSha256": "64ca5ab4a92c9da079c5e88ca509391b0a58a24ccf2a1307b16e2f0fc6b23ffc",
+    "pickupSha256": "5fdd3c2a8476c74119b4a5f1e56c74f5b3410338d8103144052a0fa7de41e2c4",
+    "mannequinSha256": "3d1306e089f6374dc48fa6eb1354e94bd2ef4a8b1a90886ae23821cbfda93d3d",
+    "readmeSha256": "52b2a2ad3ffd1dc670b56fc175d83d71124e8f926af9c176d0509ba2ee208170"
+  },
+  "scope": "Exact generic M01 adult lifts a slim unbranded cardboard carton from a stable four-leg wooden side table in dry flat daylight woodland. One exact clip range source frames0..18; twofold playback retime to 37 output ticks at 30fps (~1.23s), no placement/release, no wider props/actors. Adapted upperarm/forearm directions to actual donor joints, anatomical palm alignment, bounded wrist two-bone approach, frozen left grip finger joints only after actual contact; no force/zero-slide claims.",
+  "model": "Male_Adult_01",
+  "mappedBones": 52,
+  "frames": 37,
+  "actualRenderedViews": 12,
+  "renderSize": [
+    432,
+    768
+  ],
+  "table": {
+    "center": [
+      0.2650198128914565,
+      0.7644494228787088
+    ],
+    "yaw": -0.0,
+    "width": 0.44,
+    "depth": 0.42,
+    "top": 0.7267106722781135,
+    "slabThickness": 0.025,
+    "legWidth": 0.032,
+    "legInset": 0.033
+  },
+  "boxDimensions": [
+    0.011170335052158139,
+    0.1,
+    0.041999999999999996
+  ],
+  "maxWristCorrectionM": 0.11047823178154238,
+  "graspOutputTick": 16,
+  "restFrames": 17,
+  "liftM": 0.4122191158444467,
+  "minThumbOpposingVertices": 4,
+  "minIndexOpposingVertices": 6,
+  "maxGripWristDistanceDriftM": 1.942890293094024e-16,
+  "maxGroundedSoleRayGapM": 1.6306400674181987e-16,
+  "maxOtherSoleRayGapM": 0.007147975257897718,
+  "maxBodyTriangleIntersections": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "maxBodyInteriorVertices": 0,
+  "collisionTest": "actual skinned triangles vs six exact solids (carton, tabletop and four legs), 1mm inset excludes contact tolerance; no deeper intersection. Table top contact exact through tick16; carton bottom remains at/above tabletop subsequent ticks.",
+  "renders": [
+    {
+      "n": 0,
+      "file": "pickup_000.jpg",
+      "sha256": "4c11d3562d04aac24800f09ff122c54afe16cc210b16ea18e1d76d53442fd67a"
+    },
+    {
+      "n": 4,
+      "file": "pickup_004.jpg",
+      "sha256": "88beaf9b8d513b54b7914d76c41d9972d350c82868f45d1394700a59fb637e57"
+    },
+    {
+      "n": 8,
+      "file": "pickup_008.jpg",
+      "sha256": "604977bba52fa0b6f7d980aaa5797fa64a694c8756c2e7f1713e885e30f1dca0"
+    },
+    {
+      "n": 12,
+      "file": "pickup_012.jpg",
+      "sha256": "6cf7585cc4ea794dee9c9172fb72d3750a4c5cee53fa34b8ac568217c60be870"
+    },
+    {
+      "n": 14,
+      "file": "pickup_014.jpg",
+      "sha256": "8d99f369710889c20def54f2c03f143a655a9482671533cc334ee49a3b5b2182"
+    },
+    {
+      "n": 16,
+      "file": "pickup_016.jpg",
+      "sha256": "2bcf49e0bf3832898d9f70dae8a16d555ce5489f60fabbdd5dccc0b8a4342ead"
+    },
+    {
+      "n": 18,
+      "file": "pickup_018.jpg",
+      "sha256": "1bad1d68551f629aebf8002185c2c1dcc026e7e36ccf0ecfc73ecdef033ac082"
+    },
+    {
+      "n": 20,
+      "file": "pickup_020.jpg",
+      "sha256": "1b37f35368a50174bf871d97bc254e63a53c3c3af128fce3b60b8a8fa14f6f9b"
+    },
+    {
+      "n": 24,
+      "file": "pickup_024.jpg",
+      "sha256": "435db5babf089f659847cb993ff81cf0cda97ec23feb941dc5d19e817cbb3caa"
+    },
+    {
+      "n": 28,
+      "file": "pickup_028.jpg",
+      "sha256": "b66c0deb06ea65f0499f337b5db2e0e7c1ce19b392d152200f207322eba8374d"
+    },
+    {
+      "n": 32,
+      "file": "pickup_032.jpg",
+      "sha256": "b2cfcbb901632ece980542b23c4a0830f7ad27528f9d905836218dc17e3968c2"
+    },
+    {
+      "n": 36,
+      "file": "pickup_036.jpg",
+      "sha256": "7bcc13af71d2d16d31fc144ca2233a2b08dae21c4180ece9dff3837d38a942f9"
+    }
+  ],
+  "proofHashes": {
+    "pickup.mjs": "4ec763fe4f7edf4d91a62182e02f875ae5f57ef7c880fa9bf809d46df71edda6",
+    "proof/records.json": "70ec988696dbe81606c976f01aacf6fb6f04d68f92247d50b5f129677184b654",
+    "proof/contact_sheet.jpg": "da182402b81ab61dee6d057833ef55bb03369862e353120a1744730adb871eb4",
+    "box_table_ik.json": "f25d53fd7604eb657d5cce6460f474d98a65f4217f86fae5f883d6e29c96aa25",
+    "verify_resize.py": "2e21ac0adb8e730f61fb7c19cf574176c10d38d53c3f1d85603a002bdae74fa1"
+  },
+  "nativeEnhancedProof": {
+    "additionalRenderedViews": 3,
+    "totalRenderedViews": 15,
+    "material": "original burgundy carton and deterministic procedural wood-grain texture; no extra download",
+    "framing": "medium close head, hand, carton and full table top; feet intentionally may crop, actual sole geometry still tested",
+    "actualRuntimeRows": 37,
+    "seekMatches": true,
+    "rendered": [
+      {
+        "image": "pickup_close_000.jpg",
+        "imageSha256": "39b59638801b0dfdd2faba190ca33b927d423dc8a3b62f166fa37f18c3fa91d3"
+      },
+      {
+        "image": "pickup_close_016.jpg",
+        "imageSha256": "4ccb20fc227d3a660dd483ec636da85b03b18aebac001b416f0b7273e64fdb24"
+      },
+      {
+        "image": "pickup_close_032.jpg",
+        "imageSha256": "49227d59acdf862f811ab19ae127077d3c7d4199f284792e15b73371c3e9cfdf"
+      }
+    ],
+    "hashes": {
+      "rocketbox_pickup_scene.mjs": "8d4f76e2e1b607ad5e9dbde3645ca0e821b1968c199a68e0536ecbf11e335dc3",
+      "rocketbox_pickup_fixture.json": "62fcc804523bf5e9d4ae7e3cbfab16d17f118ff81416f343a97cab25e08da28d",
+      "proof/records.json": "67e1b90399879b02b992ef1a6398cd87072b6eec8be61e4142341891dd620dad",
+      "proof/close_contact.jpg": "5a8dffe9a2055a8db21d6d2e9c130f6b9e90382113a5101b4aee3d6840e50c35",
+      "rocketbox_pickup_pins.json": "35f323e53a07df13e8ccb1f52fceee1d612725bcddf1ea313c6a06bd74ffe8d4"
+    }
+  }
+}

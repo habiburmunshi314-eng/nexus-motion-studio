@@ -18,6 +18,8 @@ EXACT=(
  ('In a dry forest in daylight, an adult man walks along the trail.','rocketbox_walk'),
  ('Subah sookhe jungle mein ek aadmi kursi par baitha hai.','rocketbox_seat'),
  ('Subah sookhe jungle mein ek aadmi kursi par baithta hai.','rocketbox_sit'),
+ ('In a dry forest in daylight, an adult man picks up a slim carton from a wooden table.','rocketbox_pickup'),
+ ('Subah sookhe jungle mein ek aadmi mez se patla dibba uthata hai.','rocketbox_pickup'),
  ('In a dry forest in daylight, an adult man sips from a cup.','rocketbox'),
  ('In a dry forest in daylight, an adult woman knocks on a closed wooden cabin door.','rocketbox'),
  ('Subah pahaadi jungle mein jharna behta hai.','waterfall'),
@@ -67,6 +69,12 @@ class StrictSubjectTests(unittest.TestCase):
   self.assertEqual(r['status'],'visual_review_held')
   self.assertEqual(r['subject_coverage']['findings'][0]['line'],2)
   self.assertIn('civilian_ferry',r['subject_coverage']['route_evidence'])
+ def test_exact_carton_pickup_does_not_clear_generic_pickup(self):
+  text='In a dry forest in daylight, an adult man picks up a slim carton from a wooden table.'
+  report=preflight(text+'\nA small box is picked up in a forest clearing in daylight.',strict_subject_coverage=True)
+  self.assertEqual(report['status'],'visual_review_held')
+  self.assertEqual(report['subject_coverage']['known_requirements_held'],1)
+  self.assertEqual(report['subject_coverage']['findings'][0]['line'],2)
  def test_roman_hinglish_unverified_requirements(self):
   phrases={
    'horse_or_carriage':'Subah pahaadi raaste par ghoda chalta hai.',

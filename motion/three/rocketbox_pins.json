@@ -137,7 +137,8 @@
       "drink",
       "walk",
       "seat_idle",
-      "sit_idle"
+      "sit_idle",
+      "pickup_carton"
     ],
     "Male_Adult_04": [
       "wave",

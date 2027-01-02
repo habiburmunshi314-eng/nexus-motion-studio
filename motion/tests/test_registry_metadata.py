@@ -27,6 +27,7 @@ class MetadataTests(unittest.TestCase):
    'rocketbox_walk':'In a dry forest in daylight, an adult man walks along the trail.',
    'rocketbox_seat':'Subah sookhe jungle mein ek aadmi kursi par baitha hai.',
    'rocketbox_sit':'Subah sookhe jungle mein ek aadmi kursi par baithta hai.',
+   'rocketbox_pickup':'In a dry forest in daylight, an adult man picks up a slim carton from a wooden table.',
    'city_bus':'Subah sookhi shaant shehri sadak par city bus chalti hai.',
    'schwarzschild':'A non-rotating black hole with a glowing gas disk.',
    'civilian_ferry':'A car ferry sails through calm coastal waters in daylight.',

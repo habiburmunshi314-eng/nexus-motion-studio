@@ -226,7 +226,7 @@ jobs:
           name: nexus-lab-road-vehicle-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/assets/road/
       - uses: actions/download-artifact@v4
-        if: matrix.route == 'rocketbox' || matrix.route == 'rocketbox_walk' || matrix.route == 'rocketbox_seat' || matrix.route == 'rocketbox_sit'
+        if: matrix.route == 'rocketbox' || matrix.route == 'rocketbox_walk' || matrix.route == 'rocketbox_seat' || matrix.route == 'rocketbox_sit' || matrix.route == 'rocketbox_pickup'
         with:
           name: nexus-lab-rocketbox-${{ github.run_id }}${{ inputs.synthetic_batch_first_frame_only && contains(fromJSON('["male-cup","male-walk","female-cup","female-door","male-wave"]'), inputs.synthetic_batch_story) && format('-attempt-{0}-synthetic-{1}', github.run_attempt, inputs.synthetic_batch_story) || '' }}
           path: motion/three/assets/rocketbox/
@@ -241,7 +241,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
           python three/prepare_quality.py
       - name: Verify exact prepared Rocketbox woodland environment
-        if: matrix.route == 'rocketbox' || matrix.route == 'rocketbox_walk' || matrix.route == 'rocketbox_seat' || matrix.route == 'rocketbox_sit'
+        if: matrix.route == 'rocketbox' || matrix.route == 'rocketbox_walk' || matrix.route == 'rocketbox_seat' || matrix.route == 'rocketbox_sit' || matrix.route == 'rocketbox_pickup'
         run: python three/prepare_rocketbox.py --environment-only
       - name: Prepare one audited civilian fishing boat
         if: matrix.route == 'ocean'

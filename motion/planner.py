@@ -9,7 +9,7 @@ from three.rain_selector import requested as rain_requested,claim as rain_claim,
 from three.rbc_selector import requested as rbc_requested,claim as rbc_claim,fields as rbc_fields
 from three.fort_contract import fort_requested
 from three.historic_library_contract import requested as library_requested
-from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, held_device_claim, sit_transition_claim, assign_story_assets
+from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, held_device_claim, sit_transition_claim, pickup_carton_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
 'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
@@ -183,7 +183,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    # Preserve a complete, narrowly verified alias clause through an ordinary
    # comma after its time/location cue. Keep original splitting otherwise.
    for sentence in sentences:
-    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence) or held_device_claim(sentence) or sit_transition_claim(sentence)) else locations.split(sentence)
+    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence) or held_device_claim(sentence) or sit_transition_claim(sentence) or pickup_carton_claim(sentence)) else locations.split(sentence)
     if len(parts)>1 and stationary and semantic_synonyms and not wet:
      from three.semantic_aliases import select_exact_alias
      if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat) or explicit_alias(sentence):parts=[sentence]
@@ -199,12 +199,14 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     if gesture=='walk':duration=min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='seat_idle':duration=min(120,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='sit_idle':duration=118
+    if gesture=='pickup_carton':duration=37
     group=frame;wet=False
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
      shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
      frame+=n
     continue
+   if stationary and pickup_carton_claim(sent):raise ValueError('Exact pickup supports only generic adult man picking up slim carton from table in dry daylight woodland; no arbitrary boxes, women or put-down/release')
    if stationary and sit_transition_claim(sent):raise ValueError('Sit transition supports only generic dry daylight woodland adult man sitting down on a chair; no female or stand-up transition')
    if stationary and held_device_claim(sent):raise ValueError('Device-reading route verifies only generic dry daylight woodland adult woman looking at an already-held phone; no literal tap/text/pickup')
    if stationary and held_phone_claim(sent):raise ValueError('Held phone route verifies only generic dry daylight woodland adult woman already holding a phone to her ear; no pickup/call/lip-sync')
