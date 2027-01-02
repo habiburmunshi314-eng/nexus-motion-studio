@@ -1,0 +1,33 @@
+{
+  "scope": "synthetic exact original test inputs only, not generated world data; fullNativeVisual HOLD",
+  "cases": [
+    {
+      "expectedProof": "proof-village.json",
+      "requestedSeed": 3101,
+      "originalCaptionText": "Kalpanik medieval European gaon.\nGaon shaant hai.\nEk villager gali mein chalta hai.",
+      "expectedWorldSeed": 1461020685,
+      "expectedWorldId": "history-c177eb758dc044cf",
+      "expectedDataStatus": "PASS_DATA_SCRIPT_WORLD",
+      "proofSHA256": "73ca689ca87fb5f389b3d5277f0eeced824188592fd77396d19d48ec0558dad1"
+    },
+    {
+      "expectedProof": "proof-town.json",
+      "requestedSeed": 3102,
+      "originalCaptionText": "Fictional medieval European town.\nA merchant walks along the street.\nThe same merchant stops at a doorway.",
+      "expectedWorldSeed": 2718215884,
+      "expectedWorldId": "history-085fc2183c125218",
+      "expectedDataStatus": "PASS_DATA_SCRIPT_WORLD",
+      "proofSHA256": "1cc194ee8a6385197330a3335f716f56b7f70ba7f33949b283fd768aa49eeb09"
+    },
+    {
+      "expectedProof": "proof-market.json",
+      "requestedSeed": 3103,
+      "originalCaptionText": "Kalpanik medieval European bazaar.\nBazaar bheed bhara hai.\nEk dukandaar awning ke neeche khada hai.\nLog gali mein chalte hain.",
+      "expectedWorldSeed": 3338370601,
+      "expectedWorldId": "history-826861c148bac71a",
+      "expectedDataStatus": "HOLD_DENSITY",
+      "proofSHA256": "70fa4b8707b5629d9759bbcb50c08bf12a7b98aeeeeae113307e9b66790336fd"
+    }
+  ],
+  "crowdTestOnly": "Separate source-town reservation receipt, not the held busy-market world."
+}

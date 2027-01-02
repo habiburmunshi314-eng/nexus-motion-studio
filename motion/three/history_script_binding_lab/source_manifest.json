@@ -1,0 +1,22 @@
+{
+  "schema": "dormant-script-binding-v1",
+  "fullNativeVisual": "HOLD",
+  "sourcePins": {
+    "densityCommit": "a602e017a3411ac45dd6d9a9feb77699fc15b6fb",
+    "densitySHA": "4daa9ecef02222c7bd9f358bf382c2e90f6f8edab22353625b1ab15c6cf547f7",
+    "plannerSHA": "742e6e67824233597380eb740fb92dbde1b5f77bce889bf8dc64e67771afd239",
+    "facadeSHA": "a0689655ea7130d1afa9e4f87dbd1a1ff5d823efff40a2979f1fcf33cf124461",
+    "timberGraphSHA": "21a00bcda18c47f87b774f57c2cf72b0df7298a99a973e38f707bf6e66faa421",
+    "streetPropsSHA": "b44a867843de36628f6d2822138959fe6753f08bcf908fbf225fa24fce2d20bb"
+  },
+  "localFiles": {
+    "history_script_binding.py": "ea63734a3a963335ca9e40a22c53cdc0491e606d04cb55fff8b98b13416404e4",
+    "README.md": "e1117e560ce956f2855b0efcb588423de7f1ebc8de707a9b240bc4c5bad0ce02"
+  },
+  "proofs": {
+    "proof-village.json": "73ca689ca87fb5f389b3d5277f0eeced824188592fd77396d19d48ec0558dad1",
+    "proof-town.json": "1cc194ee8a6385197330a3335f716f56b7f70ba7f33949b283fd768aa49eeb09",
+    "proof-market.json": "70fa4b8707b5629d9759bbcb50c08bf12a7b98aeeeeae113307e9b66790336fd",
+    "proof-crowd-capacity-test-only.json": "2d031b296b29f764cb59a72b36df5e4d36304410185539c858f056e5502e6e11"
+  }
+}
