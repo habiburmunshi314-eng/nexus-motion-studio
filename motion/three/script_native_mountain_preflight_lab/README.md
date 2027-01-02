@@ -11,3 +11,13 @@ PYTHONPATH=/path/to/repo/motion python -m unittest -v test_candidate.py
 node --test scenic_camera.test.mjs
 ```
 Five Python and four Node tests pass. No binaries included. The camera_driver.mjs consumes explicit independently verified adapted terrain; no default or original-terrain substitute.
+
+## Actual scenic camera PASS on independently adapted terrain
+Original first scenic candidate group held: far terrain actual rays met depth thresholds, but actor frame center x exceeded .30 due forward look lead2.5m. Preserve initial_scenic_hold.json.txt. One bounded camera-only refinement tested shorter .75/1.25m forward lead without changing terrain or thresholds. Actual final 68 candidates, 28 establishing and25 tracking pass, chosen same side -1. First2s rear oblique145°, distance10m, eye6m, focal36mm, lead.75m, actor17.73–19.14% frame height, coverage margins ≥.518. Second2s front/side70°, distance4m, eye1.8m, focal36mm, actor47.75–48.97%, minimum margin.365. Existing cut tick60 preserved, no pose/time changes. Five establishing 49-ray checks each 28.57% distant terrain>100m and14.29%>300m, actual max598m; tracking24.49%>100m max357m. Establishing sampled sky0, actual terrain fills sampled view; not a skyline or premium visual proof. Actual near ground root unchanged exact0, protected vertex/normals unchanged, exact160m relief, global ray error9.24e-14m. Terrain-only sightline, no meadow/scatter occlusion claim or raster.
+
+Reproduce camera gate with independent exact adapter source:
+```
+python run_camera.py --browser /path/to/chromium --three /path/to/three --repo /path/to/nexus_repo --mountain /path/to/final/mountain/motion/three --shared /path/to/exact/shared/forest/motion/three
+node --test scenic_camera.test.mjs scenic_receipt.test.mjs
+```
+Twelve total tests pass (5 Python,7 Node). Actual skyline/grass/rock and combined real skin/camera/vegetation geometry remain separate; no raster or remote.

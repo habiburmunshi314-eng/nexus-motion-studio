@@ -44,7 +44,7 @@ export async function proposeMountainSceneCamera({T,p,curve,boxes,terrain,ground
   const desired=range.name==='establish'?.19:.50,mean=metrics.sumCoverage/out.length,scenicPass=range.name==='establish'?(scenic.far100Ratio>=limits.estFar100Ratio&&scenic.far300Ratio>=limits.estFar300Ratio):scenic.far100Ratio>=limits.trackFar100Ratio;
   return {config,range,metrics:{...metrics,meanCoverage:mean},samples:out,failedTicks:fail,scenicMid:scenic,scenicPass,score:Math.abs(mean-desired)+.1*Math.max(metrics.maxCenterX,metrics.maxCenterY)-.4*scenic.far100Ratio-.2*scenic.far300Ratio};
  }
- for(const side of [-1,1])for(const distance of [10,12])for(const height of [4,6])for(const lens of [36,42])results.push(audit({side,distance,height,lens,angle:145,lead:2.5,targetH:2.3},shotRows[0]));
+ for(const side of [-1,1])for(const distance of [10,12])for(const height of [4,6])for(const lens of [36,42])for(const lead of [.75,1.25])results.push(audit({side,distance,height,lens,angle:145,lead,targetH:2.3},shotRows[0]));
  for(const side of [-1,1])for(const distance of [3.6,4.0])for(const angle of [40,55,70])for(const lens of [32,36,40])results.push(audit({side,distance,height:1.8,lens,angle,lead:.12,targetH:.9},shotRows[1]));
  const es=results.filter(r=>r.range.name==='establish'&&!r.failedTicks.length&&r.scenicPass),ts=results.filter(r=>r.range.name==='track'&&!r.failedTicks.length&&r.scenicPass),pairs=[];
  for(const a of es)for(const b of ts)if(a.config.side===b.config.side)pairs.push({a,b,score:a.score+b.score});
