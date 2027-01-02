@@ -1,12 +1,13 @@
 /** Audited grounded adult crowd, for a broad pedestrian path only.
  * No wrapping/teleports, no route crossing and no substituted actors.
  */
-export function crowdRoutes(count,{lanes=4,spacing=1.85,rowGap=4.0,startZ=19,travel=8}={}){
+export function crowdRoutes(count,{lanes=4,spacing=1.85,rowGap=4.0,startZ=19,travel=8,seed=823}={}){
  if(!Number.isInteger(count)||count<1||count>32||!Number.isInteger(lanes)||lanes<2||lanes>6||spacing<1.4||rowGap<3.5||travel<6||travel>12)throw new RangeError('Crowd route geometry out of range');
+ let state=seed>>>0;const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  const out=Array.from({length:count},(_,i)=>{
   const lane=i%lanes,row=Math.floor(i/lanes),dir=lane%2?1:-1;
-  const z=startZ-row*rowGap;
-  return {lane,row,laneOffset:(lane-(lanes-1)/2)*spacing,startZ:z,endZ:z+dir*travel,walkSpeed:1.05};
+  const z=startZ-row*rowGap+(rnd()-.5)*.85+(lane%2?.22:-.22);
+  return {lane,row,laneOffset:(lane-(lanes-1)/2)*spacing+(rnd()-.5)*.32,startZ:z,endZ:z+dir*travel,walkSpeed:1.02+rnd()*.16};
  });
  if(out.some(r=>Math.max(r.startZ,r.endZ)>29||Math.min(r.startZ,r.endZ)<-68))throw new RangeError('Crowd leaves near ground');
  return out;
@@ -31,7 +32,7 @@ export async function createGroundedCrowd({scene,world,records,T,dependency,GLTF
    // Check every simulated frame, not just rendered samples. Actual shoe
    // mesh tests run on displayed sample frames and never substitute a model.
    while(last<n){last++;states=actors.map(a=>a.frame(last,{measure:last===n}));minSeen=Math.min(minSeen,minimumSpacing(states.map(s=>s.position)));if(minSeen<.75)throw Error('Crowd clearance violated');}
-   states=actors.map(a=>a.frame(n));
+   if(!states)states=actors.map(a=>a.frame(n));
    return {frame:n,minSpacing:minSeen,actors:states};
   },dispose(){actors.forEach(a=>a.dispose());}
  };

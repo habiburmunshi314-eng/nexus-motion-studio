@@ -16,7 +16,7 @@ const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(58,innerWidth/innerHeight,.04,1400);
 const setting=inventory.world??{seed:823,biome:'mountain',light:'day'};if(!['forest','mountain'].includes(setting.biome)||!['day','twilight'].includes(setting.light)||!Number.isInteger(setting.seed))throw Error('Unsupported crowd location');
 const world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed:setting.seed,biome:setting.biome,light:setting.light,assetRoot:'./assets/',quality:'preview',wrap:true,trailHalfWidth:4.2});
-const count=inventory.actors.length,wide=count>14;const crowd=await createGroundedCrowd({scene,world,records:inventory.actors,T,dependency:locomotion,GLTFLoader,createCast:createGroundedCast,layout:{startZ:wide?19:4}});
+const count=inventory.actors.length,wide=count>14;const crowd=await createGroundedCrowd({scene,world,records:inventory.actors,T,dependency:locomotion,GLTFLoader,createCast:createGroundedCast,layout:{startZ:wide?19:4,seed:setting.seed}});
 window.frame=(i,view)=>{
  const state=crowd.frame(i);
  const positions=wide?[[0,10,29],[3.2,4.5,23],[-3.2,5.3,24]]:[[0,3.5,14],[3.2,2.3,9],[-3.2,3.1,10]],t=wide?[0,1,7]:[0,1.15,1];

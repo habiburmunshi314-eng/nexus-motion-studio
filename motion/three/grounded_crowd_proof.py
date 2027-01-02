@@ -31,3 +31,4 @@ for r in rows:
   for s in x['sole'].values():
    if s['phase']=='PLANTED':assert abs(s['minGap'])<=.035,s
 assert all(x['contactCount']>=2 for x in rows[-1]['actors'])
+print('max planted error',max(abs(s['minGap']) for r in rows for x in r['actors'] for s in x['sole'].values() if s['phase']=='PLANTED'),'actual IK correction count',sum(len(x.get('corrections',[])) for r in rows for x in r['actors']),flush=True)

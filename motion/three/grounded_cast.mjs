@@ -53,12 +53,42 @@ export async function createGroundedCast({scene,world,profile,modelRecord,T,depe
  const z0=route?.startZ??7,lane=route?.laneOffset??0,dir=route?Math.sign(route.endZ-route.startZ):-1,x0=world.trail(z0)+lane;if(route&&(![-1,1].includes(dir)||!Number.isFinite(lane)||!Number.isFinite(z0)||Math.abs(lane)+.55>world.trailHalfWidth))throw Error('Invalid bounded walking route');model.position.set(x0,world.heightAt(x0,z0),z0);model.rotation.y=dir<0?Math.PI:0;model.updateMatrixWorld(true);scene.updateMatrixWorld(true);
  const ctrl=createGroundedActor({model,mapping:unprefix(dependency.mixamoMapping),terrain:world.walkMeshes,dependency,fps:30,config:route?{walkSpeed:route.walkSpeed}: {}});
  ctrl.renderFrame(15);
- let nextZ=route?.endZ??(z0-6),frame=-1;const target=()=>ctrl.moveTo(new T.Vector3(world.trail(nextZ)+lane,world.heightAt(world.trail(nextZ)+lane,nextZ),nextZ));
+ let nextZ=route?.endZ??(z0-6),frame=-1,visualRest=null,corrections=[];
+ const chains=Object.fromEntries(['left','right'].map(side=>{const k=side[0].toUpperCase()+side.slice(1);return [side,['UpLeg','Leg','Foot'].map(n=>model.getObjectByName(k+n))]}));
+ const solver=route?new dependency.TwoBoneIK():null;
+ // The controller uses an ankle estimate. Some real shoe shapes extend
+ // differently on slopes. Correct the actual visible planted mesh with a
+ // bounded two-bone IK pass, preserving limb lengths and ankle orientation.
+ // Restore the simulation pose before advancing the controller clock.
+ const restore=()=>{if(visualRest){for(const [bone,q] of visualRest)bone.quaternion.copy(q);model.updateMatrixWorld(true);visualRest=null;}};
+ const sample=()=>measureSoles({sole,controller:ctrl,world,T});
+ const correct=()=>{
+  let report=sample();if(!solver||visualRest)return report;corrections=[];
+  for(let pass=0;pass<2;pass++){
+   let changed=false;
+   for(const [side,value] of Object.entries(report)){
+    const gap=value.minGap;if(value.phase!=='PLANTED'||Math.abs(gap)<.009)continue;
+    if(Math.abs(gap)>.075)throw Error('Actual shoe requires unsupported large IK correction: '+gap);
+    if(!visualRest)visualRest=Object.values(chains).flat().map(b=>[b,b.quaternion.clone()]);
+    const [rootBone,middleBone,endBone]=chains[side];
+    const target=endBone.getWorldPosition(new T.Vector3());target.y-=gap;
+    const poleTarget=middleBone.getWorldPosition(new T.Vector3());
+    const result=solver.solve({rootBone,middleBone,endBone,target,poleTarget,preserveEndRotation:true});
+    if(!Number.isFinite(result.error)||result.error>.045)throw Error('Visible planted ankle target unreachable');
+    corrections.push({side,pass,beforeGap:gap,ikError:result.error,reachable:result.reachable});
+    model.updateMatrixWorld(true);changed=true;
+   }
+   if(!changed)break;report=sample();
+  }
+  return report;
+ };
+ const target=()=>ctrl.moveTo(new T.Vector3(world.trail(nextZ)+lane,world.heightAt(world.trail(nextZ)+lane,nextZ),nextZ));
  if(walk)target();
  const at=(n,{measure=true}={})=>{
   if(!Number.isInteger(n)||n<frame||n>9000)throw RangeError('Non-monotonic or invalid actor frame');
+  if(n>frame){restore();corrections=[];}
   while(frame<n){frame++;const p=ctrl.human.position;if(walk&&!route&&p.z<nextZ+.45&&nextZ>-50){nextZ-=6;target();}ctrl.renderFrame(frame+15);}
-  const p=ctrl.human.position;return{id:profile.id,modelSha256:digest,frame,position:{x:p.x,y:p.y,z:p.z},speed:ctrl.human.speed,contactCount:ctrl.contacts.length,sole:measure?measureSoles({sole,controller:ctrl,world,T}):null};
+  const p=ctrl.human.position,soles=measure?correct():null;return{id:profile.id,modelSha256:digest,frame,position:{x:p.x,y:p.y,z:p.z},speed:ctrl.human.speed,contactCount:ctrl.contacts.length,sole:soles,corrections:measure?corrections.slice():[]};
  };
  return {id:profile.id,model,calibration,modelSha256:digest,frame:at,dispose(){scene.remove(model);model.traverse(o=>{o.geometry?.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){for(const x of Object.values(m))if(x?.isTexture)x.dispose();m.dispose()}});}};
 }

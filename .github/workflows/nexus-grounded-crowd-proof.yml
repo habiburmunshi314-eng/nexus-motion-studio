@@ -57,7 +57,7 @@ jobs:
           a=json.load(open('three/vendor/ara-human/profile_tests/crowd_manifest.json'))['actors']
           assert len(a)==32 and len({r['sha256'] for r in a})==32
           PY
-      - name: Render actual grounded cast samples
+      - name: Render grounded cast with actual sole IK correction
         run: python -u three/grounded_crowd_proof.py
       - name: Upload sample proof
         if: always()

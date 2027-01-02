@@ -127,3 +127,16 @@ Not a dense crowd/people collision simulator, only a bounded dry broad path.
 The new public workflow tests 32 genuinely unique script-derived model
 profiles, changing the terrain seed/biome and color/appearance from the
 actual script; only supported forest/mountain routes are accepted.
+
+32-person public sample run 53228203304 rendered 32 distinct actual
+generated meshes, all made five footsteps, minimum center spacing 1.843 m.
+However the actual planted right-shoe error reached 0.05433 m, violating
+the 0.035 m gate. This is a failed quality proof, not an approved crowd.
+The bounded actual-sole correction uses the pinned source TwoBoneIK,
+preserves ankle orientation and limb lengths, restores the unmodified
+simulation pose before advancing time; it never increases the threshold.
+Seeded staggered routes and variable walking speeds remove the strict grid.
+Seven actual distinct models were rerendered with this correction:
+max planted shoe gap 0.00890 m, min center spacing 1.797 m, minimum
+2.502 m of travel, five footsteps each, all four views passed.
+The 32-person exact public rerun must independently prove the same gate.

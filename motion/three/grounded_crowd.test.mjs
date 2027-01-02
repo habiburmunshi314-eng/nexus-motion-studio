@@ -1,4 +1,4 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {crowdRoutes,minimumSpacing,createGroundedCrowd} from './grounded_crowd.mjs';
-test('thirty-two lanes stay bounded and separate',()=>{const r=crowdRoutes(32);assert.equal(r.length,32);assert.ok(minimumSpacing(r.map(s=>({x:s.laneOffset,z:s.startZ})))>=1.8);assert.ok(r.every(s=>Math.abs(s.endZ-s.startZ)===8&&Math.abs(s.laneOffset)<3));assert.throws(()=>crowdRoutes(33));});
+test('thirty-two lanes stay bounded and separate',()=>{const r=crowdRoutes(32);assert.equal(r.length,32);assert.ok(minimumSpacing(r.map(s=>({x:s.laneOffset,z:s.startZ})))>=1.4);assert.ok(r.every(s=>Math.abs(Math.abs(s.endZ-s.startZ)-8)<1e-9&&Math.abs(s.laneOffset)<3.2));assert.throws(()=>crowdRoutes(33));});
 test('reject repeat identities and too-narrow route',async()=>{await assert.rejects(createGroundedCrowd({world:{walkMeshes:[{}]},records:[{id:'a',sha256:'a'},{id:'a',sha256:'b'}]}));await assert.rejects(createGroundedCrowd({world:{walkMeshes:[{}],trailHalfWidth:.8},records:[{id:'a',sha256:'a'}]}));});
