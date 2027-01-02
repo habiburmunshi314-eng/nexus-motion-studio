@@ -19,7 +19,7 @@ UNRELATED=(
  'Subah shaant samundar mein fishing boat chalti hai.',
 )
 class MetadataTests(unittest.TestCase):
- def test_eleven_existing_descriptors(self):
+ def test_fourteen_existing_descriptors(self):
   rows={
    'steam_rail':UNRELATED[4], 'civilian_aircraft':UNRELATED[5],
    'market_cloth':UNRELATED[3], 'scenic_mist':UNRELATED[1],
@@ -29,6 +29,9 @@ class MetadataTests(unittest.TestCase):
    'rocketbox_sit':'Subah sookhe jungle mein ek aadmi kursi par baithta hai.',
    'city_bus':'Subah sookhi shaant shehri sadak par city bus chalti hai.',
    'schwarzschild':'A non-rotating black hole with a glowing gas disk.',
+   'civilian_ferry':'A car ferry sails through calm coastal waters in daylight.',
+   'windmill':'Subah pahaadi maidan mein purani hawa ki chakki ghoomti hai.',
+   'historical_fort':'A fictional stone fort courtyard in daylight.',
   }
   self.assertEqual(set(rows),set(METADATA))
   for name,text in rows.items():
@@ -48,7 +51,7 @@ class MetadataTests(unittest.TestCase):
   p,_,_=build(UNRELATED[4]);q=p[0]
   for edits in ({'steam_rail':'bad'}, {'rail_group':True}, {'wet':True},
                 {'civilian_aircraft':'regional-turboprop-v1'}, {'scenic_mist':'valley-density-v1'},
-                {'ocean_route':'fishing-boat-v1'},{'schwarzschild_route':'schwarzschild-disk-v1'},{'city_bus':'non-step-city-bus-v1'}):
+                {'ocean_route':'fishing-boat-v1'},{'schwarzschild_route':'schwarzschild-disk-v1'},{'city_bus':'non-step-city-bus-v1'},{'fort_alias':'explicit-route-alias-v1'},{'windmill_group':0},{'ferry_group':0}):
    with self.subTest(edits=edits), self.assertRaises(ValueError):
     describe_existing({**q,**edits},resolve_route=resolve_route)
  def test_shared_flag_family_and_orphan_roles(self):

@@ -167,6 +167,10 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    if forced not in (*rules,*locations.PLACES,*locations.ACTIONS,'card'):raise ValueError('Unknown scene tag')
    line=line[m.end():]
   sentences=re.split(r'(?<=[.!?])\s+',line)
+  def explicit_alias(text):
+   if not stationary or not semantic_synonyms or wet:return None
+   from three.explicit_route_aliases import match_clause
+   return match_clause(text,forced,{'civilian_ferry':calm_coastal_ferry,'city_bus':quiet_city_bus,'windmill':windmill_requested,'historical_fort':fort_requested})
   def scene_parts():
    # Preserve a complete, narrowly verified alias clause through an ordinary
    # comma after its time/location cue. Keep original splitting otherwise.
@@ -174,7 +178,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence) or sit_transition_claim(sentence)) else locations.split(sentence)
     if len(parts)>1 and stationary and semantic_synonyms and not wet:
      from three.semantic_aliases import select_exact_alias
-     if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat):parts=[sentence]
+     if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat) or explicit_alias(sentence):parts=[sentence]
     yield from parts
   for sent in scene_parts():
    gesture=generic_gesture(sent) if stationary and forced in (None,'forest') else None
@@ -196,6 +200,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    if stationary and sit_transition_claim(sent):raise ValueError('Sit transition supports only generic dry daylight woodland adult man sitting down on a chair; no female or stand-up transition')
    if stationary and held_phone_claim(sent):raise ValueError('Held phone route verifies only generic dry daylight woodland adult woman already holding a phone to her ear; no pickup/call/lip-sync')
    if stationary and fixed_door_claim(sent):raise ValueError('Fixed cabin door route verifies only generic dry daylight woodland adult woman knocking on a closed door; no opening')
+   ext_alias=explicit_alias(sent)
+   ext_route=ext_alias.route if ext_alias else None
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None
    schwarzschild=schwarzschild_disk(sent) if stationary and forced in (None,'space') else False
@@ -211,16 +217,22 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    autumn=autumn_requested(sent) if stationary and forced in (None,'forest') else False
    if stationary and autumn_claim(sent) and not autumn:raise ValueError('Autumn route verifies generic dry daylight maple woodland trail with falling leaves only')
    windmill=windmill_requested(sent) if stationary and forced in (None,'mountain') else False
+   if ext_route=='windmill':windmill=True
    if stationary and windmill_claim(sent) and not windmill:raise ValueError('Windmill route verifies generic turning old tower windmill in dry daytime mountain meadow only')
    steam_rail=mountain_steam_rail(sent) if stationary and forced in (None,'mountain','wheel') else False
    civilian_aircraft=mountain_coastal_turboprop(sent) if stationary and forced in (None,'plane','mountain') else False
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
    city_bus=quiet_city_bus(sent) if stationary and forced in (None,'truck','city') else False
    civilian_ferry=calm_coastal_ferry(sent) if stationary and forced in (None,'ship','sea') else False
+   if ext_route=='city_bus':city_bus=True
+   if ext_route=='civilian_ferry':civilian_ferry=True
    if stationary and has(FERRY_WORDS,sent) and not civilian_ferry:raise ValueError('Ferry route verifies generic calm daylight coastal cruise only')
    # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
    # Preserve all prior route precedence, original clauses and captions.
-   if stationary and semantic_synonyms and not wet and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,autumn)):
+   if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
+                         windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
+    raise ValueError('Conflicting exact alias and existing primary route')
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,autumn,windmill)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -246,6 +258,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     shot=dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked)
     if stationary and forced in (None,'card') and fort_requested(sent) and count==1:
      shot.update(forced='card',scene='card',_fort_request=True)
+    elif ext_route=='historical_fort' and count==1:
+     from three.explicit_route_aliases import VERSION as FORT_ALIAS_VERSION
+     shot.update(forced='card',scene='card',_fort_request=True,fort_alias=FORT_ALIAS_VERSION)
     if requested_run(sent):shot['gait']='run'
     if interior:
      # Whole-sentence visual meaning survives caption segmentation.
@@ -273,7 +288,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     if autumn:
      shot.update(autumn_fields(sent,wet=wet,group=vehicle_group))
     if windmill:
-     shot.update(windmill_fields(sent,wet=wet,group=vehicle_group))
+     shot.update(windmill_fields(ext_alias.canonical if ext_route=='windmill' else sent,wet=wet,group=vehicle_group))
     if steam_rail:
      if wet:raise ValueError('Steam railway route requires dry terrain')
      shot.update(forced='mountain',scene='wheel',steam_rail='mountain-steam-v1',rail_group=vehicle_group,parked=False)

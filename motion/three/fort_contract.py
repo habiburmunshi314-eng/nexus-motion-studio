@@ -7,8 +7,19 @@ POS=re.compile(r'^(?:a |an )?(?:fictional|illustrative) (?:old |colonial )?stone
 NEG=re.compile(r'\b(?:no|not|without|nahi|nahin|modern|ruined|destroyed|war|battle|snow|rain|wet|night|people|person|crowd|army|soldiers?|man|woman|child|children|walking|running)\b',re.I)
 def fort_requested(text):
  return isinstance(text,str) and POS.fullmatch(text.strip()) is not None and not NEG.search(text)
+def _text_eligible(q):
+ text=q.get('text','')
+ if 'fort_alias' not in q:return bool(POS.search(text.strip()) and not NEG.search(text))
+ try:
+  from .explicit_route_aliases import fort_alias_eligible
+  from .scene_registry import PRIMARY_ROUTE_FLAGS
+ except ImportError:
+  from explicit_route_aliases import fort_alias_eligible
+  from scene_registry import PRIMARY_ROUTE_FLAGS
+ if any(q.get(k) is not None for k in PRIMARY_ROUTE_FLAGS-{'fort_version','fort_fictional','fort_alias'}):return False
+ return fort_alias_eligible(text,q.get('fort_alias'),fort_requested)
 def eligible(q):
- return bool(q.get('scene')=='card' and q.get('location')=='card' and q.get('light')=='day' and q.get('actor_profile') is None and q.get('crowd_count')==0 and not q.get('wet') and not q.get('parked') and q.get('camera') in ('push','arc','pull') and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151 and POS.search(q.get('text','').strip()) and not NEG.search(q.get('text','')))
+ return bool(q.get('scene')=='card' and q.get('location')=='card' and q.get('light')=='day' and q.get('actor_profile') is None and q.get('crowd_count')==0 and not q.get('wet') and not q.get('parked') and q.get('camera') in ('push','arc','pull') and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151 and _text_eligible(q))
 def select_fort(shots):
  for q in shots:
   if eligible(q):q['fort_version']=VERSION;q['fort_fictional']=True

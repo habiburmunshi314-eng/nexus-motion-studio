@@ -51,7 +51,7 @@ def resolve_route(q,backend):
     validate_scenic_mist(q,backend)
     validate_far_fir(q,backend)
     validate_woodland_dressing(q,backend)
-    if q.get('fort_version') is not None or q.get('fort_fictional') is not None:
+    if q.get('fort_version') is not None or q.get('fort_fictional') is not None or q.get('fort_alias') is not None:
         if backend in ('mixed','historical_fort') and fort_eligible(q) and q.get('fort_version')==FORT_VERSION and q.get('fort_fictional') is True:return 'historical_fort'
         raise ValueError('Unsupported fictional historical fort')
     if any(q.get(k) is not None for k in ('schwarzschild_route','blackhole_group','blackhole_style')):

@@ -1,4 +1,4 @@
-"""Read-only examples of eleven existing route contracts/overlay capabilities.
+"""Read-only examples of fourteen existing route contracts/overlay capabilities.
 
 Catalog metadata is not the runtime selector. This does not register new
 routes, infer flags from narration, execute hooks, or supply synthetic proof
@@ -121,17 +121,32 @@ METADATA = MappingProxyType({r.name:r for r in (
         ('prepare_quality.py',),24,180,
         (('schwarzschild_provenance.md','ac49df3b7f29ad494ce3a2edd3a2383071e0dd83dfe3818eb5d35a4f8e4bbf0c'),),
         'scene_route.schwarzschild_eligible','schwarzschild_contract.verify_meta','schwarzschild_contract.render_row','previousBlackholeState'),
+    RouteMetadata('civilian_ferry','car-ferry-v1','civilian_ferry','ferry_group','civilian_ferry','ferry_lab_scene.html',
+        ('prepare_quality.py','prepare_ferry.py'),15,151,
+        (('ferry_pin.json','43a504c69d53b8dc9e0ad1137cf3259367d2d4d8eb9e8d0157c8a8eceb38f552'),),
+        'scene_route.civilian_ferry_eligible','ferry_route_contract.verify_meta','ferry_route_contract.render_row','previousFerryState'),
+    RouteMetadata('windmill','mountain-historic-windmill-v1','windmill_route','windmill_group','windmill','windmill_scene.html',
+        ('prepare_quality.py','prepare_windmill.py','prepare_tevy_trees.py'),12,151,
+        (('windmill_pins.json','8ef3bcda475df342e6ace1a30e859c6914541f514c5dab952859e8a30e598c68'),
+         ('windmill_provenance.md','067eb8da5ff8b3fc654529ff1a188f7122fc05dac3ceb4c83809fbbaf9458de9')),
+        'windmill_selector.windmill_eligible','windmill_contract.verify_meta','windmill_contract.render_row','windmillPose'),
+    RouteMetadata('historical_fort','modular-fort-courtyard-v1','fort_version',None,'historical_fort','fort_native.html',
+        ('prepare_quality.py','prepare_fort.py'),12,151,
+        (('fort_pins.json','f35b5f7d5c7c5b1534ffde41e341c6c39f1e3b3b5ab3c3fed4829b143ed55247'),
+         ('fort_provenance.md','82a1cc497181d4e586e99c81aa3cb2a87cc7d2c0082a0a4ec5dc8e8320d86a17')),
+        'fort_contract.eligible','fort_contract.verify_fort','fort_contract.verify_frame',None),
 )})
 
 # Other existing primary capabilities that cannot coexist with a registered
 # primary or scenic overlay. Never mutate the original plan.
 OTHER_PRIMARY=('waterfall_route','waterfall_group','ocean_route','ocean_group',
-               'road_vehicle','road_vehicle_group','stationary_track','stationary_group')
+               'road_vehicle','road_vehicle_group','road_vehicle_mode','stationary_track','stationary_group','autumn_route','autumn_group')
 # A flag family can have multiple verified versions (stationary, walk, already-seated and male sit transition).
 # Select only one already-tagged version; never infer it from auxiliary data.
 AUXILIARY={'rocketbox_version':('rocketbox_clip','rocketbox_asset','rocketbox_prop','rocketbox_source_start'),
            'market_cloth_route':('market_cloth_roles',),
-           'schwarzschild_route':('blackhole_style',)}
+           'schwarzschild_route':('blackhole_style',),
+           'fort_version':('fort_fictional','fort_alias',)}
 
 
 def describe_existing(q, backend='mixed', *, resolve_route):

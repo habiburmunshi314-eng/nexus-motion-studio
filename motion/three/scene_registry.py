@@ -289,6 +289,7 @@ PRIMARY_ROUTE_FLAGS=frozenset((
     # Environmental overlays are not part of these two primary route proofs.
     'scenic_mist','far_fir','scenic_forest','distant_stands','distant_relief','landscape_camera',
     'schwarzschild_route','blackhole_group','blackhole_style','city_bus','bus_group',
+    'civilian_ferry','ferry_group','windmill_route','windmill_group','fort_version','fort_fictional','fort_alias','autumn_route','autumn_group',
 ))
 
 
