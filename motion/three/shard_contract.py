@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json,math
 from pathlib import Path
+from schwarzschild_contract import verify_meta as bh_meta,verify_row as bh_row
 from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
 from far_fir_contract import verify_far_fir
@@ -34,7 +35,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};rocketbox_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};rocketbox_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     validate_story_identity(plan)
     for m in ordered:
@@ -49,7 +50,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -83,7 +84,17 @@ def validate_manifests(plan,manifests):
                 if q.get('distant_relief'):
                     ev=r.get('relief',{});
                     if r.get('distant_relief')!=q['distant_relief'] or ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not isinstance(ev.get('reliefMassError'),(int,float)) or not 0<=ev['reliefMassError']<=.001 or not isinstance(ev.get('reliefMoved'),(int,float)) or ev['reliefMoved']<=0 or not isinstance(ev.get('reliefPeakDelta'),(int,float)) or ev['reliefPeakDelta']<=0:raise ValueError('Invalid distant relief report')
-                if route=='rocketbox':
+                if route=='schwarzschild':
+                    sig=bh_meta(q,r.get('blackhole_meta',{}))
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('blackhole_rows')
+                    if r.get('actor') is not None or r.get('illustration') is not True or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing Schwarzschild ray proof')
+                    g=blackhole_groups.setdefault(route_world_key(q),{'sig':sig,'last':None,'end':0})
+                    if g['sig']!=sig or g['end']!=begin:raise ValueError('Schwarzschild clock/source changed')
+                    prev=r.get('blackhole_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last'])):raise ValueError('Black hole camera discontinuity across shards')
+                    for row,n in zip(rows,range(begin,end)):g['last']=bh_row(q,n,row)
+                    g['end']=end
+                elif route=='rocketbox':
                     meta=rb_meta(q,r.get('rocketbox_meta',{}));actor=q['actor_profile']['id'];digest=meta['modelSha256']
                     if r.get('actor')!=actor or r.get('modelSha256')!=digest or cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Rocketbox shard actor changed')
                     begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('rocketbox_rows')

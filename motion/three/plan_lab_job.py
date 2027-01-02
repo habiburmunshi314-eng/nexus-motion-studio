@@ -9,7 +9,7 @@ from scene_route import validate_plan_routes, route_world_key, outdoor_eligible,
 from shard_contract import plan_id
 from scenic_mist_contract import select_scenic_mist
 from far_fir_contract import select_far_fir
-LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'market_cloth':12,'rocketbox':12}
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'market_cloth':12,'rocketbox':12,'schwarzschild':24}
 def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')

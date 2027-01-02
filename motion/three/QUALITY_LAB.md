@@ -708,3 +708,6 @@ An explicit adult already holding/sipping from a cup in a dry daylight woodland 
 
 ### Optional distant fir stands (lab)
 Explicit generic conifer/fir daylight mountain panorama selects the textured layered LOD2 fir species, leaving near Tevy trees and broadleaf/default unchanged; explicit mist takes priority until combined proof. 12 actual A/B frames across two seeds, same terrain/camera/roots and stand placements, distant stand triangles 22–24% lower. This is measured geometry reduction, not a universal speed or photoreal claim. Source-only deterministic MIT vegetation generator exact pin and proof scope in far_fir_provenance.md.
+
+### Nonrotating Schwarzschild disk (lab)
+Explicit generic nonrotating black hole and accretion disk wording selects actual normalized ray-integrated light bending, rather than a painted flat ring or unrelated space clip. 10 actual low-res preview frames, 110 GPU ray probes vs independent CPU reference incl critical capture/escape. Source MIT exact source and notice in schwarzschild_provenance.md; generated starfield and original camera, no external media. Science illustration label, no named black hole imagery or guaranteed astrophysical observation. Space route intentionally silent.

@@ -97,6 +97,12 @@ def paved_civilian_car(sent):
  if has(r'nahi|nahin|no|without|not|bina|rain|baarish|barish|snow|ice|fog|night|raat|shaam|sunset|people|person|aadmi|insaan|man|woman|girl|boy|ladki|ladka|driver|passenger|crowd|bheed|log|traffic|race|chase|crash|accident|jump|police|truck|bus|jeep|parked|stop|stops|ruk\w*|brak\w*|historic|ancient|real|asli|tesla|bmw|toyota|mercedes|ford',sent):return False
  if re.search(r'\b(?:car|gaadi|gadi|gari|sedan)s\b|\b(?:do|teen|chaar|char|two|three|four|multiple|many|several|kai|bahut)\s+(?:(?:modern|aadhunik|electric|contemporary|ev|white|safed|black|kali)\s+){0,3}(?:car|gaadi|gadi|gari|sedan)',sent,re.I):return False
  return True
+SCHWARZSCHILD_WORDS=r'schwarzschild black ?hole|schwarzschild kaala chhed|non[- ]rotating black ?hole|non[- ]spinning black ?hole'
+def schwarzschild_disk(sent):
+ # Generic non-rotating black hole with a disk, not an observed image.
+ if not all(has(w,sent) for w in (SCHWARZSCHILD_WORDS,r'accretion dis[ck]|glowing gas dis[ck]|garam gas ki dis[ck]|chamakti gas ki dis[ck]')):return False
+ if has(r'kerr|spinning black hole|rotating black hole|m87|sagittarius|interstellar|gargantua|earth|prithvi|surya|real footage|real photo|asli photo|person|people|aadmi|insaan|ladki|ladka|astronaut|spaceship|spacecraft|rocket|satellite|crash|falling into|fall into|entering|inside|two|three|multiple|do|teen|kai|many|no|not|without|nahi|nahin|bina',re.sub(r'non[- ](?:rotating|spinning) black ?hole','static black hole',sent,flags=re.I)):return False
+ return True
 def fictional_space(sent):
  # This source engine contains invented terrain, not real planet maps.
  if not has(r'fictional|imagined|imaginary|kalpanik|kalpnik',sent):return None
@@ -159,6 +165,8 @@ def plan(raw,*,stationary=False):
     continue
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None
+   schwarzschild=schwarzschild_disk(sent) if stationary and forced in (None,'space') else False
+   if stationary and has(SCHWARZSCHILD_WORDS,sent) and not schwarzschild:raise ValueError('Schwarzschild route verifies generic nonrotating black hole with accretion disk only')
    city=quiet_city(sent) if forced in (None,'city') else False
    historical=historical_town(sent) if forced in (None,'city') else False
    dunes=quiet_dune(sent) if forced in (None,'desert') else False
@@ -196,6 +204,8 @@ def plan(raw,*,stationary=False):
      shot['crowd_terrain_explicit']=True
     if space:
      shot.update(forced='space',scene='space',fictional_space=True,space_preset=space)
+    if schwarzschild:
+     shot.update(forced='space',scene='blackhole',schwarzschild_route='schwarzschild-disk-v1',blackhole_group=vehicle_group,blackhole_style=['push','arc','pull'][(locations.seed(raw,'blackhole-camera')+vehicle_group)%3],wet=False,parked=False)
     if city:
      shot.update(forced='city',scene='city',quiet_city=True)
     if historical:

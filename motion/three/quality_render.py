@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 from shard_contract import segments, plan_id
+from schwarzschild_contract import verify_meta as bh_meta,render_row as bh_row,camera_digest as bh_digest
 from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, route_world_key, crowd_world_id
 from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
@@ -47,10 +48,10 @@ def route_url(q,route):
  if route=='market_cloth':return f'market_cloth_scene.html?seed={q["layout"]}&roles={",".join(q["market_cloth_roles"])}'
  if route=='road_vehicle':return f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive'
  if route=='planet':return f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}'
- seeded={'civilian_aircraft':'turboprop_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
+ seeded={'schwarzschild':'schwarzschild_scene.html','civilian_aircraft':'turboprop_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
  if route in seeded:return f'{seeded[route]}?seed={q["layout"]}'
  raise ValueError('Unknown local render page route')
-def caption_overlay(text,fictional=False):
+def caption_overlay(text,fictional=False,scientific=False):
  # Same clean Hinglish caption convention, lower safe margin + two-three lines.
  W,H=SIZE
  for size in range(64,30,-2):
@@ -64,8 +65,8 @@ def caption_overlay(text,fictional=False):
   if len(lines)<=3 and all(font.getlength(l)<=875 for l in lines):break
  else:raise ValueError('Unwrap caption')
  layer=Image.new('RGBA',SIZE,(0,0,0,0));d=ImageDraw.Draw(layer)
- if fictional:
-  label=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',34);d.rounded_rectangle((58,118,425,174),radius=12,fill=(0,0,0,150));d.text((74,128),'KALPANIK DRISHYA',font=label,fill='white')
+ if fictional or scientific:
+  label=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',34);word='SCIENCE ILLUSTRATION' if scientific else 'KALPANIK DRISHYA';d.rounded_rectangle((58,118,round(90+label.getlength(word)),174),radius=12,fill=(0,0,0,150));d.text((74,128),word,font=label,fill='white')
  # Keep subtitles away from face and Shorts action strip, readable on grass.
  for y in range(1340,1670):
   strength=int(110*max(0,1-abs(y-1510)/170))
@@ -96,7 +97,7 @@ def sfx(plan,out,landings=()):
    noise=rng.standard_normal(len(t))
    def low(k):
     c=np.cumsum(np.r_[np.zeros(k),noise]);return (c[k:]-c[:-k])/np.sqrt(k)
-   a=np.zeros_like(t) if q.get('fictional_space') else low(160)*(.022+.005*np.sin(t*4))
+   a=np.zeros_like(t) if q.get('fictional_space') or q.get('schwarzschild_route') else low(160)*(.022+.005*np.sin(t*4))
    if q.get('waterfall_route'):a+=low(16)*.075+low(75)*.025
    if (q['scene']=='walk' or q.get('quiet_city') is True) and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
    for landing in landings:
@@ -107,7 +108,7 @@ def sfx(plan,out,landings=()):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','schwarzschild','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -135,7 +136,7 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,route_world_key(q) if route=='rocketbox' else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','schwarzschild') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
@@ -148,6 +149,7 @@ def render(plan,out,frame_range=None):
     if route=='road_vehicle':vehicle_meta(meta)
     if route=='ocean':ocean_meta(meta)
     if route=='waterfall':waterfall_meta(meta)
+    if route=='schwarzschild':bh_meta(q,meta)
     if route=='steam_rail':steam_meta(meta)
     if route=='rocketbox':rb_meta(q,meta)
     if route=='market_cloth':market_meta(q,meta)
@@ -166,13 +168,16 @@ def render(plan,out,frame_range=None):
     if route=='stationary' and (meta.get('stationaryBackdropTrees',0)<32 or meta.get('stationaryBackdropGrass',0)<8000 or meta.get('backdropGroundSamples',0)<16 or meta.get('backdropGroundError',1)>.08):raise ValueError('Missing stationary background terrain evidence')
     if q.get('ground_cover')=='curl-v1' and (meta.get('curlGrassBlades',0)<10000 or meta.get('curlGrassGroundSamples',0)<5 or meta.get('curlGrassGroundError',1)>.00002 or meta.get('curlGrassMinClearance',0)<.1799):raise ValueError('Missing exact curled ground cover evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
-    cap=caption_overlay(q['text'],fictional=route in ('planet','historical','market_cloth'));clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    cap=caption_overlay(q['text'],fictional=route in ('planet','historical','market_cloth'),scientific=route=='schwarzschild');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     vehicle_previous_pose=vehicle_pose(page.evaluate('n=>window.previousVehicleState(n)',offset+lo-1)) if route=='road_vehicle' and offset+lo>0 else None
     ocean_previous_pose=ocean_pose(page.evaluate('n=>window.previousOceanState(n)',offset+lo-1)) if route=='ocean' and offset+lo>0 else None
     rail_rows=[]
     aircraft_previous_state=page.evaluate('n=>window.previousAircraftState(n)',offset+lo-1) if route=='civilian_aircraft' and offset+lo>0 else None
     aircraft_previous_pose=aircraft_pose(aircraft_previous_state) if aircraft_previous_state else None
     aircraft_rows=[]
+    bh_previous_state=page.evaluate('([q,n])=>window.previousBlackholeState(q,n)',[q,offset+lo-1]) if route=='schwarzschild' and offset+lo>0 else None
+    bh_previous_pose=bh_digest(bh_previous_state,q['layout'],offset+lo-1,q['blackhole_style']) if bh_previous_state else None
+    bh_rows=[]
     steam_previous_state=page.evaluate('n=>window.previousRailState(n)',offset+lo-1) if route=='steam_rail' and offset+lo>0 else None
     steam_previous_pose=steam_pose(steam_previous_state) if steam_previous_state else None
     steam_rows=[]
@@ -249,6 +254,7 @@ def render(plan,out,frame_range=None):
         if cast_hashes.setdefault(res['actor'],sha)!=sha:raise ValueError('Recast lead in crowd')
        sole_gaps.append(res['crowdMaxSoleGap']);crowd_spacing.append(res['crowdMinSpacing'])
        contacts=res.get('crowdContacts',0)
+      if route=='schwarzschild':bh_rows.append(bh_row(q,offset+i,res,meta))
       if route=='waterfall':waterfall_rows.append(waterfall_row(q,offset+i,res,meta))
       if route=='market_cloth':market_rows.append(market_row(q,offset+i,res,meta))
       if route=='civilian_aircraft':
@@ -274,7 +280,7 @@ def render(plan,out,frame_range=None):
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','schwarzschild') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -291,6 +297,7 @@ def render(plan,out,frame_range=None):
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
     report={'shot':j,'route':route,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'world_offset':offset,'world_frame_start':offset+lo,'world_frame_end':offset+hi,'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
+    if route=='schwarzschild':report.update(blackhole_meta=meta,blackhole_rows=bh_rows,blackhole_previous_pose=bh_previous_pose,illustration=True)
     if route=='waterfall':report.update(waterfall_meta=meta,waterfall_rows=waterfall_rows,waterfall_previous_pose=waterfall_previous_pose)
     if route=='market_cloth':report.update(market_meta=meta,market_rows=market_rows,market_previous_pose=market_previous_pose,fictional=True)
     if route=='steam_rail':report.update(steam_meta=meta,steam_rows=steam_rows,steam_previous_pose=steam_previous_pose)
