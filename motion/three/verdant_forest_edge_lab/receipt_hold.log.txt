@@ -1,0 +1,12 @@
+file:///workspace/scratch/51a7b77f337f/nexus_research/jungle_highland_environment/motion/three/verdant_native_forest_edge.mjs:37
+ return {group,nearRows,lobes,stats:{geometryPass,seed,requestedCover:world.vegetation_cover,localProjectedCircularEnvelope:covered/localSamples,localHabitableEnvelope:habitableCovered/Math.max(1,habitableSamples),localSamples,habitableSamples,nearRows:nearRows.length,native:native.length,hero:highIds.size,mid:midRows.length,nativeTris,proxyTriangles,actualTriangles,shadow,rootProbes,rayErr,rayCount,maxProxyRootFloat,regionCount,habitat,rejected,profiles:profiles.map(p=>({height:p.h,rad:p.rad,sourceLeafVertices:p.sourceLeafVertices,opaquePixels:p.opaquePixels,color:p.color,angularSectors:p.ring.length})),canonicalNaturalClearing:true,sourceActorVerified:false,qualityHold:true},renderAuthorized:false,qualityHold:true,dispose(){for(const m of group.children)m.dispose?.();group.clear();[...high,...mid].forEach(m=>m.dispose());proxyGeo.forEach(g=>g.dispose());proxyMat.dispose()}};
+                                                                                                                                                                                                                                                                                                                                                                                                          ^
+
+ReferenceError: rayCount is not defined
+    at buildVerdantForestEdge (file:///workspace/scratch/51a7b77f337f/nexus_research/jungle_highland_environment/motion/three/verdant_native_forest_edge.mjs:37:395)
+    at file:///workspace/scratch/51a7b77f337f/nexus_research/jungle_highland_environment/motion/three/verdant_forest_edge_probe.mjs:2:343
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0

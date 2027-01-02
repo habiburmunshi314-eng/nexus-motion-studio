@@ -1,0 +1,14 @@
+file:///workspace/scratch/51a7b77f337f/nexus_motion_quality/motion/three/script_world_triangle_sampler.mjs:12
+ return {tiles,at(x,z){if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Invalid surface position');const q=tiles.find(q=>x>=q.xs[0]&&x<=q.xs.at(-1)&&z>=q.zs[0]&&z<=q.zs.at(-1));if(!q)throw Error('Outside actual world');const i=find(q.xs,x),j=find(q.zs,z),u=(x-q.xs[i])/(q.xs[i+1]-q.xs[i]),v=(z-q.zs[j])/(q.zs[j+1]-q.zs[j]),k=j*q.cols+i,a=q.p.getY(k),b=q.p.getY(k+1),c=q.p.getY(k+q.cols),d=q.p.getY(k+q.cols+1);return u+v<=1?a+u*(b-a)+v*(c-a):d+(1-u)*(c-d)+(1-v)*(b-d);}};
+                                                                                                                                                                                                     ^
+
+Error: Outside actual world
+    at at (file:///workspace/scratch/51a7b77f337f/nexus_motion_quality/motion/three/script_world_triangle_sampler.mjs:12:198)
+    at slope (file:///workspace/scratch/51a7b77f337f/nexus_research/jungle_highland_environment/motion/three/verdant_native_forest_edge.mjs:20:197)
+    at buildVerdantForestEdge (file:///workspace/scratch/51a7b77f337f/nexus_research/jungle_highland_environment/motion/three/verdant_native_forest_edge.mjs:31:378)
+    at file:///workspace/scratch/51a7b77f337f/nexus_research/jungle_highland_environment/motion/three/verdant_forest_edge_probe.mjs:2:343
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0
