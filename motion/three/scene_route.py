@@ -5,6 +5,7 @@ from woodland_dressing_contract import validate_woodland_dressing
 from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
 from rocketbox_walk_contract import eligible_walk as rb_walk_eligible, WALK_VERSION
 from market_cloth_selector import market_eligible
+from windmill_selector import windmill_eligible
 def interior_eligible(q):
     return (q.get('scene')=='room' and q.get('location')=='room' and q.get('interior_kind') in ('kitchen','gallery','hall') and q.get('coastal_interior') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0)
 def planet_eligible(q):
@@ -53,6 +54,9 @@ def resolve_route(q,backend):
             raise ValueError('Unsupported exact dry woodland walking route')
         if backend in ('rocketbox','mixed') and rocketbox_eligible(q):return 'rocketbox'
         raise ValueError('Unsupported stationary Rocketbox gesture route')
+    if any(q.get(k) is not None for k in ('windmill_route','windmill_group')):
+        if backend in ('mixed','windmill') and windmill_eligible(q):return 'windmill'
+        raise ValueError('Unsupported historical windmill mechanism')
     if any(q.get(k) is not None for k in ('market_cloth_route','market_cloth_roles','market_cloth_group')):
         if backend in ('mixed','market_cloth') and market_eligible(q):return 'market_cloth'
         raise ValueError('Unsupported fictional historical market cloth route')
@@ -108,6 +112,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('windmill_route') is not None:return ('windmill',q.get('layout'),q.get('windmill_group'),q.get('windmill_route'))
     if q.get('schwarzschild_route') is not None:return ('schwarzschild',q.get('layout'),q.get('blackhole_group'),q.get('blackhole_style'))
     if q.get('rocketbox_version') is not None:return rocketbox_world_key(q)
     if q.get('market_cloth_route') is not None:return ('market_cloth',q.get('layout'),q.get('market_cloth_group'),tuple(q.get('market_cloth_roles') or ()))
@@ -147,9 +152,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','schwarzschild'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','schwarzschild','windmill'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'market_cloth':120,'schwarzschild':180}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'market_cloth':120,'schwarzschild':180,'windmill':151}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

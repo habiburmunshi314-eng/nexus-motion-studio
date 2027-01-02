@@ -3,6 +3,7 @@ import re,math,json,os
 from pathlib import Path
 import locations
 import scene_identity
+from three.windmill_selector import windmill_requested,windmill_claim,windmill_fields
 from three.rocketbox_contract import generic_gesture, fixed_door_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
@@ -193,6 +194,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
    cloth_roles=market_cloth_roles(sent) if stationary and forced in (None,'city') else ()
    if stationary and market_cloth_claim(sent) and not cloth_roles:raise ValueError('Market cloth route verifies fictional empty daylight historical awnings/banners only')
+   windmill=windmill_requested(sent) if stationary and forced in (None,'mountain') else False
+   if stationary and windmill_claim(sent) and not windmill:raise ValueError('Windmill route verifies generic turning old tower windmill in dry daytime mountain meadow only')
    steam_rail=mountain_steam_rail(sent) if stationary and forced in (None,'mountain','wheel') else False
    civilian_aircraft=mountain_coastal_turboprop(sent) if stationary and forced in (None,'plane','mountain') else False
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
@@ -247,6 +250,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
      shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
     if waterfall:
      shot.update(forced='mountain',scene='waterfall',waterfall_route='mountain-fall-v1',waterfall_group=vehicle_group,parked=False)
+    if windmill:
+     shot.update(windmill_fields(sent,wet=wet,group=vehicle_group))
     if steam_rail:
      if wet:raise ValueError('Steam railway route requires dry terrain')
      shot.update(forced='mountain',scene='wheel',steam_rail='mountain-steam-v1',rail_group=vehicle_group,parked=False)

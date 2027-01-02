@@ -43,6 +43,7 @@ def arrange(raw,shots):
   if q.get('ocean_route'):place='sea';light='day'
   if q.get('waterfall_route'):place='mountain';light='day'
   if q.get('steam_rail'):place='mountain';light='day'
+  if q.get('windmill_route'):place='mountain';light='day'
   if q.get('rocketbox_clip'):place='forest';light='day'
   if q.get('market_cloth_route'):place='city';light='day'
   if q.get('civilian_aircraft'):place='mountain';light='day'
