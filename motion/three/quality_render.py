@@ -6,6 +6,8 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
+from contextlib import ExitStack
+from city_session import city_server,setup_city,city_frame
 import base64, os, json, sys, subprocess, wave, io, math, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -55,12 +57,12 @@ def sfx(plan,out):
    def low(k):
     c=np.cumsum(np.r_[np.zeros(k),noise]);return (c[k:]-c[:-k])/np.sqrt(k)
    a=np.zeros_like(t) if q.get('fictional_space') else low(160)*(.022+.005*np.sin(t*4))
-   if q['scene']=='walk' and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
+   if (q['scene']=='walk' or q.get('quiet_city') is True) and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
    a*=np.minimum(1,np.minimum(t,t[-1]-t)*25)
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -75,30 +77,42 @@ def render(plan,out,frame_range=None):
  origin=f'http://127.0.0.1:{port}/';errors=[];reports=[];cast_hashes={};crowd_hashes={}
  clips=[]
  try:
-  with sync_playwright() as pw:
+  with ExitStack() as stack, sync_playwright() as pw:
+   city_origin=stack.enter_context(city_server(out)) if any(routes[x['shot']]=='city' for x in selected) else None
+   allowed=(origin,city_origin) if city_origin else (origin,)
    kwargs=dict(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--mute-audio'])
    if os.getenv('CHROMIUM_PATH'):kwargs['executable_path']=os.environ['CHROMIUM_PATH']
    browser=pw.chromium.launch(**kwargs)
    page=browser.new_page(viewport={'width':SIZE[0],'height':SIZE[1]},device_scale_factor=1)
-   page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) or route.request.url.startswith(('blob:','data:')) else route.abort())
+   page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(allowed) or route.request.url.startswith(('blob:','data:')) else route.abort())
    page.on('pageerror',lambda error:errors.append(str(error)))
    page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
-   active_route=None
+   active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['layout'] if route in ('interior','planet') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['layout'] if route in ('interior','planet','city','dune') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
-     href={'grounded':'grounded_cast.html','procedural':'quality.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
-     page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd') else 120000);active_route=page_key
+     if route=='city':
+      city_meta=setup_city(page,city_origin,q['layout'])
+     else:
+      href={'grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune') else 120000)
+     active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
-    key=world_key(q);meta=page.evaluate('q=>window.setup(q)',q)
+    key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
+    if q.get('textured_lead'):
+     if meta.get('wardrobeMode')!='textured_full_v1' or meta.get('modelDetail')!='high' or meta.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05'):raise ValueError('Missing planned textured lead evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
     cap=caption_overlay(q['text'],fictional=route=='planet');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
     shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[]
     try:
      for i in range(lo,hi):
-      res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset])
+      if route=='city':
+       res,jpeg=city_frame(page,i+offset)
+       if res['seed']!=q['layout'] or res['frame']!=i+offset:raise ValueError('City world mismatch')
+      else:
+       res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset]);jpeg=base64.b64decode(res['jpeg'])
       if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
       if route=='grounded':
@@ -123,11 +137,12 @@ def render(plan,out,frame_range=None):
        sole_gaps.append(res['crowdMaxSoleGap']);crowd_spacing.append(res['crowdMinSpacing'])
        contacts=res.get('crowdContacts',0)
       if route=='planet' and (res.get('preset')!=q['space_preset'] or res.get('stats',{}).get('pending')!=0 or res.get('stats',{}).get('planets')!=meta.get('bodies')):raise ValueError('Celestial view/preset mismatch')
+      if route=='dune' and (res.get('duneSeed')!=q['layout'] or res.get('clearance',0)<2 or abs(res.get('time',-1)-(i+offset)/30)>1e-7 or res.get('triangles',0)<1000):raise ValueError('Dune seed, camera clearance or clock mismatch')
       if route=='interior' and (res.get('room')!=q['interior_kind'] or res.get('clearance',0)<.15):raise ValueError('Interior room or camera mismatch')
 
-      im=Image.open(io.BytesIO(base64.b64decode(res['jpeg']))).convert('RGB')
+      im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -145,9 +160,12 @@ def render(plan,out,frame_range=None):
      encoder.wait();raise
     report={'shot':j,'route':route,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'world_offset':offset,'world_frame_start':offset+lo,'world_frame_end':offset+hi,'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
     if route=='crowd':report.update(rosterSha256=meta['rosterSha256'],crowdCount=meta['crowdCount'],modelSha256=meta.get('modelSha256'),crowd_min_spacing=min(crowd_spacing),crowd_max_planted_sole_abs_m=max(sole_gaps),crowd_contacts=contacts)
+    if route=='dune':report.update(duneSeed=meta['duneSeed'],dune_time=res['time'],dune_clearance=res['clearance'],dune_triangles=res['triangles'],dune_height_span=res['heightSpan'])
+    if route=='city':report.update(citySeed=meta['citySeed'],city_clock=res['clock'],city_collisions=0,city_triangles=res['renderInfo']['triangles'])
     if route=='planet':report.update(preset=q['space_preset'],celestial_bodies=meta.get('bodies'),fictional=True)
     if route=='interior':report.update(room=q['interior_kind'],camera_clearance_m=res['clearance'])
     if route=='grounded':report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
+    if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
    browser.close()

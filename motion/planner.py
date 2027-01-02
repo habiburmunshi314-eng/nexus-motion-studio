@@ -31,6 +31,24 @@ def coastal_room(sent):
  for name,words in [('kitchen',r'kitchen|rasoi'),('gallery',r'gallery|art gallery'),('hall',r'hall|living room')]:
   if has(words,sent):return name
  return None
+def quiet_city(sent):
+ # The audited source is a quiet, modern, golden-hour street seen from
+ # walking POV. It contains parked vehicles, not actors or moving traffic.
+ if not all(has(words,sent) for words in (
+  r'modern|aadhunik|contemporary',r'city|shehar|shahar|shahr|shehri|nagar',
+  r'sadak|street|road|gali',r'empty|deserted|khaali|khali|sunsaan',
+  r'shaam|sunset|evening|golden hour')):return False
+ if has(r'person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|people|log|bheed|crowd|market|bazaar|traffic|moving|running|chalti|chalta|gaadi|gari|car|vehicle|rain|baarish|barish|storm|night|raat|morning|subah|snow|barf|historic|historical|prachin|ancient|purana|nahi|nahin|no|without',sent):return False
+ return True
+def quiet_dune(sent):
+ # Invented, unoccupied sand-dune illustration at golden hour, not a
+ # real identified desert or a survivor/action reconstruction.
+ if not all(has(words,sent) for words in (
+  r'desert|registan|registaan',r'dunes?|ret ke teele|ret ke pahaad|ret ke pahad',
+  r'empty|deserted|khaali|khali|sunsaan|kalpanik|fictional',
+  r'shaam|sunset|evening|golden hour')):return False
+ if has(r'sahara|thar|gobi|namib|glamis|real|asli|person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|people|log|bheed|crowd|camel|oont|animals?|car|gaadi|gari|truck|vehicle|running|walk|chal\w*|rain|baarish|barish|storm|night|raat|morning|subah|snow|baraf|snow|nahi|nahin|no|without',sent):return False
+ return True
 def fictional_space(sent):
  # This source engine contains invented terrain, not real planet maps.
  if not has(r'fictional|imagined|imaginary|kalpanik|kalpnik',sent):return None
@@ -53,6 +71,8 @@ def plan(raw):
   for sent in [part for sentence in re.split(r'(?<=[.!?])\s+',line) for part in locations.split(sentence)]:
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None
+   city=quiet_city(sent) if forced in (None,'city') else False
+   dunes=quiet_dune(sent) if forced in (None,'desert') else False
    words=sent.split()
    if not words:continue
    if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
@@ -75,6 +95,10 @@ def plan(raw):
      shot['crowd_terrain_explicit']=True
     if space:
      shot.update(forced='space',scene='space',fictional_space=True,space_preset=space)
+    if city:
+     shot.update(forced='city',scene='city',quiet_city=True)
+    if dunes:
+     shot.update(forced='desert',scene='desert',dune_illustration=True)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

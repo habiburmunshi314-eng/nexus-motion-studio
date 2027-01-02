@@ -29,7 +29,7 @@ function valid(q){
 }
 window.setup=q=>{
  if(!valid(q))throw Error('Crowd source world does not match plan');
- return {world:'grounded-crowd:'+key,actor:entry.lead,rosterSha256:hash,crowdCount:entry.count+Number(!!entry.lead),modelSha256:entry.lead?entry.actors[0].sha256:null,...world.counts};
+ return {world:'grounded-crowd:'+key,actor:entry.lead,rosterSha256:hash,crowdCount:entry.count+Number(!!entry.lead),modelSha256:entry.lead?entry.actors[0].sha256:null,wardrobeMode:entry.lead?entry.actors[0].wardrobeMode??null:null,modelDetail:entry.lead?entry.actors[0].detail??'medium':null,outfit:entry.lead?entry.actors[0].outfit??null:null,...world.counts};
 };
 window.drawFrame=(q,i,offset)=>{
  if(!valid(q)||!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset<0||i+offset>=150)throw Error('Invalid crowd frame');

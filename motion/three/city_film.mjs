@@ -12,7 +12,7 @@ export function createCityFilm({scene,seed,start=.4,fps=30,yaw=0,pitch=-.02}){
  return{seed,frame(i,{forward=1,strafe=0}={}){
   if(!Number.isInteger(i)||i<last||![forward,strafe].every(x=>Number.isFinite(x)&&Math.abs(x)<=1))throw new RangeError('Invalid monotonic frame or motion control');
   // Exactly one walker and scene update per output frame. No wall-clock movement.
-  while(last<i){last++;if(last>0)scene.walker.update(1/fps,{forward,strafe,sprint:false});scene.step(1/fps);}
+  while(last<i){last++;if(last>0)scene.walker.update(1/fps,{forward,strafe,sprint:false});scene.step(1/fps);if(scene.walker.contact!==null)throw Error('City path contacted scene geometry at frame '+last);}
   return {frame:i,seed,clock:scene.clock,position:scene.camera.position.toArray(),speed:scene.walker.speed,contact:scene.walker.contact};
  }};
 }

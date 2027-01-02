@@ -273,3 +273,39 @@ actual planted sole gap .008029 m, moving pixels 27.215%. Same actor and
 roster hashes. Actual render took 237 s in local CPU environment.
 The complete 408-frame recovery is a separate public test; no release
 approval implied.
+
+### Full recovery SUCCESS, city routing and textured lead
+Public recovery 53236022403 completed all eleven changed gait shards and the
+final join. Independently downloaded artifact SHA256
+2dc917f14c739d8d4c2665b559009b5e06c08098ac6f476fc4169fcdd8da20ac;
+output MP4 SHA e054a0e94b4d6f1ab73c5bf0e1485e50d83d5c91f900e70d919fc9e6aed8177e.
+Native 1080x1920/30fps H.264 exact 408 frames and AAC exactly 13.6 seconds,
+all decoded. Reused all 161 unmodified interior/planet frames. 14 contiguous
+ranges; same actor model SHA across grounded/crowd and repeated cuts;
+crowd max planted gap .008826m, min spacing 1.408625m, regular lead
+max planted gap .005326m. This is a full-duration technical *lab* proof,
+not final premium production quality. Main remains unchanged.
+
+The automated lab adds an opt-in high-detail textured full-fit lead.
+All background pedestrians remain on the previous medium source wardrobe.
+The selected mode is recorded in the immutable plan and checked against
+the actual roster/report with exact model digest. Local actual 9-frame
+forest/quiet-city/forest script passed decoded 1080p, 30fps, AAC .3s,
+same high-detail lead GLB and jacket across both forest cuts, max sampled
+sole gap .001710m, city seed 2621242554 fixed clock .1s, zero contacts.
+Separate female mountain native late seek [60,63) passed 3 frames,
+22.239% changing pixels, 3 contacts, distinct high-detail body/model.
+Only the explicit quiet modern empty golden-hour street routes to city;
+no people, moving traffic, real landmarks, historical scenery or rain.
+
+### Invented dune environment
+Pinned public-domain Glamis dune/detail geometry only; four actual CC0
+sand maps. Two revised distinct seeds, eight genuine 540x960 frames,
+387200 triangles; camera clearance about 24m, 420 modeled moving dust
+points (procedural advection, not full fluid physics), actual seed-dependent
+ridge geometry and foreground texture. Movement over 3 seconds exceeds
+12m. No browser errors. Actual native script-selected generic desert
+3-frame 1080x1920 H.264/AAC .1s decoded: 24.00177m clearance, 3.917%
+changed pixels between consecutive frames. No person, real Sahara map,
+animal, moving vehicle, rain or night claim. The explicit empty
+generic golden-hour desert route fails closed for these.

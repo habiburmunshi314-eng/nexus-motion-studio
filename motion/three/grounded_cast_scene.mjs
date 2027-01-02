@@ -15,7 +15,7 @@ let renderer,scene,camera,world,actor,activeKey,record,fill;
 const inventory=await fetch('./vendor/ara-human/profile_tests/cast_manifest.json').then(r=>{if(!r.ok)throw Error('Missing cast manifest');return r.json();});
 window.setup=async(q)=>{
  if(!eligibleShot(q)||!q.actor_profile||q.actor_profile.age<18||q.actor_profile.wardrobe!=='modern_neutral'||q.crowd_count||!['walk','forest','mountain','road'].includes(q.scene))throw Error('Unverified grounded cast shot');
- const key=worldKey(q);if(activeKey===key)return {world:key,actor:actor.id,modelSha256:actor.modelSha256,...world.counts};
+ const key=worldKey(q);if(activeKey===key)return {world:key,actor:actor.id,modelSha256:actor.modelSha256,wardrobeMode:record.wardrobeMode??null,modelDetail:record.detail??'medium',outfit:record.outfit??null,...world.counts};
  if(scene){actor?.dispose();const done=new Set();scene.traverse(ob=>{for(const m of [ob.geometry,...(Array.isArray(ob.material)?ob.material:[ob.material])])if(m&&!done.has(m)){for(const val of Object.values(m))if(val?.isTexture&&!done.has(val)){val.dispose();done.add(val)}m.dispose?.();done.add(m)}});renderer?.dispose();renderer?.domElement.remove();}
  record=inventory.actors.find(a=>a.id===q.actor_profile.id);if(!record||JSON.stringify(record.profile)!==JSON.stringify(q.actor_profile))throw Error('No verified exact cast profile');
  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
@@ -24,7 +24,7 @@ window.setup=async(q)=>{
  // Soft local fill simulates sky bounce into faces under shaded foliage.
  fill=new T.PointLight(0xe5efff,24,7,2);scene.add(fill);
  actor=await createGroundedCast({scene,world,profile:q.actor_profile,modelRecord:record,T,dependency:locomotion,GLTFLoader,walk:q.scene==='walk'&&!q.parked});activeKey=key;
- return {world:key,actor:actor.id,modelSha256:actor.modelSha256,calibration:actor.calibration,...world.counts};
+ return {world:key,actor:actor.id,modelSha256:actor.modelSha256,wardrobeMode:record.wardrobeMode??null,modelDetail:record.detail??'medium',outfit:record.outfit??null,calibration:actor.calibration,...world.counts};
 };
 window.drawFrame=(q,i,offset)=>{
  if(!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset<0||activeKey!==worldKey(q))throw Error('Invalid deterministic scene frame');

@@ -63,3 +63,62 @@ class SceneRoutes(unittest.TestCase):
         self.assertTrue(all((x['end']-x['start'])<=15 for x in t if x['route']=='crowd'))
         q,t,m=build(s,3)
         self.assertEqual(m['frames'],15);self.assertTrue(m['proof']);self.assertEqual(len(t),5)
+    def test_quiet_city_requires_explicit_approved_context(self):
+        from plan_lab_job import build
+        from scene_route import validate_plan_routes
+        text='Shaam ka modern khaali shehar aur sadak.'
+        q,t,m=build(text)
+        self.assertEqual(m['routes'],['city'])
+        self.assertIsNone(q[0]['actor_profile']);self.assertEqual(q[0]['crowd_count'],0)
+        self.assertTrue(all(x['end']-x['start']<=12 for x in t))
+        for s in ('Shaam ka modern shehar aur bheed bhari sadak.','Subah ka modern khaali shehar aur sadak.',
+                  'Shaam ka purana khaali shehar aur sadak.','Shaam ka modern khaali shehar aur sadak jahan log hain.',
+                  'Shaam ka modern khaali shehar aur sadak par gaadi nahi.','Shaam ka modern khaali shehar aur sadak par baarish.'):
+            with self.assertRaises(ValueError):build(s)
+        q[0]['frames']=121
+        with self.assertRaises(ValueError):validate_plan_routes(q,'mixed')
+    def test_city_shard_requires_seed_collision_clock_evidence(self):
+        from shard_contract import ranges,validate_manifests
+        q=plan('Shaam ka modern khaali shehar aur sadak.')[0];q['frames']=4;shots=[q]
+        m=[]
+        for a in ranges(shots,2):
+            a.update(status='shard_rendered_lab',frames=2,size=[1080,1920],fps=30,backend='mixed',shots=[dict(shot=0,global_start=a['start'],global_end=a['end'],world_offset=0,world_frame_start=a['start'],world_frame_end=a['end'],route='city',actor=None,citySeed=q['layout'],city_collisions=0,city_clock=a['end']/30)])
+            m.append(a)
+        self.assertEqual(validate_manifests(shots,m),m)
+        m[1]['shots'][0]['city_clock']=0
+        with self.assertRaises(ValueError):validate_manifests(shots,m)
+        m[1]['shots'][0]['city_clock']=4/30;m[1]['shots'][0]['city_collisions']=1
+        with self.assertRaises(ValueError):validate_manifests(shots,m)
+    def test_textured_lead_is_deterministic_and_explicit(self):
+        from plan_lab_job import build
+        from wardrobe_profiles import candidate
+        s='Subah aadmi jungle mein chalta hai. | Aadmi jungle ki bheed mein chalta hai. | Shaam ka modern khaali shehar aur sadak.'
+        q,t,m=build(s,3,textured_lead=True)
+        self.assertTrue(m['textured_lead']);self.assertEqual(m['routes'],['grounded','crowd','city'])
+        self.assertTrue(q[0]['textured_lead'] and q[1]['textured_lead'])
+        self.assertNotIn('textured_lead',q[2])
+        a,b=candidate(q[0]['actor_profile']),candidate(q[1]['actor_profile'])
+        self.assertEqual(a,b);self.assertEqual(a['detail'],'high')
+        self.assertIn(a['outfit'],{'male_casualsuit01','male_casualsuit03','male_casualsuit05'})
+        self.assertNotIn('textured_lead',build(s,3)[2])
+        with self.assertRaises(ValueError):candidate({**q[0]['actor_profile'],'role':'background-00'})
+    def test_dunes_are_explicit_generic_empty_illustration(self):
+        from plan_lab_job import build
+        q,t,m=build('Shaam ka khaali registan aur ret ke teele.')
+        self.assertEqual(m['routes'],['dune']);self.assertIsNone(q[0]['actor_profile'])
+        self.assertTrue(q[0]['dune_illustration'])
+        for text in ('Shaam ka khaali Sahara registan aur ret ke teele.',
+                     'Shaam ka khaali registan aur ret ke teele par insaan.',
+                     'Subah ka khaali registan aur ret ke teele.',
+                     'Shaam ka khaali registan aur ret ke teele par oont.'):
+            with self.assertRaises(ValueError):build(text)
+    def test_dune_native_shard_seed_clock_clearance(self):
+        from shard_contract import ranges,validate_manifests
+        q=plan('Shaam ka khaali registan aur ret ke teele.')[0];q['frames']=4;shots=[q]
+        m=[]
+        for a in ranges(shots,2):
+            a.update(status='shard_rendered_lab',frames=2,size=[1080,1920],fps=30,backend='mixed',shots=[dict(shot=0,global_start=a['start'],global_end=a['end'],world_offset=0,world_frame_start=a['start'],world_frame_end=a['end'],route='dune',actor=None,duneSeed=q['layout'],dune_clearance=24,dune_time=(a['end']-1)/30,dune_triangles=387200)])
+            m.append(a)
+        self.assertEqual(validate_manifests(shots,m),m)
+        m[1]['shots'][0]['dune_clearance']=0
+        with self.assertRaises(ValueError):validate_manifests(shots,m)

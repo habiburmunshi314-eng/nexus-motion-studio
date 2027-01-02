@@ -32,7 +32,7 @@ def validate_manifests(plan,manifests):
         backend=m.get('backend','procedural')
         if mode is None:mode=backend
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd'):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune'):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -42,6 +42,7 @@ def validate_manifests(plan,manifests):
                 q=seg['q'];route=resolve_route(q,backend)
                 if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route or r.get('world_offset')!=seg['offset'] or r.get('world_frame_start')!=seg['offset']+seg['start'] or r.get('world_frame_end')!=seg['offset']+seg['end']:
                     raise ValueError('Shard shot route/range mismatch')
+                if q.get('textured_lead') and (r.get('wardrobeMode')!='textured_full_v1' or r.get('modelDetail')!='high' or r.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05')):raise ValueError('Missing planned textured actor proof')
                 if route=='grounded':
                     actor=q['actor_profile']['id'];digest=r.get('modelSha256')
                     if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('No verified shard actor')
@@ -56,6 +57,10 @@ def validate_manifests(plan,manifests):
                         if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('Missing lead identity in crowd')
                         if cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Lead changed across crowd shards')
                 elif route=='interior' and r.get('room')!=q['interior_kind']:raise ValueError('Interior room mismatch')
+                elif route=='dune':
+                    if r.get('duneSeed')!=q['layout'] or not isinstance(r.get('dune_clearance'),(int,float)) or r['dune_clearance']<2 or not isinstance(r.get('dune_time'),(int,float)) or abs(r['dune_time']-(seg['offset']+seg['end']-1)/30)>1e-7 or r.get('dune_triangles',0)<1000:raise ValueError('Dune source or time mismatch')
+                elif route=='city':
+                    if r.get('citySeed')!=q['layout'] or r.get('city_collisions')!=0 or not isinstance(r.get('city_clock'),(int,float)) or abs(r['city_clock']-(seg['offset']+seg['end'])/30)>1e-7:raise ValueError('City seed, clearance or clock mismatch')
                 elif route=='planet' and (r.get('preset')!=q['space_preset'] or r.get('fictional') is not True):raise ValueError('Celestial illustration mismatch')
         next_frame=m['end']
     if next_frame!=total:raise ValueError('Incomplete timeline')

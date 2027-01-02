@@ -10,6 +10,10 @@ on:
         type: number
         required: false
         default: 0
+      textured_lead:
+        type: boolean
+        required: false
+        default: false
   workflow_dispatch:
     inputs:
       script:
@@ -20,6 +24,10 @@ on:
         description: "0 = full generated duration; 1–12 = bounded proof"
         type: number
         default: 0
+      textured_lead:
+        description: 'Opt-in high-detail fitted civilian lead (lab)'
+        type: boolean
+        default: false
   push:
     branches: [quality-cast-lab-20270102]
     paths: ['script.txt']
@@ -49,6 +57,7 @@ jobs:
         env:
           NEXUS_LAB_SCRIPT: ${{ inputs.script }}
           NEXUS_SMOKE_FRAMES: ${{ inputs.smoke_frames || 0 }}
+          NEXUS_TEXTURED_LEAD: ${{ inputs.textured_lead || false }}
         run: python three/plan_lab_job.py
       - uses: actions/upload-artifact@v4
         with:
@@ -89,6 +98,8 @@ jobs:
         if: needs.plan.outputs.needs_cast == 'true'
         run: python three/prepare_humans.py
       - name: Generate one unique immutable story roster
+        env:
+          NEXUS_TEXTURED_LEAD: ${{ inputs.textured_lead || false }}
         run: python three/prepare_story_assets.py output/script.txt output/plan.json
       - uses: actions/upload-artifact@v4
         with:
@@ -151,6 +162,12 @@ jobs:
       - name: Prepare audited world-only rooms
         if: matrix.route == 'interior'
         run: python three/prepare_interior.py
+      - name: Prepare audited public-domain dune field
+        if: matrix.route == 'dune'
+        run: python three/prepare_dunes.py
+      - name: Prepare audited quiet city source
+        if: matrix.route == 'city'
+        run: python three/prepare_city.py
       - name: Prepare audited celestial illustration engine
         if: matrix.route == 'planet'
         run: python three/prepare_planets.py

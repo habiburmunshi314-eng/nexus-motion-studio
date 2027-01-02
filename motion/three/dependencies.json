@@ -94,5 +94,13 @@
     "license": "MIT",
     "dependency": "fflate@0.8.3 MIT",
     "approval": "16 actual pinned frames across four fictional presets, no pending objects; changing-pixel fractions 32.88/12.37/23.11/16.04%; native six-frame 1080x1920 script proof fully decoded. No source media/audio; lab-only, not real celestial reconstruction."
+  },
+  "dune_terrain_candidate": {
+    "repository": "https://github.com/TrentSterling/dunes",
+    "commit": "ab699f7157ce485c1091fe1306e96e377849e9e3",
+    "license": "Unlicense (public-domain source)",
+    "assets": "Poly Haven Aerial Beach 01 and Sand 03 CC0, four exact pinned JPEG maps",
+    "source_sha256": "fcc35f7a7ae0f98a260e86687bda2a7fcacc547b379d8de7808af432de8ebdb3",
+    "approval": "two-seed actual 8-frame 540x960 movie environment proof, generic invented golden-hour dunes with 387200 actual triangles and camera clearance about 24m; native three-frame 1080x1920 script route decoded; no terrain DEM, game, riders or audio. No real location or actor claims."
   }
 }

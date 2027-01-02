@@ -1,0 +1,15 @@
+name: NEXUS - Textured lead, city and dune routing proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-city-dune-textured-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah aadmi jungle mein chalta hai. | Aadmi jungle ki bheed mein paidal chalta hai. | Shaam ka modern khaali shehar aur sadak. | Shaam ka khaali registan aur ret ke teele. | Subah woh jungle mein paidal chalta hai."
+      smoke_frames: 3
+      textured_lead: true

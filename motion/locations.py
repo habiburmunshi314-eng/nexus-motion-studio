@@ -41,7 +41,7 @@ def arrange(raw,shots):
   if forced in PLACES:place=forced
   if contains(s,'night|raat|andhera|midnight'):light='night'
   elif contains(s,'morning|subah|din|daylight|sunrise') or q.get('interior_day'):light='day'
-  elif contains(s,'shaam|sunset|evening'):light='twilight'
+  elif contains(s,'shaam|sunset|evening') or q.get('quiet_city') or q.get('dune_illustration'):light='twilight'
   if place:location=place
   if contains(s,'ruk gayi|ruk gaya|ruk gai|ruk gyi|stop|stops|halted'):q['parked']=True
   if not forced:

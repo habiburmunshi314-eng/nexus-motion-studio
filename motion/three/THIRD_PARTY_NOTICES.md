@@ -316,3 +316,45 @@ music or source media. Fictional seeded planets rendered locally.
 Copyright (c) 2026 Arjun Barrett. MIT License text reproduced above.
 Version 0.8.3; browser module SHA256
 b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1.
+
+## Procedural dune geometry — Unlicense, source-only
+TrentSterling/dunes, pinned ab699f7157ce485c1091fe1306e96e377849e9e3,
+public/js/terrain-data.js SHA256
+fcc35f7a7ae0f98a260e86687bda2a7fcacc547b379d8de7808af432de8ebdb3.
+Original upstream iotdatabase/glamis_game. UNLICENSE SHA256
+b5065838cbac452dfc855ba6e6e031481ad2c68406f70d21ead9321374653e6c.
+Public-domain dedication copied from the source:
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org/>
+
+Only CPU dune/detail functions are used; no DEM, network game,
+vehicles, character models or audio. Invented landscape, not a map
+of Glamis or another named desert.
+
+Sand maps: Poly Haven Aerial Beach 01 (Rob Tuytel) and Sand 03
+(Charlotte Baglioni), CC0 as published at
+https://polyhaven.com/a/aerial_beach_01 and https://polyhaven.com/a/sand_03.
+Pinned file hashes and exact official source URLs in prepare_dunes.py.
