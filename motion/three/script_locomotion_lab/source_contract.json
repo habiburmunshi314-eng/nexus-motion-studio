@@ -1,0 +1,30 @@
+{
+  "base_commit": "0407a3097b20feabd0352f368d730a121e00ff7a",
+  "existing_source_pins": {
+    "motion/three/script_to_scene_intent.py": "342a9f97652aaf3663b81550a378693c83df6649deefc2c6b7eabee9ac05b2c7",
+    "motion/three/procedural_scene_intent.py": "442bb720d6ec3485c25ba960e629e6aee914c5e4ac06f52ac05ed33704102504",
+    "motion/three/script_cast_binding.py": "2a69a282cc8843c240bf8afb1566d277f0b66f938cd3f279c1119a6400c7f0d0",
+    "motion/three/script_native_path_lab/path_gate.mjs": "f2a0640988555dfd3f333d8fe4644c668c47b48e26e9bbce9db1c075b34c36ef",
+    "motion/three/grounded_cast.mjs": "b2150046f9f769a5c2f043324b78d99532d79da361cda8f955f44ee0dca866cb",
+    "motion/three/rocketbox_walk_cast.mjs": "e3c64e381f9502d96d7dab58e3a75c437ac9396cdce980ce3a156be6fb926eb4",
+    "motion/three/rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "motion/three/vendor/package-lock.json": "4f5f2dbd33aad3e60d0a38ee371a2210fb615a248dd80797bae1aa75b9bc3f55",
+    "motion/three/procedural_world_terrain_lab/terrain.mjs": "91381fa6780884699e939a3df80bf11704541b8828dff7444b2c91456f451098"
+  },
+  "source_files": {
+    "script_walk_speed_path.test.mjs": "70ebe51a5eb1607a2ea338ce683875f53540980eeee898abd809c544b368a33c",
+    "script_locomotion_binding.py": "3edf71dcefad821ce465b04c07cdafc915e05c0f637fe319912a7e22cacc5de0",
+    "test_script_locomotion_binding.py": "ca88e6f7d5f4a418a6bce263caffae66256f16b5a1af752065cb0bc69ae1aa60",
+    "script_walk_speed_path.mjs": "b122af8f9156f8d4ebf83d4cb1be0330b587844becd3872bf3db34360d185e61",
+    "test_script_walk_speed_proposal.py": "10437fd66339ab0af158f11e83b3109fb9a806d349f831b4e3055b96aaf99a80",
+    "script_locomotion_path.mjs": "c7ce96efbc1a626936f6b00d8ffbd41f1afc5b00999a0264755381215e5654fb",
+    "script_walk_speed_proposal.py": "df6cd354055a11062ea3fd92db85f54d7ec38539aca490d17e64a18e32fc2758",
+    "README.md": "b5953548828ad224654499a29877daa58b5d745cc02a55f5392c6c41530e4044"
+  },
+  "tests": {
+    "python": 7,
+    "node": 4,
+    "actual_native_raster": 0
+  },
+  "status": "typed_source_speed_proposal_actual_script_terrain_root_geometry_only_native_hold"
+}
