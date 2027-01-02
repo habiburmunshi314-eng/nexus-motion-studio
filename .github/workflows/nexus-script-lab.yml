@@ -1,0 +1,219 @@
+name: NEXUS - Automatic native script lab
+on:
+  workflow_call:
+    inputs:
+      script:
+        type: string
+        required: false
+        default: ''
+      smoke_frames:
+        type: number
+        required: false
+        default: 0
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Plain Roman Hinglish script; leave empty to use script.txt on this branch"
+        type: string
+        default: ''
+      smoke_frames:
+        description: "0 = full generated duration; 1–12 = bounded proof"
+        type: number
+        default: 0
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['script.txt']
+permissions:
+  contents: read
+concurrency:
+  group: nexus-auto-lab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      needs_cast: ${{ steps.plan.outputs.needs_cast }}
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Plan exact timeline and fail closed before assets
+        id: plan
+        env:
+          NEXUS_LAB_SCRIPT: ${{ inputs.script }}
+          NEXUS_SMOKE_FRAMES: ${{ inputs.smoke_frames || 0 }}
+        run: python three/plan_lab_job.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-lab-plan-${{ github.run_id }}
+          path: |
+            motion/output/script.txt
+            motion/output/plan.json
+            motion/output/shards.json
+            motion/output/lab_plan_manifest.json
+          retention-days: 7
+  cast:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-lab-plan-${{ github.run_id }}
+          path: motion/output
+      - uses: actions/cache@v4
+        if: needs.plan.outputs.needs_cast == 'true'
+        with:
+          path: motion/three/vendor/ara-human/vendor
+          key: nexus-human-cc0-a8bc2d54-b542127a-v1
+      - name: Provision audited source cast generator
+        if: needs.plan.outputs.needs_cast == 'true'
+        run: python three/prepare_humans.py
+      - name: Generate one unique immutable story roster
+        run: python three/prepare_story_assets.py output/script.txt output/plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-lab-roster-${{ github.run_id }}
+          path: motion/three/vendor/ara-human/profile_tests/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+  render:
+    needs: [plan,cast]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: motion
+    env:
+      NEXUS_CAST_BACKEND: mixed
+      FIRST_FRAME: ${{ matrix.start }}
+      LAST_FRAME: ${{ matrix.end }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-lab-plan-${{ github.run_id }}
+          path: motion/output/
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-lab-roster-${{ github.run_id }}
+          path: motion/three/vendor/ara-human/profile_tests/
+      - name: Install exact audited source renderer dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          python three/prepare_quality.py
+      - name: Prepare exact walking controller
+        if: matrix.route == 'grounded' || matrix.route == 'crowd'
+        run: |
+          cd three
+          python - <<'PY'
+          from prepare_humans import checkout, ROOT
+          checkout(ROOT/'vendor'/'human-locomotion','https://github.com/PabloMesquida/three-procedural-locomotion.git','55513e46e0998af456953eefc95942ba53b1b90c',['src','scripts','docs'])
+          PY
+          cd vendor/human-locomotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Prepare audited world-only rooms
+        if: matrix.route == 'interior'
+        run: python three/prepare_interior.py
+      - name: Prepare audited celestial illustration engine
+        if: matrix.route == 'planet'
+        run: python three/prepare_planets.py
+      - name: Render exact frame range from immutable assets
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test three/*.test.mjs
+          python -u three/quality_render.py output/plan.json output/shard "$FIRST_FRAME" "$LAST_FRAME"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: nexus-lab-shard-${{ matrix.index }}-${{ github.run_id }}
+          path: |
+            motion/output/shard/Nexus_Quality_Shard.mp4
+            motion/output/shard/quality_manifest.json
+            motion/output/shard/proof_*.jpg
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nexus-lab-failed-${{ matrix.index }}-${{ github.run_id }}
+          path: |
+            motion/output/shard/quality_manifest.json
+            motion/output/shard/proof_*.jpg
+          retention-days: 7
+  join:
+    needs: [plan,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-lab-plan-${{ github.run_id }}
+          path: motion/output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexus-lab-shard-*-${{ github.run_id }}
+          path: motion/output/shards
+      - name: Verify complete timeline, source identity and final output
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -u three/join_quality_shards.py output/plan.json output/joined output/shards/nexus-lab-shard-*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Lab-1080p-${{ github.run_id }}
+          path: |
+            motion/output/joined/Nexus_Quality_Lab.mp4
+            motion/output/joined/joined_manifest.json
+            motion/output/plan.json
+            motion/output/lab_plan_manifest.json
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error

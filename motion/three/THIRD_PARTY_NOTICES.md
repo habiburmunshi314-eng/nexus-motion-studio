@@ -305,3 +305,14 @@ Only world architecture, geometry, procedural surface / bake / curtain and
 render modules are used. No game, breakable-object interactions, tools,
 damage mechanics, input controls, music, audio or copied reference images.
 Original script-seeded decorative additions use procedural geometry.
+
+## ProceduralPlanets source engine (MIT)
+Copyright (c) 2026 ZyFou. MIT License text reproduced above.
+Pinned ZyFou/ProceduralPlanets ee0f50efeb710f6b90e0cb3f3049e4011de30815
+(version 0.7.0), engine/paint/sim code only. No studio, remote API, gallery,
+music or source media. Fictional seeded planets rendered locally.
+
+## fflate (MIT)
+Copyright (c) 2026 Arjun Barrett. MIT License text reproduced above.
+Version 0.8.3; browser module SHA256
+b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1.

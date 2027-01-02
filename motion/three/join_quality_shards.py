@@ -25,7 +25,7 @@ def join(plan,dirs,out):
     if (v['width'],v['height'])!=(1080,1920) or int(v['nb_frames'])!=total or v['avg_frame_rate']!='30/1' or abs(float(v['duration'])-float(a['duration']))>.05:
         raise ValueError('Joined stream mismatch')
     subprocess.run(['ffmpeg','-v','error','-i',str(dest),'-f','null','-'],check=True)
-    (out/'joined_manifest.json').write_text(json.dumps({'status':'lab_shards_joined_not_production_approved','fps':30,'size':[1080,1920],'frames':total,'duration':total/30,'ranges':[[m['start'],m['end']] for m in ordered],'plan_id':ordered[0]['plan_id'],'audio':'original procedural SFX only','sha256':hashlib.sha256(dest.read_bytes()).hexdigest()},indent=2))
+    (out/'joined_manifest.json').write_text(json.dumps({'status':'lab_shards_joined_not_production_approved','fps':30,'size':[1080,1920],'frames':total,'duration':total/30,'ranges':[[m['start'],m['end']] for m in ordered],'plan_id':ordered[0]['plan_id'],'backend':ordered[0].get('backend','procedural'),'segments':[r for m in ordered for r in m.get('shots',[])],'audio':'original procedural SFX only','sha256':hashlib.sha256(dest.read_bytes()).hexdigest()},indent=2))
     print(dest)
 if __name__=='__main__':
     join(json.loads(Path(sys.argv[1]).read_text()),sys.argv[3:],sys.argv[2])

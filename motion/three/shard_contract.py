@@ -22,7 +22,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -32,21 +32,31 @@ def validate_manifests(plan,manifests):
         backend=m.get('backend','procedural')
         if mode is None:mode=backend
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior'):
-            from scene_route import resolve_route
+        if backend in ('mixed','grounded','interior','planet','crowd'):
+            from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
-            key=lambda q:(q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'))
+            key=route_world_key
             expected=list(segments(plan,m['start'],m['end'],key))
             if len(reports)!=len(expected):raise ValueError('Missing per-shot evidence')
             for r,seg in zip(reports,expected):
                 q=seg['q'];route=resolve_route(q,backend)
-                if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route:
+                if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route or r.get('world_offset')!=seg['offset'] or r.get('world_frame_start')!=seg['offset']+seg['start'] or r.get('world_frame_end')!=seg['offset']+seg['end']:
                     raise ValueError('Shard shot route/range mismatch')
                 if route=='grounded':
                     actor=q['actor_profile']['id'];digest=r.get('modelSha256')
                     if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('No verified shard actor')
                     if cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Actor identity changed across shards')
+                elif route=='crowd':
+                    expected_count=q['crowd_count']+bool(q.get('actor_profile'));digest=r.get('rosterSha256')
+                    if r.get('crowdCount')!=expected_count or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('Missing crowd roster evidence')
+                    if not isinstance(r.get('crowd_min_spacing'),(float,int)) or not .75<=r['crowd_min_spacing'] or not isinstance(r.get('crowd_max_planted_sole_abs_m'),(float,int)) or not 0<=r['crowd_max_planted_sole_abs_m']<=.035:raise ValueError('Invalid crowd clearance evidence')
+                    if crowd_hashes.setdefault(crowd_world_id(q),digest)!=digest:raise ValueError('Crowd roster changed across shards')
+                    if q.get('actor_profile'):
+                        actor=q['actor_profile']['id'];digest=r.get('modelSha256')
+                        if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('Missing lead identity in crowd')
+                        if cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Lead changed across crowd shards')
                 elif route=='interior' and r.get('room')!=q['interior_kind']:raise ValueError('Interior room mismatch')
+                elif route=='planet' and (r.get('preset')!=q['space_preset'] or r.get('fictional') is not True):raise ValueError('Celestial illustration mismatch')
         next_frame=m['end']
     if next_frame!=total:raise ValueError('Incomplete timeline')
     return ordered

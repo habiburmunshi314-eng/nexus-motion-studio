@@ -62,7 +62,7 @@
     "asset_license": "CC0-1.0",
     "makehuman_commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
     "system_asset_sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
-    "approval": "Five source profiles and actual grounded gait passed public round 2; two native one-second two-cut proofs 53224904969 passed actual 1080p, same model across cuts, distinct across scripts, sampled sole error <=.00255m. Seven distinct actual source models tested on broad pedestrian lane without teleport and min center spacing 1.84288m; all made five footsteps, sample sole gap <=.02684m. 32 unique public crowd proof pending. Stylized, production not approved."
+    "approval": "Five source profiles and actual grounded gait passed public round 2; two native one-second two-cut proofs 53224904969 passed actual 1080p, same model across cuts, distinct across scripts, sampled sole error <=.00255m. Seven distinct actual source models tested on broad pedestrian lane without teleport and min center spacing 1.84288m; all made five footsteps, sample sole gap <=.02684m. 32 unique public crowd proof pending. Stylized, production not approved. Public 32 distinct actor proof passed, spacing 1.651m and sole gap <=.008712m; local native lead+6 crowd route passed, identity and roster hashes. Clothes remain stylized."
   },
   "night_street_candidate": {
     "repository": "https://github.com/StarKnightt/night-street",
@@ -86,6 +86,13 @@
     "repository": "https://github.com/StarKnightt/glass-house",
     "commit": "ba4203e87b83cb0a580ac9c407326e3f9c70ed04",
     "license": "MIT",
-    "approval": "Actual pinned source world-only kitchen/gallery/hall with original procedural props and seeded decor. Eight actual revised views, 4.42% fixed-camera moving pixels, camera clearance >.537m, zero browser errors. Initial native 3-frame actual script proof passed; public mixed route pending. Fixed coastal daylight architecture; no actors, input, game or audio."
+    "approval": "Actual pinned source world-only kitchen/gallery/hall with original procedural props and seeded decor. Eight actual revised views, 4.42% fixed-camera moving pixels, camera clearance >.537m, zero browser errors. Initial native 3-frame actual script proof passed; public mixed route pending. Fixed coastal daylight architecture; no actors, input, game or audio. Public 18-frame native mixed proof 53229526320 passed same actor before/after kitchen."
+  },
+  "procedural_planets_candidate": {
+    "repository": "https://github.com/ZyFou/ProceduralPlanets",
+    "commit": "ee0f50efeb710f6b90e0cb3f3049e4011de30815",
+    "license": "MIT",
+    "dependency": "fflate@0.8.3 MIT",
+    "approval": "16 actual pinned frames across four fictional presets, no pending objects; changing-pixel fractions 32.88/12.37/23.11/16.04%; native six-frame 1080x1920 script proof fully decoded. No source media/audio; lab-only, not real celestial reconstruction."
   }
 }

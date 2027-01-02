@@ -1,0 +1,14 @@
+name: NEXUS - Automatic multi-route proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-auto-lab-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah aadmi jungle mein chalta hai. | Aadmi jungle ki bheed mein paidal chalta hai. | Subah coastal rasoi mein roshni hai. | Kalpanik grah ka chand orbit karta hai. | Woh jungle mein paidal chalta hai."
+      smoke_frames: 3

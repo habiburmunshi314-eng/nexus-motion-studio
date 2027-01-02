@@ -88,7 +88,12 @@ def annotate(raw, shots):
         visible = scene == 'walk' or _has(text, person_words) or (last_visible and _has(text, continue_words))
         if site == 'space' or scene in ('card','blackhole','satellite'):
             visible = False
+        count=population(text,site)
+        # Generic group narration is background pedestrians only, unless an
+        # individual or story pronoun is actually mentioned.
+        if count and _has(text,r'bheed|bheedh|crowd|people|log') and not _has(text,r'person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|character|woh|wo|she|he|usne|saathi'):
+            visible=False
         shot['actor_profile'] = dict(lead) if visible else None
-        shot['crowd_count'] = population(text, site)
+        shot['crowd_count'] = count
         last_visible = visible
     return shots

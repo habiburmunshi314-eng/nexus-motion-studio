@@ -175,3 +175,26 @@ random forest filler. Original production remains separate. Mixed public
 three-cut proof will verify exact model identity across a room cut, original
 world clock and output encoding. Cross-shard join now rejects route/range or
 model digest changes. No claim of arbitrary whole-story generation yet.
+
+### Native crowd, mixed route and fictional celestial proof
+- Public 32-person source-cast crowd proof: actual distinct GLBs, sampled
+  planted sole max .008712 m, min spacing 1.651 m, five footsteps.
+- Public mixed forest / coastal kitchen / forest proof 53229526320:
+  native 1080x1920, 30 fps, 18 frames, fully decoded. Same actual actor
+  GLB SHA across forest cuts, walking position continuous, planted sole max
+  .003305 m; native moving-pixel averages 37.909/27.617/65.02%.
+- Pinned ProceduralPlanets: 16 actual frames across four invented celestial
+  presets; no pending objects, fully framed ringed planet, fictional moon
+  orbit; changing-pixel fractions .328769/.123721/.231071/.160365.
+  Script-driven 6-frame native 1080p proof fully decoded; explicit fictional
+  label, no real-world astronomical identity claims, no sound in vacuum.
+- Script-selected crowd route with optional consistent lead: local native
+  three-frame proof with six other distinct people, min center spacing
+  1.63455 m, planted sole max .001651 m; exact roster and lead hashes.
+  Visual design remains stylized; not final production approval.
+- Reusable lab-only automatic script workflow: branch script.txt or manual
+  input, full planned duration unless explicit smoke override. A single
+  immutable actor/crowd roster is shared by all native shards. Exact range,
+  world-clock, actor and roster hashes, route and frame evidence checked
+  before concat; only original procedural SFX. Public five-route proof
+  scheduled. Unsupported scene combinations fail closed.

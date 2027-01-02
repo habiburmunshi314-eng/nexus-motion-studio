@@ -31,6 +31,15 @@ def coastal_room(sent):
  for name,words in [('kitchen',r'kitchen|rasoi'),('gallery',r'gallery|art gallery'),('hall',r'hall|living room')]:
   if has(words,sent):return name
  return None
+def fictional_space(sent):
+ # This source engine contains invented terrain, not real planet maps.
+ if not has(r'fictional|imagined|imaginary|kalpanik|kalpnik',sent):return None
+ if has(r'nahi|nahin|without|no|earth|saturn|jupiter|mars|mercury|venus|neptune|uranus|real|asli|prithvi|shani|mangal|surya',sent):return None
+ if has(r'moon|chand|chaand',sent) and has(r'orbit|ghoom|ghoomta|ghoomti|chakkar',sent):return 'orbit'
+ if has(r'ringed|gas giant|ring wala|chhalle|chhalla',sent):return 'ringed'
+ if has(r'star|taara|tara|sitara|sitaara',sent):return 'sun'
+ if has(r'planet|grah|duniya|world',sent):return 'terran'
+ return None
 def plan(raw):
  shots=[];frame=0;wet=False
  for line in raw.replace('|','\n').splitlines():
@@ -43,6 +52,7 @@ def plan(raw):
    line=line[m.end():]
   for sent in [part for sentence in re.split(r'(?<=[.!?])\s+',line) for part in locations.split(sentence)]:
    interior=coastal_room(sent) if forced in (None,'room') else None
+   space=fictional_space(sent) if forced in (None,'space') else None
    words=sent.split()
    if not words:continue
    if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
@@ -61,6 +71,10 @@ def plan(raw):
     if interior:
      # Whole-sentence visual meaning survives caption segmentation.
      shot.update(forced='room',scene='room',interior_kind=interior,coastal_interior=True,interior_day=has(r'morning|subah|din|daylight|sunrise',sent))
+    if any(locations.positive(sent,locations.PLACES[k]) for k in ('forest','mountain')):
+     shot['crowd_terrain_explicit']=True
+    if space:
+     shot.update(forced='space',scene='space',fictional_space=True,space_preset=space)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

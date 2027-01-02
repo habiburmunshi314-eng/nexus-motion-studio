@@ -1,13 +1,14 @@
 /** Audited grounded adult crowd, for a broad pedestrian path only.
  * No wrapping/teleports, no route crossing and no substituted actors.
  */
-export function crowdRoutes(count,{lanes=4,spacing=1.85,rowGap=4.0,startZ=19,travel=8,seed=823}={}){
- if(!Number.isInteger(count)||count<1||count>32||!Number.isInteger(lanes)||lanes<2||lanes>6||spacing<1.4||rowGap<3.5||travel<6||travel>12)throw new RangeError('Crowd route geometry out of range');
+export function crowdRoutes(count,{lanes=4,spacing=1.85,rowGap=4.0,startZ=19,travel=8,seed=823,lead=false}={}){
+ if(!Number.isInteger(count)||count<1||count>(lead?33:32)||!Number.isInteger(lanes)||lanes<2||lanes>6||spacing<1.4||rowGap<3.5||travel<6||travel>12)throw new RangeError('Crowd route geometry out of range');
  let state=seed>>>0;const rnd=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296};
  const out=Array.from({length:count},(_,i)=>{
-  const lane=i%lanes,row=Math.floor(i/lanes),dir=lane%2?1:-1;
+  if(lead&&i===0)return {lane:-1,row:0,laneOffset:0,startZ:9,endZ:1,walkSpeed:1.08};
+  const ix=i-(lead?1:0),lane=ix%lanes,row=Math.floor(ix/lanes),dir=lane%2?1:-1;
   const z=startZ-row*rowGap+(rnd()-.5)*.85+(lane%2?.22:-.22);
-  return {lane,row,laneOffset:(lane-(lanes-1)/2)*spacing+(rnd()-.5)*.32,startZ:z,endZ:z+dir*travel,walkSpeed:1.02+rnd()*.16};
+  return {lane,row,laneOffset:(lead?[-3.3,-1.65,1.65,3.3][lane]:(lane-(lanes-1)/2)*spacing)+(rnd()-.5)*.32,startZ:z,endZ:z+dir*travel,walkSpeed:1.02+rnd()*.16};
  });
  if(out.some(r=>Math.max(r.startZ,r.endZ)>29||Math.min(r.startZ,r.endZ)<-68))throw new RangeError('Crowd leaves near ground');
  return out;
@@ -19,8 +20,9 @@ export function minimumSpacing(positions){
  return min;
 }
 export async function createGroundedCrowd({scene,world,records,T,dependency,GLTFLoader,createCast,layout={} }){
- if(!world?.walkMeshes?.length||!Array.isArray(records)||records.length<1||records.length>32||new Set(records.map(r=>r.id)).size!==records.length||new Set(records.map(r=>r.sha256)).size!==records.length)throw TypeError('Unique immutable crowd profiles required');
+ if(!world?.walkMeshes?.length||!Array.isArray(records)||records.length<1||records.length>(layout.lead?33:32)||new Set(records.map(r=>r.id)).size!==records.length||new Set(records.map(r=>r.sha256)).size!==records.length)throw TypeError('Unique immutable crowd profiles required');
  const routes=crowdRoutes(records.length,layout);
+ if(layout.lead&&layout.lanes!==undefined&&layout.lanes!==4)throw RangeError('Lead crowd route requires four background lanes');
  if(!Number.isFinite(world.trailHalfWidth)||routes.some(r=>Math.abs(r.laneOffset)+.55>world.trailHalfWidth))throw RangeError('Crowd path too narrow');
  const actors=[];
  for(let i=0;i<records.length;i++)actors.push(await createCast({scene,world,profile:records[i].profile,modelRecord:records[i],T,dependency,GLTFLoader,route:routes[i]}));

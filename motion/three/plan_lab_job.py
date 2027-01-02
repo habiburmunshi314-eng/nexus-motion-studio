@@ -1,0 +1,43 @@
+"""Build a deterministic full lab plan and route-bounded native shards.
+The source script is data, never evaluated as shell or executable code.
+"""
+from pathlib import Path
+import sys,json,os
+ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
+from planner import plan
+from scene_route import validate_plan_routes
+from shard_contract import plan_id
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15}
+def build(raw,smoke_frames=0):
+    if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
+    if not isinstance(smoke_frames,int) or smoke_frames<0 or smoke_frames>12:raise ValueError('Proof frame limit 0..12')
+    shots=plan(raw)
+    if smoke_frames:
+        start=0
+        for q in shots:
+            q['frames']=min(q['frames'],smoke_frames);q['start']=start;start+=q['frames']
+    routes=validate_plan_routes(shots,'mixed')
+    tasks=[];start=0
+    for j,(q,route) in enumerate(zip(shots,routes)):
+        end=start+q['frames']
+        for a in range(start,end,LIMITS[route]):
+            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route})
+        start=end
+    if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
+    assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)
+    assert all(a['end']==b['start'] for a,b in zip(tasks,tasks[1:]))
+    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd') for r in routes),'proof':bool(smoke_frames)}
+def main():
+    raw=os.getenv('NEXUS_LAB_SCRIPT','').strip() or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
+    smoke=int(os.getenv('NEXUS_SMOKE_FRAMES','0'))
+    shots,tasks,meta=build(raw,smoke)
+    dest=ROOT.parent/'output';dest.mkdir(exist_ok=True)
+    (dest/'script.txt').write_text(raw,encoding='utf-8')
+    (dest/'plan.json').write_text(json.dumps(shots,ensure_ascii=False,indent=2))
+    (dest/'lab_plan_manifest.json').write_text(json.dumps(meta,indent=2))
+    (dest/'shards.json').write_text(json.dumps(tasks,indent=2))
+    print('Full timeline frames:',meta['frames'],'routes:',meta['routes'],'shards:',len(tasks),'proof:',meta['proof'])
+    if os.getenv('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+            f.write('matrix='+json.dumps({'include':tasks},separators=(',',':'))+'\nneeds_cast='+str(meta['needs_cast']).lower()+'\n')
+if __name__=='__main__':main()
