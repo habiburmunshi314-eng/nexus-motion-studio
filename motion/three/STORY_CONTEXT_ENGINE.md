@@ -57,3 +57,10 @@ unsupported/ambiguous/negative/prop/stand-up continuation, tampered prior
 caption/context clock/source world and removed marker, default/off and
 full-plan-only validation. These are local plan/guard tests, not new
 native raster proof.
+
+**Continuity hold:** the fixed context preview verifies source identity and separate action
+poses, not a continuous scene. A same-world inherited chain is now explicitly held
+by preflight until object lifetimes, persistent absolute anchors, actor root/pose
+transitions and collision/approach/support evidence are independently verified.
+A chair must exist before approach; it may not spawn at the sitting shot.
+The default ordinary lab worker context mode is not enabled pending this work.

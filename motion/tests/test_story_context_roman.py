@@ -23,7 +23,7 @@ class RomanStory(unittest.TestCase):
                 self.assertEqual(m['routes'][-1],last)
                 self.assertEqual(p[-1]['context_binding']['sex'],sex)
                 self.assertEqual(validate_plan_routes(p,'mixed'),m['routes'])
-                self.assertEqual(preflight(raw,semantic_context=True)['status'],'plan_valid_not_rendered')
+                self.assertEqual(preflight(raw,semantic_context=True)['status'],'visual_review_held')
 
     def test_conflicting_or_unverified_roman_actions_hold(self):
         for raw in ['Woh haath hilata hai.',MALE+' Woh haath hilati hai.',

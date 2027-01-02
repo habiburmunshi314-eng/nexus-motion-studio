@@ -66,12 +66,33 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
                         'source_asset':q['rocketbox_asset'],'layout':q['layout']})
             report['semantic_context']={'status':'bound_full_plan_not_rendered','bindings':list(bindings.values()),
                                         'caption_rewritten':False,'continuous_pose_transition_proven':False}
+            # Exact identity binding is not a continuous physical sequence.
+            # Existing native actions initialize independent authored worlds.
+            # Until a persistent scene-state ledger and actual transitions are
+            # verified, do not present such a story as ready for full render.
+            if bindings:
+                reasons=[]
+                prior_by_group={q.get('rocketbox_group'):q for q in shots if q.get('rocketbox_group') is not None}
+                for group,b in sorted(bindings.items()):
+                    prev=prior_by_group[b['previous_group']]
+                    reasons.append({'group':group,'previous_group':b['previous_group'],
+                                    'reason':'unverified_actor_root_and_pose_transition',
+                                    'previous_clip':prev.get('rocketbox_clip'),'next_clip':b['clip']})
+                    if b['clip']=='sit_idle':
+                        reasons.append({'group':group,'previous_group':b['previous_group'],
+                                        'reason':'unverified_persistent_chair_anchor_and_approach'})
+                report['scene_continuity']={'status':'visual_review_held','persistent_world_proven':False,
+                    'object_lifetimes_proven':False,'transition_physics_proven':False,
+                    'requirements':reasons,'scope':'same-world actor context; no full story render approval'}
+                report['plan_status']=report['status'];report['status']='visual_review_held'
+            else:
+                report['scene_continuity']={'status':'no_inherited_action_chain','persistent_world_proven':False}
         if strict_subject_coverage:
             from three.strict_subject_coverage import coverage_report
             coverage=coverage_report(raw,shots,meta)
             report['subject_coverage']=coverage
             if coverage['status']=='visual_review_held':
-                report['plan_status']=report['status']
+                report.setdefault('plan_status',report['status'])
                 report['status']='visual_review_held'
         return complete(report)
     except ValueError as error:
