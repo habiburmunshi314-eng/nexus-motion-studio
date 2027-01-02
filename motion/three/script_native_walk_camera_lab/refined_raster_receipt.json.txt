@@ -1,0 +1,126 @@
+{
+  "status": "diagnostic_native_frames_not_quality_grade",
+  "frames": [
+    {
+      "tick": 0,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        3.3,
+        2,
+        -3.35
+      ],
+      "rasterCount": 1,
+      "sha256": "629607e144b617eafb96d60c9eca59e844260457cc369144aa2f0e63a1c2cc7f"
+    },
+    {
+      "tick": 12,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        3.2199999999999998,
+        1.98,
+        -3.25
+      ],
+      "rasterCount": 2,
+      "sha256": "7f80c86c64c5582ed6320c792fdd18d2d74a265f8657c6cd7a4c5e6219e8e227"
+    },
+    {
+      "tick": 24,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        3.1399999999999997,
+        1.96,
+        -3.15
+      ],
+      "rasterCount": 3,
+      "sha256": "7f11aa6e740b07f2f2266204ce6a9adcec7ef97a3025f65e30129af8937dbac7"
+    },
+    {
+      "tick": 36,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        3.06,
+        1.94,
+        -3.0500000000000003
+      ],
+      "rasterCount": 4,
+      "sha256": "33dc217ee4bec3557ccec1fb2fe1e7946342f2fa681c84f4aab600c1553dc5f0"
+    },
+    {
+      "tick": 48,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        2.98,
+        1.92,
+        -2.95
+      ],
+      "rasterCount": 5,
+      "sha256": "f04c38be2256629bdf6c342b25fd3faab644100685debc92e8783622b3a89530"
+    },
+    {
+      "tick": 59,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        2.9066666666666667,
+        1.9016666666666666,
+        -2.8583333333333334
+      ],
+      "rasterCount": 6,
+      "sha256": "687a6ba372cee75ce1461ed6b70f7f7d1446eb8a6ef750e22393f936bacd1068"
+    },
+    {
+      "tick": 60,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        2.9,
+        1.9,
+        -2.85
+      ],
+      "rasterCount": 7,
+      "sha256": "aac2eee13bd54f7974148219b9475e20a4264b7c1b2fd1891ea68fb34b47915b"
+    },
+    {
+      "tick": 72,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        2.9,
+        1.9,
+        -2.85
+      ],
+      "rasterCount": 8,
+      "sha256": "df251fe838d9a70c6beff311d51a8aea627306f67b4cc6e534ffcef31e2ca846"
+    },
+    {
+      "tick": 96,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        2.9,
+        1.9,
+        -2.85
+      ],
+      "rasterCount": 9,
+      "sha256": "d16e6ebc1f78bbf1dcf700c087e50146fa3595b852619de316ac3b412c83aacb"
+    },
+    {
+      "tick": 119,
+      "width": 1080,
+      "height": 1920,
+      "camera": [
+        2.9,
+        1.9,
+        -2.85
+      ],
+      "rasterCount": 10,
+      "sha256": "abcd0b9934a08125a170c18dcb6771f231aadbcfec98b57413df06c268e2abe6"
+    }
+  ],
+  "rasterCount": 10
+}

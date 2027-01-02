@@ -1,0 +1,21 @@
+{
+  "vendor_files_sha256": {
+    "build/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "build/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "examples/jsm/loaders/GLTFLoader.js": "532ac726e120039acbcd6cf54328c57acbf7b438176afaa6951257126d11bff1",
+    "examples/jsm/libs/meshopt_decoder.module.js": "d428e73a000057c6c94bfcedc3412d0c2dc14ca8800e88553aab05113ad2bf19",
+    "examples/jsm/utils/BufferGeometryUtils.js": "7bda2a8ba836b2bcf67cb938d4b9e1bb5d1b1bc616817103ed858c0b58296ce7"
+  },
+  "baseline_receipt_sha256": "6c876681e8caf73cdb9a3aa215d7bea9e0936f3bb6e9381f14a72611e53142c3",
+  "proof_files_sha256": {
+    "proposal.json": "bc4c0c60e1efd438bd723a431892f22c107e21903b4ebda3a6e799ce0e8e16c7",
+    "source_curve.mjs": "afc46a871a8a05c8b814b10e3d2864243941db6c485a8916627ea03471116c07",
+    "gate.mjs": "11231e76280570abdf2612658c3b132854121497569a221300159d7bb69e7364",
+    "run.py": "eb8edccc6fdcefcca31b00f42b6e7744cbf397033d44fa95d02fd2c5d5b20362",
+    "index.html": "96c47a2b19bfc1b1be7ff4b3e712d5db8a9f1c41ed46b4b08399d25bec382f0c",
+    "source_curve_receipt.json.txt": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+    "source_curve_camera_hold.json.txt": "e43a26bcf3cf3feaf7ba9555d587e4838b4f60522ed73d9fb6b595e907cd425e"
+  },
+  "native_visual_grade": false,
+  "rasterCount": 0
+}

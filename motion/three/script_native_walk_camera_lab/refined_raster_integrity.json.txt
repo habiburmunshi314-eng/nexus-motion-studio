@@ -1,0 +1,147 @@
+{
+  "frames": [
+    {
+      "name": "tick-000.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "629607e144b617eafb96d60c9eca59e844260457cc369144aa2f0e63a1c2cc7f",
+      "rgb_std": [
+        18.206958192739094,
+        20.845626535699115,
+        43.687045271371595
+      ],
+      "unique_sample_colors": 974
+    },
+    {
+      "name": "tick-012.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "7f80c86c64c5582ed6320c792fdd18d2d74a265f8657c6cd7a4c5e6219e8e227",
+      "rgb_std": [
+        18.26431650499365,
+        20.734166611543866,
+        43.612199410298246
+      ],
+      "unique_sample_colors": 938
+    },
+    {
+      "name": "tick-024.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "7f11aa6e740b07f2f2266204ce6a9adcec7ef97a3025f65e30129af8937dbac7",
+      "rgb_std": [
+        18.1035898174508,
+        20.705136373976362,
+        43.58878153752829
+      ],
+      "unique_sample_colors": 863
+    },
+    {
+      "name": "tick-036.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "33dc217ee4bec3557ccec1fb2fe1e7946342f2fa681c84f4aab600c1553dc5f0",
+      "rgb_std": [
+        17.76656633575252,
+        20.224520345499382,
+        43.39763513173528
+      ],
+      "unique_sample_colors": 832
+    },
+    {
+      "name": "tick-048.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "f04c38be2256629bdf6c342b25fd3faab644100685debc92e8783622b3a89530",
+      "rgb_std": [
+        17.804205693176,
+        20.085796143671942,
+        43.31334259150171
+      ],
+      "unique_sample_colors": 783
+    },
+    {
+      "name": "tick-059.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "687a6ba372cee75ce1461ed6b70f7f7d1446eb8a6ef750e22393f936bacd1068",
+      "rgb_std": [
+        17.673221063968057,
+        20.09324203167934,
+        43.29802799060598
+      ],
+      "unique_sample_colors": 725
+    },
+    {
+      "name": "tick-060.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "aac2eee13bd54f7974148219b9475e20a4264b7c1b2fd1891ea68fb34b47915b",
+      "rgb_std": [
+        17.667525812781953,
+        20.083171763114404,
+        43.29216455945922
+      ],
+      "unique_sample_colors": 728
+    },
+    {
+      "name": "tick-072.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "df251fe838d9a70c6beff311d51a8aea627306f67b4cc6e534ffcef31e2ca846",
+      "rgb_std": [
+        17.366770521360305,
+        19.6508166534999,
+        43.15154037623372
+      ],
+      "unique_sample_colors": 691
+    },
+    {
+      "name": "tick-096.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "d16e6ebc1f78bbf1dcf700c087e50146fa3595b852619de316ac3b412c83aacb",
+      "rgb_std": [
+        17.176295257162526,
+        19.35973301481491,
+        43.06708778070002
+      ],
+      "unique_sample_colors": 558
+    },
+    {
+      "name": "tick-119.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "abcd0b9934a08125a170c18dcb6771f231aadbcfec98b57413df06c268e2abe6",
+      "rgb_std": [
+        16.922803494762135,
+        18.84113956674685,
+        42.90684682972535
+      ],
+      "unique_sample_colors": 498
+    }
+  ],
+  "all_10_unique": true,
+  "contact_sheet_sha256": "e0a8d29a454504a9711505a8642d8eaec9b1ff1d26adffe2cdb3568770a0357f",
+  "visual_scope": "diagnostic bare terrain + source actor only, no foliage, no premium visual claims"
+}
