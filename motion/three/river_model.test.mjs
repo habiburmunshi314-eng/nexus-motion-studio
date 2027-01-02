@@ -1,0 +1,3 @@
+import {makeRiver,Q} from './river_model.mjs';import assert from 'node:assert/strict';import crypto from 'node:crypto';const dig=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex'),rows=[];
+for(const seed of [12,345,33721,8922,2183822386,1489976239]){const m=makeRiver(seed);let prev=m.seek(0),n=0;for(let k=1;k<=720;k++){let q=m.seek(k);for(let i=0;i<100;i++){let a=prev.traces[i],b=q.traces[i];assert(b.z>a.z&&b.u===a.u&&b.r===a.r);n++;}assert(q.minDepth>.10&&q.maxFroude<.85&&q.maxFluxError<1e-10&&q.minBankGap>.15);prev=q;}const t=makeRiver(seed);t.seek(360);const end=t.seek(720);assert.equal(dig(prev),dig(end));const {traces,...s}=end;rows.push({seed,...s,actualTracerSteps:n,digest:dig(end)});}
+console.log(JSON.stringify(rows,null,2));
