@@ -1,0 +1,84 @@
+name: NEXUS - Persistent shared-world chair-chain native proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-native-persistent-chair-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-native-persistent-chair-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact code-owned candidate and native state contracts
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python -m unittest discover -s tests -p 'test_native_scene_track.py'
+          python -m unittest discover -s tests -p 'test_representative_native_chair_chain.py'
+          python three/representative_native_chair_chain.py plan output/persistent-plan --mode smoke
+      - name: Provision exact pinned existing cast animation and woodland
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0'
+          python -m playwright install --with-deps chromium
+          NEXUS_LOCKED_VENDOR_CI=1 python three/prepare_quality.py
+          python three/prepare_rocketbox.py --avatar Male_Adult_01
+      - name: Evaluate every original native physics tick and only two corrected cushion-contact smoke rasters
+        run: python -u three/representative_native_chair_chain.py render output/persistent-proof --mode smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-persistent-chair-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-proof/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nexus-persistent-chair-held-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-proof/
+          retention-days: 7
+          if-no-files-found: ignore
+  independent-audit:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-persistent-chair-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-audit-input
+      - name: Independently verify exact shared world, actual native physics and two smoke rasters
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python three/representative_native_chair_chain.py audit output/persistent-audit-input output/persistent-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-persistent-chair-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/persistent-audit.json
+          retention-days: 7
+          if-no-files-found: error

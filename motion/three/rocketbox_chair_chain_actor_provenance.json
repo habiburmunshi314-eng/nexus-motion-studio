@@ -1,0 +1,223 @@
+{
+  "version": "rocketbox-chair-chain-v1",
+  "status": "actor-native 392 ground-ray ticks verified; combined chair SAT and actual raster gate delegated to interaction; no production activation by this proof alone",
+  "source": {
+    "converter_repository": "https://github.com/ch-bas/rocketbox-threejs",
+    "converter_commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "converter_license": {
+      "id": "MIT",
+      "file": "rocketbox-threejs/LICENSE",
+      "sha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c",
+      "copyright": "2026 bassem chagra"
+    },
+    "upstream_repository": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "upstream_commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "upstream_license": {
+      "id": "MIT",
+      "file": "upstream_rocketbox_LICENSE.md",
+      "url": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/0943055db6ec570bcef9f2c8b41c9e5467c808f9/LICENSE.md",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+      "copyright": "2020 Microsoft",
+      "packaged_copy": "rocketbox-threejs/LICENSE-ROCKETBOX.md",
+      "packaged_sha256": "9ffb0f829a6cf76078e8ac6f93e2a40dc818a4427410fa9751657bdade6e0523",
+      "equivalence": "normalized-whitespace exact match"
+    },
+    "release_tag": "v0.3.1",
+    "release_files": [
+      {
+        "name": "index.json",
+        "bytes": 200577,
+        "sha256": "9fdc67d34f0f060ad925488cc46ad2ca328af8d0262d699569a3562f086daf47",
+        "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.3.1/index.json"
+      },
+      {
+        "name": "rocketbox-threejs-animations.zip",
+        "bytes": 1834129,
+        "sha256": "7a7393b4a99b693ed82b77b6f24e0bed4c73ed591253f4b87b5b5aaf144e1d63",
+        "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.3.1/rocketbox-threejs-animations.zip"
+      },
+      {
+        "name": "rocketbox-threejs-mid.zip",
+        "bytes": 107382884,
+        "sha256": "a245739cf1d5dc95334030339fe5ef8ff74d74a0e9cc50d68535192401607b34",
+        "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.3.1/rocketbox-threejs-mid.zip"
+      }
+    ]
+  },
+  "exactActorPin": {
+    "file": "Male_Adult_01.mid.glb",
+    "sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+    "bytes": 1169500
+  },
+  "exactAnimationPin": {
+    "file": "rocketbox-anims-male.glb",
+    "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+    "bytes": 1532740
+  },
+  "notices": [
+    "MICROSOFT-ROCKETBOX-MIT.md",
+    "ROCKETBOX-THREEJS-MIT.md",
+    "ROCKETBOX-CREDITS.md"
+  ],
+  "sourceModuleSha256": "834477bfe3bf3724be7afdbe201223ba96fb60a5d62ccda1345fef7fbeba3c41",
+  "runtimeExactExistingEnv": {
+    "file": "rocketbox_environment_pins.json",
+    "sha256": "b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94",
+    "scene": "woodland-clearing-v1"
+  },
+  "algorithm": "source-pose-stage-anchor-world-v1; exact authored clips walk_start (0..29), walk_stop (1..60), turn_right_90 (1..65) twice, wave (1..85), sit_down_chair (1..87); deterministic 30Hz root; left swing ankle IK bounded 55mm only f20..28, same lengths, zero correction endpoints; actual geometry sole ray + bounded median support correction for approach/turn only; snapshot exact pose replay; actual physical heading from calibrated world pelvis orientation",
+  "proof": {
+    "frames": 392,
+    "outOfOrderSeeks": 6,
+    "rasterSamples": 0,
+    "summary": {
+      "triangles": 7440,
+      "bones": 80,
+      "skinned": 3,
+      "sourceVersion": "rocketbox-chair-chain-v1",
+      "sourceClip": "approach_turn_wave_sit",
+      "maxFrames": 392,
+      "stageEnds": [
+        29,
+        89,
+        154,
+        219,
+        304,
+        391
+      ],
+      "anchor": [
+        0.015938483795337223,
+        0,
+        -0.39557389013444033
+      ],
+      "chairCenter": [
+        0.015938483795337282,
+        0.4460785816993832,
+        0.08987532861898329
+      ],
+      "chairYaw": -3.141592653589793,
+      "soleSamples": {
+        "left": 197,
+        "right": 199
+      },
+      "ticks": 392,
+      "slipSamples": 27728,
+      "maxSlip": 0.027763261065923535,
+      "slipP95": 0.0020548669265305275,
+      "minContacts": 8,
+      "maxStep": 0.06642062865907303,
+      "seams": [
+        {
+          "from": "approach",
+          "to": "stop",
+          "at": 30,
+          "maxPoint": 2.439810455193722e-05,
+          "maxAngle": 6.105136493372146e-05,
+          "quantization": 1000000,
+          "rootGap": 2.0444378656669926e-07
+        },
+        {
+          "from": "stop",
+          "to": "turn1",
+          "at": 90,
+          "maxPoint": 2.8929954484784715e-05,
+          "maxAngle": 0.00030879886158863604,
+          "quantization": 1000000,
+          "rootGap": 5.642052612886417e-07
+        },
+        {
+          "from": "turn1",
+          "to": "turn2",
+          "at": 155,
+          "maxPoint": 3.070721238784162e-05,
+          "maxAngle": 4.913830015405877e-05,
+          "quantization": 1000000,
+          "rootGap": 1.9060275728843834e-06
+        },
+        {
+          "from": "turn2",
+          "to": "wave",
+          "at": 220,
+          "maxPoint": 0.0005593506273189626,
+          "maxAngle": 0.005167480120664165,
+          "quantization": 1000000,
+          "rootGap": 1.9060275728843834e-06
+        },
+        {
+          "from": "wave",
+          "to": "sit",
+          "at": 305,
+          "maxPoint": 0.0005662477495388066,
+          "maxAngle": 0.0052412210439473925,
+          "quantization": 1000000,
+          "rootGap": 2.400563060556138e-07
+        }
+      ],
+      "stages": {
+        "approach": {
+          "ticks": 30,
+          "minContactVertices": 25,
+          "maxSlip": 0.015046059140406728,
+          "maxStep": 0.044454082029360784,
+          "maxHorizontalCorrection": 0.00552233615874556,
+          "maxGroundCorrection": 0.008827701312639658,
+          "slipSamples": 1233,
+          "slipP95": 0.001016750526086338
+        },
+        "stop": {
+          "ticks": 60,
+          "minContactVertices": 8,
+          "maxSlip": 0.027763261065923535,
+          "maxStep": 0.06642062865907303,
+          "maxHorizontalCorrection": 0.012599988108647316,
+          "maxGroundCorrection": 0.011252713523022116,
+          "slipSamples": 3391,
+          "slipP95": 0.0008353831793729915
+        },
+        "turn1": {
+          "ticks": 65,
+          "minContactVertices": 51,
+          "maxSlip": 0.021405140108828928,
+          "maxStep": 0.009067505308449004,
+          "maxHorizontalCorrection": 0.0009321679120255025,
+          "maxGroundCorrection": 0.00508703561229662,
+          "slipSamples": 5016,
+          "slipP95": 0.0045910363728329864
+        },
+        "turn2": {
+          "ticks": 65,
+          "minContactVertices": 51,
+          "maxSlip": 0.021405140108828876,
+          "maxStep": 0.009067505308449067,
+          "maxHorizontalCorrection": 0.0009321679120255117,
+          "maxGroundCorrection": 0.005087035612296176,
+          "slipSamples": 5016,
+          "slipP95": 0.0045910363728329075
+        },
+        "wave": {
+          "ticks": 85,
+          "minContactVertices": 31,
+          "maxSlip": 0.0017185806230839147,
+          "maxStep": 0.005567648430402918,
+          "maxHorizontalCorrection": 0,
+          "maxGroundCorrection": 0.002826837991151477,
+          "slipSamples": 6409,
+          "slipP95": 0.0007264295591214382
+        },
+        "sit": {
+          "ticks": 87,
+          "minContactVertices": 49,
+          "maxSlip": 0.021912108931914084,
+          "maxStep": 0.021365909543896663,
+          "maxHorizontalCorrection": 0,
+          "maxGroundCorrection": 0.009901585904887877,
+          "slipSamples": 6663,
+          "slipP95": 0.004113749768171583
+        }
+      }
+    },
+    "nativeRecordsSha256": "7c50044809b4896e7e32ee25c739c9bcc97177c097d534c002a5cee71460cdb9",
+    "actualGroundRayEvidence": "all minima raycast rendered terrain mesh actual flat corridor, not a fake plane; actual max swing gap 68.45mm and one/two soles support every tick; no force simulation or perfect slip claim",
+    "scope": "exact M01 male adult only, dry woodland daylight explicit literal sequence with persistent chair. No generic walk\u2192sit blending, arbitrary stage timings, female, wet ground, slopes, crowd, props or arbitrary furniture."
+  }
+}

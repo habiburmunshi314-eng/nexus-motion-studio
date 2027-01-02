@@ -1,6 +1,6 @@
 """Provision only pinned, audited code and CC0 surfaces; no account secrets."""
 from pathlib import Path
-import subprocess, hashlib, json, urllib.request
+import subprocess, hashlib, json, urllib.request, os
 ROOT=Path(__file__).resolve().parent
 VENDOR=ROOT/'vendor'
 ASSETS=ROOT/'assets'
@@ -25,7 +25,19 @@ def provision():
   actual=subprocess.check_output(['git','rev-parse','HEAD'],cwd=dst,text=True).strip()
   if actual!=commit:raise ValueError(f'Source revision mismatch: {name}')
   if not (dst/'LICENSE').is_file():raise ValueError(f'Missing license: {name}')
- run(['npm','--cache',str(VENDOR/'.npm-cache'),'install','--ignore-scripts','--no-audit','--no-fund','--save-exact','three@0.187.0','cannon-es@0.20.0'],VENDOR)
+ if os.environ.get('NEXUS_LOCKED_VENDOR_CI')=='1':
+  # Fixed source-closure proof uses the checked-in exact audited npm text
+  # lock; require immutable bytes before and after npm ci. Legacy workflows
+  # retain their existing provisioning path unless explicitly opted in.
+  exact={'package.json':'36fc23dee1a3130ad289602912f8f6c2fb96d34ea8e2eb0474b1e800f9495269','package-lock.json':'4f5f2dbd33aad3e60d0a38ee371a2210fb615a248dd80797bae1aa75b9bc3f55'}
+  def check_lock():
+   for name,digest in exact.items():
+    if hashlib.sha256((VENDOR/name).read_bytes()).hexdigest()!=digest:raise ValueError('Changed exact npm source lock: '+name)
+  check_lock()
+  run(['npm','--cache',str(VENDOR/'.npm-cache'),'ci','--ignore-scripts','--no-audit','--no-fund'],VENDOR)
+  check_lock()
+ else:
+  run(['npm','--cache',str(VENDOR/'.npm-cache'),'install','--ignore-scripts','--no-audit','--no-fund','--save-exact','three@0.187.0','cannon-es@0.20.0'],VENDOR)
  actual=json.loads((VENDOR/'node_modules/three/package.json').read_text())['version']
  if actual!='0.187.0':raise ValueError('Three version mismatch')
  if json.loads((VENDOR/'node_modules/cannon-es/package.json').read_text())['version']!='0.20.0':raise ValueError('cannon-es version mismatch')

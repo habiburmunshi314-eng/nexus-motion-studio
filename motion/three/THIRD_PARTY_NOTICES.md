@@ -628,3 +628,8 @@ SOFTWARE.
 - Textured rigged Oryzias latipes and authored animation: ffish.asia / floraZia, CC0 1.0, original model ID 2505f19d127044b0b304ace799b4cd3b. Exact immutable source and SHA in `medaka_pins.json` and `medaka_provenance.md`.
 - Poly Haven Ganges River Pebbles 1k texture maps and existing rocky terrain maps, CC0 1.0; pinned exact downloads in the route provisioner.
 - Bounded habitat/current-relative path and native renderer are original. No audio or unlicensed media included. Educational freshwater reconstruction only, not a real named location, marine fish or documentary footage.
+
+### Persistent shared-world chair chain and optional layered woodland (lab)
+- Fixed M01 Rocketbox model and authored walk-start / stop / right-turn / wave / sit-down clips: Microsoft Rocketbox Avatar Library, MIT; exact model and animation hashes and source notice already pinned. The same cast and chair asset are held in one scene. Chair geometry, constrained ankle lift, contact solver, absolute actor sequencing and camera are original code in this lab.
+- Existing Tevy CC0 forest source meshes reused for the shared-world side grove. Optional alder, rowan, hazel and heather geometry exact CC0 pins in `continuity_woodland_pins.json` and license/source verification in `woodland_continuity_provenance.md`. Optional layer defaults off; no automatic production changes.
+- All fixed chair geometry and native source code pins are listed in `rocketbox_chair_chain_candidate_sources.json`. This is one specific synthetic continuity candidate proof, not generic narrative release.

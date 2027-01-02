@@ -1,0 +1,107 @@
+[
+  {
+    "lod": 1,
+    "path": "/models/grey-alder/v1/lod1.glb",
+    "bytes": 555484,
+    "sha256": "4a8b6b642fecb5b949791838caa4168b85105588260aec7d638fb534845f5903",
+    "triangles": 7770,
+    "slug": "grey-alder",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.424,
+      "y": 11.081,
+      "z": 8.613
+    },
+    "file": "grey-alder-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/grey-alder/v1/lod2.glb",
+    "bytes": 139808,
+    "sha256": "22410fa40b92158cb49cc7558e4114211626c02141ca3d4f58980093e0159422",
+    "triangles": 1980,
+    "slug": "grey-alder",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.424,
+      "y": 11.081,
+      "z": 8.613
+    },
+    "file": "grey-alder-lod2.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/hazel-shrub/v1/lod1.glb",
+    "bytes": 253452,
+    "sha256": "f99a1c396f82d554b88dc51cc05856f3abeb27c0f07664e4e0f31896bb225c91",
+    "triangles": 2554,
+    "slug": "hazel-shrub",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 6.899,
+      "y": 4.634,
+      "z": 5.978
+    },
+    "file": "hazel-shrub-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/hazel-shrub/v1/lod2.glb",
+    "bytes": 97288,
+    "sha256": "64cae6a617c34e83efcd3db9d03976ca334c6327da91b7eb9817248747d2d789",
+    "triangles": 1070,
+    "slug": "hazel-shrub",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 6.899,
+      "y": 4.634,
+      "z": 5.978
+    },
+    "file": "hazel-shrub-lod2.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/heather-clump/v1/lod1.glb",
+    "bytes": 212388,
+    "sha256": "5f95e4e9370303c555bcc2457c22ffb05ab9f017c4fe61b4e1a621cb62a1bcb8",
+    "triangles": 1936,
+    "slug": "heather-clump",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 0.689,
+      "y": 0.395,
+      "z": 0.732
+    },
+    "file": "heather-clump-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/heather-clump/v1/lod2.glb",
+    "bytes": 150104,
+    "sha256": "c574ff9f0ef72b06bc4ec29719d5265f04abf5963c3b732dbd2dc59f12428ea6",
+    "triangles": 88,
+    "slug": "heather-clump",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 0.689,
+      "y": 0.395,
+      "z": 0.732
+    },
+    "file": "heather-clump-lod2.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/rowan/v1/lod2.glb",
+    "bytes": 134604,
+    "sha256": "2c7294a3d3303253f1e73d5f4f4af898f0c49bd3145fe97804f7870a50a2eed4",
+    "triangles": 2064,
+    "slug": "rowan",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 6.949,
+      "y": 8.104,
+      "z": 6.354
+    },
+    "file": "rowan-lod2.glb"
+  }
+]

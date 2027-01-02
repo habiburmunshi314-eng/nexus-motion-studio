@@ -1,0 +1,25 @@
+{
+  "files": {
+    "camera_visibility.mjs": "91b9cb05571feaf59724066b81e03300037e03084235becd2c3c9119edf1674d",
+    "door_contact.mjs": "d59e3f81c6a8f0cd5e1ea89239eb4e4bd0c8a03a8ea5230ba38bd4d0ee96d119",
+    "phone_hold.mjs": "dfeba4cca1b06d1ec4865918bf06349f404f3e5873584eec3e5314b0f706d126",
+    "phone_text_hold.mjs": "7d0a13de8ae1bcaf0fd2fe5659ef2b171c8db2571a9aaa81718a9be0bb508c91",
+    "prop_attach.mjs": "4236e788c27caec2b5870e3fa425117669faef463000bdc21300390dcbf7cbea",
+    "rocketbox_background_depth.mjs": "58ef4de814dc7691855542294dbe9a2688bb10c16b8b9adab2bda1d5752b5598",
+    "rocketbox_cast.mjs": "016e0adeff7c6d995065949f5e60a04829e96a335c278c4c4781908976232ec1",
+    "rocketbox_chair_chain.html": "3fc5904c4ab6801d19c3b9b38a1a166afdab6bb230a4851a461d4fce297af7a7",
+    "rocketbox_chair_chain_actor.mjs": "834477bfe3bf3724be7afdbe201223ba96fb60a5d62ccda1345fef7fbeba3c41",
+    "rocketbox_chair_chain_actor_provenance.json": "dc99e827bd9b46d84120aebd7d9049812f26e6dc42a020ebfa8e5fd84b8aba75",
+    "rocketbox_chair_chain_grove.mjs": "41be8ddb0350a9d01b64b64ade6da9bee8ffd71e5d8335a6a7d196ba9cbcfc84",
+    "rocketbox_chair_chain_page.mjs": "b65d0c8db522b06676ca1a568c7fff531cc45b81f95b048ca92f17264748f945",
+    "rocketbox_chair_chain_scene.mjs": "b8fdf9cae510631ab3e6defb6c894f05e55721bc0d1db8666134426a532a0cfa",
+    "rocketbox_chair_chain_world.mjs": "9d5b15bf7010ee71dc8582890959c84997713cf9f1ae3e94055eb2816e30a406",
+    "rocketbox_environment.mjs": "f58a5e942647b41f65892bf6222232330a1343840fd9c796b404d31e4bb8a978",
+    "rocketbox_environment_pins.json": "b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94",
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "vendor/package-lock.json": "4f5f2dbd33aad3e60d0a38ee371a2210fb615a248dd80797bae1aa75b9bc3f55",
+    "vendor/package.json": "36fc23dee1a3130ad289602912f8f6c2fb96d34ea8e2eb0474b1e800f9495269"
+  },
+  "scope": "fixed exact synthetic proof source only; no authorization",
+  "version": "rocketbox-chair-chain-v1"
+}
