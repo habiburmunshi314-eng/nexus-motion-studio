@@ -15,11 +15,13 @@ import {applyDistantMaterial} from './far_material.mjs';
 import {createMountainRail,verifyRailGround} from './mountain_rail.mjs';
 import {createTevyForest} from './tevy_tree_kit.mjs';
 import {createDistantStands} from './forest_stands.mjs';
+import {applyValleyFogToScene,fogParams} from './valley_fog.mjs';
 import {eligibleShot,worldKey,actorPosition,cameraPosition} from './shot_contract.mjs';
-let renderer,scene,camera,world,actor,speed,activeKey,activeRail,activeRailStats;
+let renderer,scene,camera,world,actor,speed,activeKey,activeRail,activeRailStats,activeMist;
 function setRail(q){activeRail=q.landscape_camera?createMountainRail(world,{style:q.camera,seed:q.layout,frames:q.frames}):null;activeRailStats=activeRail?verifyRailGround(T,world,activeRail):null;}
-function sceneMeta(q,key){return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass,rocks:world.counts.rocks,rockFailures:world.counts.rockFailures,...(q.distant_relief?{relief:Object.fromEntries(Object.entries(world.counts).filter(([k])=>k.startsWith('relief')))}:{}),...(q.distant_stands?{stands:Object.fromEntries(Object.entries(world.counts).filter(([k])=>k.startsWith('stand')))}:{}),...(q.scenic_forest?{scenic:Object.fromEntries(Object.entries(world.counts).filter(([k])=>k.startsWith('tevy'))),rail:activeRailStats}:{})};}
+function sceneMeta(q,key){return {world:key,actor:actor?.id,trees:world.counts.trees,grass:world.counts.grass,rocks:world.counts.rocks,rockFailures:world.counts.rockFailures,...(q.distant_relief?{relief:Object.fromEntries(Object.entries(world.counts).filter(([k])=>k.startsWith('relief')))}:{}),...(q.distant_stands?{stands:Object.fromEntries(Object.entries(world.counts).filter(([k])=>k.startsWith('stand')))}:{}),...(q.scenic_forest?{scenic:Object.fromEntries(Object.entries(world.counts).filter(([k])=>k.startsWith('tevy'))),rail:activeRailStats}:{}),...(activeMist?{scenic_mist:q.scenic_mist,mist:{params:fogParams,materials:activeMist.materials}}:{})};}
 window.setup=async(q)=>{
+ if(q.scenic_mist!=null&&(q.scenic_mist!=='valley-density-v1'||q.scenic_forest!=='tevy-stands-v1'||q.landscape_camera!=='arc-distance-v1'||q.location!=='mountain'||q.light!=='day'||q.wet||q.actor_profile||q.crowd_count!==0||!['mountain','forest','road'].includes(q.scene)))throw Error('Unverified scenic mist route');
  if((q.landscape_camera||q.scenic_forest)&&(q.landscape_camera!=='arc-distance-v1'||q.scenic_forest!=='tevy-stands-v1'||q.distant_stands!=='temperate-stand-v1'||q.distant_relief!=='thermal-slope-v1'))throw Error('Unverified scenic camera route');
  if(q.distant_relief&&(q.distant_relief!=='thermal-slope-v1'||q.location!=='mountain'||q.actor_profile||q.light!=='day'||!['mountain','forest','road'].includes(q.scene)))throw new Error('Unverified distant relief shot');
  if(q.distant_stands&&(q.distant_stands!=='temperate-stand-v1'||q.distant_relief!=='thermal-slope-v1'))throw Error('Unverified distant stand shot');
@@ -32,6 +34,8 @@ window.setup=async(q)=>{
  scene=new T.Scene();camera=new T.PerspectiveCamera(47,innerWidth/innerHeight,.04,1400);
  world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed:q.layout,biome:q.location,light:q.light,assetRoot:'./assets/',quality:'preview',...(q.distant_relief?{distantReliefFactory:makeDistantRelief,distantMaterialFactory:applyDistantMaterial}:{}),...(q.scenic_forest?{forestKit:o=>createTevyForest({...o,renderer})}:{}),...(q.distant_stands?{distantStandFactory:o=>createDistantStands({...o,growConifer,growTree,minDepth:q.scenic_forest?-120:-42})}:{})});
  actor=q.actor_profile?createActor({scene,THREE:T,dependency:{createPerson,todaysGarments},profile:q.actor_profile}):null;
+ activeMist=q.scenic_mist?applyValleyFogToScene(scene):null;
+ if(activeMist&&activeMist.materials<1)throw Error('No scenic mist materials installed');
  speed=actor?.setAction(q.scene==='walk'&&!q.parked?'walk':'stand',.85)??0;
  activeKey=key;
  setRail(q);return sceneMeta(q,key);
@@ -43,6 +47,6 @@ window.drawFrame=(q,i,offset)=>{
  const shot=activeRail?activeRail.rows[i]:cameraPosition(world,pos,q.camera,progress,!!actor);
  camera.position.set(...shot.eye);camera.lookAt(...shot.target);
  world.update(camera,t);renderer.render(scene,camera);
- return {jpeg:renderer.domElement.toDataURL('image/jpeg',.96).split(',')[1],actor:actor?.id??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,pos,view:shot.eye,...(activeRail?{railRow:shot,railPathHash:activeRailStats.railPathHash}:{})};
+ return {jpeg:renderer.domElement.toDataURL('image/jpeg',.96).split(',')[1],actor:actor?.id??null,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,pos,view:shot.eye,...(activeRail?{railRow:shot,railPathHash:activeRailStats.railPathHash}:{}),...(activeMist?{scenic_mist:q.scenic_mist}:{})};
 };
 window.ready=true;

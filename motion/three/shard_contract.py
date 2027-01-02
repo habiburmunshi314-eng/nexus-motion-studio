@@ -3,6 +3,7 @@ from hashlib import sha256
 import json,math
 from pathlib import Path
 from shot_camera_contract import verify_camera
+from scenic_mist_contract import verify_scenic_mist
 from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
 from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
@@ -29,7 +30,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};stand_hashes={};rail_shots={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};stand_hashes={};rail_shots={};mist_counts={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -43,7 +44,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail'):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail') or any(q.get('scenic_mist') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -54,6 +55,10 @@ def validate_manifests(plan,manifests):
                 if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route or r.get('world_offset')!=seg['offset'] or r.get('world_frame_start')!=seg['offset']+seg['start'] or r.get('world_frame_end')!=seg['offset']+seg['end']:
                     raise ValueError('Shard shot route/range mismatch')
                 if q.get('textured_lead') and (r.get('wardrobeMode')!='textured_full_v1' or r.get('modelDetail')!='high' or r.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05')):raise ValueError('Missing planned textured actor proof')
+                verify_scenic_mist(q,r)
+                if q.get('scenic_mist'):
+                    mist_key=route_world_key(q);material_count=r['mist']['materials']
+                    if mist_counts.setdefault(mist_key,material_count)!=material_count:raise ValueError('Scenic mist material count changed across shards')
                 if q.get('scenic_forest'):
                     if r.get('scenic_forest')!=q['scenic_forest'] or r.get('landscape_camera')!=q['landscape_camera']:raise ValueError('Missing scenic rail versions')
                     sig=verify_rail(q,r.get('rail'),r.get('scenic'));rows=r.get('rail_rows')

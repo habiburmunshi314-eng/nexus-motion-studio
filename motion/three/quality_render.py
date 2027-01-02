@@ -15,6 +15,7 @@ from playwright.sync_api import sync_playwright
 from shard_contract import segments, plan_id
 from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, route_world_key, crowd_world_id
 from shot_camera_contract import verify_camera
+from scenic_mist_contract import verify_scenic_mist
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
 from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
@@ -132,6 +133,7 @@ def render(plan,out,frame_range=None):
     if route=='waterfall':waterfall_meta(meta)
     if route=='steam_rail':steam_meta(meta)
     if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
+    verify_scenic_mist(q,meta)
     if q.get('distant_stands'):verify_stands(meta.get('stands'))
     if q.get('distant_relief'):
      ev=meta.get('relief',{});
@@ -167,6 +169,7 @@ def render(plan,out,frame_range=None):
        res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset]);jpeg=base64.b64decode(res['jpeg'])
       if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
+      if res.get('scenic_mist')!=q.get('scenic_mist'):raise ValueError('Rendered scenic mist version differs from plan')
       if q.get('scenic_forest'):
        row=rail_row(res.get('railRow'),i)
        if res.get('railPathHash')!=meta['rail']['railPathHash'] or res.get('view')!=row['eye']:raise ValueError('Rendered camera differs from audited rail')
@@ -268,6 +271,7 @@ def render(plan,out,frame_range=None):
      if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames,gait_visibility_samples=camera_vis,gait_min_visibility=min(v['ratio'] for v in camera_vis))
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
     if q.get('scenic_forest'):report.update(scenic_forest=q['scenic_forest'],landscape_camera=q['landscape_camera'],scenic=meta['scenic'],rail=meta['rail'],rail_rows=rail_rows)
+    if q.get('scenic_mist'):report.update(scenic_mist=q['scenic_mist'],mist=meta['mist'])
     if q.get('distant_stands'):report.update(distant_stands=q['distant_stands'],stands=meta['stands'])
     if q.get('distant_relief'):report.update(distant_relief=q['distant_relief'],relief=meta['relief'])
     reports.append(report);print(report,flush=True)

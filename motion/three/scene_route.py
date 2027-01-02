@@ -1,4 +1,5 @@
 """Explicit lab-only routing; never replace an unsupported story with random visuals."""
+from scenic_mist_contract import validate_scenic_mist
 def interior_eligible(q):
     return (q.get('scene')=='room' and q.get('location')=='room' and q.get('interior_kind') in ('kitchen','gallery','hall') and q.get('coastal_interior') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0)
 def planet_eligible(q):
@@ -29,6 +30,7 @@ def waterfall_eligible(q):
 def steam_rail_eligible(q):
     return q.get('scene')=='wheel' and q.get('location')=='mountain' and q.get('steam_rail')=='mountain-steam-v1' and isinstance(q.get('rail_group'),int) and not isinstance(q['rail_group'],bool) and q['rail_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def resolve_route(q,backend):
+    validate_scenic_mist(q,backend)
     if q.get('steam_rail') is not None or q.get('rail_group') is not None:
         if backend in ('mixed','steam_rail') and steam_rail_eligible(q):return 'steam_rail'
         raise ValueError('Unsupported generic straight mountain steam railway route')
@@ -80,7 +82,7 @@ def route_world_key(q):
     if q.get('ocean_route') is not None:return ('ocean',q.get('layout'),q.get('ocean_group'),q.get('ocean_route'))
     if q.get('road_vehicle') is not None:return ('road_vehicle',q.get('layout'),q.get('road_vehicle_group'),q.get('road_vehicle'),q.get('road_vehicle_mode'))
     if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('stationary_version'),q.get('ground_cover'),q.get('camera_version'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
-    return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0),*([q['distant_relief']] if q.get('distant_relief') else []),*([q['distant_stands']] if q.get('distant_stands') else []),*([q['scenic_forest']] if q.get('scenic_forest') else []))
+    return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0),*([q['distant_relief']] if q.get('distant_relief') else []),*([q['distant_stands']] if q.get('distant_stands') else []),*([q['scenic_forest']] if q.get('scenic_forest') else []),*([q['scenic_mist']] if q.get('scenic_mist') else []))
 def crowd_world_id(q):
     if not crowd_eligible(q):raise ValueError('Unsupported crowd world')
     return '-'.join(map(str,(q['layout'],q['location'],q['light'],q['crowd_count'],(q.get('actor_profile') or {}).get('id','none'))))
