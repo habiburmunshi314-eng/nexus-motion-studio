@@ -1,0 +1,26 @@
+{
+  "files_sha256": {
+    "README.md": "38e1952ab91bc1e2327316eea4cdefc4fdaf07be99db60839bab53b57c9cf857",
+    "proposal.json": "bc4c0c60e1efd438bd723a431892f22c107e21903b4ebda3a6e799ce0e8e16c7",
+    "source_curve.mjs": "afc46a871a8a05c8b814b10e3d2864243941db6c485a8916627ea03471116c07",
+    "tracking_camera.mjs": "03dc4d1bc1845ae81c89f5761b51a9ac6132259ddd9e3632012e0716654126dd",
+    "tracking_camera.test.mjs": "bc2ef00a4ee769b13c92b82e503a55c2b05aa6310fd975df97c928c678feeeb6",
+    "gate.mjs": "83392127cf257a835d7ab0c8e117450b3cd3bdd4460ebd1b2d4b0fdd431ec244",
+    "run.py": "1aa2453a131ff280f30d2ce00247e0e7acb5a147aa5d62ca0812f1382fe411f5",
+    "index.html": "96c47a2b19bfc1b1be7ff4b3e712d5db8a9f1c41ed46b4b08399d25bec382f0c",
+    "baseline_hold_receipt.json.txt": "6c876681e8caf73cdb9a3aa215d7bea9e0936f3bb6e9381f14a72611e53142c3",
+    "baseline_source_contract.json.txt": "ecd220c90003796ae78a78a7276bae1886c92cde44c829cae8ddd7ad6b9d4d39",
+    "source_curve_receipt.json.txt": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+    "source_curve_camera_hold.json.txt": "e43a26bcf3cf3feaf7ba9555d587e4838b4f60522ed73d9fb6b595e907cd425e",
+    "source_curve_contract.json": "99eaa709a40a768fac9651ca7ed4d3d00c6b7f5db7bf1f9db61b5f80df39c930",
+    "refined_camera_receipt.json.txt": "3615fda3cbdc44c8d7d35c0e6db3da65fa034bfa589446330ea4f8bd41517944",
+    "camera_source_contract.json": "50ed8631e8acece7f8c0086edbbefdac9857881b0b7cef3f15c25cfe60e8c398",
+    "actual_tracking_receipt.json.txt": "5915204bd1272da248e1857529b0edc5da77c1772b357695aad474e4e672c41d"
+  },
+  "geometry_receipt_sha256": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+  "negative_positive_tests": 7,
+  "actual_geometry_pass": true,
+  "rasterCount": 0,
+  "native_visual_grade": false,
+  "renderAuthorized": false
+}

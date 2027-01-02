@@ -1,0 +1,28 @@
+{
+  "source_files_sha256": {
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "rocketbox_walk_cast.mjs": "e3c64e381f9502d96d7dab58e3a75c437ac9396cdce980ce3a156be6fb926eb4",
+    "prepare_rocketbox.py": "8afc0d03caf3361f2cbb3ed578613844b461133ddf71ee5e9d9a825f9ad85751",
+    "notice/MICROSOFT-ROCKETBOX-MIT.md": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+    "notice/ROCKETBOX-THREEJS-MIT.md": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c",
+    "notice/ROCKETBOX-CREDITS.md": "05fc20126f73a3e03b963d53265854d0675213a65f02608d100cdcc1888f9d32",
+    "script_locomotion_lab/script_walk_speed_path.mjs": "b122af8f9156f8d4ebf83d4cb1be0330b587844becd3872bf3db34360d185e61",
+    "script_native_path_lab/path_gate.mjs": "f2a0640988555dfd3f333d8fe4644c668c47b48e26e9bbce9db1c075b34c36ef",
+    "procedural_world_terrain_lab/terrain.mjs": "91381fa6780884699e939a3df80bf11704541b8828dff7444b2c91456f451098",
+    "landscape.mjs": "8b63d1dc7684d066da85f4adf5a176991c839f3ff911e7c9287ab01fc5688118"
+  },
+  "assets": {
+    "Male_Adult_01.mid.glb": {
+      "sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+      "bytes": 1169500
+    },
+    "rocketbox-anims-male.glb": {
+      "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+      "bytes": 1532740
+    }
+  },
+  "model_range_transferred_bytes": 2310887,
+  "animation_archive_bytes": 1834129,
+  "source_only": true,
+  "no_native_route_authorization": true
+}

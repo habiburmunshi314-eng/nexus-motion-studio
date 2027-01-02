@@ -1,0 +1,23 @@
+{
+  "files_sha256": {
+    "README.md": "62f444df70f6a03759fe6f2a87823033968b756333dcca780139d16b229eeb06",
+    "proposal.json": "bc4c0c60e1efd438bd723a431892f22c107e21903b4ebda3a6e799ce0e8e16c7",
+    "source_curve.mjs": "afc46a871a8a05c8b814b10e3d2864243941db6c485a8916627ea03471116c07",
+    "camera_refinement.mjs": "c89c186fd9192bf1ddb19ef7af3cb78e3fe7f55163de2cb9454392d2da302c01",
+    "gate.mjs": "b00a43f795e4d6495ff8b32d310b8f1142ac5cfbba701a95598d3eac7ef7d26d",
+    "run.py": "1972b92defb2b879b602c1c0a7e8f733bfb4320756e606a136fa0bc5e4dde116",
+    "index.html": "96c47a2b19bfc1b1be7ff4b3e712d5db8a9f1c41ed46b4b08399d25bec382f0c",
+    "baseline_hold_receipt.json.txt": "6c876681e8caf73cdb9a3aa215d7bea9e0936f3bb6e9381f14a72611e53142c3",
+    "baseline_source_contract.json.txt": "ecd220c90003796ae78a78a7276bae1886c92cde44c829cae8ddd7ad6b9d4d39",
+    "source_curve_receipt.json.txt": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+    "source_curve_camera_hold.json.txt": "e43a26bcf3cf3feaf7ba9555d587e4838b4f60522ed73d9fb6b595e907cd425e",
+    "source_curve_contract.json": "99eaa709a40a768fac9651ca7ed4d3d00c6b7f5db7bf1f9db61b5f80df39c930",
+    "refined_camera_receipt.json.txt": "3615fda3cbdc44c8d7d35c0e6db3da65fa034bfa589446330ea4f8bd41517944",
+    "refined_raster_receipt.json.txt": "a09faf0883c881ece990d4fcdc7845ca90a284b2a315182996dfc22460fa1599",
+    "refined_raster_integrity.json.txt": "cda490331bac391c862288a598de9ce14d51fa4fd00f223135239905f6b0e259"
+  },
+  "camera_scope": "exact measured source curve and automatic focal adjustment only",
+  "native_diagnostic_count": 10,
+  "native_visual_grade": false,
+  "renderAuthorized": false
+}

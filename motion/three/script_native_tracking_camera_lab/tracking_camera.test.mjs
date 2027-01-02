@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {proposeTrackingCamera} from './tracking_camera.mjs';
+const read=n=>JSON.parse(readFileSync(new URL(n,import.meta.url),'utf8'));
+const p=read('./proposal.json'),source=read('./source_curve_receipt.json.txt'),tr=read('./actual_tracking_receipt.json.txt'),curve=source.curveProposal,boxes=tr.actualBoxes,prior=readFileSync(new URL('./refined_camera_receipt.json.txt',import.meta.url));
+const T={REVISION:'187'},ground=()=>0;
+test('holds without explicit opt-in',async()=>{await assert.rejects(proposeTrackingCamera(T,p,curve,boxes,ground,prior),/Dormant tracking/);});
+test('holds changed pinned receipt',async()=>{const tampered=Buffer.from(prior);tampered[5]^=1;await assert.rejects(proposeTrackingCamera(T,p,curve,boxes,ground,tampered,{optIn:true}),/receipt changed/);});
+test('holds altered actor model',async()=>{const q=structuredClone(curve);q.sourceAsset='Male_Adult_04';await assert.rejects(proposeTrackingCamera(T,p,q,boxes,ground,prior,{optIn:true}),/Unsupported exact source/);});
+test('holds changed pose tick or nonfinite bounds',async()=>{for(const mutate of [q=>q[4].tick=3,q=>q[99].max[0]=NaN]){const q=structuredClone(boxes);mutate(q);await assert.rejects(proposeTrackingCamera(T,p,curve,q,ground,prior,{optIn:true}),/Invalid actual bones/);}});
+test('holds explicit turn or nonforward curve',async()=>{const q=structuredClone(p);q.original_compiled.shots[0].cast[0].actions[0].kind='turn';await assert.rejects(proposeTrackingCamera(T,q,curve,boxes,ground,prior,{optIn:true}),/scope changed/);const c=structuredClone(curve);c.samples[77].yaw=.5;await assert.rejects(proposeTrackingCamera(T,p,c,boxes,ground,prior,{optIn:true}),/Invalid actual bones/);});
+test('holds strongly curved path and geometry sampler absence',async()=>{const c=structuredClone(curve);c.samples[55].xz[0]=.5;await assert.rejects(proposeTrackingCamera(T,p,c,boxes,ground,prior,{optIn:true}),/too far from stable path/);await assert.rejects(proposeTrackingCamera(T,p,curve,boxes,null,prior,{optIn:true}),/Unsupported exact source/);});
+test('actual completed receipt all 121 ticks, no raster and cut continuous',()=>{assert.equal(tr.status,'actual_bounded_tracking_camera_geometry_pass');assert.equal(tr.samples.length,121);assert.equal(tr.rasterCount,0);assert.equal(tr.failedTicks.length,0);assert.equal(tr.renderAuthorized,false);assert.ok(tr.metrics.minCoverage>=.38);assert.ok(tr.metrics.maxCoverage<=.68);assert.ok(tr.metrics.minCoverage>tr.oldFraming.maxCoverage);assert.ok(tr.metrics.minMargin>=.10);assert.ok(tr.metrics.maxAcceleration<=1.8);assert.ok(tr.samples.every(r=>r.focalMm===tr.chosenConfig.focalMm));const a=tr.samples[59],b=tr.samples[60];assert.ok(Math.hypot(...b.eye.map((v,i)=>v-a.eye[i]))<.05);assert.equal(source.failures.length,0);});
