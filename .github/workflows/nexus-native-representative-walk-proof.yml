@@ -1,0 +1,76 @@
+name: NEXUS - Native representative original-clock walk proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-native-representative-walk-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-native-representative-walk-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build unchanged fixed synthetic full plan and test bounded proof adapter
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python -m unittest discover -s tests -p 'test_representative_native_walk.py'
+          python three/representative_native_walk.py plan output/representative-input
+      - name: Provision previously audited exact actor and woodland texture assets
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0'
+          python -m playwright install --with-deps chromium
+          python three/prepare_quality.py
+          python three/prepare_rocketbox.py --plan output/representative-input/plan.json
+      - name: Render 12 native visual samples and replay the original gait ticks
+        run: python -u three/representative_native_walk.py render output/representative-input output/representative-proof
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-representative-walk-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/representative-proof/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+  audit:
+    needs: samples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-representative-walk-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/representative-audit-input
+      - name: Independently audit exact native sample rows, images, world and original tick evidence
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python three/representative_native_walk.py audit output/representative-audit-input output/representative-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-representative-walk-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/representative-audit.json
+          retention-days: 7
+          if-no-files-found: error
