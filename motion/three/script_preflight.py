@@ -44,8 +44,14 @@ def _summary(shots, tasks, meta):
         'quality_unknown': True,
     }
 
-def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False, strict_subject_coverage=False):
+def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False, strict_subject_coverage=False, semantic_route_hints=False):
     if type(strict_subject_coverage) is not bool:raise ValueError('Invalid strict subject coverage mode')
+    if type(semantic_route_hints) is not bool:raise ValueError('Invalid semantic route hints mode')
+    def complete(report):
+        if semantic_route_hints:
+            from three.semantic_route_hints import hint_manifest
+            report['route_hints']=hint_manifest(raw,textured_lead=textured_lead,textured_forest=textured_forest)
+        return report
     flags = dict(textured_lead=textured_lead, textured_forest=textured_forest, semantic_synonyms=semantic_synonyms)
     try:
         shots,tasks,meta=build(raw, **flags)
@@ -57,7 +63,7 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
             if coverage['status']=='visual_review_held':
                 report['plan_status']=report['status']
                 report['status']='visual_review_held'
-        return report
+        return complete(report)
     except ValueError as error:
         # Separate line diagnostics are explicitly non-authoritative. A
         # multi-line story may fail identity/world continuity even if every
@@ -68,7 +74,7 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
             from three.strict_subject_coverage import coverage_report
             report['subject_coverage']=coverage_report(raw)
         if not isinstance(raw, str) or len(raw) > 30000:
-            return report
+            return complete(report)
         lines = [(i, line.strip()) for i, line in enumerate(raw.replace('|','\n').splitlines(), 1)
                  if line.strip() and not line.lstrip().startswith('#')]
         for index, line in lines[:MAX_DIAGNOSTICS]:
@@ -80,7 +86,7 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
             report['lines'].append(row)
         if len(lines) > MAX_DIAGNOSTICS:
             report['omitted_line_diagnostics'] = len(lines)-MAX_DIAGNOSTICS
-        return report
+        return complete(report)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -89,10 +95,11 @@ def main():
     parser.add_argument('--textured-forest', action='store_true')
     parser.add_argument('--semantic-synonyms', action='store_true')
     parser.add_argument('--strict-subject-coverage', action='store_true',help='Hold known unsupported subject/action requirements even if generic planning succeeds')
+    parser.add_argument('--semantic-route-hints', action='store_true',help='Advisory local exact route/alias evidence; never changes captions, plan or status')
     args = parser.parse_args()
     report = preflight(args.script.read_text(encoding='utf-8'),
                        textured_lead=args.textured_lead, textured_forest=args.textured_forest,
-                       semantic_synonyms=args.semantic_synonyms, strict_subject_coverage=args.strict_subject_coverage)
+                       semantic_synonyms=args.semantic_synonyms, strict_subject_coverage=args.strict_subject_coverage, semantic_route_hints=args.semantic_route_hints)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report['status'] == 'plan_valid_not_rendered' else 2
 
