@@ -1,0 +1,14 @@
+name: NEXUS - Generic standalone cyclist native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-bicycle-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah shaant sookhi pakki pahadi sadak par mahila cyclist chalti hai."
+      smoke_frames: 1

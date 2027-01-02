@@ -726,3 +726,6 @@ Optional plan-only workflow `NEXUS - Explicit distinct five-script cast planning
 
 ### Generic civilian ferry candidate
 Explicit calm daylight coastal car ferry cruise selects civilian_ferry, e.g. Subah shaant samundari tat par car ferry chalti hai. 151-frame cap, 15-frame native shards, exact CC0 Tevy vessel and existing ocean spectrum; ideal cinematic wave support and authored propeller/radar pivots, not certified marine dynamics. No actual vessel, passengers, loading, docking or weather.
+
+### Generic female cyclist candidate (standalone illustration only)
+Explicit quiet dry paved mountain road daylight generic female cyclist selects bicycle, e.g. Subah shaant sookhi pakki pahadi sadak par mahila cyclist chalti hai. One standalone same-world scene only, no story cast/reuse or unique character claim. Exact CC0 rider/bicycle plus shared 13 immutable Tevy tree/fern LODs and actual PBR roadside foliage; original fixed tick rolling and two-bone IK, actual skin contact; no authored cycling clip or physical dynamic balance certification.

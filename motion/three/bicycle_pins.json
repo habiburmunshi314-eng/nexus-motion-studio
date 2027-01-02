@@ -1,0 +1,5 @@
+{
+ "cyclist":{"version":1,"lod":0,"bytes":1518828,"sha256":"e345ba216132d32217d099b6c4bbbdb2e8370d58a1c5bee38ee107facd80ebc5","triangles":28000,"license":"CC0-1.0"},
+ "road-bicycle":{"version":1,"lod":0,"bytes":3002740,"sha256":"8f8ce5470f74eb84fad9efacbdf1a9c78d17038d748333be5ba75f917ffddcd0","triangles":57900,"license":"CC0-1.0"},
+ "european-beech":{"version":1,"lod":2,"bytes":450368,"sha256":"f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00","triangles":5708,"license":"CC0-1.0"}
+}

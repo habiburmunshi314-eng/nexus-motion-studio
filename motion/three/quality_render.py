@@ -32,6 +32,7 @@ from rail_contract import native_pose as steam_pose,rail_frame_row as steam_row,
 from turboprop_contract import digest as aircraft_pose,render_row as aircraft_row,verify_meta as aircraft_meta,verify_step as aircraft_step
 from city_bus_contract import digest as city_bus_pose,render_row as city_bus_row,verify_meta as city_bus_meta,verify_step as city_bus_step
 from ferry_route_contract import digest as ferry_pose,render_row as ferry_row,verify_meta as ferry_meta,verify_step as ferry_step
+from bicycle_contract import digest as bike_pose,render_row as bike_row,verify_meta as bike_meta,verify_step as bike_step
 from ocean_contract import pose as ocean_pose,render_row as ocean_row,verify_meta as ocean_meta
 from market_cloth_contract import verify_meta as market_meta,render_row as market_row,verify_boundary as market_boundary
 from windmill_contract import verify_meta as windmill_meta,render_row as windmill_row,verify_boundary as windmill_boundary
@@ -57,7 +58,7 @@ def route_url(q,route):
  if route=='market_cloth':return f'market_cloth_scene.html?seed={q["layout"]}&roles={",".join(q["market_cloth_roles"])}'
  if route=='road_vehicle':return f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive'
  if route=='planet':return f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}'
- seeded={'autumn':'autumn_native.html','historical_fort':'fort_native.html','windmill':'windmill_scene.html','schwarzschild':'schwarzschild_scene.html','civilian_aircraft':'turboprop_scene.html','city_bus':'city_bus_scene.html','civilian_ferry':'ferry_lab_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
+ seeded={'autumn':'autumn_native.html','historical_fort':'fort_native.html','windmill':'windmill_scene.html','schwarzschild':'schwarzschild_scene.html','civilian_aircraft':'turboprop_scene.html','city_bus':'city_bus_scene.html','civilian_ferry':'ferry_lab_scene.html','bicycle':'bicycle_lab_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
  if route in seeded:return f'{seeded[route]}?seed={q["layout"]}'
  raise ValueError('Unknown local render page route')
 def caption_overlay(text,fictional=False,scientific=False):
@@ -130,7 +131,7 @@ def sfx(plan,out,landings=(),walk_steps=()):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','schwarzschild','windmill','historical_fort','autumn','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','schwarzschild','windmill','historical_fort','autumn','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -158,13 +159,13 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','schwarzschild','city_bus','civilian_ferry','windmill','historical_fort','autumn') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','schwarzschild','city_bus','civilian_ferry','bicycle','windmill','historical_fort','autumn') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
       href=route_url(q,route)
-      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.marketReady===true' if route=='market_cloth' else 'window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','windmill','autumn') else 120000)
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.marketReady===true' if route=='market_cloth' else 'window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','windmill','autumn') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
@@ -184,6 +185,7 @@ def render(plan,out,frame_range=None):
     if route=='civilian_aircraft':aircraft_meta(meta)
     if route=='city_bus':city_bus_meta(meta)
     if route=='civilian_ferry':ferry_meta(meta)
+    if route=='bicycle':bike_meta(meta)
     if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
     verify_scenic_mist(q,meta)
     verify_far_fir(q,meta)
@@ -199,7 +201,7 @@ def render(plan,out,frame_range=None):
     if route=='stationary' and (meta.get('stationaryBackdropTrees',0)<32 or meta.get('stationaryBackdropGrass',0)<8000 or meta.get('backdropGroundSamples',0)<16 or meta.get('backdropGroundError',1)>.08):raise ValueError('Missing stationary background terrain evidence')
     if q.get('ground_cover')=='curl-v1' and (meta.get('curlGrassBlades',0)<10000 or meta.get('curlGrassGroundSamples',0)<5 or meta.get('curlGrassGroundError',1)>.00002 or meta.get('curlGrassMinClearance',0)<.1799):raise ValueError('Missing exact curled ground cover evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
-    cap=caption_overlay(q['text'],fictional=route in ('planet','historical','market_cloth','windmill','historical_fort','civilian_ferry','autumn'),scientific=route=='schwarzschild');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    cap=caption_overlay(q['text'],fictional=route in ('planet','historical','market_cloth','windmill','historical_fort','civilian_ferry','bicycle','autumn'),scientific=route=='schwarzschild');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     vehicle_previous_pose=vehicle_pose(page.evaluate('n=>window.previousVehicleState(n)',offset+lo-1)) if route=='road_vehicle' and offset+lo>0 else None
     ocean_previous_pose=ocean_pose(page.evaluate('n=>window.previousOceanState(n)',offset+lo-1)) if route=='ocean' and offset+lo>0 else None
     rail_rows=[]
@@ -209,6 +211,9 @@ def render(plan,out,frame_range=None):
     ferry_previous_state=page.evaluate('n=>window.previousFerryState(n)',offset+lo-1) if route=='civilian_ferry' and offset+lo>0 else None
     ferry_previous_pose=ferry_pose(ferry_previous_state) if ferry_previous_state else None
     ferry_rows=[]
+    bike_previous_state=page.evaluate('n=>window.previousBikeState(n)',offset+lo-1) if route=='bicycle' and offset+lo>0 else None
+    bike_previous_pose=bike_pose(bike_previous_state) if bike_previous_state else None
+    bike_rows=[]
     aircraft_previous_state=page.evaluate('n=>window.previousAircraftState(n)',offset+lo-1) if route=='civilian_aircraft' and offset+lo>0 else None
     aircraft_previous_pose=aircraft_pose(aircraft_previous_state) if aircraft_previous_state else None
     aircraft_rows=[]
@@ -321,6 +326,11 @@ def render(plan,out,frame_range=None):
        if ferry_rows:ferry_step(ferry_rows[-1]['steps'][-1],row['steps'][0])
        elif ferry_previous_state:ferry_step(ferry_previous_state,row['steps'][0])
        ferry_rows.append(row)
+      if route=='bicycle':
+       row=bike_row(q,offset+i,res,meta)
+       if bike_rows:bike_step(bike_rows[-1]['steps'][-1],row['steps'][0])
+       elif bike_previous_state:bike_step(bike_previous_state,row['steps'][0])
+       bike_rows.append(row)
       if route=='civilian_aircraft':
        row=aircraft_row(q,offset+i,res,meta)
        if aircraft_rows:aircraft_step(aircraft_rows[-1]['steps'][-1],row['steps'][0])
@@ -362,7 +372,7 @@ def render(plan,out,frame_range=None):
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','schwarzschild','windmill','historical_fort','autumn') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','schwarzschild','windmill','historical_fort','autumn') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -395,6 +405,7 @@ def render(plan,out,frame_range=None):
     if route=='civilian_aircraft':report.update(aircraft_meta=meta,aircraft_rows=aircraft_rows,aircraft_previous_pose=aircraft_previous_pose)
     if route=='city_bus':report.update(city_bus_meta=meta,city_bus_rows=city_bus_rows,city_bus_previous_pose=city_bus_previous_pose)
     if route=='civilian_ferry':report.update(ferry_meta=meta,ferry_rows=ferry_rows,ferry_previous_pose=ferry_previous_pose)
+    if route=='bicycle':report.update(bike_meta=meta,bike_rows=bike_rows,bike_previous_pose=bike_previous_pose)
     if route=='ocean':report.update(boatSha=meta['boatSha'],wave_count=meta['wave_count'],significantHeight=meta['significantHeight'],vertices=meta['vertices'],ocean_rows=ocean_rows,ocean_previous_pose=ocean_previous_pose)
     if route=='road_vehicle':report.update(vehicleSha=meta['vehicleSha'],vehicleSource=meta['vehicleSource'],roadProbes=meta['roadProbes'],continuationProbes=meta['continuationProbes'],vehicle_rows=vehicle_rows,vehicle_previous_pose=vehicle_previous_pose)
     if route=='stationary':report.update(modelSha256=meta['modelSha256'],stationary_rows=stationary_rows,stationary_visibility_samples=camera_vis,stationary_previous_pose=stationary_previous_pose,correctionLimit=meta['correctionLimit'],**{k:meta[k] for k in ('stationaryBackdropTrees','stationaryBackdropGrass','backdropGroundSamples','backdropGroundError','tevyTrees','tevyFerns','tevyLODs','tevyTriangles','tevyWindVertices','tevyAnchorError','tevyExactTerrainDelta','tevySpecies')})

@@ -69,6 +69,11 @@ STEAM_RAIL_WORDS=r'steam (?:train|locomotive|engine)|steam-powered (?:train|loco
 CIVILIAN_AIRCRAFT_WORDS=r'regional turboprop(?: airliner)?|twin turboprop airliner'
 CITY_BUS_WORDS=r'city bus(?:es)?|urban bus(?:es)?|shehri bus(?:es)?|local bus(?:es)?'
 FERRY_WORDS=r'car ferr(?:y|ies)|civilian ferr(?:y|ies)|passenger ferr(?:y|ies)'
+CYCLIST_WORDS=r'female cyclist|woman cyclist|mahila cyclist|aurat cyclist'
+def standalone_cyclist(sent):
+ if not all(has(w,sent)for w in (CYCLIST_WORDS,r'quiet|calm|shaant|shant',r'dry|sookh\w*|sukh\w*',r'paved|pakki|asphalt',r'road|sadak',r'mountain\w*|pahad\w*|pahaad\w*|ghati|hills?|hilly',r'daylight|morning|subah|din',r'cycling|pedal\w*|rid\w*|chal\w*')):return False
+ if has(r'girl|child|ladki|ladka|crowd|bheed|passengers?|traffic|busy|race|racing|stunt|jump\w*|crash|accident|wreck|downhill|uphill|turn\w*|brak\w*|stop\w*|park\w*|rain|baarish|barish|wet|snow|barf|fog|kohra|night|raat|shaam|named|real|asli|two|three|multiple|do|teen|kai|many|no|not|without|bina|nahi|nahin',sent):return False
+ return True
 def calm_coastal_ferry(sent):
  # A deliberately bounded generic illustration, not a named vessel or event.
  t=' '.join(sent.strip().rstrip('.!?').split()).lower()
@@ -225,15 +230,18 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
    city_bus=quiet_city_bus(sent) if stationary and forced in (None,'truck','city') else False
    civilian_ferry=calm_coastal_ferry(sent) if stationary and forced in (None,'ship','sea') else False
+   bicycle=standalone_cyclist(sent) if stationary and forced in (None,'road','mountain') else False
+   if stationary and has(CYCLIST_WORDS,sent) and not bicycle:raise ValueError('Cyclist route verifies one standalone generic adult female cycling in quiet dry paved daylight mountain road only')
    if ext_route=='city_bus':city_bus=True
    if ext_route=='civilian_ferry':civilian_ferry=True
    if stationary and has(FERRY_WORDS,sent) and not civilian_ferry:raise ValueError('Ferry route verifies generic calm daylight coastal cruise only')
    # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
    # Preserve all prior route precedence, original clauses and captions.
+   if bicycle and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry))):raise ValueError('Standalone cyclist cannot overlap another explicit route')
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,autumn,windmill)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,autumn,windmill)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -302,6 +310,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     if civilian_ferry:
      if wet:raise ValueError('Ferry route requires clear calm daylight')
      shot.update(forced='sea',scene='ship',civilian_ferry='car-ferry-v1',ferry_group=vehicle_group,parked=False)
+    if bicycle:
+     if wet:raise ValueError('Cyclist route requires dry daylight')
+     shot.update(forced='mountain',scene='road',bicycle_route='generic-female-cyclist-v1',bicycle_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

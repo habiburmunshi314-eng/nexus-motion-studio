@@ -615,3 +615,5 @@ SOFTWARE.
 - Generic civilian city bus: six exact CC0 Tevy model pins in `city_bus_pins.json`; original deterministic curved road, contact and Ackermann/ideal wheel rolling plus illustrative suspension correction. No source audio, copyrighted vehicle media or real-city reconstruction.
 
 - Generic car ferry: Tevy CC0 1.0, model https://tevy.dev/models/car-ferry, exact v1/lod0 SHA-256 in ferry_pin.json; original visual adaptations, existing approved ocean spectrum and terrain texture. No imported audio.
+
+- Generic illustrative female cyclist, road bicycle and European beech: exact CC0 Tevy v1 assets, publisher/embedded copyright verified, immutable pins in bicycle_pins.json. Original procedural IK and wheel/crank motion, no imported audio. Existing approved road shader, landscape and texture; bike_tree_kit_lab adapts existing Tevy instancing with reduced distant LOD/shadows; exact shared manifest SHA-256 9efe74b541dc68232b029e750013d83c7160960683712d536103670c41c89525.
