@@ -5,6 +5,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {calibratedCups,createCup,bindProp,collectContactMesh,cupContactEvidence} from './prop_attach.mjs';
+import {TEXT_PHONE,createTextPhone,textPhoneEvidence} from './phone_text_hold.mjs';
 import {PHONE,createHeldPhone,heldPhoneEvidence} from './phone_hold.mjs';
 import {doorCalibration,validDoorPlan,collectDoorSamples,doorEvidence,doorGeometry} from './door_contact.mjs';
 export const fps=30,version='rocketbox-stationary-v1';
@@ -17,6 +18,7 @@ export async function exactBytes(root,r){
  const data=await response.arrayBuffer();if(data.byteLength!==r.bytes||await sha256(data)!==r.sha256)throw Error('Changed exact asset '+r.file);return data;
 }
 export function validCupPlan(q){
+ if(q?.rocketbox_clip==='phone_text')return q.rocketbox_asset===TEXT_PHONE.asset&&q.rocketbox_prop==='held-device-v1'&&q.rocketbox_frames===TEXT_PHONE.frames&&q.rocketbox_source_start===TEXT_PHONE.sourceStart;
  if(q?.rocketbox_clip==='phone_talk')return q.rocketbox_asset===PHONE.asset&&q.rocketbox_prop==='held-phone-v1'&&q.rocketbox_frames===PHONE.frames&&q.rocketbox_source_start===PHONE.sourceStart;
  if(q?.rocketbox_clip==='knock_door')return validDoorPlan(q);
  if(q?.rocketbox_clip!=='drink')return q?.rocketbox_prop===undefined&&q?.rocketbox_source_start===undefined;
@@ -126,13 +128,19 @@ export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,ass
   if(source.sha256!==PHONE.sha256||animPin.sha256!==PHONE.animationSha256)throw Error('Changed held phone source');
   propMeta={version:'held-phone-v1',sourceStart:PHONE.sourceStart,verifiedSourceFrames:PHONE.frames,position:PHONE.position,quaternion:PHONE.quaternion,outerHalf:PHONE.outerHalf,hand:'right',bounds:{min:heldPhone.bounds.min.toArray(),max:heldPhone.bounds.max.toArray()}};
  }
+ const heldTextPhone=q.rocketbox_clip==='phone_text'?createTextPhone(model):null;
+ const deviceSummary={ticks:0,minNearHand:Infinity,maxHandPen:0,maxFacePen:0,maxOtherPen:0,maxThumbGap:0,minThumbGap:Infinity,minScreenTowardHead:Infinity,maxMatrixError:0,nearThumbTicks:0};
+ if(heldTextPhone){
+  if(source.sha256!==TEXT_PHONE.sha256||animPin.sha256!==TEXT_PHONE.animationSha256)throw Error('Changed device-reading source');
+  propMeta={version:'held-device-v1',sourceStart:TEXT_PHONE.sourceStart,verifiedSourceFrames:TEXT_PHONE.frames,position:TEXT_PHONE.position,quaternion:TEXT_PHONE.quaternion,outerHalf:TEXT_PHONE.outerHalf,hand:'right',thumbSamples:heldTextPhone.thumbCount,otherSamples:heldTextPhone.otherCount,bounds:{min:heldTextPhone.bounds.min.toArray(),max:heldTextPhone.bounds.max.toArray()}};
+ }
  const firstToes={},proofSummary={ticks:0,maxPositiveSoleGap:0,minSoleGap:0,maxAbsCorrection:0,maxToeDrift:0};
  function poseFingerprint(){const v=[];for(const b of bones)for(const x of [...b.position.toArray(),...b.quaternion.toArray()]){if(!finite(x))throw Error('Invalid actual bone pose');v.push(Math.round(x*10000)||0);}v.push(0,Math.round(model.position.y*10000)||0,0,0,0,0,10000);return v;}
  const at=frame=>{
   if(!Number.isInteger(frame)||frame<tick||frame>=q.rocketbox_frames)throw RangeError('Invalid monotonic stationary clock');
   while(tick<frame){
    tick++;model.position.set(0,0,0);
-   const sourceFrame=tick+((cal||heldPhone)?q.rocketbox_source_start:0),time=Math.min(sourceFrame/fps,clip.duration-1e-5);mix.setTime(time);model.updateMatrixWorld(true);
+   const sourceFrame=tick+((cal||heldPhone||heldTextPhone)?q.rocketbox_source_start:0),time=Math.min(sourceFrame/fps,clip.duration-1e-5);mix.setTime(time);model.updateMatrixWorld(true);
    const uncorrected=measureSoles(sole,ground);const correction=-Math.min(uncorrected.left.minGap,uncorrected.right.minGap);
    if(Math.abs(correction)>.065)throw Error('Excessive flat sole correction '+JSON.stringify({tick,correction,asset:q.rocketbox_asset,clip:clip.name}));
    model.position.y=correction;model.updateMatrixWorld(true);const grounded=measureSoles(sole,ground);
@@ -164,9 +172,16 @@ export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,ass
     phoneSummary.ticks++;phoneSummary.minNearHand=Math.min(phoneSummary.minNearHand,e.near);phoneSummary.maxHandPen=Math.max(phoneSummary.maxHandPen,e.hPen);phoneSummary.maxFacePen=Math.max(phoneSummary.maxFacePen,e.fPen);phoneSummary.maxFaceGap=Math.max(phoneSummary.maxFaceGap,e.faceGap);phoneSummary.maxMatrixError=Math.max(phoneSummary.maxMatrixError,e.matrixError);
     propEvidence={sourceFrame,...e,summary:{...phoneSummary}};
    }
+   if(heldTextPhone){
+    const e=textPhoneEvidence(heldTextPhone);
+    deviceSummary.ticks++;deviceSummary.minNearHand=Math.min(deviceSummary.minNearHand,e.near);deviceSummary.maxHandPen=Math.max(deviceSummary.maxHandPen,e.hPen);deviceSummary.maxFacePen=Math.max(deviceSummary.maxFacePen,e.fPen);deviceSummary.maxOtherPen=Math.max(deviceSummary.maxOtherPen,e.otherPen);
+    deviceSummary.maxThumbGap=Math.max(deviceSummary.maxThumbGap,e.thumbScreenGap);deviceSummary.minThumbGap=Math.min(deviceSummary.minThumbGap,e.thumbScreenGap);deviceSummary.minScreenTowardHead=Math.min(deviceSummary.minScreenTowardHead,e.screenTowardHead);deviceSummary.maxMatrixError=Math.max(deviceSummary.maxMatrixError,e.matrixError);deviceSummary.nearThumbTicks+=Number(e.thumbScreenGap<=.004);
+    if(tick===TEXT_PHONE.frames-1&&(deviceSummary.minThumbGap>.004||deviceSummary.nearThumbTicks<5))throw Error('No verified near-screen thumb gesture');
+    propEvidence={sourceFrame,...e,summary:{...deviceSummary}};
+   }
    last={frame:tick,time,correction,sole:grounded,drift,position:[0,correction,0],hip,head,hands,pose,proofSummary:{...proofSummary},...(propEvidence?{propEvidence}:{})};
   }
   return last;
  };
- return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,heldPhone,propMeta,doorCal};
+ return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,heldPhone,heldTextPhone,propMeta,doorCal};
 }

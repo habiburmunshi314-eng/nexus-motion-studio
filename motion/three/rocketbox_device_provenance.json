@@ -1,0 +1,218 @@
+{
+  "scope": "generic adult woman already holding and looking down at phone; actual near-screen thumb motion, NO literal tap/text/call/pickup/lip-sync",
+  "source": {
+    "repo": "https://github.com/ch-bas/rocketbox-threejs",
+    "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "tag": "v0.3.1",
+    "upstream": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "upstreamCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "modelSha256": "7babb8654de360c819570a4e0ebf81484e23e81b00811f5ecd22917986fa83e7",
+    "animationSha256": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76"
+  },
+  "sourceWindow": [
+    90,
+    190
+  ],
+  "moduleSha256": "ecec1befc1bbf91efedbc67596abbada82de795ce9c9deebdd996273502b04ff",
+  "bounds": {
+    "min": [
+      -0.057999998331069946,
+      -0.004800000023748726,
+      -0.027000000700354576
+    ],
+    "max": [
+      0.057999998331069946,
+      0.0037000000000000054,
+      0.027000000700354576
+    ]
+  },
+  "stats": {
+    "triangles": 8732,
+    "bones": 80,
+    "skinned": 3,
+    "baseHeight": 1.743347680849276,
+    "clipDuration": 20.53333282470703,
+    "matches": 57,
+    "rotMatches": 56,
+    "maxRestAngle": 0.0007117552084086,
+    "soleSamples": {
+      "left": 175,
+      "right": 170
+    }
+  },
+  "environment": {
+    "trees": 48,
+    "treeTriangles": 317298,
+    "grassClusters": 8500,
+    "environment": "woodland-clearing-v1",
+    "license": "CC0",
+    "terrainMeshes": 3
+  },
+  "proof": {
+    "near": {
+      "min": 102,
+      "max": 106
+    },
+    "hPen": {
+      "min": 0.002895583248418649,
+      "max": 0.0032439125134232595
+    },
+    "fPen": {
+      "min": 0,
+      "max": 0
+    },
+    "otherPen": {
+      "min": 0,
+      "max": 0
+    },
+    "handGap": {
+      "min": 6.810043445869621e-07,
+      "max": 0.00027910073161411045
+    },
+    "faceGap": {
+      "min": 0.2022939879621071,
+      "max": 0.22774012031067775
+    },
+    "thumbScreenGap": {
+      "min": 0.0016294799597073393,
+      "max": 0.008934275828699137
+    },
+    "screenTowardHead": {
+      "min": 0.9324694290423964,
+      "max": 0.9661589132264073
+    },
+    "drift": {
+      "min": 0.0032383816045696346,
+      "max": 0.00417455321243702
+    },
+    "matrixError": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "camera": {
+    "ticks": 101,
+    "visibleUpperBones": 72,
+    "maxBoneX": 0.5315897727515354,
+    "maxBoneY": 0.5057626229067076,
+    "minProjectedPhoneWidth": 0.12884972926163718,
+    "minProjectedPhoneHeight": 0.05562430164891691
+  },
+  "thumbNear2mmTicks": 13,
+  "renderedSamples": [
+    {
+      "path": "context/90.jpg",
+      "frame": 90,
+      "sha256": "cd46a9885da7518146459d8836e479444855673f4cc0485fb8e76b5f28e4f249"
+    },
+    {
+      "path": "context/101.jpg",
+      "frame": 101,
+      "sha256": "d8731cf2f3688f880adaa9b12541e5d250fa35dfab2fdf6e0ac9ddfdb55f4e86"
+    },
+    {
+      "path": "context/112.jpg",
+      "frame": 112,
+      "sha256": "fbda4fb8df1925cf7228687435f5bd53f565feb51f03c39698e5921a6165d676"
+    },
+    {
+      "path": "context/123.jpg",
+      "frame": 123,
+      "sha256": "a0bc86e2e28f85bb8f8ec1e2fba959ce6fe9211e9019cb283275bc5e8dcfbfec"
+    },
+    {
+      "path": "context/134.jpg",
+      "frame": 134,
+      "sha256": "588b1050ed35d0c1350929a65f0749e366c7071833f773404783985f7023d3f1"
+    },
+    {
+      "path": "context/145.jpg",
+      "frame": 145,
+      "sha256": "495227a2e370fa3f19e44cba751afe715b14b0e27115db92f04e0aa8332d67df"
+    },
+    {
+      "path": "context/156.jpg",
+      "frame": 156,
+      "sha256": "4e1b6e18eb2632f35b6bc68c118dd61e3331109cb6ce40b0744ba1d9d455147e"
+    },
+    {
+      "path": "context/167.jpg",
+      "frame": 167,
+      "sha256": "3b2a106b4378872aa77090e74656469a76254db7cdae68c14dac4ae352b90423"
+    },
+    {
+      "path": "context/178.jpg",
+      "frame": 178,
+      "sha256": "98c351a0c91da762946063a892763e4ec988e37d816975860d164def6c85a03c"
+    },
+    {
+      "path": "context/190.jpg",
+      "frame": 190,
+      "sha256": "0b6d8b101ac168e7b46eb63fdf1832c14cb0908ae0aaffa39f90a0297a90048e"
+    },
+    {
+      "path": "better_context/90.jpg",
+      "frame": 90,
+      "sha256": "07afe6e19f03b4390cbbf6a3f143a79ef7f04aefe67910f2217ceb1daa8087aa"
+    },
+    {
+      "path": "better_context/190.jpg",
+      "frame": 190,
+      "sha256": "df7e4adaedd51bc911c520fe54bada2c573c34de2d966354269cfe5cbb51ecdf"
+    }
+  ],
+  "nativeProof": {
+    "scope": "actual native stationary route direct source frames 90..190; exact Roman planner two caption shots, 4 necessary native sample renders and 101 continuous ticks, same fixed upper camera",
+    "story": "Subah sookhe jungle mein ek mahila haath mein rakhe phone ko dekhti hai.",
+    "planMeta": {
+      "plan_id": "855c3f795ec4f6e99b933fd7c157bebcc7ad17425e9cd4cd16087b05d75306c8",
+      "frames": 101,
+      "routes": [
+        "rocketbox",
+        "rocketbox"
+      ],
+      "needs_cast": false,
+      "needs_vehicle": false,
+      "needs_rocketbox": true,
+      "proof": false
+    },
+    "lastSummary": {
+      "ticks": 101,
+      "minNearHand": 102,
+      "maxHandPen": 0.0032439125134232595,
+      "maxFacePen": 0,
+      "maxOtherPen": 0,
+      "maxThumbGap": 0.008934275828699137,
+      "minThumbGap": 0.0016294799597073393,
+      "minScreenTowardHead": 0.9324694290423964,
+      "maxMatrixError": 0,
+      "nearThumbTicks": 40
+    },
+    "soleSummary": {
+      "ticks": 101,
+      "maxPositiveSoleGap": 0.0022507321010071246,
+      "minSoleGap": -6.661338147750939e-16,
+      "maxAbsCorrection": 0.0047303908583177234,
+      "maxToeDrift": 0.0005113309029258635
+    },
+    "images": [
+      {
+        "frame": 0,
+        "sha256": "88ac6179089b148b7098a7d860b40948e17d44bc1e692d3412482c873d58396c"
+      },
+      {
+        "frame": 100,
+        "sha256": "1ea2a80e9123999c548bab03808795d678ee0b23f1b9d3526e4dfdc1cc28ffaf"
+      },
+      {
+        "frame": 49,
+        "sha256": "17ba64b8d7eac7e9781cddf59ad5d9709cc092b80fb16300ea442fb920e876f2"
+      },
+      {
+        "frame": 50,
+        "sha256": "b987c50354a0ffd697b3de16b592bb9a691d76124857dee83e7b16aeeb171108"
+      }
+    ]
+  }
+}

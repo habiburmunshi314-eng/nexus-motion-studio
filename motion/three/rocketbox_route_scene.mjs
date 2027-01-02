@@ -2,9 +2,10 @@
 import * as T from 'three';
 import {createRocketboxCast,validRocketboxPlan,identity,boneKey} from './rocketbox_cast.mjs';
 import {createRocketboxClearing} from './rocketbox_environment.mjs';
+import {textPhoneCameraProof} from './phone_text_hold.mjs';
 import {createDoorContext,doorCalibration} from './door_contact.mjs';
 const pins=await fetch('./rocketbox_pins.json').then(r=>{if(!r.ok)throw Error('Missing pinned cast manifest');return r.json();});
-let renderer,scene,camera,world,actor,key,seed,shotQ,meta,doorContext,doorMode,backdropMode;
+let renderer,scene,camera,world,actor,key,seed,shotQ,meta,doorContext,doorMode,backdropMode,deviceMode;
 function disposeModel(model){
  if(!model)return;scene.remove(model);const done=new Set();model.traverse(o=>{for(const m of [o.geometry,...(Array.isArray(o.material)?o.material:[o.material])])if(m&&!done.has(m)){for(const v of Object.values(m))if(v?.isTexture&&!done.has(v)){v.dispose();done.add(v);}m.dispose?.();done.add(m);}});
 }
@@ -18,13 +19,13 @@ window.setup=async q=>{
  if(q.rocketbox_background_depth!=null&&(!wantedBackdrop||!['wave','phone_talk'].includes(q.rocketbox_clip)))throw Error('Unverified distant actor backdrop');
  const next=identity(q);
  if(key!==next||backdropMode!==wantedBackdrop){
-  if(!renderer||seed!==q.layout||doorMode!==(q.rocketbox_clip==='knock_door')||backdropMode!==wantedBackdrop){
+  if(!renderer||seed!==q.layout||doorMode!==(q.rocketbox_clip==='knock_door')||deviceMode!==(q.rocketbox_clip==='phone_text')||backdropMode!==wantedBackdrop){
    dispose();renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.appendChild(renderer.domElement);scene=new T.Scene();camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.04,260);
-   seed=q.layout;doorMode=q.rocketbox_clip==='knock_door';backdropMode=wantedBackdrop;world=await createRocketboxClearing({scene,renderer,seed,backgroundDepth:backdropMode,basisRoot:window.__rocketboxBasisRoot||'./vendor/node_modules/three/examples/jsm/libs/basis/'});
+   seed=q.layout;doorMode=q.rocketbox_clip==='knock_door';deviceMode=q.rocketbox_clip==='phone_text';backdropMode=wantedBackdrop;world=await createRocketboxClearing({scene,renderer,seed,backgroundDepth:backdropMode,basisRoot:window.__rocketboxBasisRoot||'./vendor/node_modules/three/examples/jsm/libs/basis/'});
    // Knock camera faces the opposite direction from the wave/talk camera.
    // Rotate all actual terrain/vegetation meshes to keep the wooded backdrop,
    // while preserving the level trail and the same pinned CC0 geometry.
-   if(doorMode){for(const o of scene.children)if(o.isMesh)o.rotation.y-=Math.PI/2;scene.updateMatrixWorld(true);}
+   if(doorMode||deviceMode){for(const o of scene.children)if(o.isMesh)o.rotation.y-=Math.PI/2;scene.updateMatrixWorld(true);}
   }else {disposeModel(actor?.model);disposeModel(doorContext?.door);doorContext=null;}
   if(doorMode)doorContext=createDoorContext(scene,doorCalibration[q.rocketbox_asset]);actor=await createRocketboxCast({scene,ground:world.ground,pins,q,doorMesh:doorContext?.front});key=next;
  }
@@ -33,6 +34,7 @@ window.setup=async q=>{
  return meta;
 };
 function cameraAt(q,i,row){
+ if(actor.heldTextPhone)return textPhoneCameraProof(camera,actor.model,actor.heldTextPhone,row.propEvidence.sourceFrame);
  const u=q.frames<2?0:i/(q.frames-1),v=u*u*(3-2*u);
  const specs={push:[-8,7,5.15,4.25],arc:[-22,21,4.85,4.85],pull:[8,-8,4.25,5.15]},[a,b,c,d]=specs[q.camera],az=T.MathUtils.degToRad(a+(b-a)*v),dist=c+(d-c)*v;
  const phoneClose=!!actor.heldPhone;

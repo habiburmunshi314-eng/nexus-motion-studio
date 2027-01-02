@@ -1,0 +1,14 @@
+name: NEXUS - Held device reading native close framing smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-rocketbox-device-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah sookhe jungle mein ek mahila haath mein rakhe phone ko dekhti hai."
+      smoke_frames: 1

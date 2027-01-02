@@ -123,7 +123,8 @@
       "knock_door",
       "walk",
       "phone_talk",
-      "seat_idle"
+      "seat_idle",
+      "phone_text"
     ],
     "Female_Adult_08": [
       "wave",
@@ -183,6 +184,10 @@
       "phone_talk": {
         "duration": 41.16666793823242,
         "frames": 71
+      },
+      "phone_text": {
+        "duration": 20.53333282470703,
+        "frames": 101
       }
     }
   },
