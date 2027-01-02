@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {arcTable,arcToU,createMountainRail} from './mountain_rail.mjs';
+const P=new Float32Array([-50,0,40,50,0,40,-50,0,-40,50,0,-40]);
+const mesh={geometry:{attributes:{position:{getX:i=>P[i*3],getY:i=>P[i*3+1],getZ:i=>P[i*3+2]}}},userData:{nexusGrid:{rows:2,cols:2}}};
+const world={heightAt:()=>0,terrainMeshes:[mesh]};
+test('arc length table monotonic with exact endpoints',()=>{const t=arcTable([[0,0,0],[0,1,0],[2,2,0],[4,2,0]]);assert.equal(arcToU(t,0),0);assert.equal(arcToU(t,t.len),1);let last=0;for(let i=0;i<=100;i++){const u=arcToU(t,t.len*i/100);assert.ok(u>=last);last=u;}});
+test('three camera paths deterministic, all ticks clear, bounded speed, no short jump',()=>{for(const style of ['push','arc','pull']){const a=createMountainRail(world,{style,seed:12,frames:108}),b=createMountainRail(world,{style,seed:12,frames:108});assert.deepEqual(a,b);assert.equal(a.rows.length,108);assert.ok(a.stats.railMinTerrainClearance>=24);assert.ok(a.stats.railMaxStep<=7.05/30);assert.ok(a.stats.railTravel>10);assert.ok(a.rows.every((r,i)=>r.frame===i));const c=createMountainRail(world,{style,seed:12,frames:1});assert.equal(c.stats.railTravel,0);assert.equal(c.stats.railMaxStep,0);}});
+test('unsafe ground fails closed',()=>{const high={geometry:{attributes:{position:{getX:i=>P[i*3],getY:i=>19,getZ:i=>P[i*3+2]}}},userData:mesh.userData};assert.throws(()=>createMountainRail({...world,terrainMeshes:[high]},{style:'arc',seed:12,frames:108}),/Unsafe/);});

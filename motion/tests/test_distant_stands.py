@@ -8,7 +8,7 @@ class StandTests(unittest.TestCase):
  def test_forest_only(self):
   q=build('Subah pahaadon par door tak hara bhara nazara hai.')[0][0]
   self.assertEqual(q['distant_stands'],'temperate-stand-v1')
-  self.assertNotEqual(route_world_key(q),route_world_key({k:v for k,v in q.items() if k!='distant_stands'}))
+  self.assertNotEqual(route_world_key(q),route_world_key({k:v for k,v in q.items() if k not in ('distant_stands','scenic_forest','landscape_camera')}))
   self.assertEqual(resolve_route(q,'mixed'),'procedural')
   for text in ('A dry mountain landscape in daylight.','A barren mountain with trees absent in daylight.','A tropical mountain forest in daylight.'):
    self.assertTrue(all('distant_stands' not in s for s in build(text)[0]))

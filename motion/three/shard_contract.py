@@ -4,6 +4,7 @@ import json,math
 from pathlib import Path
 from shot_camera_contract import verify_camera
 from distant_stand_contract import verify_stands
+from mountain_rail_contract import verify_rail,rail_row,rail_step
 from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
 from ocean_contract import verify_meta as ocean_meta,verify_row as ocean_row
 def plan_id(plan):
@@ -26,7 +27,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};stand_hashes={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};stand_hashes={};rail_shots={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -51,6 +52,16 @@ def validate_manifests(plan,manifests):
                 if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route or r.get('world_offset')!=seg['offset'] or r.get('world_frame_start')!=seg['offset']+seg['start'] or r.get('world_frame_end')!=seg['offset']+seg['end']:
                     raise ValueError('Shard shot route/range mismatch')
                 if q.get('textured_lead') and (r.get('wardrobeMode')!='textured_full_v1' or r.get('modelDetail')!='high' or r.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05')):raise ValueError('Missing planned textured actor proof')
+                if q.get('scenic_forest'):
+                    if r.get('scenic_forest')!=q['scenic_forest'] or r.get('landscape_camera')!=q['landscape_camera']:raise ValueError('Missing scenic rail versions')
+                    sig=verify_rail(q,r.get('rail'),r.get('scenic'));rows=r.get('rail_rows')
+                    if not isinstance(rows,list) or len(rows)!=seg['end']-seg['start']:raise ValueError('Missing actual scenic rail frame rows')
+                    record=rail_shots.setdefault(seg['shot'],{'sig':sig,'last':None})
+                    if record['sig']!=sig:raise ValueError('Scenic camera path changed across shards')
+                    for row,i in zip(rows,range(seg['start'],seg['end'])):
+                        rail_row(row,i)
+                        if record['last'] is not None:rail_step(record['last'],row)
+                        record['last']=row
                 if q.get('distant_stands'):
                     if r.get('distant_stands')!=q['distant_stands']:raise ValueError('Missing distant stand version')
                     signature=verify_stands(r.get('stands'));stand_key=route_world_key(q)

@@ -17,6 +17,7 @@ from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, r
 from shot_camera_contract import verify_camera
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
 from distant_stand_contract import verify_stands
+from mountain_rail_contract import verify_rail,rail_row,rail_step
 from ocean_contract import pose as ocean_pose,render_row as ocean_row,verify_meta as ocean_meta
 ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
@@ -125,6 +126,7 @@ def render(plan,out,frame_range=None):
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
     if route=='road_vehicle':vehicle_meta(meta)
     if route=='ocean':ocean_meta(meta)
+    if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
     if q.get('distant_stands'):verify_stands(meta.get('stands'))
     if q.get('distant_relief'):
      ev=meta.get('relief',{});
@@ -139,6 +141,7 @@ def render(plan,out,frame_range=None):
     cap=caption_overlay(q['text'],fictional=route in ('planet','historical'));clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     vehicle_previous_pose=vehicle_pose(page.evaluate('n=>window.previousVehicleState(n)',offset+lo-1)) if route=='road_vehicle' and offset+lo>0 else None
     ocean_previous_pose=ocean_pose(page.evaluate('n=>window.previousOceanState(n)',offset+lo-1)) if route=='ocean' and offset+lo>0 else None
+    rail_rows=[]
     ocean_rows=[]
     vehicle_rows=[]
     stationary_previous_pose=None
@@ -154,6 +157,11 @@ def render(plan,out,frame_range=None):
        res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset]);jpeg=base64.b64decode(res['jpeg'])
       if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
+      if q.get('scenic_forest'):
+       row=rail_row(res.get('railRow'),i)
+       if res.get('railPathHash')!=meta['rail']['railPathHash'] or res.get('view')!=row['eye']:raise ValueError('Rendered camera differs from audited rail')
+       if rail_rows:rail_step(rail_rows[-1],row)
+       rail_rows.append(row)
       if route=='grounded':
        sha=res.get('modelSha256')
        if not isinstance(sha,str) or len(sha)!=64 or sha!=meta.get('modelSha256'):raise ValueError('Missing or changed actor model hash')
@@ -241,6 +249,7 @@ def render(plan,out,frame_range=None):
      if q.get('moss_forest'):report.update(mossUnderstory=meta['mossUnderstory'],mossGroundSamples=meta['mossGroundSamples'],mossGroundError=meta['mossGroundError'])
      if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames,gait_visibility_samples=camera_vis,gait_min_visibility=min(v['ratio'] for v in camera_vis))
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
+    if q.get('scenic_forest'):report.update(scenic_forest=q['scenic_forest'],landscape_camera=q['landscape_camera'],scenic=meta['scenic'],rail=meta['rail'],rail_rows=rail_rows)
     if q.get('distant_stands'):report.update(distant_stands=q['distant_stands'],stands=meta['stands'])
     if q.get('distant_relief'):report.update(distant_relief=q['distant_relief'],relief=meta['relief'])
     reports.append(report);print(report,flush=True)

@@ -55,12 +55,14 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
         words=' '.join(q['text'] for q in group)
         if re.search(r'\b(?:forested|forest|woods|woodland|trees?|pine|conifers?|hara bhara|hare bhare|ped|pedon|jangal|jungle)\b',words,re.I) and not re.search(r'\b(?:barren|treeless|arid|desert|snow|snowy|banjar|registan|tropical|amazon|barf)\b',words,re.I):
             for q in group:q['distant_stands']='temperate-stand-v1'
+            if re.search(r'\b(?:aerial|drone|panorama|panoramic|overview|vista|wide view|door tak|upar se|nazara|landscape view)\b',words,re.I) and not re.search(r'\b(?:ground level|from the ground|on the path|close.?up|zameen se|pass se)\b',words,re.I) and all(q['camera'] in ('push','arc','pull') for q in group):
+                for q in group:q.update(scenic_forest='tevy-stands-v1',landscape_camera='arc-distance-v1')
     routes=validate_plan_routes(shots,'mixed')
     tasks=[];start=0
     for j,(q,route) in enumerate(zip(shots,routes)):
         end=start+q['frames']
         for a in range(start,end,LIMITS[route]):
-            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'tevy':True} if q.get('tevy_forest') or route in ('historical','road_vehicle') else {})})
+            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'tevy':True} if q.get('tevy_forest') or q.get('scenic_forest') or route in ('historical','road_vehicle') else {})})
         start=end
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)

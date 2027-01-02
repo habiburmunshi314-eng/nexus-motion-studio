@@ -8,7 +8,7 @@ class DistantReliefTests(unittest.TestCase):
   shots,_,meta=build('Subah pahaadon par door tak hara bhara nazara hai.')
   self.assertEqual(meta['routes'],['procedural'])
   q=shots[0];self.assertEqual(q['distant_relief'],'thermal-slope-v1')
-  legacy={k:v for k,v in q.items() if k not in ('distant_relief','distant_stands')}
+  legacy={k:v for k,v in q.items() if k not in ('distant_relief','distant_stands','scenic_forest','landscape_camera')}
   self.assertEqual(resolve_route(legacy,'mixed'),'procedural')
   self.assertNotEqual(route_world_key(legacy),route_world_key(q))
  def test_unsupported_weather_cast_and_unknown_version_rejected(self):

@@ -541,3 +541,28 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+### Dollycurve camera arc-distance interpolation (adapted)
+jtydhr88/dollycurve exact commit `32daca8d873f7c234e3f3d0e46b38c4a0ed28f8c`; `src/spline/arc-length.ts` SHA-256 `36d166191714c0c32fb519290a1e7c5451b1e2b3d75205a408f2a1c17f77aa0d`, `src/three/CameraTrackBinding.ts` SHA-256 `9495d725d282dc05d54a87a9e568c03d2e110c03b695b35e13080dec04d3a706`. Adapted cumulative arc-length sampling and binary inversion into original bounded landscape rails in `mountain_rail.mjs`. Upstream LICENSE SHA-256 `dcf1862caccc15b318642682e347ae9794ca5d3376ece18a0e94773968959276`. No demo data or geometry.
+
+MIT License
+
+Copyright (c) 2026 Terry Jia
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

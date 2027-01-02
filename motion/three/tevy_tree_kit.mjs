@@ -85,5 +85,5 @@ export async function createTevyForest({renderer,scene,places,seed,heightAt,trai
   }
  }
  if(rootError>.05||!lods[0]||!lods[1]||!lods[2])throw Error('Tree placement/LOD proof failed');
- return {group,counts:{tevyTrees:count,tevyLODs:lods,tevyTriangles:triangles,tevyWindVertices:windVertices,tevyHeightRange:heightRange,tevyAnchorError:rootError,tevyExactTerrainDelta:terrainDelta,tevyFerns:fernCount,tevySpecies:names.slice(),...(stationaryBackdrop?{stationaryBackdropTrees:backdropTrees}:{})},update(_camera,t){time.value=t;}};
+ return {group,rootAnchors:all,counts:{tevyTrees:count,tevyLODs:lods,tevyTriangles:triangles,tevyWindVertices:windVertices,tevyHeightRange:heightRange,tevyAnchorError:rootError,tevyExactTerrainDelta:terrainDelta,tevyFerns:fernCount,tevySpecies:names.slice(),...(stationaryBackdrop?{stationaryBackdropTrees:backdropTrees}:{})},update(_camera,t){time.value=t;}};
 }

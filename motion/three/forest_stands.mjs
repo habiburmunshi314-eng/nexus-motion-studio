@@ -14,12 +14,12 @@ function noise(x,z,seed){
  const i=Math.floor(x),j=Math.floor(z),fx=x-i,fz=z-j,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
  return mix(mix(hashCell(i,j,seed),hashCell(i+1,j,seed),u),mix(hashCell(i,j+1,seed),hashCell(i+1,j+1,seed),u),v);
 }
-export function scatterStands(seed,surface,trail,existing=[]){
- if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Invalid forest seed');
+export function scatterStands(seed,surface,trail,existing=[],minDepth=-42){
+ if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![-42,-120].includes(minDepth))throw Error('Invalid forest seed');
  const rows=[],spacing=6.9,stream=(seed*8)|0;
  for(let j=-66;j<-5;j++)for(let i=-30;i<30;i++){
   const x=(i+.5+(hashCell(i,j,stream+2)-.5)*.84)*spacing,z=(j+.5+(hashCell(i,j,stream+3)-.5)*.84)*spacing;
-  if(z>-42||Math.abs(x-trail(z))<6.2||existing.some(p=>Math.hypot(x-p.at[0],z-p.at[2])<4.4))continue;
+  if(z>minDepth||Math.abs(x-trail(z))<6.2||existing.some(p=>Math.hypot(x-p.at[0],z-p.at[2])<4.4))continue;
   const d=surface(x,z),slope=Math.hypot((surface(x+2,z)-surface(x-2,z))/4,(surface(x,z+2)-surface(x,z-2))/4);
   const n=.72*noise(x/44,z/44,stream+11)+.28*noise(x/16+12,z/16-9,stream+12);
   const cover=(.27+.63*smooth(.28,.68,n))*(1-smooth(.32,.87,slope))*(1-smooth(104,175,d));
@@ -32,8 +32,8 @@ export function scatterStands(seed,surface,trail,existing=[]){
  rows.sort((a,b)=>a.rank-b.rank);
  return rows.slice(0,1150);
 }
-export function createDistantStands({scene,THREE:T,seed,trail,terrainMeshes,places,growConifer,growTree}){
- const surface=(x,z)=>terrainGridHeight(terrainMeshes,x,z),rows=scatterStands(seed,surface,trail,places);
+export function createDistantStands({scene,THREE:T,seed,trail,terrainMeshes,places,growConifer,growTree,minDepth=-42}){
+ const surface=(x,z)=>terrainGridHeight(terrainMeshes,x,z),rows=scatterStands(seed,surface,trail,places,minDepth);
  if(rows.length<250)throw Error('Distant forest is too sparse');
  const models=[growConifer({seed:(seed+3841)>>>0,height:15,spread:3.9,whorls:16,arms:9}),growTree('oak',{seed:(seed+7193)>>>0,detail:'far',density:.8})];
  const group=new T.Group(),obj=new T.Object3D(),color=new T.Color();group.name='nexus-distant-stands-v1';let triangles=0;
