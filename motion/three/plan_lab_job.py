@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
 from planner import plan
 from scene_route import validate_plan_routes, route_world_key, outdoor_eligible, adult
 from shard_contract import plan_id
-LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30}
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45}
 def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
@@ -51,12 +51,12 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     for j,(q,route) in enumerate(zip(shots,routes)):
         end=start+q['frames']
         for a in range(start,end,LIMITS[route]):
-            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'tevy':True} if q.get('tevy_forest') or route=='historical' else {})})
+            tasks.append({'index':len(tasks),'start':a,'end':min(a+LIMITS[route],end),'route':route,**({'tevy':True} if q.get('tevy_forest') or route in ('historical','road_vehicle') else {})})
         start=end
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)
     assert all(a['end']==b['start'] for a,b in zip(tasks,tasks[1:]))
-    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
+    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'needs_vehicle':'road_vehicle' in routes,'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
 def main():
     raw=os.getenv('NEXUS_LAB_SCRIPT','').strip() or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
     smoke=int(os.getenv('NEXUS_SMOKE_FRAMES','0'))
@@ -73,5 +73,5 @@ def main():
     print('Full timeline frames:',meta['frames'],'routes:',meta['routes'],'shards:',len(tasks),'proof:',meta['proof'])
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
-            f.write('matrix='+json.dumps({'include':tasks},separators=(',',':'))+'\nneeds_cast='+str(meta['needs_cast']).lower()+'\n')
+            f.write('matrix='+json.dumps({'include':tasks},separators=(',',':'))+'\nneeds_cast='+str(meta['needs_cast']).lower()+'\nneeds_vehicle='+str(meta['needs_vehicle']).lower()+'\n')
 if __name__=='__main__':main()

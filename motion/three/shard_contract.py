@@ -3,6 +3,8 @@ from hashlib import sha256
 import json,math
 from pathlib import Path
 from shot_camera_contract import verify_camera
+from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
+from ocean_contract import verify_meta as ocean_meta,verify_row as ocean_row
 def plan_id(plan):
     return sha256(json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def ranges(plan,limit=150):
@@ -23,7 +25,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -37,7 +39,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary'):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean'):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -51,7 +53,27 @@ def validate_manifests(plan,manifests):
                 if q.get('distant_relief'):
                     ev=r.get('relief',{});
                     if r.get('distant_relief')!=q['distant_relief'] or ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not isinstance(ev.get('reliefMassError'),(int,float)) or not 0<=ev['reliefMassError']<=.001 or not isinstance(ev.get('reliefMoved'),(int,float)) or ev['reliefMoved']<=0 or not isinstance(ev.get('reliefPeakDelta'),(int,float)) or ev['reliefPeakDelta']<=0:raise ValueError('Invalid distant relief report')
-                if route=='grounded':
+                if route=='ocean':
+                    ocean_meta(r)
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('ocean_rows')
+                    if r.get('actor') is not None or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing ocean per-frame evidence')
+                    for row,f in zip(rows,range(begin,end)):ocean_row(row,f)
+                    g=ocean_groups.setdefault(route_world_key(q),[])
+                    prev=r.get('ocean_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (not g or not vehicle_digest(prev) or prev!=g[-1]['pose'])):raise ValueError('Ocean discontinuity across shards')
+                    g.extend(rows)
+                elif route=='road_vehicle':
+                    vehicle_meta(r)
+                    if vehicle_sha is None:vehicle_sha=r['vehicleSha']
+                    if vehicle_sha!=r['vehicleSha']:raise ValueError('Vehicle model bytes changed within story')
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('vehicle_rows')
+                    if r.get('actor') is not None or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing road vehicle per-frame evidence')
+                    for row,f in zip(rows,range(begin,end)):vehicle_row(row,f)
+                    g=vehicle_groups.setdefault(route_world_key(q),[])
+                    prev=r.get('vehicle_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (not g or not vehicle_digest(prev) or prev!=g[-1]['pose'])):raise ValueError('Road vehicle discontinuity across shards')
+                    g.extend(rows)
+                elif route=='grounded':
                     actor=q['actor_profile']['id'];digest=r.get('modelSha256')
                     if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('No verified shard actor')
                     if cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Actor identity changed across shards')
@@ -117,4 +139,9 @@ def validate_manifests(plan,manifests):
         if max(r['crouch'] for r in rows[a:b])<.8 or first['hip_y']-min(r['hip_y'] for r in rows[a:b])<.20 or rows[c-1]['crouch']>.05:raise ValueError('Crouch or stand action did not occur')
         if rows[c]['accepted'] is not True or sum(r['airborne'] for r in rows[c:])<10 or not any(r['phase']=='LANDING' for r in rows[c:]) or any(r['airborne'] for r in rows[:c]) or max(r['root'][1] for r in rows[c:])-first['root'][1]<.20 or last['phase']!='GROUNDED' or last['airborne'] or abs(last['root'][1]-first['root'][1])>.03:raise ValueError('Jump or landing action did not occur')
         if max(math.hypot(r['root'][0]-first['root'][0],r['root'][2]-first['root'][2]) for r in rows)>.08:raise ValueError('Stationary horizontal drift exceeded tolerance')
+    for rows in vehicle_groups.values():
+        if [r['frame'] for r in rows]!=list(range(len(rows))):raise ValueError('Discontinuous road vehicle frame clock')
+        if len(rows)>=51 and (rows[-1]['speed']<1.1 or rows[0]['position'][2]-rows[-1]['position'][2]<.5 or abs(rows[-1]['rotations'][0]-rows[0]['rotations'][0])<1):raise ValueError('Planned driving action not reached')
+    for rows in ocean_groups.values():
+        if [r['frame'] for r in rows]!=list(range(len(rows))):raise ValueError('Discontinuous ocean clock')
     return ordered

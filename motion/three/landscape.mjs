@@ -13,7 +13,8 @@ export function landscapeField(seed,biome='forest',wrap=false,site=null){
  const trail=z=>.56*Math.sin(z*.073+a)+.26*Math.sin(z*.039+b);
  if(site&&(!['x','z','hx','hz','margin','y'].every(k=>Number.isFinite(site[k]))||site.hx<=0||site.hz<=0||site.margin<=0))throw Error('Invalid terrain site');
  const distance=(x,z)=>site?Math.max(Math.abs(x-site.x)-site.hx,Math.abs(z-site.z)-site.hz):Infinity;
- const excluded=(x,z,buffer=0)=>distance(x,z)<=buffer;
+ const extra=(x,z)=>site?.visualCorridor?.(x,z);
+ const excluded=(x,z,buffer=0)=>{const q=extra(x,z);return distance(x,z)<=buffer||!!q&&q.distance<=q.halfWidth+buffer;};
  const spur=site?.spur;
  if(spur&&(!['ax','az','bx','bz','width'].every(k=>Number.isFinite(spur[k]))||spur.width<=0||Math.hypot(spur.bx-spur.ax,spur.bz-spur.az)<.1))throw Error('Invalid site spur');
  const spurDistance=(x,z)=>{if(!spur)return Infinity;const dx=spur.bx-spur.ax,dz=spur.bz-spur.az,k=sat(((x-spur.ax)*dx+(z-spur.az)*dz)/(dx*dx+dz*dz));return Math.hypot(x-spur.ax-k*dx,z-spur.az-k*dz);};
@@ -28,7 +29,7 @@ export function landscapeField(seed,biome='forest',wrap=false,site=null){
   const detail=far*(3*fbm(x*.064+3,z*.052+5)+1.9*noise(x*.17,z*.18));
   return near+side+far*ridge+detail;
  };
- const h=site?(x,z)=>mix(site.y,rawHeight(x,z),smooth(distance(x,z)/site.margin)):rawHeight;
+ const h=site?(x,z)=>{const base=mix(site.y,rawHeight(x,z),smooth(distance(x,z)/site.margin)),q=extra(x,z);return q&&distance(x,z)>0?mix(q.grade,base,smooth((q.distance-q.halfWidth)/q.margin)):base;}:rawHeight;
  return {trail,heightAt:h,noise,fbm,pathPhase:[a,b],excluded,spurDistance,isSpur};
 }
 export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false,mossForest=false,stationaryBackdrop=false,curledGroundFactory=null,distantReliefFactory=null,distantMaterialFactory=null}){

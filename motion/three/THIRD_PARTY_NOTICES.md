@@ -465,3 +465,52 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
   world-space noise and triplanar projection, existing audited Poly Haven
   CC0 ground maps only. MIT notices included. No source images, audio,
   models, or source shaders copied wholesale.
+
+### Civilian road vehicle and coastal fishing exterior
+- Craig Pearson, procedural-city, MIT, commit
+  36a51e55c9b166dfd1d86ef63242ce6160928101; LICENSE SHA
+  13f8a4bd6b83a4d963b71541605c70ca84fe240606af34c81ecc2a2db492e139.
+  Original ground.frag.glsl SHA
+  27842bfbee89522653467469b7b0eb6995c5c2f6c1201ca5edb194441809c1ee;
+  RoadTexture.ts SHA dbfc8c5465bd8f99a794c39a0b6340d5970b4739b07ea4a7f945189830867284.
+  Original NEXUS road geometry/marking shader adapts signed lateral/along
+  coordinates; no original source map or media. MIT notice retained.
+- mcfletch/blender-vehicles, GPL-3.0-or-later standalone Blender generator,
+  commit 337f2f348ffccd008956ba8f200e70c9c92c542d, LICENSE SHA
+  3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986.
+  Source tools/run.py SHA 69978d8cc0c0cb682da0c225ead5ef8f4edf9247b427076a45ede70d3373baf9;
+  vehicles/glb.py SHA 6a78202f55be47df00088f856c9291b6986743497f9f0a0818917dc46312c056.
+  Numeric reference contours SHA b75f4cfb8afa91549b8a58989649faa0f3cf59637dfb8c6229c833b6d2364528.
+  Sparse exact source checkout, Blender 4.3.2 compatibility substitutions
+  applied only to separate upstream GPL tree with its notice. No original
+  reference imagery fetched, no GPL source imported into NEXUS runtime.
+  Upstream generated GLB assets explicitly CC0-1.0 (asset.copyright).
+  Generic evsedan24 LOD0 independently generated twice byte-identically:
+  SHA 0f8b30a486b6885db3a75877b82201471c5306be255e1a7484456ccc5165293b,
+  9,550,876 bytes, 14 meshes, 2 embedded images, no external URLs.
+  Official Blender 4.3.2 Linux distribution checksum
+  4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+  from https://download.blender.org/release/Blender4.3/blender-4.3.2.sha256.
+  No real brand, occupant, collision stunt, or audio. Audited asset bytes
+  alone transferred once per planned job; official runner build remains
+  a separate verification gate. Runtime original metadata adapter and
+  audited MIT cannon-es 0.20.0.
+- skywalkerqqq/water-three-js, MIT ©2026 skywalkerqqq, exact commit
+  7d74d52e3b1923d2c3af4bb2d06f888a8ae2ccbf, LICENSE SHA
+  e85968e4eedc6607ba98823fa1da1dd99ff50ffe4dbf82d9e98d536f0ec3d600.
+  Ocean.js SHA bc594650f497580ba74cd8f07ad5b5511a7fcc73ee36196cbea0585a2514b808;
+  FloatingBodies.js SHA 7651a6d094c541cfd197cf660705ad5019c1ec55deabe577ad4896e6250e6048.
+  Adapted log-spaced spectrum, deep-water dispersion and surface inversion
+  into original seeded CPU wave mesh and bounded damped wave-following boat.
+  Original shader, sky, islands and contact foam; no source imagery,
+  audio, game, networks or shader copied wholesale. MIT notice included.
+- Mint original generic Fishing Boat, explicit CC0 1.0 Universal, source
+  https://mint.gg/free-3d-models/small-fishing-boat, file
+  https://mint.gg/free-3d-models/download/small-fishing-boat.glb,
+  SHA 9c0f582916f85eeca4995e682bb6ef66a58bea8e98af27e401c5881a99ba1c30,
+  2,975,268 bytes, 19,878 triangles, one mesh, three embedded textures,
+  no external asset URI. Source page gives commercial reuse terms and
+  file facts, not an actual historical ship or engineering design. Rendered
+  as a generic 12m illustrative fishing vessel, no person or actual
+  hydrodynamic thrust claim. Trimaran and Innerscene blocked stub rejected;
+  no source file bytes from either imported.

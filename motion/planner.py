@@ -59,6 +59,22 @@ def quiet_dune(sent):
   r'shaam|sunset|evening|golden hour')):return False
  if has(r'sahara|thar|gobi|namib|glamis|real|asli|person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|people|log|bheed|crowd|camel|oont|animals?|car|gaadi|gari|truck|vehicle|running|walk|chal\w*|rain|baarish|barish|storm|night|raat|morning|subah|snow|baraf|snow|nahi|nahin|no|without',sent):return False
  return True
+def coastal_fishing_boat(sent):
+ # Original generic fishing vessel exterior, bounded daylight sea travel.
+ if not all(has(w,sent) for w in (r'fishing boat|fishing vessel|machhli pakadne wali (?:naav|boat)|machli pakadne wali (?:naav|boat)',r'sea|ocean|coastal|samund[ae]r|samudra|sagar',r'daylight|morning|subah|din',r'calm|shant|shaant',r'move\w*|sail\w*|travel\w*|chal\w*|guzar\w*|tair\w*')):return False
+ if has(r'person|people|driver|captain|crew|fisherman|machhua\w*|aadmi|ladki|ladka|insaan|man|woman|crowd|log|bheed|storm|rain|baarish|barish|night|raat|shaam|sink\w*|doob\w*|tsunami|rescue|surviv\w*|collision|crash|war|pirate|historic|ancient|real|asli|no|not|without|nahi|nahin|bina|two|three|multiple|do|teen|kai|many|sailing ship|cruise|cargo|titanic|shipwreck',sent):return False
+ return True
+def paved_civilian_car(sent):
+ # One generic contemporary sedan, daylight, dry paved mountainous exterior.
+ # No occupant, traffic, chase, stunt, accident, historic model, or real likeness.
+ if not all(has(words,sent) for words in (
+  r'modern|aadhunik|contemporary|electric|ev',r'car|gaadi|gadi|gari|sedan',
+  r'paved|pakki|asphalt|tarmac',r'sadak|road',r'mountain\w*|pahad\w*|pahaad\w*|ghati|valley',
+  r'daylight|morning|subah|din',r'dry|sookh\w*|sukh\w*',
+  r'chal\w*|drive\w*|travels?|rolling|guzar\w*|moves?')):return False
+ if has(r'nahi|nahin|no|without|not|bina|rain|baarish|barish|snow|ice|fog|night|raat|shaam|sunset|people|person|aadmi|insaan|man|woman|girl|boy|ladki|ladka|driver|passenger|crowd|bheed|log|traffic|race|chase|crash|accident|jump|police|truck|bus|jeep|parked|stop|stops|ruk\w*|brak\w*|historic|ancient|real|asli|tesla|bmw|toyota|mercedes|ford',sent):return False
+ if re.search(r'\b(?:car|gaadi|gadi|gari|sedan)s\b|\b(?:do|teen|chaar|char|two|three|four|multiple|many|several|kai|bahut)\s+(?:(?:modern|aadhunik|electric|contemporary|ev|white|safed|black|kali)\s+){0,3}(?:car|gaadi|gadi|gari|sedan)',sent,re.I):return False
+ return True
 def fictional_space(sent):
  # This source engine contains invented terrain, not real planet maps.
  if not has(r'fictional|imagined|imaginary|kalpanik|kalpnik',sent):return None
@@ -110,6 +126,9 @@ def plan(raw,*,stationary=False):
    city=quiet_city(sent) if forced in (None,'city') else False
    historical=historical_town(sent) if forced in (None,'city') else False
    dunes=quiet_dune(sent) if forced in (None,'desert') else False
+   paved=paved_civilian_car(sent) if stationary and forced in (None,'truck','mountain') else False
+   ocean=coastal_fishing_boat(sent) if stationary and forced in (None,'ship','sea') else False
+   vehicle_group=frame
    words=sent.split()
    if not words:continue
    if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
@@ -139,6 +158,10 @@ def plan(raw,*,stationary=False):
      shot.update(forced='city',scene='city',historical_town=True)
     if dunes:
      shot.update(forced='desert',scene='desert',dune_illustration=True)
+    if paved:
+     shot.update(forced='mountain',scene='truck',road_vehicle='evsedan24-v1',road_vehicle_group=vehicle_group,road_vehicle_mode='drive',parked=False)
+    if ocean:
+     shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

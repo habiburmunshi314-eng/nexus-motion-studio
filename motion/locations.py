@@ -39,6 +39,8 @@ def arrange(raw,shots):
   place=next((k for k,p in PLACES.items() if positive(s,p)),None)
   act=next((k for k,p in ACTIONS.items() if positive(s,p)),None)
   if forced in PLACES:place=forced
+  if q.get('road_vehicle'):place='mountain';light='day'
+  if q.get('ocean_route'):place='sea';light='day'
   if contains(s,'night|raat|andhera|midnight'):light='night'
   elif contains(s,'morning|subah|din|daylight|sunrise') or q.get('interior_day') or q.get('stationary_track'):light='day'
   elif contains(s,'shaam|sunset|evening') or q.get('quiet_city') or q.get('dune_illustration'):light='twilight'

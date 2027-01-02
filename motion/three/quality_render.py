@@ -15,6 +15,8 @@ from playwright.sync_api import sync_playwright
 from shard_contract import segments, plan_id
 from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, route_world_key, crowd_world_id
 from shot_camera_contract import verify_camera
+from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
+from ocean_contract import pose as ocean_pose,render_row as ocean_row,verify_meta as ocean_meta
 ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
 SIZE=(1080,1920)
@@ -82,7 +84,7 @@ def sfx(plan,out,landings=()):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -110,16 +112,18 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
-      href={'stationary':'stationary_route.html','historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
-      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary') else 120000)
+      href={'ocean':f'ocean_scene.html?seed={q["layout"]}','road_vehicle':f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive','stationary' :'stationary_route.html','historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
+    if route=='road_vehicle':vehicle_meta(meta)
+    if route=='ocean':ocean_meta(meta)
     if q.get('distant_relief'):
      ev=meta.get('relief',{});
      if ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not 0<=ev.get('reliefMassError',1)<=.001 or ev.get('reliefMoved',0)<=0 or ev.get('reliefPeakDelta',0)<=0:raise ValueError('Missing validated distant relief evidence')
@@ -131,6 +135,10 @@ def render(plan,out,frame_range=None):
     if q.get('ground_cover')=='curl-v1' and (meta.get('curlGrassBlades',0)<10000 or meta.get('curlGrassGroundSamples',0)<5 or meta.get('curlGrassGroundError',1)>.00002 or meta.get('curlGrassMinClearance',0)<.1799):raise ValueError('Missing exact curled ground cover evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
     cap=caption_overlay(q['text'],fictional=route in ('planet','historical'));clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    vehicle_previous_pose=vehicle_pose(page.evaluate('n=>window.previousVehicleState(n)',offset+lo-1)) if route=='road_vehicle' and offset+lo>0 else None
+    ocean_previous_pose=ocean_pose(page.evaluate('n=>window.previousOceanState(n)',offset+lo-1)) if route=='ocean' and offset+lo>0 else None
+    ocean_rows=[]
+    vehicle_rows=[]
     stationary_previous_pose=None
     if route=='stationary' and offset+lo>0:stationary_previous_pose=pose_digest(page.evaluate('n=>window.previousPose(n)',offset+lo-1))
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
@@ -189,6 +197,8 @@ def render(plan,out,frame_range=None):
         if cast_hashes.setdefault(res['actor'],sha)!=sha:raise ValueError('Recast lead in crowd')
        sole_gaps.append(res['crowdMaxSoleGap']);crowd_spacing.append(res['crowdMinSpacing'])
        contacts=res.get('crowdContacts',0)
+      if route=='ocean':ocean_rows.append(ocean_row(q,offset+i,res,meta))
+      if route=='road_vehicle':vehicle_rows.append(vehicle_row(q,offset+i,res,meta))
       if route=='planet' and (res.get('preset')!=q['space_preset'] or res.get('stats',{}).get('pending')!=0 or res.get('stats',{}).get('planets')!=meta.get('bodies')):raise ValueError('Celestial view/preset mismatch')
       if route=='dune' and (res.get('duneSeed')!=q['layout'] or res.get('clearance',0)<2 or abs(res.get('time',-1)-(i+offset)/30)>1e-7 or res.get('triangles',0)<1000):raise ValueError('Dune seed, camera clearance or clock mismatch')
       if route=='historical' and (res.get('townSeed')!=q['layout'] or res.get('townHouses')!=8 or res.get('townProps')!=4 or abs(res.get('time',-1)-(i+offset)/30)>1e-7 or res.get('triangles',0)<1000):raise ValueError('Historical town route/clock mismatch')
@@ -196,7 +206,7 @@ def render(plan,out,frame_range=None):
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune','historical') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -213,6 +223,8 @@ def render(plan,out,frame_range=None):
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
     report={'shot':j,'route':route,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'world_offset':offset,'world_frame_start':offset+lo,'world_frame_end':offset+hi,'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
+    if route=='ocean':report.update(boatSha=meta['boatSha'],wave_count=meta['wave_count'],significantHeight=meta['significantHeight'],vertices=meta['vertices'],ocean_rows=ocean_rows,ocean_previous_pose=ocean_previous_pose)
+    if route=='road_vehicle':report.update(vehicleSha=meta['vehicleSha'],vehicleSource=meta['vehicleSource'],roadProbes=meta['roadProbes'],continuationProbes=meta['continuationProbes'],vehicle_rows=vehicle_rows,vehicle_previous_pose=vehicle_previous_pose)
     if route=='stationary':report.update(modelSha256=meta['modelSha256'],stationary_rows=stationary_rows,stationary_visibility_samples=camera_vis,stationary_previous_pose=stationary_previous_pose,correctionLimit=meta['correctionLimit'],**{k:meta[k] for k in ('stationaryBackdropTrees','stationaryBackdropGrass','backdropGroundSamples','backdropGroundError','tevyTrees','tevyFerns','tevyLODs','tevyTriangles','tevyWindVertices','tevyAnchorError','tevyExactTerrainDelta','tevySpecies')})
     if q.get('ground_cover')=='curl-v1':report.update(**{k:meta[k] for k in ('curlGrassBlades', 'curlGrassTiles', 'curlGrassGroundSamples', 'curlGrassGroundError', 'curlGrassMinClearance', 'curlGrassBackdropBlades', 'curlGrassRejected')})
     if route=='crowd':report.update(rosterSha256=meta['rosterSha256'],crowdCount=meta['crowdCount'],modelSha256=meta.get('modelSha256'),crowd_min_spacing=min(crowd_spacing),crowd_max_planted_sole_abs_m=max(sole_gaps),crowd_contacts=contacts)

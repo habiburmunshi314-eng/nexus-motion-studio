@@ -612,3 +612,58 @@ tests pass; no-run and no-opt-in prior plans retain identical hash.
   two new route tests passed; 44 local JS tests including isolated vehicle
   and relief experiments passed. Only tested terrain modules included in
   lab source integration; newer car candidate held pending actual proof.
+
+### 2027-01-02 — bounded civilian road motion and coastal wave route
+- MIT procedural-city segment marking adaptation + CC0 generic evsedan24
+  from standalone pinned Blender generator. Source build twice generated
+  identical SHA 0f8b30a486b6885db3a75877b82201471c5306be255e1a7484456ccc5165293b.
+  Official binary checksum pinned, one asset artifact transferred to
+  independent shards; public runner provisioning is not yet claimed.
+  Replaced toy preliminary car; actual four wheels, real turning wheel
+  transforms, steering metadata, suspension and raycast vehicle. 120Hz
+  fixed physics, deterministic zero steering straight central road route.
+  Rendered curved distant extensions with exact triangle interpolation,
+  independently raycast at ten points: mesh lift .0449996–.0450001m.
+  Outside the 98m flat central collider extensions are scenic only.
+  Original 12 brake trial samples, all 151 ticks 4 physical contacts;
+  travel 5.8851m, peak 2.7978m/s, final .0679m/s, visual max gap .001711m,
+  physical max .002626m. No passenger or driver claim.
+- Optimized source glass reflection/alpha instead of costly full-scene
+  transmission, source material isolated, native shadow map 1024.
+  Ten final actual 540x960 drive samples at a different deterministic
+  script seed 3084314759, all 151 simulation ticks four contacts;
+  travel 10.4713m, peak 4.0154m/s, visual worst gap .000645m, physical
+  .000645m, 6.15–6.45M renderer triangles (earlier transmission
+  ~9.65M). Distant road continues around hillside, no abrupt road end.
+  Final 10 samples + two independent native views verify route.
+  Exact 1080x1920 30fps H264 frame74/75 hashes
+  19e610491c162393729116a9b7942b8a601cb1c0f6659065f2396dec1c476b99
+  and 851c0848a118bcb1b6ab59f9643e54940372dea86e1bb006910c5bf06dd39481;
+  exact previous-pose digest at caption cut (frame74→75) matches.
+  Native render times 83.11s (other tests concurrent) and 45.82s.
+  This is a real reusable generic exterior drive route, still stylized,
+  not premium photorealism or arbitrary driving/stunts.
+- MIT water-three-js spectrum / surface-inversion adaptation + original
+  coastal scene with licensed CC0 fishing vessel. Trimaran candidate
+  rejected visual QA. 12 seeded harmonics, target significant height
+  1.3m, nonfolding bounded Gerstner field. Ten final real 540x960
+  frames across five seconds; 151 output-state samples from 60Hz
+  fixed-step wave-following controller, 8m prescribed travel, max
+  heave tracking error .16066m and actual independently raycast
+  wave mesh interpolation gap .002411m. 15,105 ocean vertices,
+  approx 58,466 triangles total. Original sky, distant island
+  geometry, water shading/contact foam; no music/audio. Bounded
+  hydrostatic wave-following approximation, not a full CFD or physical
+  thrust calculation. Model and water visually checked.
+- Different script-derived seed 2290776632 native independent frame
+  60/61 both full 1080x1920 H264 30fps, SHA
+  39b28ffc76da9ea588065863c921ec289fd8053e27ffbceb8e7d300a9f2e9379
+  and e0ff3d5aea5f678c4819f612cefd4966b3b13b257f68eb9489c7509f0d6478cf.
+  Predecessor pose digest exact between independently replayed shards,
+  max rendered wave support discrepancy .000824m. Native render times
+  5.73s and 4.66s. Neither this nor the car route claims arbitrary
+  weather, real historical identity, ship sinking, people/driver,
+  or universal scene coverage. Old routes remain valid.
+- 47 Python and 49 JS tests passed. Script-only narrow routes,
+  immutable preparation, per-frame native evidence & cross-shard
+  continuity validation. No full-length public video rerender.

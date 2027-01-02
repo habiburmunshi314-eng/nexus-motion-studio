@@ -20,7 +20,17 @@ def stationary_eligible(q):
     return (q.get('scene')=='forest' and q.get('location')=='forest' and q.get('light')=='day' and not q.get('wet') and q.get('parked') is True and q.get('crowd_count')==0 and adult(q) and q.get('textured_lead') is True and q.get('tevy_forest') is True and 1.45<=q['actor_profile'].get('height_m',0)<=1.95 and q['actor_profile'].get('appearance_version')=='clear-eyes-v1' and q.get('stationary_version') in ('backdrop-v1','backdrop-v2') and q.get('camera_version') in (None,'director-v1') and (q.get('camera_version') is None or q.get('ground_cover')=='curl-v1') and q.get('ground_cover') in (None,'curl-v1') and (q.get('ground_cover') is None or q.get('stationary_version')=='backdrop-v2') and isinstance(q.get('stationary_group'),int) and isinstance(q.get('stationary_frames'),int) and 60<=q['stationary_frames']<=240 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and not q.get('gait_track') and not q.get('gait'))
 def relief_eligible(q):
     return outdoor_eligible(q) and q.get('location')=='mountain' and q.get('scene') in ('mountain','forest','road') and q.get('actor_profile') is None and q.get('light')=='day' and q.get('distant_relief')=='thermal-slope-v1'
+def paved_vehicle_eligible(q):
+    return q.get('scene')=='truck' and q.get('location')=='mountain' and q.get('road_vehicle')=='evsedan24-v1' and q.get('road_vehicle_mode')=='drive' and isinstance(q.get('road_vehicle_group'),int) and q['road_vehicle_group']>=0 and q.get('light')=='day' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
+def coastal_ocean_eligible(q):
+    return q.get('scene')=='ship' and q.get('location')=='sea' and q.get('ocean_route')=='fishing-boat-v1' and isinstance(q.get('ocean_group'),int) and q['ocean_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def resolve_route(q,backend):
+    if q.get('ocean_route') is not None or q.get('ocean_group') is not None:
+        if backend in ('mixed','ocean') and coastal_ocean_eligible(q):return 'ocean'
+        raise ValueError('Unsupported coastal fishing route')
+    if any(q.get(k) is not None for k in ('road_vehicle','road_vehicle_group','road_vehicle_mode')):
+        if backend in ('mixed','road_vehicle') and paved_vehicle_eligible(q):return 'road_vehicle'
+        raise ValueError('Unsupported civilian paved vehicle route')
     if q.get('distant_relief') is not None and (backend not in ('mixed','procedural') or not relief_eligible(q)):raise ValueError('Unverified distant relief route')
     if q.get('stationary_track') is not None or q.get('stationary_group') is not None:
         if backend in ('mixed','stationary') and stationary_eligible(q):return 'stationary'
@@ -52,6 +62,8 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('ocean_route') is not None:return ('ocean',q.get('layout'),q.get('ocean_group'),q.get('ocean_route'))
+    if q.get('road_vehicle') is not None:return ('road_vehicle',q.get('layout'),q.get('road_vehicle_group'),q.get('road_vehicle'),q.get('road_vehicle_mode'))
     if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('stationary_version'),q.get('ground_cover'),q.get('camera_version'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
     return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0),*([q['distant_relief']] if q.get('distant_relief') else []))
 def crowd_world_id(q):
@@ -72,9 +84,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):
