@@ -34,6 +34,7 @@ class MetadataTests(unittest.TestCase):
    'windmill':'Subah pahaadi maidan mein purani hawa ki chakki ghoomti hai.',
    'historical_fort':'A fictional stone fort courtyard in daylight.',
    'historical_library':'A fictional old stone library reading hall in daylight.',
+   'volcano':'Fictional volcanic mountain erupts with glowing lava and ash at dusk.',
   }
   self.assertEqual(set(rows),set(METADATA))
   for name,text in rows.items():

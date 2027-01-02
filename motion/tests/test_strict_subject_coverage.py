@@ -24,6 +24,7 @@ EXACT=(
  ('In a dry forest in daylight, an adult woman knocks on a closed wooden cabin door.','rocketbox'),
  ('Subah pahaadi jungle mein jharna behta hai.','waterfall'),
  ('Subah shaant samundar mein fishing boat chalti hai.','ocean'),
+ ('Fictional volcanic mountain erupts with glowing lava and ash at dusk.','volcano'),
 )
 GENERIC=(
  'A forested mountain panorama in daylight.',
@@ -75,6 +76,13 @@ class StrictSubjectTests(unittest.TestCase):
   self.assertEqual(report['status'],'visual_review_held')
   self.assertEqual(report['subject_coverage']['known_requirements_held'],1)
   self.assertEqual(report['subject_coverage']['findings'][0]['line'],2)
+ def test_exact_fictional_volcano_only_same_clause(self):
+  text='Fictional volcanic mountain erupts with glowing lava and ash at dusk.'
+  report=preflight(text+'\n'+GAPS['volcano_eruption'],strict_subject_coverage=True)
+  self.assertEqual(report['status'],'visual_review_held')
+  self.assertEqual(report['subject_coverage']['known_requirements_held'],1)
+  self.assertEqual(report['subject_coverage']['findings'][0]['line'],2)
+  self.assertIn('volcano',report['subject_coverage']['route_evidence'])
  def test_roman_hinglish_unverified_requirements(self):
   phrases={
    'horse_or_carriage':'Subah pahaadi raaste par ghoda chalta hai.',
