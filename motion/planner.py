@@ -61,6 +61,12 @@ def quiet_dune(sent):
  return True
 WATERFALL_WORDS=r'waterfall|water fall|jharna|jharne|jharnaa|jharno'
 STEAM_RAIL_WORDS=r'steam (?:train|locomotive|engine)|steam-powered (?:train|locomotive)|bhaap (?:ka engine|ki railgaadi|ki train|wali railgaadi|wali train)|bhap (?:ka engine|ki train)'
+CIVILIAN_AIRCRAFT_WORDS=r'regional turboprop(?: airliner)?|twin turboprop airliner'
+def mountain_coastal_turboprop(sent):
+ # Original generic civilian airborne turboprop, clear dry day, hilly coast only.
+ if not all(has(w,sent) for w in (CIVILIAN_AIRCRAFT_WORDS,r'mountain\w*|pahad\w*|pahaad\w*|ghati|hills?|hilly',r'coast\w*|seaside|samundari tat|samudri tat|samundri tat|sagar ka tat',r'daylight|morning|subah|din',r'fly\w*|flies|airborne|udt\w*|ud rah\w*|udaan')):return False
+ if has(r'person|people|aadmi|insaan|ladki|ladka|mahila|aurat|man|woman|child|crew|pilot|bheed|crowd|log|passengers?|cabin|cockpit|airport|runway|landing|takeoff|take off|land(?:s|ed|ing)?|descend\w*|crash|collis\w*|wreck|accident|emergency|storm|rain|baarish|barish|snow|barf|fog|kohra|night|raat|shaam|real|asli|historic|military|army|war|fighter|named|atr|dash|nahi|nahin|no|not|without|bina|two|three|multiple|do|teen|kai|many',sent):return False
+ return True
 def mountain_steam_rail(sent):
  # Generic dry daytime steam consist on a straight temperate rail line.
  # No passengers, named event, specific location or accident recreation.
@@ -144,6 +150,8 @@ def plan(raw,*,stationary=False):
    ocean=coastal_fishing_boat(sent) if stationary and forced in (None,'ship','sea') else False
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
    steam_rail=mountain_steam_rail(sent) if stationary and forced in (None,'mountain','wheel') else False
+   civilian_aircraft=mountain_coastal_turboprop(sent) if stationary and forced in (None,'plane','mountain') else False
+   if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
    if stationary and has(STEAM_RAIL_WORDS,sent) and not steam_rail:raise ValueError('Steam railway route verifies generic dry actor-free daylight mountain locomotive only')
    if stationary and has(WATERFALL_WORDS,sent) and not waterfall:raise ValueError('Waterfall route verifies generic actor-free dry daylight mountain waterfall only')
    vehicle_group=frame
@@ -185,6 +193,9 @@ def plan(raw,*,stationary=False):
     if steam_rail:
      if wet:raise ValueError('Steam railway route requires dry terrain')
      shot.update(forced='mountain',scene='wheel',steam_rail='mountain-steam-v1',rail_group=vehicle_group,parked=False)
+    if civilian_aircraft:
+     if wet:raise ValueError('Civilian turboprop route requires clear dry daylight')
+     shot.update(forced='mountain',scene='plane',civilian_aircraft='regional-turboprop-v1',aircraft_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

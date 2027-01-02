@@ -595,3 +595,5 @@ SOFTWARE.
 - Steam rail: Tevy v1 civilian steam locomotive, tender and straight track GLBs, CC0-1.0 individually pinned; original on-screen interpretation. The traction power and adhesion formulation is adapted from MIT deadronos/vibe-train-sim commit `14ac2848d6317f729cb61685e665d9d37970ce76`; included exact notice `licenses/vibe-train-sim-MIT.txt`. Details and SHA-256 pins: `rail_provenance.json`.
 
 - Selective valley mist: original NEXUS WebGL density integral inspired by Aekasha's height fog (JarSeal/Kai Forsman, Apache-2.0, exact reviewed commit `14540e507422a3e15b6978f22eeadeb15bc0e405`). Source/license/NOTICE pins in `scenic_mist_provenance.md`; exact license and notice in `licenses/aekasha-*.txt`; no imported media.
+
+- Civilian regional turboprop: original Tevy v1 GLB, CC0 1.0; publisher and embedded rights verified; SHA-256 pin in `turboprop_provenance.json`. Source model only; original kinematic motion, procedural landscape and sky, no imported audio.

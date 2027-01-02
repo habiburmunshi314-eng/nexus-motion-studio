@@ -693,3 +693,6 @@ A script explicitly requesting a moving civilian steam locomotive in dry dayligh
 
 ### Selective daylight valley mist (lab)
 Explicit misty forested mountain panorama wording, e.g. “Subah dhund bhara pahaadi jangal ka nazara hai.”, selects `scenic_mist=valley-density-v1` on the existing verified scenic route. Clear/negated, rain, snow, tropical, actor or incompatible prompts do not receive this shader. The same camera, trees and terrain stay intact. Source provenance `scenic_mist_provenance.md`; 6 A/B pairs plus raw control were actual WebGL renders and clear control is pixel-identical.
+
+### Civilian regional turboprop over a hilly coast (lab candidate)
+Explicit generic clear daylight regional turboprop flight above a hilly coast selects `civilian_aircraft`, e.g. "Subah pahaadi samundari tat par regional turboprop udta hai.". The exact CC0 Tevy v1 model has 64,325 triangles and animated authored propeller/control pivots, with original bounded 60 Hz cinematic motion, deterministic 151-frame limit and per-frame actual pose evidence. The three gear assemblies are visually omitted in cruise with source doors closed; no simulated gear folding, cabin, named aircraft, accident, or flight-performance certification. Source pin and license in `turboprop_provenance.json`.

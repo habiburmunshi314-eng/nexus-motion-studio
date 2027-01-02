@@ -1,0 +1,17 @@
+{
+  "scope":"Generic original civilian daylight turboprop flight illustration with authored movable pivots; not a specific aircraft/accident, not a flight simulator, no source audio. Cruise representation hides gear assemblies while preserving source closed gear doors; mechanical gear retraction not simulated.",
+  "model":{
+    "name":"Regional Turboprop",
+    "source":"https://tevy.dev/models/regional-turboprop",
+    "url":"https://tevy.dev/models/regional-turboprop/v1/lod0.glb",
+    "version":1,
+    "license":"CC0-1.0",
+    "asset_metadata":"generator tevy.dev; copyright CC0 1.0, https://tevy.dev",
+    "bytes":1325728,
+    "sha256":"d834371b2c9a0da897fa9bf0ced0e5b0f3590953dff60d1aa07bb33ce9fd887e",
+    "triangles":64325,
+    "dimensions_m":[27.25,8.06,27.25]
+  },
+  "source_code":"Original deterministic cinematic kinematic animation; no third-party flight code imported.",
+  "environment":"Original procedural terrain/sky; optional existing NEXUS exact CC0 terrain materials only."
+}

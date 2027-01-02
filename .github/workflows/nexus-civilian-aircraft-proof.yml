@@ -1,0 +1,14 @@
+name: NEXUS - Generic civilian regional turboprop native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-civilian-aircraft-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah pahaadi samundari tat par regional turboprop udta hai."
+      smoke_frames: 1
