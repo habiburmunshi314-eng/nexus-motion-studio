@@ -254,3 +254,32 @@ Characters exported by Ara 3D Gen may be used in commercial and non-commercial
 projects without attribution.
 
 Pinned source: olatunde85/3d-gen 3d78dcad462feeeb64db7fe667a7c34105a10a45; MakeHuman source a8bc2d54ff0ac92e78ff71431b1023eda42bf482; CC0 system ZIP SHA-256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107. Proof only: fully clothed adult fictional cast with explicit outfits, no props or embedded animation.
+
+## Night Street candidate (MIT)
+MIT License
+
+Copyright (c) 2026 Prasenjit (StarKnightt)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Pinned source StarKnightt/night-street 15685fe5011d4645e27b68e68547912ae7f0f327.
+All environment textures/geometry are procedural. Render-only adaptation
+removes upstream audio generation entirely, source UI gate, and hardcoded
+building seeds. No external media. Not approved for people, moving traffic,
+historical reconstruction or another time of day.

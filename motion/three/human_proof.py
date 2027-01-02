@@ -3,13 +3,13 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-import base64,hashlib,json,sys,subprocess,time
+import base64,hashlib,json,sys,subprocess,time,os
 from PIL import Image
 from playwright.sync_api import sync_playwright
 import sys
 ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
 from scene_identity import _profile
-from human_profiles import from_profile
+from human_profiles import from_profile, apply_face_variation
 from prepare_humans import GEN, checkout
 SCRIPTS=['Aadmi jungle mein chalta hai','Ladki pahad mein paidal chalti hai','Aadmi raaste par khada hai','Mahila bazaar mein paidal chalti hai','Aadmi office mein jaata hai']
 def run():
@@ -17,8 +17,14 @@ def run():
     profiles=[_profile(s) for s in SCRIPTS]
     pd=GEN/'profile_tests';pd.mkdir(exist_ok=True)
     for p in profiles:
-        config=pd/(p['id']+'.json');config.write_text(json.dumps(from_profile(p),indent=2))
-        subprocess.run(['node','--import','tsx','scripts/export-cli.ts','--params',str(config),'--formats','glb','--detail','medium','--out',str(pd)],cwd=GEN,check=True)
+        config=pd/(p['id']+'.json');params=from_profile(p)
+        catalog_path=GEN/'public/assets/catalog.json'
+        if catalog_path.is_file():params=apply_face_variation(params,json.loads(catalog_path.read_text()))
+        if '--reuse-exported' in sys.argv:
+            if not config.is_file() or json.loads(config.read_text())!=params:raise ValueError('Reused profile parameters mismatch')
+        else:
+            config.write_text(json.dumps(params,indent=2))
+            subprocess.run(['node','--import','tsx','scripts/export-cli.ts','--params',str(config),'--formats','glb','--detail','medium','--out',str(pd)],cwd=GEN,check=True)
         p['model_sha256']=hashlib.sha256((pd/(p['id']+'.glb')).read_bytes()).hexdigest()
     assert len({p['model_sha256'] for p in profiles})==5
     handler=partial(SimpleHTTPRequestHandler,directory=str(ROOT))
@@ -26,7 +32,7 @@ def run():
     reports=[];errors=[]
     try:
         with sync_playwright() as pw:
-            browser=pw.chromium.launch(headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--mute-audio'])
+            browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None,headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox','--mute-audio'])
             page=browser.new_page(viewport={'width':540,'height':960},device_scale_factor=1);page.route('**/*',lambda r:r.continue_() if r.request.url.startswith((origin,'data:','blob:')) else r.abort())
             page.on('pageerror',lambda e:errors.append(str(e)));page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
             page.goto(origin+'human_proof.html',wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=120000)
@@ -38,7 +44,10 @@ def run():
                         started=time.monotonic()
                         res=page.evaluate('([i,v])=>window.frame(i,v)',[i,view])
                         (out/f"{p['id']}_{i:03d}.jpg").write_bytes(base64.b64decode(res.pop('frameData').split(',')[1]));res['render_seconds']=time.monotonic()-started;entry['frames'].append(res)
-                    entry['status']='motion_proof_pending_visual_qa' if entry['frames'][-1]['contactCount']>=2 and entry['frames'][-1]['position'][2]>1 else 'insufficient_grounded_motion'
+                    planted=[sole['minGap'] for frame in entry['frames'] for sole in frame.get('sole',{}).values() if sole['phase']=='PLANTED']
+                    entry['planted_sole_min_gap_m']=min(planted) if planted else None
+                    entry['planted_sole_max_gap_m']=max(planted) if planted else None
+                    entry['status']='motion_proof_pending_visual_qa' if entry['frames'][-1]['contactCount']>=2 and entry['frames'][-1]['position'][2]>1 and len(planted)>=3 and max(map(abs,planted))<.02 else 'insufficient_grounded_motion'
                 except Exception as ex:entry['status']='failed';entry['error']=str(ex)[:1000]
                 reports.append(entry);print(json.dumps(entry,ensure_ascii=False)[:1300],flush=True)
             browser.close()

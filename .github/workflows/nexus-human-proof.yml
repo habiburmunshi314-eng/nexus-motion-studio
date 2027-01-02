@@ -1,4 +1,4 @@
-name: NEXUS - Lab clothed character and grounded gait proof
+name: NEXUS - Lab clothed cast, calibrated feet and terrain gait proof
 on:
   push:
     branches: [quality-cast-lab-20270102]

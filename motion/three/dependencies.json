@@ -62,6 +62,12 @@
     "asset_license": "CC0-1.0",
     "makehuman_commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
     "system_asset_sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
-    "approval": "candidate only; adult clothed profiles, rig validation and visual QA required"
+    "approval": "Component gait proof on five actual CC0 models passed after anatomically calibrated toe pivot; sampled planted shoe gap <0.009m; revised diversity and visual QA still pending, production not approved"
+  },
+  "night_street_candidate": {
+    "repository": "https://github.com/StarKnightt/night-street",
+    "commit": "15685fe5011d4645e27b68e68547912ae7f0f327",
+    "license": "MIT",
+    "approval": "lab city environment candidate: procedural golden-hour streets, distinct seeded buildings/props, fixed step POV walker; parked traffic only, no actors/crowds, not final production route"
   }
 }

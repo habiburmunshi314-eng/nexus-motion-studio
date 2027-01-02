@@ -38,3 +38,37 @@ adult rigs with an immutable per-script profile, no external animation clips,
 and real terrain locomotion. It does not alter the main renderer or imply
 production approval. Inspect warnings, contact measurements, clothing and facial
 quality from the output before any renderer integration.
+
+The first public human proof 53221298817 created all five medium-detail clothed
+GLBs from exact pinned CC0 data. Its gait gate correctly rejected the five
+source ToeBase pivots (0.069–0.075 x leg length). The artifact's exact five
+GLBs were reused locally; toe pivots were calibrated toward the existing
+Toe_End, preserving tip position and rest skinned vertices (max change
+<0.0000001 m), with no controller warnings. Five walkers each moved 3.18–3.38 m
+and produced five footstep events in 90 fixed 30fps simulation frames.
+Actual sampled planted-shoe mesh minimum terrain gap measured -0.0089 to
++0.0021 m. Medium detail still does not constitute photoreal close-up quality;
+the next proof varies hair and facial morphs, warms from bind pose and
+checks direct mesh ground contact. This is lab-only.
+
+Frame sharding keeps original frame and camera interpolation ranges and
+per-world offsets; joining verifies the plan hash, exact frame range, stream
+size, frame rate, complete decode and one continuous generated SFX track.
+A synthetic 12-frame native H.264 test exposed B-frame concat metadata drift;
+the corrected no-B-frame encoding and 30000 time base now passes exact 30fps
+mux tests, pending actual native scene shard validation.
+
+Night Street MIT procedural city source was rendered at six actual 540x960
+camera stations, then two different layout seeds at four sampled walker
+positions over 3 virtual seconds. Both sampled trajectories moved ~4.05 m
+without reported collision and about 63% of pixels changed by >12 by the final
+sample; 22.3% differed at the same initial camera across the two seeds.
+The fixed-step film adapter is for a modern quiet street at golden hour only.
+There are no walking characters or moving cars in this candidate; street and
+car placements remain fixed while building/prop variation changes with seed.
+The source audio is disabled prior to mounting the renderer.
+
+The exact city film adapter also produced six consecutive rendered frames
+with clock 1/30 s per frame, seed preserved, accelerating from rest to 1.029 m/s,
+with zero browser errors and no reported collisions. This proves the narrow
+POV component, not a complete actor/crowd/traffic city backend.
