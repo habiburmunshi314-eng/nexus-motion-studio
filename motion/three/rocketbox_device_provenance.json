@@ -14,7 +14,7 @@
     90,
     190
   ],
-  "moduleSha256": "ecec1befc1bbf91efedbc67596abbada82de795ce9c9deebdd996273502b04ff",
+  "moduleSha256": "7d0a13de8ae1bcaf0fd2fe5659ef2b171c8db2571a9aaa81718a9be0bb508c91",
   "bounds": {
     "min": [
       -0.057999998331069946,
@@ -212,6 +212,36 @@
       {
         "frame": 50,
         "sha256": "b987c50354a0ffd697b3de16b592bb9a691d76124857dee83e7b16aeeb171108"
+      }
+    ]
+  },
+  "sourceQuaternionBoundaryFix": {
+    "scope": "Do not alter source pose/mesh or physical limits. Actual Three world quaternion extraction at source91 has tiny nonunit magnitude; normalize emitted orientation and retain bounded raw magnitude witness, exact matrix unchanged. Earlier sample fixture orientations canonicalized from actual recorded quaternions; cumulative raw errors derived from all 101 measured source rows. Fresh independent smoke shard1 replay confirms exact previous pose and source91.",
+    "rawSource91NormSqError": 1.467214448380716e-06,
+    "emittedNormSqError": 1.1102230246251565e-16,
+    "rawErrorLimit": 4e-06,
+    "matrixError": 0,
+    "sourceFrame": 91,
+    "smokePlan": {
+      "plan_id": "6a93f639bbf0982c8db5357cc5d313e6656c4f12c6f796870a62d0f670c82795",
+      "frames": 2,
+      "routes": [
+        "rocketbox",
+        "rocketbox"
+      ],
+      "needs_cast": false,
+      "needs_vehicle": false,
+      "needs_rocketbox": true,
+      "proof": true
+    },
+    "proof": [
+      {
+        "frame": 0,
+        "sha256": "88ac6179089b148b7098a7d860b40948e17d44bc1e692d3412482c873d58396c"
+      },
+      {
+        "frame": 1,
+        "sha256": "6483744ff1d3d599f703f74a1fbedee3446db42ffcd4f9fa9e786ddee519cdaf"
       }
     ]
   }

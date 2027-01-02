@@ -2,7 +2,7 @@ from pathlib import Path
 import copy,json,sys,unittest
 ROOT=Path(__file__).resolve().parent;MOTION=ROOT.parent;THREE=MOTION/'three'
 sys.path[:0]=[str(THREE),str(MOTION)]
-from rocketbox_contract import generic_gesture,eligible,validate_meta,validate_compact_row,choose_actor
+from rocketbox_contract import generic_gesture,eligible,validate_meta,validate_compact_row,choose_actor,pose_digest
 from phone_text_contract import eligible_text_phone
 from plan_lab_job import build
 F=json.loads((THREE/'rocketbox_device_fixture.json').read_text())
@@ -41,4 +41,17 @@ class TestRocketboxDevice(unittest.TestCase):
    with self.assertRaises(ValueError):validate_compact_row(q,i,off,bad,m)
    bad=copy.deepcopy(m);bad['prop']['bounds']['max'][1]=.02
    with self.assertRaises(ValueError):validate_meta(q,bad)
+ def test_actual_smoke_second_shard_quaternion(self):
+  fixture=F['smokeBoundary'];first,second=fixture['rows'];q=second['q'];r=second['row'];e=r['propEvidence'];m=fixture['meta']
+  self.assertEqual(r['frame'],1);self.assertEqual(e['sourceFrame'],91)
+  self.assertEqual(pose_digest(second['previousPose']),first['row']['pose'])
+  self.assertGreater(e['rawQuaternionNormError'],1e-6)
+  self.assertLessEqual(e['rawQuaternionNormError'],4e-6)
+  self.assertLessEqual(abs(sum(x*x for x in e['quaternion'])-1),1e-12)
+  self.assertEqual(e['matrixError'],0);self.assertEqual(validate_compact_row(q,0,1,r,m),r)
+  for field,value in [('rawQuaternionNormError',.02),('quaternion',[1.01,0,0,0])]:
+   bad=copy.deepcopy(r);bad['propEvidence'][field]=value
+   with self.assertRaises(ValueError):validate_compact_row(q,0,1,bad,m)
+  bad=copy.deepcopy(r);bad['propEvidence']['summary']['maxRawQuaternionNormError']=0
+  with self.assertRaises(ValueError):validate_compact_row(q,0,1,bad,m)
 if __name__=='__main__':unittest.main()

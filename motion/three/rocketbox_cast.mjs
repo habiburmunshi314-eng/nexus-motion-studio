@@ -129,7 +129,7 @@ export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,ass
   propMeta={version:'held-phone-v1',sourceStart:PHONE.sourceStart,verifiedSourceFrames:PHONE.frames,position:PHONE.position,quaternion:PHONE.quaternion,outerHalf:PHONE.outerHalf,hand:'right',bounds:{min:heldPhone.bounds.min.toArray(),max:heldPhone.bounds.max.toArray()}};
  }
  const heldTextPhone=q.rocketbox_clip==='phone_text'?createTextPhone(model):null;
- const deviceSummary={ticks:0,minNearHand:Infinity,maxHandPen:0,maxFacePen:0,maxOtherPen:0,maxThumbGap:0,minThumbGap:Infinity,minScreenTowardHead:Infinity,maxMatrixError:0,nearThumbTicks:0};
+ const deviceSummary={ticks:0,minNearHand:Infinity,maxHandPen:0,maxFacePen:0,maxOtherPen:0,maxThumbGap:0,minThumbGap:Infinity,minScreenTowardHead:Infinity,maxMatrixError:0,maxRawQuaternionNormError:0,nearThumbTicks:0};
  if(heldTextPhone){
   if(source.sha256!==TEXT_PHONE.sha256||animPin.sha256!==TEXT_PHONE.animationSha256)throw Error('Changed device-reading source');
   propMeta={version:'held-device-v1',sourceStart:TEXT_PHONE.sourceStart,verifiedSourceFrames:TEXT_PHONE.frames,position:TEXT_PHONE.position,quaternion:TEXT_PHONE.quaternion,outerHalf:TEXT_PHONE.outerHalf,hand:'right',thumbSamples:heldTextPhone.thumbCount,otherSamples:heldTextPhone.otherCount,bounds:{min:heldTextPhone.bounds.min.toArray(),max:heldTextPhone.bounds.max.toArray()}};
@@ -175,7 +175,7 @@ export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,ass
    if(heldTextPhone){
     const e=textPhoneEvidence(heldTextPhone);
     deviceSummary.ticks++;deviceSummary.minNearHand=Math.min(deviceSummary.minNearHand,e.near);deviceSummary.maxHandPen=Math.max(deviceSummary.maxHandPen,e.hPen);deviceSummary.maxFacePen=Math.max(deviceSummary.maxFacePen,e.fPen);deviceSummary.maxOtherPen=Math.max(deviceSummary.maxOtherPen,e.otherPen);
-    deviceSummary.maxThumbGap=Math.max(deviceSummary.maxThumbGap,e.thumbScreenGap);deviceSummary.minThumbGap=Math.min(deviceSummary.minThumbGap,e.thumbScreenGap);deviceSummary.minScreenTowardHead=Math.min(deviceSummary.minScreenTowardHead,e.screenTowardHead);deviceSummary.maxMatrixError=Math.max(deviceSummary.maxMatrixError,e.matrixError);deviceSummary.nearThumbTicks+=Number(e.thumbScreenGap<=.004);
+    deviceSummary.maxThumbGap=Math.max(deviceSummary.maxThumbGap,e.thumbScreenGap);deviceSummary.minThumbGap=Math.min(deviceSummary.minThumbGap,e.thumbScreenGap);deviceSummary.minScreenTowardHead=Math.min(deviceSummary.minScreenTowardHead,e.screenTowardHead);deviceSummary.maxMatrixError=Math.max(deviceSummary.maxMatrixError,e.matrixError);deviceSummary.nearThumbTicks+=Number(e.thumbScreenGap<=.004);deviceSummary.maxRawQuaternionNormError=Math.max(deviceSummary.maxRawQuaternionNormError,e.rawQuaternionNormError);
     if(tick===TEXT_PHONE.frames-1&&(deviceSummary.minThumbGap>.004||deviceSummary.nearThumbTicks<5))throw Error('No verified near-screen thumb gesture');
     propEvidence={sourceFrame,...e,summary:{...deviceSummary}};
    }

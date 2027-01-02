@@ -94,7 +94,7 @@ METADATA = MappingProxyType({r.name:r for r in (
         ('rocketbox_prop_provenance.json','a933b712ba2bf93271b791a2e7879d310e56b90417d147b78bc51f4e97e546e3'),
         ('rocketbox_door_provenance.json','7c269799e00b37e2d694326d1ec7d1957c0de407f4146e4d6e0891c029aa2cb6'),
         ('rocketbox_phone_provenance.json','ea8f48b83bbe2721e2a465f18290f9429c152ca583847f6c2bdf220ed093291d'),
-        ('rocketbox_device_provenance.json','228761220b753842c58d6661d459aa9d46fc4a3ee67afc1a9e52d3cca5b320f2')),
+        ('rocketbox_device_provenance.json','93321515c61114a82d9e9959ae6ce9e2ece323536cb23cd859ed580edb0f6f23')),
         'rocketbox_contract.eligible','rocketbox_contract.validate_meta','rocketbox_contract.validate_row','previousRocketboxPose'),
     RouteMetadata('rocketbox_walk','rocketbox-walk-v1','rocketbox_version','rocketbox_group','rocketbox_walk','rocketbox_walk.html',
         ('prepare_quality.py','prepare_rocketbox.py'),12,181,

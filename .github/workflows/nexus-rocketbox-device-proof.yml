@@ -1,4 +1,4 @@
-name: NEXUS - Held device reading native close framing smoke
+name: NEXUS - Held device reading native close framing smoke - orientation receipt
 on:
   push:
     branches: [quality-cast-lab-20270102]

@@ -44,8 +44,14 @@ export function textPhoneEvidence(binding){
  for(const {mesh,indices} of binding.other)for(const k of indices){mesh.getVertexPosition(k,v).applyMatrix4(mesh.matrixWorld).applyMatrix4(inv);otherPen=Math.max(otherPen,-sdf(v));}
  const headLocal=binding.head.getWorldPosition(new T.Vector3()).applyMatrix4(inv),screenTowardHead=headLocal.y/headLocal.length();
  const rigid=propTransformEvidence(binding);
+ // Matrix-world grip witness remains exact. Three's rotation extraction
+ // can carry tiny non-unit numerical drift from interpolated source rigs.
+ // Emit canonical unit quaternion, and retain/reject raw magnitude drift.
+ const rawQuaternionNormError=Math.abs(rigid.quaternion.reduce((n,x)=>n+x*x,0)-1);
+ if(!Number.isFinite(rawQuaternionNormError)||rawQuaternionNormError>4e-6)throw Error('Unverified raw device orientation magnitude');
+ rigid.quaternion=new T.Quaternion(...rigid.quaternion).normalize().toArray();
  if(handCount!==522||faceCount!==2097||near<40||hPen>.0045||fPen>.001||otherPen>.002||faceGap<.08||handGap>.004||thumbScreenGap>.015||!thumbPoint||screenTowardHead<.65||rigid.matrixError>1e-8)throw Error('Actual held-phone surface/rigid fit failed');
- return{near,hPen,fPen,otherPen,handGap,faceGap,thumbScreenGap,thumbPoint,screenTowardHead,thumbCount:binding.thumbCount,otherCount:binding.otherCount,handCount,faceCount,...rigid};
+ return{near,hPen,fPen,otherPen,handGap,faceGap,thumbScreenGap,thumbPoint,screenTowardHead,thumbCount:binding.thumbCount,otherCount:binding.otherCount,handCount,faceCount,rawQuaternionNormError,...rigid};
 }
 /** Explicit upper-body device shot, not whole-body framing. Actual model head,
  * hands, and all non-leg bones plus the rendered phone geometry are checked. */
