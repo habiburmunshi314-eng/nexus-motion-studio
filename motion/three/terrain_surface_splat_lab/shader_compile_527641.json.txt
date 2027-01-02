@@ -1,0 +1,18 @@
+{
+  "seed": 527641,
+  "programs": [
+    {
+      "linked": true,
+      "log": "",
+      "fragmentLog": "",
+      "vertexLog": ""
+    }
+  ],
+  "maxFragmentSamplers": 32,
+  "boundTextureMaps": 12,
+  "glError": 0,
+  "geometryVertices": 64578,
+  "geometryTriangles": 128136,
+  "compileMs": 478,
+  "errors": []
+}

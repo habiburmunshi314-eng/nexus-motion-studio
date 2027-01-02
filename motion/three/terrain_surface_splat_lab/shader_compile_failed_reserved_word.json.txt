@@ -1,0 +1,20 @@
+{
+  "seed": 527641,
+  "programs": [
+    {
+      "linked": false,
+      "log": "Fragment shader is not compiled.\n",
+      "fragmentLog": "ERROR: 0:309: 'patch' : Illegal use of reserved word\nERROR: 0:309: 'patch' : syntax error\n",
+      "vertexLog": ""
+    }
+  ],
+  "maxFragmentSamplers": 32,
+  "boundTextureMaps": 12,
+  "glError": 0,
+  "geometryVertices": 64578,
+  "geometryTriangles": 128136,
+  "compileMs": 405.20000000001164,
+  "errors": [
+    "Strict actual WebGL shader gate failed {\"seed\":527641,\"programs\":[{\"linked\":false,\"log\":\"Fragment shader is not compiled.\\n\",\"fragmentLog\":\"ERROR: 0:309: 'patch' : Illegal use of reserved word\\nERROR: 0:309: 'patch' : syntax error\\n\",\"vertexLog\":\"\"}],\"maxFragmentSamplers\":32,\"boundTextureMaps\":12,\"glError\":0,\"geometryVertices\":64578,\"geometryTriangles\":128136,\"compileMs\":405.20000000001164}"
+  ]
+}

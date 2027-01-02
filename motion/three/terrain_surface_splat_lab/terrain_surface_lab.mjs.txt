@@ -1,0 +1,28 @@
+import * as T from 'three';
+import {landscapeField} from './landscape.mjs';
+import {terrainGridHeight} from './road_extension.mjs';
+import {attachTerrainSurface,SURFACE_LAYERS} from './terrain_surface_splat.mjs';
+import {createViewCanopy} from './view_forest_native.mjs';
+const seed=527641,begin=performance.now(),field=landscapeField(seed,'forest'),{trail,heightAt:h,pathPhase}=field;
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setPixelRatio(1);renderer.setSize(1080,1920);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.append(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(52,9/16,.1,1000);scene.background=new T.Color(0xc3d5e4);scene.fog=new T.FogExp2(0xc3d5e4,.004);
+const hemi=new T.HemisphereLight(0xd7e8ff,0x787052,2.1);scene.add(hemi);const sun=new T.DirectionalLight(0xffe7bc,3.3);sun.position.set(-16,23,11);sun.target.position.set(0,0,-12);scene.add(sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-23,right:23,top:23,bottom:-23,near:1,far:90});sun.shadow.normalBias=.035;sun.shadow.bias=-.00008;
+const n=229,m=282,verts=[],ids=[];
+for(let j=0;j<m;j++)for(let i=0;i<n;i++){const x=-228+i*2,z=34-j*2,y=h(x,z);verts.push(x,y,z);if(i<n-1&&j<m-1){let k=j*n+i;ids.push(k,k+1,k+n,k+1,k+n+1,k+n)}}
+const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(verts,3));g.setIndex(ids);g.computeVertexNormals();
+const terrain=new T.Mesh(g,new T.MeshStandardMaterial());terrain.userData.nexusGrid={rows:m,cols:n};terrain.receiveShadow=true;scene.add(terrain);scene.updateMatrixWorld(true);
+const surface=(x,z)=>terrainGridHeight([terrain],x,z);
+const views=[{eye:[trail(9)+.3,surface(trail(9)+.3,9)+1.8,9],target:[trail(-45),surface(trail(-45),-45)+3.2,-45],fov:52,aspect:9/16,intent:'ground-preview'},{eye:[trail(-3)+1.7,surface(trail(-3)+1.7,-3)+2.1,-3],target:[trail(-38)-2,surface(trail(-38)-2,-38)+3.5,-38],fov:52,aspect:9/16,intent:'ground-preview'}];
+camera.position.set(...views[0].eye);camera.lookAt(...views[0].target);camera.updateMatrixWorld(true);
+const options={protectedAreas:views.map(v=>({center:[v.eye[0],v.eye[2]],radius:1.6})),protectedRoutes:[{points:Array.from({length:12},(_,i)=>{let z=17-i*3.4;return [trail(z),z]}),clearance:1.8}]};
+const loader=new T.TextureLoader(),textures={};
+await Promise.all(SURFACE_LAYERS.map(async layer=>{const [diff,normal,rough]=await Promise.all(['Diffuse','nor_gl','Rough'].map(key=>loader.loadAsync('./assets/'+layer+'_'+key+'.jpg')));if([diff,normal,rough].some(t=>t.image.width!==1024||t.image.height!==1024))throw Error('Texture dimension mismatch');textures[layer]={diff,normal,rough}}));
+attachTerrainSurface(T,{meshes:[terrain],textures,pathPhase,mode:'terrain-surface-lab-preview'});
+await renderer.compileAsync(scene,camera);
+const gl=renderer.getContext(),programs=renderer.info.programs.map(p=>({linked:gl.getProgramParameter(p.program,gl.LINK_STATUS),log:gl.getProgramInfoLog(p.program)||'',fragmentLog:gl.getShaderInfoLog(p.fragmentShader)||'',vertexLog:gl.getShaderInfoLog(p.vertexShader)||''}));
+const compiled={seed,programs,maxFragmentSamplers:gl.getParameter(gl.MAX_TEXTURE_IMAGE_UNITS),boundTextureMaps:12,glError:gl.getError(),geometryVertices:g.attributes.position.count,geometryTriangles:g.index.count/3,compileMs:performance.now()-begin};
+window.compiled=compiled;
+if(!programs.length||programs.some(p=>!p.linked)||compiled.glError||compiled.maxFragmentSamplers<13)throw Error('Strict actual WebGL shader gate failed '+JSON.stringify(compiled));
+window.compiled=compiled;
+let attempted=false;
+window.pilot=async()=>{if(attempted)throw Error('One output pilot maximum');attempted=true;const forest=await createViewCanopy({THREE:T,scene,renderer,seed,terrainMeshes:[terrain],trail,views,options,mode:'ground-level-lab-preview'});forest.update(camera,0,{x:.55,z:.25});renderer.info.reset();const start=performance.now();renderer.render(scene,camera);gl.finish();const d={...compiled,width:1080,height:1920,frameRenderMs:performance.now()-start,totalMs:performance.now()-begin,drawnTriangles:renderer.info.render.triangles,drawCalls:renderer.info.render.calls,glError:gl.getError(),counts:forest.counts,eye:views[0].eye,target:views[0].target,qualityHold:true,productionEligible:false};if(d.glError)throw Error('Native frame GL error '+JSON.stringify(d));return d;};

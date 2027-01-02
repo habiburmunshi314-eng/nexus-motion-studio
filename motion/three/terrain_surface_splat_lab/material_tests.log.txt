@@ -1,0 +1,11 @@
+{"seed":527641,"vertices":64578,"triangles":128136,"rays":36,"maxError":0,"unchangedGeometry":true,"dominantLayerCounts":[6203,5407,56,1250],"meanWeights":[0.47559845119335037,0.4179348145013333,0.004513024226688248,0.10195371007862657],"samples":12916,"shaderSamplerCount":12,"scope":"actual indexed terrain CPU/material contract; browser shader/raster not verified"}
+✔ normalized path/slope/grass weights and exact trail centre (2.779047ms)
+✔ actual indexed terrain unchanged after attach; shader hooks and identity guard (1054.207384ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1319.787319
