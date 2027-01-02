@@ -1,0 +1,12 @@
+{"seed":3507406741,"actualSamplerRayMaxError":9.880984919163893e-15,"terrainStats":{"worldId":"world-01","seed":3507406741,"biome":"tropical_forest","localExtentM":100,"farDistanceM":2600,"requestedReliefM":36,"actualReliefM":36,"actualBounds":{"minX":-2600,"maxX":2600,"minZ":-2600,"maxZ":2600,"minY":0,"maxY":36},"triangles":48672,"vertices":25281,"seamVertices":632,"maxSeamPositionError":0,"maxSeamNormalError":0}}
+{"seed":3507406741,"biome":"tropical_forest","requestedCover":0.89,"localCrownEnvelopeProxy":0.8943985307621671,"localCoverageProbeCount":1089,"canonical":546,"selected":73,"hero":7,"mid":32,"reservedFar":34,"triangles":445434,"upperTriangles":445502,"shadowTriangles":64758,"rootProbes":28865,"independentRays":73,"maxRootError":2.842170943040401e-14,"minRouteGap":2.456544622799972,"minActualLowGap":2.456544622799972,"fullRootRatio":0.9433962264150946,"midRootRatio":0.9310089348321605,"leafHullVertices":[17,15,28],"cameraOcclusions":0,"cameraViews":6,"actorRootSamples":152,"actorRigVerified":false,"farLimit":178,"worldFarRequested":2600,"rejected":{"density":73,"route":0,"root":1,"slope":0},"elapsedMs":4571.186466,"geometryPass":true,"reasons":["HOLD full far vegetation scope unsupported","HOLD native far impostor raster not bound"],"canonicalHash":"c7540b0f9dea0feba74a588a26f2b8e72f4c99759eacb5f567836b8711147254","selectedHash":"1a79b02b387f48e2886242fac4acc245195b52d5bed4aff19cc9e32634b12184","worldStableReversedViews":true,"actualNativeGeometryMeshes":78}
+✔ actual 9-tile triangle sampler matches independent rays, no fake grid tag (92.754101ms)
+✔ actual native tropical placement, immutable world and explicit unsupported far scope (9249.529699ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11789.594525

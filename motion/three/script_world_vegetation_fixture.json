@@ -1,0 +1,169 @@
+{
+  "script": "In a wide prehistoric tropical forest, Mara walks forward for 3 seconds. Mara waits.",
+  "compiled": {
+    "version": "procedural-scene-intent-v1",
+    "story_id": "story-e4faa278b818f4f81a9e93e6",
+    "fps": 30,
+    "total_ticks": 150,
+    "input_sha256": "6dd58dffa8d46703e43f24f7df576197520b26589b8daee48d734eae3b31ce82",
+    "worlds": {
+      "world-01": {
+        "id": "world-01",
+        "seed": 3507406741,
+        "biome": "tropical_forest",
+        "era": "prehistoric",
+        "extent_m": 100,
+        "distance_m": 2600,
+        "relief_m": 36,
+        "vegetation_cover": 0.89,
+        "water": "none",
+        "sky": "day",
+        "objects": []
+      }
+    },
+    "actors": {
+      "actor-d78866782557280b": {
+        "id": "actor-d78866782557280b",
+        "style": "realistic",
+        "body": "average",
+        "height_m": 1.885,
+        "age_band": "young_adult",
+        "palette": "earth",
+        "hair": "bald",
+        "face_detail": "fine",
+        "seed": 3657089407
+      }
+    },
+    "shots": [
+      {
+        "id": "shot-001",
+        "world_id": "world-01",
+        "world_sha256": "fa3829ae7dc240b8ba4bcc6865e0eb28b6a4c1102f69796a29a269a050e8a5c6",
+        "transition": "cut",
+        "caption": "In a wide prehistoric tropical forest, Mara walks forward for 3 seconds.",
+        "start_tick": 0,
+        "end_tick": 90,
+        "world_start_tick": 0,
+        "world_end_tick": 90,
+        "cast": [
+          {
+            "actor_id": "actor-d78866782557280b",
+            "design_sha256": "ef0438e9e5fd89893a1a3dfab12bccd92e95770ae18901329941d2483f5708d8",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 90,
+                "start": {
+                  "xz_m": [
+                    0,
+                    0
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    3.45
+                  ],
+                  "yaw_rad": 0
+                },
+                "start_tick": 0,
+                "end_tick": 90
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "dolly",
+          "focal_mm": 35,
+          "start_m": [
+            3.3,
+            2.0,
+            -2.775
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.275
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.725
+          ]
+        }
+      },
+      {
+        "id": "shot-002",
+        "world_id": "world-01",
+        "world_sha256": "fa3829ae7dc240b8ba4bcc6865e0eb28b6a4c1102f69796a29a269a050e8a5c6",
+        "transition": "continuous",
+        "caption": "Mara waits.",
+        "start_tick": 90,
+        "end_tick": 150,
+        "world_start_tick": 90,
+        "world_end_tick": 150,
+        "cast": [
+          {
+            "actor_id": "actor-d78866782557280b",
+            "design_sha256": "ef0438e9e5fd89893a1a3dfab12bccd92e95770ae18901329941d2483f5708d8",
+            "actions": [
+              {
+                "kind": "idle",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    3.45
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    3.45
+                  ],
+                  "yaw_rad": 0
+                },
+                "start_tick": 0,
+                "end_tick": 60
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "fixed",
+          "focal_mm": 35,
+          "start_m": [
+            2.9,
+            1.9,
+            -2.275
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.275
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.725
+          ]
+        }
+      }
+    ],
+    "status": "intent_compiled_native_review_required",
+    "render_authorized": false,
+    "required_native_evidence": [
+      "procedural_geometry_and_material_manifest",
+      "actual_terrain_surface_and_object_support",
+      "stable_actor_mesh_wardrobe_and_rig_hashes",
+      "actual_world_object_persistence",
+      "actor_motion_ground_contact_and_collision",
+      "native_pose_transition_and_no_teleport",
+      "camera_target_visibility_and_clearance",
+      "representative_frame_visual_review",
+      "source_and_asset_license_manifest"
+    ]
+  }
+}
