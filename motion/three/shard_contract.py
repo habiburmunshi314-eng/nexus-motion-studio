@@ -33,6 +33,7 @@ from autumn_contract import verify_meta as autumn_meta,verify_state as autumn_po
 from rain_contract import verify_meta as rain_meta,verify_state as rain_pose,step as rain_step
 from rbc_contract import verify_meta as rbc_meta,verify_state as rbc_pose,step as rbc_step,verify_boundary as rbc_boundary
 from volcano_contract import verify_meta as volcano_meta,verify_state as volcano_pose,step as volcano_step
+from medaka_contract import verify_meta as medaka_meta,verify_state as medaka_pose,step as medaka_step
 def plan_id(plan):
     return sha256(json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def ranges(plan,limit=150):
@@ -53,7 +54,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};ferry_groups={};bike_groups={};carriage_groups={};market_groups={};windmill_groups={};autumn_groups={};rain_groups={};rbc_groups={};volcano_groups={};rocketbox_groups={};rocketbox_walk_groups={};rocketbox_seat_groups={};rocketbox_sit_groups={};rocketbox_pickup_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};woodland_signatures={};fort_signatures={};library_signatures={};alpine_signatures={};tropical_signatures={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};ferry_groups={};bike_groups={};carriage_groups={};market_groups={};windmill_groups={};autumn_groups={};rain_groups={};rbc_groups={};volcano_groups={};medaka_groups={};rocketbox_groups={};rocketbox_walk_groups={};rocketbox_seat_groups={};rocketbox_sit_groups={};rocketbox_pickup_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};woodland_signatures={};fort_signatures={};library_signatures={};alpine_signatures={};tropical_signatures={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     validate_story_identity(plan)
     for m in ordered:
@@ -68,7 +69,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','horse_cart','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','tropical_valley','rbc','volcano') or any(q.get('scenic_mist') or q.get('far_fir') or q.get('woodland_dressing') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','horse_cart','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','tropical_valley','rbc','volcano','medaka') or any(q.get('scenic_mist') or q.get('far_fir') or q.get('woodland_dressing') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -207,6 +208,19 @@ def validate_manifests(plan,manifests):
                     rows=r.get('fort_rows',[])
                     if len(rows)!=seg['end']-seg['start']:raise ValueError('Missing fort camera rows')
                     for i,row in zip(range(seg['start'],seg['end']),rows):fort_frame(q,i,dict(fort_version=q['fort_version'],fort_seed=q['layout'],actor=None,triangles=30000,fort_frame=row[0],view=row[1:]))
+                elif route=='medaka':
+                    meta=r.get('medaka_meta',{});medaka_meta(q,meta)
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('medaka_rows')
+                    if r.get('actor') is not None or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing native medaka actual skinned geometry evidence')
+                    signature=json.dumps(meta,sort_keys=True,separators=(',',':'))
+                    g=medaka_groups.setdefault(route_world_key(q),{'sig':signature,'last':None})
+                    if g['sig']!=signature:raise ValueError('Medaka source habitat or asset changed across shards')
+                    prev=r.get('medaka_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last']['pose'])):raise ValueError('Medaka skin/path pose discontinuity')
+                    for row,f in zip(rows,range(begin,end)):
+                        medaka_pose(q,f,row)
+                        if g['last'] is not None:medaka_step(g['last'],row)
+                        g['last']=row
                 elif route=='volcano':
                     meta=r.get('volcano_meta',{});volcano_meta(q,meta)
                     begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('volcano_rows')

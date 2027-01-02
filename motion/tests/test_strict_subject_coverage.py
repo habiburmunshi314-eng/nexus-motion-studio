@@ -25,6 +25,7 @@ EXACT=(
  ('Subah pahaadi jungle mein jharna behta hai.','waterfall'),
  ('Subah shaant samundar mein fishing boat chalti hai.','ocean'),
  ('Fictional volcanic mountain erupts with glowing lava and ash at dusk.','volcano'),
+ ('Medaka rice fish swim in a clear shallow freshwater stream in daylight.','medaka'),
  ('Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti.','horse_cart'),
 )
 GENERIC=(
@@ -85,6 +86,13 @@ class StrictSubjectTests(unittest.TestCase):
   self.assertEqual(report['status'],'visual_review_held')
   self.assertEqual(report['subject_coverage']['known_requirements_held'],1)
   self.assertEqual(report['subject_coverage']['findings'][0]['line'],2)
+ def test_exact_medaka_only_same_clause(self):
+  text='Medaka rice fish swim in a clear shallow freshwater stream in daylight.'
+  report=preflight(text+'\n'+GAPS['fish_swimming'],strict_subject_coverage=True)
+  self.assertEqual(report['status'],'visual_review_held')
+  self.assertEqual(report['subject_coverage']['known_requirements_held'],1)
+  self.assertEqual(report['subject_coverage']['findings'][0]['line'],2)
+  self.assertIn('medaka',report['subject_coverage']['route_evidence'])
  def test_exact_fictional_volcano_only_same_clause(self):
   text='Fictional volcanic mountain erupts with glowing lava and ash at dusk.'
   report=preflight(text+'\n'+GAPS['volcano_eruption'],strict_subject_coverage=True)

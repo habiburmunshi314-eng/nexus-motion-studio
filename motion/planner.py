@@ -8,6 +8,7 @@ from three.autumn_selector import requested as autumn_requested,claim as autumn_
 from three.rain_selector import requested as rain_requested,claim as rain_claim,fields as rain_fields
 from three.rbc_selector import requested as rbc_requested,claim as rbc_claim,fields as rbc_fields
 from three.volcano_selector import requested as volcano_requested,claim as volcano_claim,fields as volcano_fields
+from three.medaka_selector import requested as medaka_requested,claim as medaka_claim,fields as medaka_fields
 from three.fort_contract import fort_requested
 from three.historic_library_contract import requested as library_requested
 from three.bridge_selector import requested as bridge_requested,VERSION as BRIDGE_VERSION,DURATION as BRIDGE_DURATION
@@ -245,6 +246,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
    cloth_roles=market_cloth_roles(sent) if stationary and forced in (None,'city') else ()
    if stationary and market_cloth_claim(sent) and not cloth_roles:raise ValueError('Market cloth route verifies fictional empty daylight historical awnings/banners only')
+   medaka=medaka_requested(sent) if stationary and forced in (None,'freshwater') else False
+   if stationary and medaka_claim(sent) and not medaka:raise ValueError('Medaka route verifies clear shallow gentle freshwater stream rice fish in daylight only')
    volcano=volcano_requested(sent) if stationary and forced in (None,'mountain') else False
    if stationary and volcano_claim(sent) and not volcano:raise ValueError('Volcano route verifies only generic fictional dry volcanic mountain eruption with lava and ash at dusk')
    rbc=rbc_requested(sent) if stationary and forced in (None,'card') else False
@@ -271,11 +274,12 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
    # Preserve all prior route precedence, original clauses and captions.
    if bicycle and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry))):raise ValueError('Standalone cyclist cannot overlap another explicit route')
+   if medaka and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,horse_cart,rain_path,rbc,volcano))):raise ValueError('Medaka macro freshwater cannot overlap another explicit route')
    if horse_cart and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano))):raise ValueError('Standalone horse cart cannot overlap another explicit route')
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,autumn,windmill,rain_path,rbc,volcano)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,autumn,windmill,rain_path,rbc,volcano,medaka)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -328,6 +332,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
      shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
     if waterfall:
      shot.update(forced='mountain',scene='waterfall',waterfall_route='mountain-fall-v1',waterfall_group=vehicle_group,parked=False)
+    if medaka:
+     shot.update(medaka_fields(sent,wet=wet,group=vehicle_group))
     if volcano:
      shot.update(volcano_fields(sent,wet=wet,group=vehicle_group))
     if rbc:

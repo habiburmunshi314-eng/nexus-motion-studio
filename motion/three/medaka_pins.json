@@ -1,0 +1,48 @@
+{
+  "model": {
+    "file": "medaka.glb",
+    "size": 1531084,
+    "sha256": "55ecb0c75756019ba815c5770f7ca029c46d200225dedb0dc03b746d326438f8",
+    "gitBlob": "1fcd512e097bd5bf23d69e9bad0ff03379993347",
+    "gitCommit": "bce2b44026055192c6f3c5c5b272d8b68c444e0e",
+    "url": "https://raw.githubusercontent.com/code4fukui/vr-medaka/bce2b44026055192c6f3c5c5b272d8b68c444e0e/Q12296-1-2_animation_2.glb",
+    "author": "ffish.asia / floraZia.com",
+    "license": "CC0",
+    "source": "https://api.sketchfab.com/v3/models/2505f19d127044b0b304ace799b4cd3b"
+  },
+  "pebbles": [
+    {
+      "file": "pebble_diff.jpg",
+      "size": 868952,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/ganges_river_pebbles/ganges_river_pebbles_diff_1k.jpg",
+      "md5": "0dabfef242e8801c333a60d610dfa396",
+      "sha256": "8a52d8712e8fc184eee1f8fd4598f051c9d82dfa00371b1b88e1d2c7518faa56",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/ganges_river_pebbles"
+    },
+    {
+      "file": "pebble_normal.jpg",
+      "size": 1212799,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/ganges_river_pebbles/ganges_river_pebbles_nor_gl_1k.jpg",
+      "md5": "6a64e7646e0b556056d52dc67c793a7c",
+      "sha256": "80ea9d0cf01402632e1161def4d4f4efc99df21c5382de90c8c16ee827ea7735",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/ganges_river_pebbles"
+    },
+    {
+      "file": "pebble_rough.jpg",
+      "size": 495688,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/ganges_river_pebbles/ganges_river_pebbles_rough_1k.jpg",
+      "md5": "3ce5d468c2e6094c7898c94958fe57ab",
+      "sha256": "d701e0e4efc4159d6c4dd5192e291ed47901a17eaca23d9f105e17fb7787464d",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/ganges_river_pebbles"
+    }
+  ],
+  "stoneTexture": {
+    "file": "rocky_terrain_Diffuse.jpg",
+    "sha256": "429315865fd89c150272592f6d93def174c6f69804a565ff08e53627a885579b",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_terrain"
+  }
+}

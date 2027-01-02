@@ -35,6 +35,7 @@ class MetadataTests(unittest.TestCase):
    'historical_fort':'A fictional stone fort courtyard in daylight.',
    'historical_library':'A fictional old stone library reading hall in daylight.',
    'volcano':'Fictional volcanic mountain erupts with glowing lava and ash at dusk.',
+   'medaka':'Medaka rice fish swim in a clear shallow freshwater stream in daylight.',
    'horse_cart':'Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti.',
   }
   self.assertEqual(set(rows),set(METADATA))

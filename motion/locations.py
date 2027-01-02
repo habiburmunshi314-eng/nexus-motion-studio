@@ -48,6 +48,7 @@ def arrange(raw,shots):
   if q.get('rain_route'):place='forest';light='day'
   if q.get('rbc_route'):place='card';light='day'
   if q.get('volcano_route'):place='mountain';light='twilight'
+  if q.get('medaka_route'):place='freshwater';light='day'
   if q.get('rocketbox_clip'):place='forest';light='day'
   if q.get('market_cloth_route'):place='city';light='day'
   if q.get('civilian_aircraft'):place='mountain';light='day'

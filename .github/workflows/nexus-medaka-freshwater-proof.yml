@@ -1,0 +1,14 @@
+name: NEXUS - Medaka freshwater native physics smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-medaka-freshwater-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Medaka rice fish swim in a clear shallow freshwater stream in daylight."
+      smoke_frames: 1
