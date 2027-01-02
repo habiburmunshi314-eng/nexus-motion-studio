@@ -1,0 +1,14 @@
+RIDGE {"vertices":25281,"triangles":48672,"seamVertices":632,"seed":2559739818,"roots":121,"maxRouteSlope":0.035555536367244935,"maxRouteStep":0.001360922293130784,"rayErr":2.2737367544323206e-13,"rayCount":242,"actualRelief":260,"crestY":125.38764953613281,"forwardValleyY":40.33163662565365,"drop":85.05601291047915,"geometryPass":true,"visualHold":true,"renderAuthorized":false}
+SCENIC {"eye":[-4,127.36952087565415,-5],"target":[0,126.79371948265343,1],"bins":[3,2,4,1,15],"far":0.28,"max":870.9620549124876,"pass":true}
+SCENIC {"eye":[-4,128.26952087565414,-5],"target":[0,126.79371948265343,1],"bins":[6,2,7,0,10],"far":0.36,"max":721.546693569878,"pass":true}
+SCENIC {"eye":[-4,127.37691162469379,-8],"target":[0,126.79371948265343,1],"bins":[0,3,7,0,15],"far":0.4,"max":791.3860963390873,"pass":true}
+SCENIC {"eye":[-4,128.27691162469378,-8],"target":[0,126.79371948265343,1],"bins":[5,2,7,1,10],"far":0.4,"max":808.9127593565775,"pass":true}
+SCENIC {"eye":[0,127.32568206963654,-5],"target":[0,126.79371948265343,1],"bins":[0,6,5,0,14],"far":0.44,"max":649.3985110181363,"pass":true}
+SCENIC {"eye":[0,128.22568206963655,-5],"target":[0,126.79371948265343,1],"bins":[10,4,5,1,5],"far":0.4,"max":1332.4812490951194,"pass":true}
+SCENIC {"eye":[0,127.34306610181393,-8],"target":[0,126.79371948265343,1],"bins":[0,5,5,0,15],"far":0.4,"max":677.2387925437488,"pass":true}
+SCENIC {"eye":[0,128.24306610181392,-8],"target":[0,126.79371948265343,1],"bins":[5,5,5,0,10],"far":0.4,"max":670.2554432643482,"pass":true}
+SCENIC {"eye":[4,127.32090423683688,-5],"target":[0,126.79371948265343,1],"bins":[1,3,4,2,15],"far":0.36,"max":1000.6768183429433,"pass":true}
+SCENIC {"eye":[4,128.22090423683687,-5],"target":[0,126.79371948265343,1],"bins":[5,5,4,1,10],"far":0.4,"max":894.8589725088001,"pass":true}
+SCENIC {"eye":[4,127.35227966614576,-8],"target":[0,126.79371948265343,1],"bins":[0,4,5,1,15],"far":0.4,"max":850.9985034108288,"pass":true}
+SCENIC {"eye":[4,128.25227966614577,-8],"target":[0,126.79371948265343,1],"bins":[5,3,6,1,10],"far":0.4,"max":856.9315741249242,"pass":true}
+SUMMARY {"candidates":12,"terrainScenicCandidates":12,"actorVerified":false,"forestVerified":false,"visualHold":true,"renderAuthorized":false}

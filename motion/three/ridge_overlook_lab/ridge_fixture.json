@@ -1,0 +1,310 @@
+{
+  "version": "ridge-overlook-intent-lab-v1",
+  "script_sha256": "a3c6a0ac404dcb3a910f466eaa267072a6734dc6f66d1d5ccbba04c7a66eae84",
+  "terrain_profile": "tropical_ridge_overlook_v1",
+  "intent": {
+    "version": "procedural-scene-intent-v1",
+    "story_id": "story-a3c6a0ac404dcb3a910f466e",
+    "fps": 30,
+    "worlds": [
+      {
+        "id": "sunridge",
+        "seed": 2559739818,
+        "biome": "tropical_forest",
+        "era": "modern",
+        "extent_m": 100,
+        "distance_m": 2600,
+        "relief_m": 260,
+        "vegetation_cover": 0.83,
+        "water": "none",
+        "sky": "day",
+        "objects": []
+      }
+    ],
+    "actors": [
+      {
+        "id": "actor-6782b15540242ab3",
+        "style": "realistic",
+        "body": "stocky",
+        "height_m": 1.632,
+        "age_band": "adult",
+        "palette": "charcoal",
+        "hair": "tied",
+        "face_detail": "fine",
+        "seed": 931613530
+      }
+    ],
+    "shots": [
+      {
+        "id": "shot-001",
+        "world_id": "sunridge",
+        "transition": "cut",
+        "caption": "In a wide modern tropical ridge overlook called sunridge, Eden walks forward for 2 seconds.",
+        "ticks": 60,
+        "cast": [
+          {
+            "actor_id": "actor-6782b15540242ab3",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    0
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                }
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "dolly",
+          "focal_mm": 35,
+          "start_m": [
+            3.3,
+            2.0,
+            -3.35
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      },
+      {
+        "id": "shot-002",
+        "world_id": "sunridge",
+        "transition": "continuous",
+        "caption": "Eden walks forward for 2 seconds.",
+        "ticks": 60,
+        "cast": [
+          {
+            "actor_id": "actor-6782b15540242ab3",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    4.6
+                  ],
+                  "yaw_rad": 0
+                }
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "fixed",
+          "focal_mm": 35,
+          "start_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      }
+    ]
+  },
+  "compiled": {
+    "version": "procedural-scene-intent-v1",
+    "story_id": "story-a3c6a0ac404dcb3a910f466e",
+    "fps": 30,
+    "total_ticks": 120,
+    "input_sha256": "d7b24161149625aeb34f2a50a6bc719b2a3b66ede7cdb773ac8a98a713744690",
+    "worlds": {
+      "sunridge": {
+        "id": "sunridge",
+        "seed": 2559739818,
+        "biome": "tropical_forest",
+        "era": "modern",
+        "extent_m": 100,
+        "distance_m": 2600,
+        "relief_m": 260,
+        "vegetation_cover": 0.83,
+        "water": "none",
+        "sky": "day",
+        "objects": []
+      }
+    },
+    "actors": {
+      "actor-6782b15540242ab3": {
+        "id": "actor-6782b15540242ab3",
+        "style": "realistic",
+        "body": "stocky",
+        "height_m": 1.632,
+        "age_band": "adult",
+        "palette": "charcoal",
+        "hair": "tied",
+        "face_detail": "fine",
+        "seed": 931613530
+      }
+    },
+    "shots": [
+      {
+        "id": "shot-001",
+        "world_id": "sunridge",
+        "world_sha256": "7804af603d67153ec322af135398944c3fe98726470a1920e941051d9fb4a8a9",
+        "transition": "cut",
+        "caption": "In a wide modern tropical ridge overlook called sunridge, Eden walks forward for 2 seconds.",
+        "start_tick": 0,
+        "end_tick": 60,
+        "world_start_tick": 0,
+        "world_end_tick": 60,
+        "cast": [
+          {
+            "actor_id": "actor-6782b15540242ab3",
+            "design_sha256": "c44e55ba1b0c8e0ce8087c440a1556fda8ec6c33bc04aaa02bce822710afd4e1",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    0
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                },
+                "start_tick": 0,
+                "end_tick": 60
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "dolly",
+          "focal_mm": 35,
+          "start_m": [
+            3.3,
+            2.0,
+            -3.35
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      },
+      {
+        "id": "shot-002",
+        "world_id": "sunridge",
+        "world_sha256": "7804af603d67153ec322af135398944c3fe98726470a1920e941051d9fb4a8a9",
+        "transition": "continuous",
+        "caption": "Eden walks forward for 2 seconds.",
+        "start_tick": 60,
+        "end_tick": 120,
+        "world_start_tick": 60,
+        "world_end_tick": 120,
+        "cast": [
+          {
+            "actor_id": "actor-6782b15540242ab3",
+            "design_sha256": "c44e55ba1b0c8e0ce8087c440a1556fda8ec6c33bc04aaa02bce822710afd4e1",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    4.6
+                  ],
+                  "yaw_rad": 0
+                },
+                "start_tick": 0,
+                "end_tick": 60
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "fixed",
+          "focal_mm": 35,
+          "start_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      }
+    ],
+    "status": "intent_compiled_native_review_required",
+    "render_authorized": false,
+    "required_native_evidence": [
+      "procedural_geometry_and_material_manifest",
+      "actual_terrain_surface_and_object_support",
+      "stable_actor_mesh_wardrobe_and_rig_hashes",
+      "actual_world_object_persistence",
+      "actor_motion_ground_contact_and_collision",
+      "native_pose_transition_and_no_teleport",
+      "camera_target_visibility_and_clearance",
+      "representative_frame_visual_review",
+      "source_and_asset_license_manifest"
+    ]
+  },
+  "render_authorized": false,
+  "visual_verified": false
+}

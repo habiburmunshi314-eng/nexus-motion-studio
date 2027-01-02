@@ -1,0 +1,1 @@
+RIDGE {"vertices":25281,"triangles":48672,"seamVertices":632,"seed":2559739818,"roots":121,"maxRouteSlope":0.028701859016630245,"maxRouteStep":0.07228989280031328,"rayErr":2.2737367544323206e-13,"rayCount":242,"actualRelief":260,"crestY":125.38764953613281,"forwardValleyY":40.33163662565365,"drop":85.05601291047915,"geometryPass":false,"visualHold":true,"renderAuthorized":false}
