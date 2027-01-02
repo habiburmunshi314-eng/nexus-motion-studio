@@ -1,0 +1,14 @@
+name: NEXUS - Autumn maple leaf physics native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-autumn-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Patjhad mein maple ke patte jungle ke raaste mein subah girte hain."
+      smoke_frames: 1

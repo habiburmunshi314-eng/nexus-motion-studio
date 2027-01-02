@@ -4,6 +4,7 @@ from pathlib import Path
 import locations
 import scene_identity
 from three.windmill_selector import windmill_requested,windmill_claim,windmill_fields
+from three.autumn_selector import requested as autumn_requested,claim as autumn_claim,fields as autumn_fields
 from three.fort_contract import fort_requested
 from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
@@ -205,6 +206,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
    cloth_roles=market_cloth_roles(sent) if stationary and forced in (None,'city') else ()
    if stationary and market_cloth_claim(sent) and not cloth_roles:raise ValueError('Market cloth route verifies fictional empty daylight historical awnings/banners only')
+   autumn=autumn_requested(sent) if stationary and forced in (None,'forest') else False
+   if stationary and autumn_claim(sent) and not autumn:raise ValueError('Autumn route verifies generic dry daylight maple woodland trail with falling leaves only')
    windmill=windmill_requested(sent) if stationary and forced in (None,'mountain') else False
    if stationary and windmill_claim(sent) and not windmill:raise ValueError('Windmill route verifies generic turning old tower windmill in dry daytime mountain meadow only')
    steam_rail=mountain_steam_rail(sent) if stationary and forced in (None,'mountain','wheel') else False
@@ -215,7 +218,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    if stationary and has(FERRY_WORDS,sent) and not civilian_ferry:raise ValueError('Ferry route verifies generic calm daylight coastal cruise only')
    # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
    # Preserve all prior route precedence, original clauses and captions.
-   if stationary and semantic_synonyms and not wet and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry)):
+   if stationary and semantic_synonyms and not wet and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,autumn)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -265,6 +268,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
      shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
     if waterfall:
      shot.update(forced='mountain',scene='waterfall',waterfall_route='mountain-fall-v1',waterfall_group=vehicle_group,parked=False)
+    if autumn:
+     shot.update(autumn_fields(sent,wet=wet,group=vehicle_group))
     if windmill:
      shot.update(windmill_fields(sent,wet=wet,group=vehicle_group))
     if steam_rail:
