@@ -1,0 +1,141 @@
+{
+  "pin": "92852a2a01f63c01eba02dfe46b0102b6d896970",
+  "note": "Manifest metadata only; not a complete compiler closure, no asset binaries fetched. Full src/ needed if using cargo upstream unmodified.",
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "size": 111418,
+      "git_blob": "084d087404ba5033f5f10c3e02fd3312add9e64e"
+    },
+    {
+      "path": "Cargo.toml",
+      "size": 4291,
+      "git_blob": "e0254c1d00bdf07baf85600a1499992689ac4479"
+    },
+    {
+      "path": "LICENSE",
+      "size": 1163,
+      "git_blob": "119ad0aed5309e91d2ab3c65344f5da04605dc48"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "size": 11186,
+      "git_blob": "ddde59b417f86fa594aa9f2744fcd12e2071ec7a"
+    },
+    {
+      "path": "assets/makehuman/LICENSE.ASSETS.md",
+      "size": 6962,
+      "git_blob": "f3ede1fc3318f8d794e2cb51924186c62f02f71a"
+    },
+    {
+      "path": "assets/makehuman/anny-LICENSE.txt",
+      "size": 10875,
+      "git_blob": "659df360722e536ba63191f32a691a05d28816f5"
+    },
+    {
+      "path": "assets/makehuman/anny-calibration.json",
+      "size": 4902,
+      "git_blob": "bbf036c6c78db963b268d71a4af1b0bbe99e7ed9"
+    },
+    {
+      "path": "assets/makehuman/anny-calibration.provenance.json",
+      "size": 723,
+      "git_blob": "be86e91a60874d0a83bbd97daa9156641c6e2065"
+    },
+    {
+      "path": "assets/makehuman/anny-rig.LICENSE.md",
+      "size": 6962,
+      "git_blob": "f3ede1fc3318f8d794e2cb51924186c62f02f71a"
+    },
+    {
+      "path": "assets/makehuman/anny-rig.bin",
+      "size": 128755,
+      "git_blob": "caff3fbe5476269c0418b9fdd0bb498a15060f53"
+    },
+    {
+      "path": "assets/makehuman/anny-rig.provenance.json",
+      "size": 917,
+      "git_blob": "35d5c6244397022c4d7d6e888504e438f8dd8294"
+    },
+    {
+      "path": "assets/makehuman/arrangement.json",
+      "size": 30440,
+      "git_blob": "96f5759f3b537c1b4216868fb57402e65f6376a3"
+    },
+    {
+      "path": "assets/makehuman/base.obj",
+      "size": 1749303,
+      "git_blob": "d26635e9326e3cca30778fd7b9c00062b03cce09"
+    },
+    {
+      "path": "assets/makehuman/macro-targets.bin",
+      "size": 6466938,
+      "git_blob": "007d92f265eee54ab0cefa3aa773ed41fee489cd"
+    },
+    {
+      "path": "assets/makehuman/macro-targets.provenance.json",
+      "size": 514,
+      "git_blob": "210324b4cebddabbe8fc7a6f2e7a5aa5e3c1fb30"
+    },
+    {
+      "path": "assets/makehuman/mannequin.obj",
+      "size": 1026142,
+      "git_blob": "93e64fb2307c798380b1be7cb85524e6dc11c296"
+    },
+    {
+      "path": "assets/makehuman/measurements.json",
+      "size": 14307,
+      "git_blob": "20e7b055f6ca7c9ec95670db205d613fd001417b"
+    },
+    {
+      "path": "assets/makehuman/provenance.json",
+      "size": 332,
+      "git_blob": "b70992a499c3bbdf23d83791293f5bb7bb5bc521"
+    },
+    {
+      "path": "docs/garment-spec.md",
+      "size": 89509,
+      "git_blob": "236789281de5c0aec407f59b1fb1156dfa43dee5"
+    },
+    {
+      "path": "src/agent_check.rs",
+      "size": 57533,
+      "git_blob": "9b7d1c99dc5c61c81a4192081405ed6487285e2a"
+    },
+    {
+      "path": "src/avatar_maker.rs",
+      "size": 40059,
+      "git_blob": "fe3cce0b2747aedb35f0a5aac73dfc69f4088626"
+    },
+    {
+      "path": "src/avatar_rig.rs",
+      "size": 65163,
+      "git_blob": "97e3acd13fcf08b78b3775610c132bd48cd40b2f"
+    },
+    {
+      "path": "src/bin/spec-bench.rs",
+      "size": 13308,
+      "git_blob": "3dd6d362e9724c6a925984294d1401337df20b53"
+    },
+    {
+      "path": "src/fitting.rs",
+      "size": 46105,
+      "git_blob": "168f95c257a776ef8963506d2a38df0294b1d00e"
+    },
+    {
+      "path": "src/garment/export.rs",
+      "size": 31381,
+      "git_blob": "60bac2f630d696b7ce78bc4a82514c15bb06f2eb"
+    },
+    {
+      "path": "src/garment_spec.rs",
+      "size": 177922,
+      "git_blob": "738f0bf844234745ade8910dd3c6b6aac04a3a1d"
+    },
+    {
+      "path": "src/vbd.rs",
+      "size": 63370,
+      "git_blob": "e8bdbe66d7e475f75f5528c987382506c1751c7d"
+    }
+  ]
+}

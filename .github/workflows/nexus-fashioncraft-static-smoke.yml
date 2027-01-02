@@ -1,0 +1,83 @@
+name: NEXUS - isolated civilian cloth static geometry
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: [.github/workflows/nexus-fashioncraft-static-smoke.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-fashioncraft-static-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  static-fit:
+    if: github.actor == 'habiburmunshi314-eng'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      FASHION_PIN: 92852a2a01f63c01eba02dfe46b0102b6d896970
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate independent geometry tests
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.3.5
+          cd motion/three/fashioncraft_lab
+          python -m unittest test_validate_probe -v
+      - name: Provision pinned CPU source and civilian data only
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/fashioncraft" fashioncraft_probe_output
+          git -C "$RUNNER_TEMP/fashioncraft" init -q
+          git -C "$RUNNER_TEMP/fashioncraft" remote add origin https://github.com/opopina/fashioncraft.git
+          git -C "$RUNNER_TEMP/fashioncraft" fetch --depth=1 --filter=blob:none origin "$FASHION_PIN"
+          git -C "$RUNNER_TEMP/fashioncraft" sparse-checkout init --cone
+          git -C "$RUNNER_TEMP/fashioncraft" sparse-checkout set src assets/makehuman assets/avatars examples/templates .cargo
+          git -C "$RUNNER_TEMP/fashioncraft" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/fashioncraft" rev-parse HEAD)" = "$FASHION_PIN"
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"fashioncraft"
+          m=json.load(open("motion/three/fashioncraft_lab/source_manifest.json"))
+          assert m["pin"]==os.environ["FASHION_PIN"]
+          for row in m["files"]:
+              p=root/row["path"]
+              got=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD:"+row["path"]],text=True).strip()
+              assert got==row["git_blob"],row["path"]
+              if p.exists():
+                  assert p.is_file() and p.stat().st_size==row["size"]
+                  assert subprocess.check_output(["git","-C",str(root),"hash-object",str(p)],text=True).strip()==got
+          prov=root/"assets/avatars/provenance.json"
+          assert subprocess.check_output(["git","-C",str(root),"hash-object",str(prov)],text=True).strip()=="71814d5cf76925beefad6e40db30301567d5b04d"
+          j=json.loads(prov.read_text())
+          assert all(a["license"]=="CC0" for a in j["assets"].values())
+          print("Exact source manifest and civilian avatar CC0 provenance verified.")
+          PY
+          cp "$RUNNER_TEMP/fashioncraft/LICENSE" fashioncraft_probe_output/source-LICENSE.txt
+          cp "$RUNNER_TEMP/fashioncraft/THIRD_PARTY_NOTICES.md" fashioncraft_probe_output/source-THIRD_PARTY_NOTICES.md
+          cp "$RUNNER_TEMP/fashioncraft/assets/makehuman/LICENSE.ASSETS.md" fashioncraft_probe_output/body-LICENSE.md
+          rustc --version | tee fashioncraft_probe_output/rust-version.txt
+          cargo --version | tee -a fashioncraft_probe_output/rust-version.txt
+      - name: Bounded headless CPU build, original civilian static garment only
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/fashioncraft_probe_output"
+          cd "$RUNNER_TEMP/fashioncraft"
+          timeout 600s cargo build --locked --release --no-default-features --bin spec-bench > "$out/build.log" 2>&1 || { tail -60 "$out/build.log"; exit 1; }
+          timeout 120s target/release/spec-bench --specs "$GITHUB_WORKSPACE/motion/three/fashioncraft_lab/civilian_specs.json" --only civilian-linen-knee-tunic --avatar assets/makehuman/mannequin.obj --output "$out" --seconds 4 > "$out/bench.log" 2>&1 || { tail -40 "$out/bench.log"; exit 1; }
+      - name: Independent actual static body and cloth crossing check
+        run: |
+          set -euo pipefail
+          timeout 120s python motion/three/fashioncraft_lab/validate_probe.py             --body "$RUNNER_TEMP/fashioncraft/assets/makehuman/mannequin.obj"             --garment fashioncraft_probe_output/civilian-linen-knee-tunic.obj             --report fashioncraft_probe_output/report.json             --receipt fashioncraft_probe_output/geometry-receipt.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-fashioncraft-static-geometry-${{ github.run_id }}-${{ github.run_attempt }}
+          path: fashioncraft_probe_output/
+          retention-days: 7
+          if-no-files-found: warn
