@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import{createRain,puddles,makeSurface}from'./rain_motion.mjs';
+for(const seed of[83,93]){const s=makeSurface(puddles(seed)),a=createRain(seed,s),b=createRain(seed,s);let last=0;for(let i=1;i<=720;i++){const q=a.seek(i);assert.ok(q.minGap>=0&&q.maxSpeed<8&&q.impactTotal>=last&&q.maxContactError<1e-5);last=q.impactTotal;for(const e of q.impacts){assert.equal(e.y,s(e.x,e.z).height);assert.equal(e.puddle,s(e.x,e.z).puddle);}}
+ const q=a.seek(720);b.seek(181);b.seek(400);assert.deepEqual(b.seek(720),q);assert.ok(q.waterHits>0&&q.dryHits>0);console.log(seed,q.impactTotal,q.waterHits,q.dryHits,q.maxContactError,q.maxSpeed);}

@@ -1,0 +1,14 @@
+name: NEXUS - Gentle rain wet woodland native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-rain-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Gentle rain falls on empty woodland path with puddles in overcast daylight."
+      smoke_frames: 2

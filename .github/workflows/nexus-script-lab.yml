@@ -268,7 +268,7 @@ jobs:
         if: matrix.route == 'windmill'
         run: python three/prepare_windmill.py
       - name: Prepare exact pinned CC0 autumn maples
-        if: matrix.route == 'autumn'
+        if: matrix.route == 'autumn' || matrix.route == 'rain_path'
         run: python three/prepare_autumn.py
       - name: Prepare exact pinned CC0 fictional stone fort
         if: matrix.route == 'historical_fort'
