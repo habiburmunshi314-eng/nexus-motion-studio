@@ -1,0 +1,152 @@
+{
+  "status": "PASS_DATA_DENSITY",
+  "seed": 3338370601,
+  "before": {
+    "route_length_m": 25.808462831822702,
+    "covered_frontage_m": 10.882804900340567,
+    "frontage_ratio": 0.2108379133475881,
+    "qualifying_buildings": 2,
+    "segments": [
+      {
+        "length_m": 20.2102489670989,
+        "coverage": 0.2692397535046979
+      },
+      {
+        "length_m": 5.598213864723803,
+        "coverage": 0.0
+      }
+    ]
+  },
+  "after": {
+    "route_length_m": 25.808462831822702,
+    "covered_frontage_m": 32.18280490034057,
+    "frontage_ratio": 0.6234932531638051,
+    "qualifying_buildings": 7,
+    "segments": [
+      {
+        "length_m": 20.2102489670989,
+        "coverage": 0.5883847581258791
+      },
+      {
+        "length_m": 5.598213864723803,
+        "coverage": 0.7502392908683947
+      }
+    ]
+  },
+  "route": [
+    {
+      "eid": 24,
+      "rid": 24,
+      "sid": 0,
+      "a": [
+        -10.34646209846876,
+        -25.212710184596062
+      ],
+      "b": [
+        -28.826733497158273,
+        -17.031406355566094
+      ],
+      "length": 20.2102489670989,
+      "width": 4.6,
+      "keys": [
+        [
+          -10.34646,
+          -25.21271
+        ],
+        [
+          -28.82673,
+          -17.03141
+        ]
+      ]
+    },
+    {
+      "eid": 34,
+      "rid": 34,
+      "sid": 0,
+      "a": [
+        -28.826733497158273,
+        -17.031406355566094
+      ],
+      "b": [
+        -33.753447844814715,
+        -19.689880393765822
+      ],
+      "length": 5.598213864723803,
+      "width": 5.2,
+      "keys": [
+        [
+          -28.82673,
+          -17.03141
+        ],
+        [
+          -33.75345,
+          -19.68988
+        ]
+      ]
+    }
+  ],
+  "pair_candidates": 462,
+  "added_buildings": 5,
+  "attempts": [
+    {
+      "estimated": {
+        "route_length_m": 25.808462831822702,
+        "covered_frontage_m": 32.18280490034057,
+        "frontage_ratio": 0.6234932531638051,
+        "qualifying_buildings": 7,
+        "segments": [
+          {
+            "length_m": 20.2102489670989,
+            "coverage": 0.5883847581258791
+          },
+          {
+            "length_m": 5.598213864723803,
+            "coverage": 0.7502392908683945
+          }
+        ]
+      },
+      "new_buildings": 5,
+      "actual": {
+        "route_length_m": 25.808462831822702,
+        "covered_frontage_m": 32.18280490034057,
+        "frontage_ratio": 0.6234932531638051,
+        "qualifying_buildings": 7,
+        "segments": [
+          {
+            "length_m": 20.2102489670989,
+            "coverage": 0.5883847581258791
+          },
+          {
+            "length_m": 5.598213864723803,
+            "coverage": 0.7502392908683947
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": {
+    "building_count": 20,
+    "opening_sample_checks": 2943,
+    "trim_shape_count": 1889,
+    "minimum_entrance_alignment": 0.9028589299180563,
+    "frontage_length_m": 108.13167779670064,
+    "road_length_m": 379.0085288025509,
+    "frontage_ratio_all_roads_lower_bound": 0.142650718360263,
+    "uv_derivative_checks": 1278,
+    "uv_max_relative_error": 3.0988280144020786e-14,
+    "phase_checks": 784,
+    "pavement_triangle_count": 366,
+    "best_local_frontage": {
+      "road": 24,
+      "segment": 0,
+      "length_m": 20.2102489670989,
+      "frontage_coverage": 0.5883847581258791
+    },
+    "local_dense_candidate": false,
+    "visible_dense_route_acceptance": false,
+    "visual_route_hold": true
+  },
+  "visual_hold": true,
+  "actualPlanSHA256": "3321e8169ce7d7a08410923381db7b6fe5d33b42ade63090e11881366d1e46ca",
+  "scope": "Exact failed market seed and existing road pair. Pair lookahead source proof; no render, no native historical character/crowd validation."
+}
