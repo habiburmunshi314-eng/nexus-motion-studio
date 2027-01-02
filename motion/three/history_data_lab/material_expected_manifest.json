@@ -1,0 +1,94 @@
+{
+  "license": "CC0-1.0",
+  "sourceRepo": "https://github.com/danielgruginski/MedievalVillageKit",
+  "sourceCommit": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "sourceHashes": {
+    "vk_tex.py": "dc7114f63485f622b43ac1eda771d2cb9b4d3de9b1e78051996d566cb5633db2",
+    "vk_texgen.py": "c278baa4621caaa8ed19ffff60db302c5d9fc0558a0787f18673c78ab467fb72"
+  },
+  "output": {
+    "T_VK_Wood_H.png": "74c06844137b440a671488e783d3dd0e07df15cda8e97bed5a15b0e4289efd81",
+    "T_VK_Soil_BC.png": "7bfb6828da3e5f2f1dd053fc67a2bfce3e6e92320c5e473a4bcb721bb8c72cdc",
+    "T_VK_RoofGreen_R.png": "d91944fa9203c40ea1c241d99e987d11debe93e51a6879da72a9c82f27629640",
+    "T_VK_RoofBlue_N.png": "0dc6877a07855cfe4a6e6fda27c27369e66ee153888ba3b086d3659d8d2af1f7",
+    "T_VK_Thatch_H.png": "34a6171e685b5c62b63984120a673df4f0299853bcf37af5802150eb2f2b685a",
+    "T_VK_Soil_R.png": "546af217b1f997d98e9bf5427fc67cf1a248c33f2fec041e500de69a1d813e5b",
+    "T_VK_RoofBlue_H.png": "b60c6a2f219bc0709b2d72418397120e232ccbf07093cc345c62842d41db1ec6",
+    "T_VK_RoofRed_AO.png": "5284ed225e2bf316a956f7fd032ba8fd3de1c9981de8748ee6fa5996e747ebfb",
+    "T_VK_RoofBlue_R.png": "7390ec1f7b3570bad4018fe56c6ec19f111bf2885e3b0eea34ffa474e2ebf65f",
+    "T_VK_Soil_AO.png": "60edea77af318466b22bd84b0f722dc1f6d449becc082bb718fcbb5ebac8ecc4",
+    "T_VK_Thatch_AO.png": "703735fa6e52b56bb2ab300f41cafe50678eef2f63b4dc1aab417e3ae6eb1620",
+    "T_VK_Wood_N.png": "a2b63c1aa32c62bc8fabb7e10346e4e697959121dc05748a9fab4390f6f9ad26",
+    "T_VK_Plaster_R.png": "936bc5d39dd9fdc6dc08d4d3130b7cd5068fa7cb804871535c11c68d2347e2b2",
+    "T_VK_Wood_BC.png": "9b804aa057f19f91f89f123a6f45aa109257cee5276d74bc0541e43a3c862bb0",
+    "T_VK_RoofGreen_N.png": "0dc6877a07855cfe4a6e6fda27c27369e66ee153888ba3b086d3659d8d2af1f7",
+    "T_VK_Soil_N.png": "72e946739d3b3cdcd31b6b59b6a83539dd64d7f5de5f279cab58753fe1d4fac7",
+    "T_VK_Planks_N.png": "f30193057c0d8e0ccba2a51ad9f4b0793cfbc4a9cd2780c0ae67e3559af2f2ed",
+    "T_VK_Plaster_AO.png": "020deb7ffa214b121105856cecb14360e739df2352e586be88360626b6b74241",
+    "T_VK_Plaster_N.png": "2ba30e5770ad03c1b7449e5c35104300f7b6510d4b277f26c6ced501192527ef",
+    "T_VK_Planks_R.png": "0059d9a22b5b220ccef5fd9275ba7c1b9f4f4ae86c47ca33f6057d060545d337",
+    "T_VK_Stone_H.png": "d4f5faca65a0793bf796407f054b0e6dca3b24fa2bd86e0a37f44669463f1847",
+    "T_VK_Wood_R.png": "30c140eda31ed3376ee0cf0a50239da17841a8624a35665f5129cf6a7e09e578",
+    "T_VK_RoofRed_R.png": "944e07099a89cfeff53deadecad8e2cf72f4c363980587e1e232dd7b102d80f9",
+    "T_VK_Stone_AO.png": "fb8c23aab9031481520117e6d5c0729c3fabe071ecd9deba4a1d36c201c60ffa",
+    "T_VK_Thatch_N.png": "606be49b6853471a70ac83ec27ec15817039a4a8b9eaa89dcb08db5226816f25",
+    "T_VK_RoofBlue_AO.png": "5284ed225e2bf316a956f7fd032ba8fd3de1c9981de8748ee6fa5996e747ebfb",
+    "T_VK_Plaster_BC.png": "c13b878793ba274b34d636e14de65c4db0620ae785dea2524f001d6ddc3f0882",
+    "T_VK_Wood_AO.png": "47cd7f2aa3d0b8a6bc22d7226dda15c5171bc66fdaa4c88f423359b7204b7809",
+    "T_VK_RoofGreen_BC.png": "bbb5ddd7a9ee1272ded507c43d82f7ee12022f4a9b66eead7d43069f347fc3b2",
+    "T_VK_RoofBlue_BC.png": "fded1e70fd65c379fb434c5a2e0faa9c4b51bb199eaeea3cf5e487a9666b5dbe",
+    "T_VK_RoofRed_H.png": "b60c6a2f219bc0709b2d72418397120e232ccbf07093cc345c62842d41db1ec6",
+    "T_VK_Thatch_R.png": "3f73f374c49db1c964f055b1a85a53c6c51aef98123b7bf83601e8df8fc726c3",
+    "T_VK_Soil_H.png": "d9f47d748d6aca676fc6ba42a582b52c91f5c5370386d68ea598cabb9b78921b",
+    "T_VK_Thatch_BC.png": "ef9347c908c6a960391b2637ae70af4e0ca93e6e05630886e70fe0cf76336723",
+    "T_VK_RoofRed_N.png": "0dc6877a07855cfe4a6e6fda27c27369e66ee153888ba3b086d3659d8d2af1f7",
+    "T_VK_RoofGreen_H.png": "b60c6a2f219bc0709b2d72418397120e232ccbf07093cc345c62842d41db1ec6",
+    "T_VK_RoofGreen_AO.png": "5284ed225e2bf316a956f7fd032ba8fd3de1c9981de8748ee6fa5996e747ebfb",
+    "T_VK_Planks_AO.png": "2dac67a40f5dc7467c2c0897b67f24e5a49e2851e4a239da995664aed13413c8",
+    "T_VK_Stone_N.png": "523702b07a496ff97def3a95f38405168f265cef08e96b6bfef1176702fc9bea",
+    "T_VK_Planks_BC.png": "6a2a3642c0154471aa2c7a3e09f4996c8ac7c63fcea055d9d7d0f8c7963715be",
+    "T_VK_Stone_R.png": "3caed516cbb3ea99dc2c1212c1459b76f4bcffd3973608e93e8b43a52b082801",
+    "T_VK_Stone_BC.png": "1d23f729b6666b08bb141343ba8f67ef58876c703e60b27f26bbdd6665290d51",
+    "T_VK_RoofRed_BC.png": "cd37860e80f183c0e205eb16a7212759f8342a6bb952886b6019ac1b8edaa11e",
+    "T_VK_Plaster_H.png": "15715bd529f5648756c53bf3a30bd45433a9d8a67fdb6b3a0d1d02489b5be242",
+    "T_VK_Planks_H.png": "44b728c3b1badcd129208b1ebde0f971afff570fc9b3b21d3476b3468252c093"
+  },
+  "sets": {
+    "T_VK_Stone": {
+      "depth": 0.05,
+      "tile": 3.0
+    },
+    "T_VK_Plaster": {
+      "depth": 0.02,
+      "tile": 1.5
+    },
+    "T_VK_Wood": {
+      "depth": 0.022,
+      "tile": 1.6
+    },
+    "T_VK_RoofRed": {
+      "depth": 0.045,
+      "tile": 3.0
+    },
+    "T_VK_RoofBlue": {
+      "depth": 0.045,
+      "tile": 3.0
+    },
+    "T_VK_RoofGreen": {
+      "depth": 0.045,
+      "tile": 3.0
+    },
+    "T_VK_Thatch": {
+      "depth": 0.07,
+      "tile": 3.0
+    },
+    "T_VK_Soil": {
+      "depth": 0.03,
+      "tile": 1.0
+    },
+    "T_VK_Planks": {
+      "depth": 0.025,
+      "tile": 2.0
+    }
+  }
+}

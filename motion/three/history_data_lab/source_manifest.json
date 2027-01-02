@@ -1,0 +1,23 @@
+{
+  "files": {
+    "LICENSE-MedievalVillageKit": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "LICENSE-Sketch3D": "25f7dc70dc00fd81a0a758e4d01d1f862a4532380e07384102fc71ab25a8bf94",
+    "upstream/medieval_textures/vk_tex.py": "dc7114f63485f622b43ac1eda771d2cb9b4d3de9b1e78051996d566cb5633db2",
+    "upstream/medieval_textures/vk_texgen.py": "c278baa4621caaa8ed19ffff60db302c5d9fc0558a0787f18673c78ab467fb72",
+    "upstream/sketch3d/components/buildings/arch_parts.py": "bb289a394286ccca92bd490674bd6b13cd48c7095c8720df24350058550035ce",
+    "upstream/sketch3d/components/buildings/ensembles/streets.py": "9a5218830ca28da1e9c2e201d54ec97b6c66dcc0a43e634b7c58145ab85197ba"
+  },
+  "sources": {
+    "medieval": {
+      "commit": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+      "license": "CC0-1.0",
+      "repository": "https://github.com/danielgruginski/MedievalVillageKit"
+    },
+    "sketch3d": {
+      "commit": "7760fe68b9a02a48a41ff8a94c1f235a271e5ea6",
+      "license": "MIT",
+      "repository": "https://github.com/alexderbin/sketch3d-blender-architecture"
+    }
+  },
+  "version": 1
+}

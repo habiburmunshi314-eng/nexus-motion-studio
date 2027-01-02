@@ -1,0 +1,6 @@
+# Tested CPython 3.12.16 (isolated lab runtime only)
+numpy==2.3.5
+scipy==1.17.0
+shapely==2.2.0
+networkx==3.7
+Pillow==13.0.0
