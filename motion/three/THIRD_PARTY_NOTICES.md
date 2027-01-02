@@ -415,3 +415,6 @@ geometry, wind attribute and PBR textures are used, not source previews.
 No website code, names/logos, model catalog bulk import, unrelated assets
 or original audio. Wind shader/instancing written for this lab from publicly
 documented _WIND attribute semantics. CC0 statement: https://creativecommons.org/publicdomain/zero/1.0/.
+
+### Tevy individually CC0 medieval tavern
+- Source metadata: https://tevy.dev/models/medieval-tavern.json ; exact GLB https://tevy.dev/models/medieval-tavern/v1/lod0.glb ; individually labeled CC0-1.0. Exact SHA256 eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67. No site branding, audio, other model or map data included. This is a fictional styled building, not an identified real landmark.

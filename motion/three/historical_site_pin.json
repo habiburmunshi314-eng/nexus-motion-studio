@@ -1,0 +1,14 @@
+{
+  "lod": 0,
+  "path": "/models/medieval-tavern/v1/lod0.glb",
+  "bytes": 1669356,
+  "sha256": "eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67",
+  "triangles": 22492,
+  "slug": "medieval-tavern",
+  "license": "CC0-1.0",
+  "dims": {
+    "x": 15.22,
+    "y": 12.572,
+    "z": 12.315
+  }
+}

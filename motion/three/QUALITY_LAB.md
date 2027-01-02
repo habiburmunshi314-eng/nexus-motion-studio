@@ -427,3 +427,8 @@ faces/hair and overall premium visual quality still need further work.
 A later front camera experiment showed a sparse valley and was rejected;
 retained the tested side-quarter composition above. 27 Python/27 JS
 tests pass; no-run and no-opt-in prior plans retain identical hash.
+
+### Historical site module — verified standalone, 2027-01-02 09:11 IST
+- Individually licensed Tevy CC0 `medieval-tavern` v1 LOD0: SHA256 `eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67`, 1,669,356 bytes, 22,492 actual triangles, 15.220 × 12.572 × 12.315 m. Pin/provisioner verifies exact source; no other buildings imported.
+- Original site-level pad and continuous ground spur, no floating building, no extra overlay plane. 81 raycasts in actual rendered footprint at y=1.10000002 m, mesh base y=1.082 m, 0.018 m embed. Seeded trees cleared from pad and camera corridor; near grass, middle woodland and far hills, PBR texture and sunlight/shadow. Two different seeds (29164322/92164322), six actual 540×960 WebGL images, 298/297 trees, 23/21 ferns, 24,000 grass clusters, fixed-camera pixel change 15.5693%, no page/console errors. Two view revisions rejected for blocked camera/absent site path. Scope: generic fictional temperate medieval tavern exterior only, not real named history and not actor route, not premium full movie.
+- `CHROMIUM_PATH=/tmp/chromium python historical_site_proof.py` exact individual pin + six frames pass; `node --test *.test.mjs` 30 pass, `python -m unittest discover -s tests` 27 pass. Unapproved adobe and temple prototypes remain outside source integration.

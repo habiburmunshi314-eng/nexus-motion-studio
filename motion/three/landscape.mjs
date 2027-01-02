@@ -4,14 +4,21 @@
  */
 export function random(seed){let s=seed>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let z=s;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296}}
 const mix=(a,b,t)=>a+(b-a)*t, sat=t=>Math.max(0,Math.min(1,t)), smooth=t=>{t=sat(t);return t*t*(3-2*t)};
-export function landscapeField(seed,biome='forest',wrap=false){
+export function landscapeField(seed,biome='forest',wrap=false,site=null){
  if(!Number.isInteger(seed)||!['forest','mountain','meadow'].includes(biome))throw new Error('unsupported landscape');
  const r=random(seed),a=r()*50,b=r()*80,c=r()*190;
  const hash=(x,z)=>{let k=(Math.imul(x,0x9e3779b1)^Math.imul(z,0x85ebca6b)^seed)>>>0;k=Math.imul(k^(k>>>16),0x7feb352d)>>>0;k=Math.imul(k^(k>>>15),0x846ca68b)>>>0;return ((k^(k>>>16))>>>0)/4294967295};
  const noise=(x,z)=>{let i=Math.floor(x),j=Math.floor(z),u=smooth(x-i),v=smooth(z-j);return mix(mix(hash(i,j),hash(i+1,j),u),mix(hash(i,j+1),hash(i+1,j+1),u),v)};
  const fbm=(x,z)=>{let t=0,w=.55;for(let k=0;k<5;k++){t+=w*noise(x,z);x=x*2.03+7.7;z=z*2.01+13.3;w*=.5}return t};
  const trail=z=>.56*Math.sin(z*.073+a)+.26*Math.sin(z*.039+b);
- const h=(x,z)=>{
+ if(site&&(!['x','z','hx','hz','margin','y'].every(k=>Number.isFinite(site[k]))||site.hx<=0||site.hz<=0||site.margin<=0))throw Error('Invalid terrain site');
+ const distance=(x,z)=>site?Math.max(Math.abs(x-site.x)-site.hx,Math.abs(z-site.z)-site.hz):Infinity;
+ const excluded=(x,z,buffer=0)=>distance(x,z)<=buffer;
+ const spur=site?.spur;
+ if(spur&&(!['ax','az','bx','bz','width'].every(k=>Number.isFinite(spur[k]))||spur.width<=0||Math.hypot(spur.bx-spur.ax,spur.bz-spur.az)<.1))throw Error('Invalid site spur');
+ const spurDistance=(x,z)=>{if(!spur)return Infinity;const dx=spur.bx-spur.ax,dz=spur.bz-spur.az,k=sat(((x-spur.ax)*dx+(z-spur.az)*dz)/(dx*dx+dz*dz));return Math.hypot(x-spur.ax-k*dx,z-spur.az-k*dz);};
+ const isSpur=(x,z)=>!!spur&&spurDistance(x,z)<=spur.width;
+ const rawHeight=(x,z)=>{
   const depth=wrap?Math.abs(z):-z;
   const d=Math.max(0,depth-24),far=smooth(d/42),near=.16*(noise(x*.29,z*.29)-.5)+.16*Math.sin(z*.23+a)+.09*Math.sin(x*.45+b);
   const side=smooth((Math.abs(x-trail(z))-3)/34)*(1.3+1.7*noise(x*.047,z*.044));
@@ -21,11 +28,12 @@ export function landscapeField(seed,biome='forest',wrap=false){
   const detail=far*(3*fbm(x*.064+3,z*.052+5)+1.9*noise(x*.17,z*.18));
   return near+side+far*ridge+detail;
  };
- return {trail,heightAt:h,noise,fbm,pathPhase:[a,b]};
+ const h=site?(x,z)=>mix(site.y,rawHeight(x,z),smooth(distance(x,z)/site.margin)):rawHeight;
+ return {trail,heightAt:h,noise,fbm,pathPhase:[a,b],excluded,spurDistance,isSpur};
 }
-export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null}){
+export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null}){
  if(!Number.isFinite(trailHalfWidth)||trailHalfWidth<.8||trailHalfWidth>4.7)throw Error('Unsupported trail width');
- const field=landscapeField(seed,biome,wrap),{trail,heightAt:h,noise,fbm}=field,r=random(seed^0x17A35);
+ const field=landscapeField(seed,biome,wrap,site),{trail,heightAt:h,noise,fbm,excluded,isSpur}=field,r=random(seed^0x17A35);
  const color=light==='twilight'?0xe5b984:0xc3d5e4;
  scene.background=new T.Color(color);scene.fog=new T.FogExp2(color,biome==='mountain'?.0026:.004);
  const hemi=new T.HemisphereLight(0xd7e8ff,0x787052,2.1);scene.add(hemi);
@@ -38,13 +46,13 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  // Continuous, irregular transition from trail stone to dirt and leaf litter.
  // The same shader and world coordinate are used for all three adjacent strips.
  ground.onBeforeCompile=shader=>{
-  Object.assign(shader.uniforms,{nexusPathMap:{value:path.map},nexusPathPhase:{value:new T.Vector2(...field.pathPhase)},nexusTrailWidth:{value:trailHalfWidth}});
+  Object.assign(shader.uniforms,{nexusPathMap:{value:path.map},nexusPathPhase:{value:new T.Vector2(...field.pathPhase)},nexusTrailWidth:{value:trailHalfWidth},nexusSpur:{value:new T.Vector4(site?.spur?.ax??0,site?.spur?.az??0,site?.spur?.bx??1,site?.spur?.bz??0)},nexusSpurWidth:{value:site?.spur?.width??-10}});
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 nexusTerrainPos;').replace('#include <begin_vertex>','#include <begin_vertex>\nnexusTerrainPos=position.xz;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
- varying vec2 nexusTerrainPos;uniform sampler2D nexusPathMap;uniform vec2 nexusPathPhase;uniform float nexusTrailWidth;
+ varying vec2 nexusTerrainPos;uniform sampler2D nexusPathMap;uniform vec2 nexusPathPhase;uniform float nexusTrailWidth;uniform vec4 nexusSpur;uniform float nexusSpurWidth;
  float nexusTrailHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  float nexusTrailNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(nexusTrailHash(i),nexusTrailHash(i+vec2(1,0)),f.x),mix(nexusTrailHash(i+vec2(0,1)),nexusTrailHash(i+1.),f.x),f.y);}
- float trailMix(){float z=nexusTerrainPos.y;float center=.56*sin(z*.073+nexusPathPhase.x)+.26*sin(z*.039+nexusPathPhase.y);float edge=nexusTrailWidth-.04+(nexusTrailNoise(nexusTerrainPos*2.2)-.5)*.27;return 1.-smoothstep(edge-.15,edge+.15,abs(nexusTerrainPos.x-center));}
+ float trailMix(){float z=nexusTerrainPos.y;float center=.56*sin(z*.073+nexusPathPhase.x)+.26*sin(z*.039+nexusPathPhase.y);float edge=nexusTrailWidth-.04+(nexusTrailNoise(nexusTerrainPos*2.2)-.5)*.27;vec2 d=nexusSpur.zw-nexusSpur.xy;float k=clamp(dot(nexusTerrainPos-nexusSpur.xy,d)/dot(d,d),0.,1.);float ds=length(nexusTerrainPos-nexusSpur.xy-k*d);float trunk=1.-smoothstep(edge-.15,edge+.15,abs(nexusTerrainPos.x-center));float spurEdge=nexusSpurWidth+(nexusTrailNoise(nexusTerrainPos*2.2)-.5)*.27;return max(trunk,1.-smoothstep(spurEdge-.15,spurEdge+.15,ds));}
  `).replace('#include <map_fragment>',`#ifdef USE_MAP
  vec4 baseGround=texture2D(map,vMapUv);vec4 pathGround=texture2D(nexusPathMap,vMapUv);diffuseColor*=mix(baseGround,pathGround,trailMix());
  #endif`);
@@ -79,8 +87,9 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  for(let i=0;i<farN;i++){const z=-55-r()*140,x=(r()-.5)*130;places.push({at:[x,h(x,z),z],tree:i%2,scale:.55+r()*.55,turn:r()*Math.PI*2,tone:.8+r()*.25});}
  if(wrap)for(let i=0;i<farN;i++){const z=24+r()*160,x=(r()-.5)*130;places.push({at:[x,h(x,z),z],tree:i%2,scale:.55+r()*.55,turn:r()*Math.PI*2,tone:.8+r()*.25});}
  const wood=new T.MeshStandardMaterial({vertexColors:true,roughness:.96}),leaves=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.9});
- const grove=forestKit?await forestKit({scene,places,seed,heightAt:h,trail,trailHalfWidth,terrainMeshes}):dependency.createGrove(levels,places,{wood,leaves,cull:true});if(!forestKit)scene.add(grove.group);
- let mature=null;if(!forestKit&&dependency.growTree&&dependency.createMatureGrove){const kinds=['oak','birch'].map((n,i)=>dependency.growTree(n,{detail:'mature',height:9+i,seed:seed+97+i*63,age:.55}));const close=[];for(let i=0;i<6;i++){const z=5-i*6.5,x=trail(z)+(i%2?1:-1)*(Math.max(4.9,trailHalfWidth+1.0)+r()*2.5);close.push({at:[x,h(x,z),z],tree:i%2,scale:.75+r()*.25,turn:r()*6.28,tone:1})}mature=dependency.createMatureGrove(kinds,close,{reach:[10,60]});scene.add(mature.group);}
+ const safePlaces=site?places.filter(p=>!excluded(p.at[0],p.at[2],4)):places;
+ const grove=forestKit?await forestKit({scene,places:safePlaces,seed,heightAt:h,trail,trailHalfWidth,terrainMeshes,excluded}):dependency.createGrove(levels,safePlaces,{wood,leaves,cull:true});if(!forestKit)scene.add(grove.group);
+ let mature=null;if(!forestKit&&dependency.growTree&&dependency.createMatureGrove){const kinds=['oak','birch'].map((n,i)=>dependency.growTree(n,{detail:'mature',height:9+i,seed:seed+97+i*63,age:.55}));const close=[];for(let i=0;i<6;i++){const z=5-i*6.5,x=trail(z)+(i%2?1:-1)*(Math.max(4.9,trailHalfWidth+1.0)+r()*2.5);if(!excluded(x,z,4))close.push({at:[x,h(x,z),z],tree:i%2,scale:.75+r()*.25,turn:r()*6.28,tone:1})}mature=dependency.createMatureGrove(kinds,close,{reach:[10,60]});scene.add(mature.group);}
  // Low geometry blade clusters with shader animation; actual 3D blades, not billboards.
  const bladeP=[],bladeC=[],bladeI=[];
  for(let b=0;b<9;b++){const angle=r()*Math.PI*2,bx=(r()-.5)*.19,bz=(r()-.5)*.19,w=.004+r()*.013,H=.14+r()*.22,dx=Math.cos(angle),dz=Math.sin(angle),k=bladeP.length/3;
@@ -91,11 +100,11 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  const windTime={value:0},grassMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1});
  grassMat.onBeforeCompile=s=>{s.uniforms.uTime=windTime;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime;').replace('#include <begin_vertex>',`#include <begin_vertex>\nfloat sway=sin(uTime*2.0+instanceMatrix[3].x*.43+instanceMatrix[3].z*.55)*.19; transformed.x+=sway*position.y*position.y*2.; transformed.z+=sway*position.y*position.y;`)};
  const N=quality==='preview'?24000:40000,o=new T.Object3D(),tiles=new Map();let j=0;
- for(let i=0;i<N*2&&j<N;i++){const z=18-r()*(i%3===0?65:36),x=(r()-.5)*(i%3===0?45:25);if(Math.abs(x-trail(z))<trailHalfWidth+.03+r()*.22||noise(x*.6,z*.6)<.19)continue;o.position.set(x,h(x,z)-.01,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.55+r()*.75);o.updateMatrix();const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.67+r()*.63)]);j++}
+ for(let i=0;i<N*2&&j<N;i++){const z=18-r()*(i%3===0?65:36),x=(r()-.5)*(i%3===0?45:25);if(excluded(x,z)||isSpur(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.03+r()*.22||noise(x*.6,z*.6)<.19)continue;o.position.set(x,h(x,z)-.01,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.55+r()*.75);o.updateMatrix();const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.67+r()*.63)]);j++}
  for(const entries of tiles.values()){const grass=new T.InstancedMesh(grassG,grassMat,entries.length);entries.forEach(([a,c],i)=>{grass.setMatrixAt(i,a);grass.setColorAt(i,c)});grass.computeBoundingSphere();grass.boundingSphere.radius+=.4;grass.receiveShadow=true;scene.add(grass);}
  // stones rooted in same h. Low poly but actual textured geometry and silhouettes.
  const rockG=new T.IcosahedronGeometry(1,1),rp=rockG.attributes.position;for(let i=0;i<rp.count;i++){const x=rp.getX(i),y=rp.getY(i),z=rp.getZ(i),k=.8+.2*noise(x*8+3,z*8+5);rp.setXYZ(i,x*k,y*k*.67,z*k)}rockG.computeVertexNormals();rockG.setAttribute('color',new T.Float32BufferAttribute(Array(rp.count*3).fill(1),3));
- const rocks=new T.InstancedMesh(rockG,rockMat,85);for(let i=0;i<85;i++){const z=15-r()*55,x=trail(z)+(r()<.5?-1:1)*(trailHalfWidth+.25+r()*13),s=.07+Math.pow(r(),3)*.8;o.position.set(x,h(x,z)+s*.14,z);o.rotation.set(r()*.3,r()*6.28,r()*.3);o.scale.set(s,s*(.55+r()*.4),s*(.7+r()*.6));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);rocks.setColorAt(i,new T.Color().setScalar(.7+r()*.28))}rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks);
+ const rocks=new T.InstancedMesh(rockG,rockMat,85);for(let i=0;i<85;i++){const z=15-r()*55,x=trail(z)+(r()<.5?-1:1)*(trailHalfWidth+.25+r()*13),s=.07+Math.pow(r(),3)*.8;if(excluded(x,z)||isSpur(x,z)){o.scale.setScalar(0);o.position.set(x,-999,z);o.updateMatrix();rocks.setMatrixAt(i,o.matrix);continue;}o.position.set(x,h(x,z)+s*.14,z);o.rotation.set(r()*.3,r()*6.28,r()*.3);o.scale.set(s,s*(.55+r()*.4),s*(.7+r()*.6));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);rocks.setColorAt(i,new T.Color().setScalar(.7+r()*.28))}rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks);
  let features=0,rockFailures=0;
  if(dependency.createRockFeature&&dependency.addTriplanarProjection){
   const solid=rockMat.clone();dependency.addTriplanarProjection(solid,{metresPerTile:2.1,normalStrength:.95,strata:0});
@@ -104,11 +113,12 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
   if(biome==='mountain')ranges.push({z:-44,side:1,radius:4,kind:'cliff',type:'limestone'});
   for(const [i,feature] of ranges.entries()){
    const x=trail(feature.z)+feature.side*(feature.radius+Math.max(3.2,trailHalfWidth+.8));
+   if(excluded(x,feature.z,feature.radius))continue;
    for(let attempt=0;attempt<3;attempt++){try{
     dependency.createRockFeature({scene,THREE:T,dependency,heightAt:h,material:solid,talusMaterial,seed:(seed+i*23+193+attempt*7919)>>>0,rockType:feature.type,kind:feature.kind,center:[x,feature.z],radius:feature.radius*(1-attempt*.12),height:3});
     features++;break;
    }catch(e){if(!String(e).includes('topology validation failed'))throw e;rockFailures++;}}
   }
  }
- return {...field,walkMeshes,trailHalfWidth,counts:{trees:places.length,grass:j,grassTiles:tiles.size,rocks:features,rockFailures,...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
+ return {...field,walkMeshes,terrainMeshes,trailHalfWidth,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,rocks:features,rockFailures,...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
 }
