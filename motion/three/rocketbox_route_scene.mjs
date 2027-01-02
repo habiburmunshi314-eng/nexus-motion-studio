@@ -22,7 +22,7 @@ window.setup=async q=>{
   actor=await createRocketboxCast({scene,ground:world.ground,pins,q});key=next;
  }
  shotQ=q;
- meta={world:key,actor:actor.id,modelSha256:actor.modelSha256,animSha256:actor.animSha256,asset:q.rocketbox_asset,clip:q.rocketbox_clip,...actor.stats,...world.counts};
+ meta={world:key,actor:actor.id,modelSha256:actor.modelSha256,animSha256:actor.animSha256,asset:q.rocketbox_asset,clip:q.rocketbox_clip,...actor.stats,...world.counts,...(actor.propMeta?{prop:actor.propMeta}:{})};
  return meta;
 };
 function cameraAt(q,i){
@@ -32,7 +32,14 @@ function cameraAt(q,i){
  let maxX=0,maxY=0,visible=0;
  actor.model.traverse(o=>{if(o.isBone){const p=o.getWorldPosition(new T.Vector3()).project(camera);if(!Number.isFinite(p.x)||p.z< -1||p.z>1)throw Error('Actor bone outside camera depth');maxX=Math.max(maxX,Math.abs(p.x));maxY=Math.max(maxY,Math.abs(p.y));visible++;}});
  if(maxX>.90||maxY>.91||visible!==80)throw Error('Gesture not fully framed '+JSON.stringify({maxX,maxY,visible}));
- return{position:camera.position.toArray(),target:[0,1.075,0],maxBoneX:maxX,maxBoneY:maxY,visibleBones:visible};
+ let propProjection;
+ if(actor.held){const box=new T.Box3().setFromObject(actor.held.prop,true),points=[];
+ for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])points.push(new T.Vector3(x,y,z).project(camera));
+ const px=Math.max(...points.map(p=>Math.abs(p.x))),py=Math.max(...points.map(p=>Math.abs(p.y))),height=(Math.max(...points.map(p=>p.y))-Math.min(...points.map(p=>p.y)))/2;
+ if(px>.98||py>.98||height<.012||points.some(p=>p.z< -1||p.z>1))throw Error('Held cup outside verified camera');
+ propProjection={maxX:px,maxY:py,heightFraction:height};
+ }
+ return{position:camera.position.toArray(),target:[0,1.075,0],maxBoneX:maxX,maxBoneY:maxY,visibleBones:visible,...(propProjection?{propProjection}:{})};
 }
 window.drawFrame=(q,i,offset)=>{
  if(!shotQ||identity(q)!==key||!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset!==q.start-q.rocketbox_group)throw Error('Invalid immutable gesture frame or offset');

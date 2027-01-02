@@ -36,6 +36,19 @@ def eligible(q):
  return outdoor_eligible(q)
 def world_key(q):
  return route_world_key(q)
+def route_url(q,route):
+ # Choose the route before evaluating its inputs. A dictionary of eagerly
+ # evaluated f-strings would require market-only roles on every other route.
+ static={'rocketbox':'rocketbox_route.html','stationary':'stationary_route.html','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html'}
+ if route in static:return static[route]
+ if route=='crowd':return 'crowd_route_scene.html?world='+crowd_world_id(q)
+ if route=='city':raise ValueError('City uses its dedicated session')
+ if route=='market_cloth':return f'market_cloth_scene.html?seed={q["layout"]}&roles={",".join(q["market_cloth_roles"])}'
+ if route=='road_vehicle':return f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive'
+ if route=='planet':return f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}'
+ seeded={'civilian_aircraft':'turboprop_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
+ if route in seeded:return f'{seeded[route]}?seed={q["layout"]}'
+ raise ValueError('Unknown local render page route')
 def caption_overlay(text,fictional=False):
  # Same clean Hinglish caption convention, lower safe margin + two-three lines.
  W,H=SIZE
@@ -126,7 +139,7 @@ def render(plan,out,frame_range=None):
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
-      href={'rocketbox':'rocketbox_route.html','market_cloth':f'market_cloth_scene.html?seed={q["layout"]}&roles={",".join(q["market_cloth_roles"])}','civilian_aircraft':f'turboprop_scene.html?seed={q["layout"]}','steam_rail':f'steam_rail_scene.html?seed={q["layout"]}','waterfall':f'waterfall_scene.html?seed={q["layout"]}','ocean':f'ocean_scene.html?seed={q["layout"]}','road_vehicle':f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive','stationary' :'stationary_route.html','historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
+      href=route_url(q,route)
       page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.marketReady===true' if route=='market_cloth' else 'window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')

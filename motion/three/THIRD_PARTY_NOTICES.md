@@ -601,3 +601,5 @@ SOFTWARE.
 - Contextual market cloth uses the already audited Roamwright historical environment and the original NEXUS fixed-tick cloth kernel; source context and exact limits in `market_cloth_provenance.md`. Original stalls, ornaments and fabric textures, no imported stock media or music.
 
 - Microsoft Rocketbox avatars and animations MIT, upstream commit `0943055db6ec570bcef9f2c8b41c9e5467c808f9`; ch-bas/rocketbox-threejs MIT release v0.3.1 pin `f0203b991d1ec3267fd05284efdf3f16c5f256f5`. Individual model and animation bytes and both upstream license hashes pinned in `rocketbox_pins.json`; notices preserved in `notice/MICROSOFT-ROCKETBOX-MIT.md`, `notice/ROCKETBOX-THREEJS-MIT.md`, and `notice/ROCKETBOX-CREDITS.md`. No source audio or video.
+
+- Held-cup route: original cup mesh and calibrated rigid grip, exact MIT Rocketbox hand-frame reference pinned in `rocketbox_prop_provenance.json` and preserved `rocketbox_prop_hand_MIT.txt`; no source prop media.

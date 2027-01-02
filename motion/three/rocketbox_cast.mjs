@@ -4,6 +4,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {calibratedCups,createCup,bindProp,collectContactMesh,cupContactEvidence} from './prop_attach.mjs';
 export const fps=30,version='rocketbox-stationary-v1';
 export const boneKey=n=>n.replace(/^.*[|:]/,'').trim().toLowerCase().replace(/[\s_-]+/g,' ');
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
@@ -13,9 +14,14 @@ export async function exactBytes(root,r){
  const response=await fetch(root+r.file);if(!response.ok)throw Error('Missing asset '+r.file);
  const data=await response.arrayBuffer();if(data.byteLength!==r.bytes||await sha256(data)!==r.sha256)throw Error('Changed exact asset '+r.file);return data;
 }
+export function validCupPlan(q){
+ if(q?.rocketbox_clip!=='drink')return q?.rocketbox_prop===undefined&&q?.rocketbox_source_start===undefined;
+ const c=calibratedCups[q.rocketbox_asset],start=q.rocketbox_source_start;
+ return !!c&&q.rocketbox_prop==='held-cup-v1'&&Number.isInteger(q.rocketbox_frames)&&q.rocketbox_frames>=70&&q.rocketbox_frames<=c.frames&&start===c.frames-q.rocketbox_frames;
+}
 export function validRocketboxPlan(q,pins){
  const a=q?.actor_profile,r=pins?.models?.[q?.rocketbox_asset];
- return q?.rocketbox_version===version&&q.scene==='forest'&&q.location==='forest'&&q.light==='day'&&q.wet===false&&q.parked===true&&q.crowd_count===0
+ return validCupPlan(q)&&q?.rocketbox_version===version&&q.scene==='forest'&&q.location==='forest'&&q.light==='day'&&q.wet===false&&q.parked===true&&q.crowd_count===0
  &&!q.stationary_version&&!q.stationary_track&&!q.gait&&!q.gait_track&&!q.textured_lead&&!q.tevy_forest
  &&(q.action===undefined||q.action==='default')&&a&&typeof a.id==='string'&&/^[a-f0-9]{16}$/.test(a.id)&&Number.isInteger(a.age)&&a.age>=18&&a.age<=65&&a.wardrobe==='modern_neutral'
  &&(typeof a.female==='boolean'&&(a.female?'female':'male')===r?.sex)
@@ -25,7 +31,7 @@ export function validRocketboxPlan(q,pins){
  &&Number.isInteger(q.start)&&q.start>=q.rocketbox_group&&q.start+q.frames<=q.rocketbox_group+q.rocketbox_frames
  &&['push','arc','pull'].includes(q.camera);
 }
-export const identity=q=>JSON.stringify([q.rocketbox_version,q.layout,q.rocketbox_group,q.rocketbox_frames,q.rocketbox_asset,q.rocketbox_clip,q.actor_profile]);
+export const identity=q=>JSON.stringify([q.rocketbox_version,q.layout,q.rocketbox_group,q.rocketbox_frames,q.rocketbox_asset,q.rocketbox_clip,q.rocketbox_prop??null,q.rocketbox_source_start??0,q.actor_profile]);
 function collectSoles(model,bones){
  const sole={left:[],right:[]},v=new T.Vector3();
  for(const [side,letter] of [['left','l'],['right','r']]){
@@ -95,13 +101,22 @@ export async function createRocketboxCast({scene,ground,pins,q,assetRoot='./asse
  if(transMatches!==1||rotMatches<50||matches!==sourceClip.tracks.length)throw Error('Incomplete gesture rig binding');
  const clip=new T.AnimationClip(sourceClip.name,sourceClip.duration,tracks),mix=new T.AnimationMixer(model),action=mix.clipAction(clip);action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play();
  const sole=collectSoles(model,byKey);let tick=-1,last=null;
+ const cal=q.rocketbox_clip==='drink'?calibratedCups[q.rocketbox_asset]:null;let held=null,heldContact=null,propMeta=null;
+ const propSummary={ticks:0,minNearHand:Infinity,maxPenetration:0,minRim:Infinity,maxMatrixError:0};
+ if(cal){
+  if(cal.sha256!==source.sha256)throw Error('Changed held-cup actor source');
+  const prop=createCup({radius:cal.radius,height:cal.height,color:q.actor_profile.female?0x6c3442:0x426b97});
+  held=bindProp(model,prop,'right',undefined,cal.delta);heldContact=collectContactMesh(model,'right');
+  propMeta={version:'held-cup-v1',radius:cal.radius,height:cal.height,delta:cal.delta,sourceStart:q.rocketbox_source_start,verifiedSourceFrames:cal.frames,hand:'right'};
+ }
+
  const firstToes={},proofSummary={ticks:0,maxPositiveSoleGap:0,minSoleGap:0,maxAbsCorrection:0,maxToeDrift:0};
  function poseFingerprint(){const v=[];for(const b of bones)for(const x of [...b.position.toArray(),...b.quaternion.toArray()]){if(!finite(x))throw Error('Invalid actual bone pose');v.push(Math.round(x*10000)||0);}v.push(0,Math.round(model.position.y*10000)||0,0,0,0,0,10000);return v;}
  const at=frame=>{
   if(!Number.isInteger(frame)||frame<tick||frame>=q.rocketbox_frames)throw RangeError('Invalid monotonic stationary clock');
   while(tick<frame){
    tick++;model.position.set(0,0,0);
-   const time=Math.min(tick/fps,clip.duration-1e-5);mix.setTime(time);model.updateMatrixWorld(true);
+   const sourceFrame=tick+(cal?q.rocketbox_source_start:0),time=Math.min(sourceFrame/fps,clip.duration-1e-5);mix.setTime(time);model.updateMatrixWorld(true);
    const uncorrected=measureSoles(sole,ground);const correction=-Math.min(uncorrected.left.minGap,uncorrected.right.minGap);
    if(Math.abs(correction)>.065)throw Error('Excessive flat sole correction '+JSON.stringify({tick,correction,asset:q.rocketbox_asset,clip:clip.name}));
    model.position.y=correction;model.updateMatrixWorld(true);const grounded=measureSoles(sole,ground);
@@ -114,9 +129,17 @@ export async function createRocketboxCast({scene,ground,pins,q,assetRoot='./asse
    if(drift>.065)throw Error('Stationary actor moved laterally '+JSON.stringify({tick,drift,asset:q.rocketbox_asset,clip:clip.name}));
    proofSummary.ticks++;proofSummary.maxPositiveSoleGap=Math.max(proofSummary.maxPositiveSoleGap,grounded.left.minGap,grounded.right.minGap);proofSummary.minSoleGap=Math.min(proofSummary.minSoleGap,grounded.left.minGap,grounded.right.minGap);proofSummary.maxAbsCorrection=Math.max(proofSummary.maxAbsCorrection,Math.abs(correction));proofSummary.maxToeDrift=Math.max(proofSummary.maxToeDrift,drift);
    const pose=poseFingerprint(),hip=pelvis.getWorldPosition(new T.Vector3()).toArray(),head=byKey.get('bip01 head').getWorldPosition(new T.Vector3()).toArray(),hands=['l','r'].map(l=>byKey.get('bip01 '+l+' hand').getWorldPosition(new T.Vector3()).toArray());
-   last={frame:tick,time,correction,sole:grounded,drift,position:[0,correction,0],hip,head,hands,pose,proofSummary:{...proofSummary}};
+   let propEvidence;
+   if(held){
+    const e=cupContactEvidence(held,heldContact,cal);
+    if(e.nearHand<35||e.maxPen>.004||e.minHand>.004||e.matrixError>1e-8||!Number.isFinite(e.minRim)||e.minRim>1)throw Error('Held-cup contact failed '+JSON.stringify({tick,e}));
+    propSummary.ticks++;propSummary.minNearHand=Math.min(propSummary.minNearHand,e.nearHand);propSummary.maxPenetration=Math.max(propSummary.maxPenetration,e.maxPen);
+    propSummary.minRim=Math.min(propSummary.minRim,e.minRim);propSummary.maxMatrixError=Math.max(propSummary.maxMatrixError,e.matrixError);
+    propEvidence={sourceFrame,...e,summary:{...propSummary}};
+   }
+   last={frame:tick,time,correction,sole:grounded,drift,position:[0,correction,0],hip,head,hands,pose,proofSummary:{...proofSummary},...(propEvidence?{propEvidence}:{})};
   }
   return last;
  };
- return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint};
+ return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,propMeta};
 }

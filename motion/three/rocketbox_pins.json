@@ -118,7 +118,8 @@
   "approvedPairs": {
     "Female_Adult_01": [
       "wave",
-      "talk"
+      "talk",
+      "drink"
     ],
     "Female_Adult_08": [
       "wave",
@@ -126,7 +127,8 @@
     ],
     "Male_Adult_01": [
       "wave",
-      "talk"
+      "talk",
+      "drink"
     ],
     "Male_Adult_04": [
       "wave",
@@ -146,6 +148,10 @@
       "talk": {
         "duration": 35.56666564941406,
         "frames": 151
+      },
+      "drink": {
+        "duration": 35,
+        "frames": 181
       }
     },
     "female": {
@@ -155,6 +161,10 @@
       },
       "talk": {
         "duration": 27.33333396911621,
+        "frames": 151
+      },
+      "drink": {
+        "duration": 11.899999618530273,
         "frames": 151
       }
     }

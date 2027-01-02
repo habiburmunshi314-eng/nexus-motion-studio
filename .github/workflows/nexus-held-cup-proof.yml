@@ -1,0 +1,14 @@
+name: NEXUS - Stationary adult held cup contact native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-held-cup-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah sookhe jungle mein ek aadmi cup se peeta hai."
+      smoke_frames: 1

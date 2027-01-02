@@ -12,3 +12,4 @@ jobs:
     with:
       script: "Subah sookhe jungle mein ek aadmi haath hilata hai."
       smoke_frames: 1
+# Retry the native proof with lazy route-specific URL selection.

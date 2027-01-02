@@ -1,0 +1,235 @@
+{
+  "scope": "Generic adult already holding and sipping from an original hollow cup, dry daylight woodland clearing, exact authored source clips; no literal pickup, liquid, lip-sync, named person likeness or full garment/physics claim.",
+  "source_code": {
+    "repository": "https://github.com/ch-bas/rocketbox-threejs",
+    "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "license": "MIT",
+    "license_sha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c",
+    "source_files": {
+      "src/lib/hands.ts": "0128bcdbda96a16224778df5ff9e03fd896ec4095f750ffa543e52f50a0d5ca6",
+      "src/lib/hand-holders.ts": "ae20e1b0bef7c96a033824374a5636f736abff6356f73b0c1f9fcff705cccf74"
+    },
+    "adaptation": "Palm frame convention and source grip calibration; original correction search, hollow geometry, deformed-mesh contact and immutable route. Exact MIT notice included by the base Rocketbox character route."
+  },
+  "original_assets": {
+    "source": "Microsoft Rocketbox MIT upstream 0943055db6ec570bcef9f2c8b41c9e5467c808f9; Rocketbox-threejs v0.3.1 exact model and animation pins already in rocketbox_pins.json; no added asset download."
+  },
+  "independent_reference_audit": [
+    {
+      "repo": "https://github.com/jsantell/THREE.IK",
+      "commit": "cdd3650247ca32155a5667a01e729a7ce38de1c4",
+      "license": "MIT",
+      "license_blob": "b81c74c02edfd963ed755c034996daf926927a49",
+      "source_blob": "b5b607f44daa1382385ba066815dea1b3d295c4a",
+      "status": "FABRIK alternative studied, no source copied"
+    },
+    {
+      "repo": "https://github.com/guillaumeblanc/ozz-animation",
+      "commit": "744eb9d99f606eda849acb0b1204f7a3dc20bca1",
+      "license": "MIT",
+      "license_blob": "38cd7c23cbae9c80ff8f1a42a3482d4859268417",
+      "source_blob": "84066fb74846ca27b5fbf7998638bf3a67252d38",
+      "status": "Analytic two-bone pole approach studied; no source copied"
+    },
+    {
+      "repo": "https://github.com/apekshik/procedural-arm-rig",
+      "commit": "32f8ce74f15aa23408f284bff888fb6d884f6333",
+      "status": "held: exact LICENSE unverified; no source imported"
+    }
+  ],
+  "proof": [
+    {
+      "q": {
+        "rocketbox_version": "rocketbox-stationary-v1",
+        "scene": "forest",
+        "location": "forest",
+        "light": "day",
+        "wet": false,
+        "parked": true,
+        "crowd_count": 0,
+        "actor_profile": {
+          "id": "0011223344556677",
+          "age": 31,
+          "wardrobe": "modern_neutral",
+          "female": true
+        },
+        "rocketbox_asset": "Female_Adult_01",
+        "rocketbox_clip": "drink",
+        "rocketbox_prop": "held-cup-v1",
+        "rocketbox_source_start": 60,
+        "layout": 671492,
+        "rocketbox_frames": 91,
+        "rocketbox_group": 0,
+        "frames": 91,
+        "start": 0,
+        "camera": "arc"
+      },
+      "summary": {
+        "ticks": 91,
+        "minNearHand": 156,
+        "maxPenetration": 0.00038877887908173037,
+        "minRim": 8.760526139636832e-05,
+        "maxMatrixError": 2.220446049250313e-16
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "sha256": "0f2976c7b4b78bc82b1cab03d4cb64057de13a33f4251c8e32c71cb6c95d3841"
+        },
+        {
+          "frame": 22,
+          "sha256": "a6cf70e9077ef0be5443e230c93b2da99939d3e181a456f236748eb7ac06681e"
+        },
+        {
+          "frame": 45,
+          "sha256": "2ac746b5ff4ca0cfa4d5bdfad0a03185766c59eb4c9e124aa5d337efde1b3131"
+        },
+        {
+          "frame": 68,
+          "sha256": "93251477b5b2b850a5b1e052d474b17524e54541e93ecdf4d1389b8458e7fb25"
+        },
+        {
+          "frame": 90,
+          "sha256": "b45b091d1db0e4d027f25d7988af9a4dd0814cc01264026c26e66816966bcbf1"
+        }
+      ],
+      "pixel_size": [
+        320,
+        544
+      ]
+    },
+    {
+      "q": {
+        "rocketbox_version": "rocketbox-stationary-v1",
+        "scene": "forest",
+        "location": "forest",
+        "light": "day",
+        "wet": false,
+        "parked": true,
+        "crowd_count": 0,
+        "actor_profile": {
+          "id": "bbccddeeff112233",
+          "age": 31,
+          "wardrobe": "modern_neutral",
+          "female": false
+        },
+        "rocketbox_asset": "Male_Adult_01",
+        "rocketbox_clip": "drink",
+        "rocketbox_prop": "held-cup-v1",
+        "rocketbox_source_start": 90,
+        "layout": 1732887418,
+        "rocketbox_frames": 91,
+        "rocketbox_group": 0,
+        "frames": 91,
+        "start": 0,
+        "camera": "arc"
+      },
+      "summary": {
+        "ticks": 91,
+        "minNearHand": 50,
+        "maxPenetration": 0.0005636547769842792,
+        "minRim": 0.00022315207220493632,
+        "maxMatrixError": 2.220446049250313e-16
+      },
+      "frames": [
+        {
+          "frame": 0,
+          "sha256": "55edc988174df20908255e5458f95a5acabdfcce5fa84aafc852327429227fdb"
+        },
+        {
+          "frame": 22,
+          "sha256": "7da04ead5da4259bb5cdcc7a6cbe7abce559c21fb7b5c05e66712430c20f4330"
+        },
+        {
+          "frame": 45,
+          "sha256": "7b3dee2c9b14c02320ad0dde1f364ec7208fc46c7c62dd3d115084e810f91b6c"
+        },
+        {
+          "frame": 68,
+          "sha256": "188360942b6978b040f62026e3ae15cc9e1eecb82ec96a8f2e873283f48be00d"
+        },
+        {
+          "frame": 90,
+          "sha256": "3a15fd6472a6a22a8a06b2f8fbc8a8fae8268eb12523d58f4910e6f487a48e3c"
+        }
+      ],
+      "pixel_size": [
+        320,
+        544
+      ]
+    }
+  ],
+  "calibrated_full_source_proof": [
+    {
+      "asset": "Female_Adult_01",
+      "ticks": 151,
+      "nearHandMin": 156,
+      "maxPenetration": 0.00038877887908157077,
+      "minRim": 8.760526139636305e-05,
+      "matrixError": 2.220446049250313e-16,
+      "maxToeDrift": 0.003290185204066991,
+      "rendered_samples": [
+        {
+          "sha256": "a148c0c1664c487b0d276b529ef527f2437b12fdf7480c4ad133db8f8bdfccf0",
+          "name": "Female_Adult_01_0.jpg"
+        },
+        {
+          "sha256": "4259ebb1aeb210a2435594cd1827f276abef44e20c587cece14c8d8a283e6b41",
+          "name": "Female_Adult_01_120.jpg"
+        },
+        {
+          "sha256": "09ef27389763934519584ea8bdae6ec230d601c70c63bde20cf92d3cf6c24436",
+          "name": "Female_Adult_01_150.jpg"
+        },
+        {
+          "sha256": "b6e949c18a6a64d839931031f4ed0b22280b3c5100e4f280400a9bf733fbf069",
+          "name": "Female_Adult_01_30.jpg"
+        },
+        {
+          "sha256": "43daa7bbc922d224f20526df076181b0e80b3caea9279dc6b48335e82a99640e",
+          "name": "Female_Adult_01_60.jpg"
+        },
+        {
+          "sha256": "71316f3588f67ad72a8103f2cf854562ead5d7717eb27dbb19768eec5c26f752",
+          "name": "Female_Adult_01_90.jpg"
+        }
+      ]
+    },
+    {
+      "asset": "Male_Adult_01",
+      "ticks": 181,
+      "nearHandMin": 48,
+      "maxPenetration": 0.002894907431781904,
+      "minRim": 0.00022315207220493632,
+      "matrixError": 2.220446049250313e-16,
+      "maxToeDrift": 0.0041327155537775485,
+      "rendered_samples": [
+        {
+          "sha256": "efdf97df9ddcd206512151fb5560d791a4284ecc9128f83b922725c91df54956",
+          "name": "Male_Adult_01_0.jpg"
+        },
+        {
+          "sha256": "0229a91bf70e63eae02ece0111987a68bfca46b2241ba10709a57639a266182e",
+          "name": "Male_Adult_01_108.jpg"
+        },
+        {
+          "sha256": "d80ff26d95cc198ad6c004e27c986d048dfb69109615c2ea519b423770956422",
+          "name": "Male_Adult_01_144.jpg"
+        },
+        {
+          "sha256": "ab5c637cd504adcab4e4226124dcd44f53a6238ba0af7be612b0e184ee12e942",
+          "name": "Male_Adult_01_180.jpg"
+        },
+        {
+          "sha256": "18589e2fd49e7e36941e80045343ec93088be8ebe835b505b11b48dbb4491747",
+          "name": "Male_Adult_01_36.jpg"
+        },
+        {
+          "sha256": "a885feeed9e99c1a17b990899bad97cd24973c4f662ff5dfbdeca25006e0c33f",
+          "name": "Male_Adult_01_72.jpg"
+        }
+      ]
+    }
+  ],
+  "limits": "Conservative cylinder signed-distance witness on actual dominant hand/finger skin vertices, not complete triangle-triangle collision. Rim-to-head surface (not lip identity), no liquid. The source window ends at last verified authored pose and permits 70 through exact verified cap frames. Only exact F01/M01."
+}
