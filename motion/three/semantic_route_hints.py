@@ -22,14 +22,15 @@ def _clauses(raw):
 
 def _try_plan(raw,flags):
     from plan_lab_job import build
-    from three.strict_subject_coverage import route_evidence
+    from three.strict_subject_coverage import coverage_report
     try:
         shots,_,meta=build(raw,**flags)
-        evidence=route_evidence(shots,meta)
+        coverage=coverage_report(raw,shots,meta)
+        evidence=coverage['route_evidence']
     except (ValueError,OSError):
         return None
     return {'plan_id':meta['plan_id'],'routes':sorted(set(meta['routes'])),
-            'route_evidence':evidence,'shots':shots}
+            'route_evidence':evidence,'shots':shots,'subject_coverage':coverage}
 
 def _caption_preserved(plan,raw):
     if not plan:return False
@@ -47,9 +48,12 @@ def _route_hint(clause,flags,known):
                          fort_requested,mountain_waterfall,coastal_fishing_boat)
     from three.explicit_route_aliases import match_clause
     from three.semantic_aliases import select_exact_alias
-    if known:
-        return {'status':'held_known_subject_action','requirements':sorted(known)}
     literal=_try_plan(clause,dict(flags,semantic_synonyms=False))
+    # Same-clause strict coverage is authoritative. Only a currently admitted
+    # exact capability with its registered source/route evidence may clear
+    # a previous known subject hold (e.g. the bounded carton pickup).
+    if known and (not literal or literal['subject_coverage']['known_requirements_held']):
+        return {'status':'held_known_subject_action','requirements':sorted(known)}
     exact=_guard_evidence(literal)
     if exact:
         # Existing route guards can still be narrower than the requested story.
@@ -92,12 +96,30 @@ def hint_manifest(raw,*,textured_lead=False,textured_forest=False):
     report['original_script_sha256']=_digest(raw)
     _,known_total,_=find_requirements(raw)
     flags=dict(textured_lead=textured_lead,textured_forest=textured_forest)
-    count=0
+    count=0;prior_weather_cue=None
     for i,j,clause in _clauses(raw):
         count+=1
         if count>MAX_CLAUSES:continue
-        report['clauses'].append({'line':i,'clause':j,'original_caption_sha256':_digest(clause),
-          **_route_hint(clause,flags,[x['requirement'] for x in find_requirements(clause)[0]])})
+        row={'line':i,'clause':j,'original_caption_sha256':_digest(clause),
+          **_route_hint(clause,flags,[x['requirement'] for x in find_requirements(clause)[0]])}
+        # Advisory flags, not recovered referents or a scene selector. They
+        # explain why isolated planning can differ from whole story planning.
+        flags_found=[]
+        if re.search(r'^(?:(?:then|afterward|phir|fir|ab)\s+)?(?:he|she|they|it|woh|wo|yeh|usne|ve)\b',clause,re.I):
+            flags_found.append('pronoun_referent_requires_story_context')
+        if re.search(r'\b(?:then|again|continues?|returns?|phir|dobara|wapas)\b',clause,re.I):
+            flags_found.append('continuation_requires_prior_world_or_actor_review')
+        dry=bool(re.search(r'\b(?:dry|sookh\w*|clear sky|rain stopped|(?:baarish|barish|rain) (?:ruk|band|nahi|nahin))\b',clause,re.I))
+        wet=bool(re.search(r'\b(?:rain|rainy|storm|toofan\w*|baarish|barish|bheeg\w*|wet)\b',clause,re.I))
+        if prior_weather_cue is not None and not dry:
+            flags_found.append('earlier_wet_cue_may_affect_full_story')
+            row['prior_wet_cue_clause']=prior_weather_cue
+        if wet and re.search(r'\bwet\s+(?:fishing net|net|coat|clothes|bag|book|object|rocks?|hair|shirt)\b',clause,re.I):
+            flags_found.append('wet_object_may_be_mistaken_for_global_weather')
+        if dry:prior_weather_cue=None
+        elif wet:prior_weather_cue={'line':i,'clause':j}
+        if flags_found:row['context_review_flags']=flags_found
+        report['clauses'].append(row)
     report['clause_count']=count
     report['omitted_clauses']=max(0,count-MAX_CLAUSES)
     counts=Counter(x['status'] for x in report['clauses'])
@@ -108,7 +130,7 @@ def hint_manifest(raw,*,textured_lead=False,textured_forest=False):
         report['whole_story_opt_in']={'status':'plan_valid_not_rendered' if valid else 'plan_rejected',
             'routes':opt['routes'] if valid else [],
             'plan_id':opt['plan_id'] if valid else None,
-            'known_subject_actions_held':bool(known_total),
+            'known_subject_actions_held':bool(opt['subject_coverage']['known_requirements_held']) if valid else bool(known_total),
             'original_script_used':True,
             'review_required':True}
     report['status']='advisory_review_required'
