@@ -1,0 +1,35 @@
+{
+  "code": "original NEXUS geometry-only; audited source concepts not imported/executed",
+  "visualHold": true,
+  "sourcePins": {
+    "compas": {
+      "repo": "https://github.com/gramaziokohler/compas_timber",
+      "commit": "f3e71347083feab0dd0827e3fa47284199891c9b",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "730d091491225a6b2348f1eaf34adf2e37c28912bbf784d8042f8c2b89220df1",
+        "src/compas_timber/connections/joint_candidate.py": "57b6509b3a181f8d719948f6e870e4e2170d5c44659ae5c5dabc0ba77e6de41c",
+        "src/compas_timber/connections/t_step_joint.py": "7b481ec3a34925e1983671955a7688313dc7257c185dc674b6e538c8184f27a7",
+        "examples/model/0008_joint_candidates_demo.py": "651c32c0e223b9a0f8846bb14c6251ca447cce2844cde30f9d4f6f6734466f94"
+      }
+    },
+    "build123": {
+      "repo": "https://github.com/jopdorp/build123-timber",
+      "commit": "dd80c7a76a79db6fb93c81b23887c22f2b7a2382",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "3613a89223dd2d3862128d14a82bbc1c384ba5c973b84440a184ec859adfaba7",
+        "src/timber_joints/frame.py": "3fb63b6df42868af20a2e323c4a8627cafbc28d61c51ac9516c13a679c47027e",
+        "src/timber_joints/brace_tenon.py": "91844bf86a79fd9f7f9aca1d9f43c7505095bf73110787ede317324af7d15784",
+        "src/timber_joints/barn.py": "c47c0ada887c2866509ed4a3342daadc26e646e814a1ad65697aedbd4a0f0ef4"
+      }
+    }
+  },
+  "localFiles": {
+    "timber_graph.py": "21a00bcda18c47f87b774f57c2cf72b0df7298a99a973e38f707bf6e66faa421",
+    "LICENSE-COMPAS-MIT": "730d091491225a6b2348f1eaf34adf2e37c28912bbf784d8042f8c2b89220df1",
+    "LICENSE-BUILD123-MIT": "3613a89223dd2d3862128d14a82bbc1c384ba5c973b84440a184ec859adfaba7"
+  },
+  "priorDensityCommit": "a602e017a3411ac45dd6d9a9feb77699fc15b6fb",
+  "nativePreparationSha": "ce64fa9e0eecb9f6428a790ea2957656382e70f420987fc500c08dd4cfaddbf1"
+}
