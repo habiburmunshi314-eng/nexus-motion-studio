@@ -25,6 +25,7 @@ EXACT=(
  ('Subah pahaadi jungle mein jharna behta hai.','waterfall'),
  ('Subah shaant samundar mein fishing boat chalti hai.','ocean'),
  ('Fictional volcanic mountain erupts with glowing lava and ash at dusk.','volcano'),
+ ('Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti.','horse_cart'),
 )
 GENERIC=(
  'A forested mountain panorama in daylight.',
@@ -36,10 +37,18 @@ class StrictSubjectTests(unittest.TestCase):
   for requirement,text in GAPS.items():
    with self.subTest(requirement=requirement):
     old=preflight(text);new=preflight(text,strict_subject_coverage=True)
-    self.assertEqual(old['status'],'plan_valid_not_rendered')
-    self.assertEqual(new['status'],'visual_review_held')
-    self.assertEqual(new['plan_status'],old['status']);self.assertEqual(new['plan_id'],old['plan_id'])
-    self.assertEqual(new['routes'],old['routes']);self.assertEqual(new['quality_unknown'],True)
+    if requirement=='horse_or_carriage':
+     # The new explicit wooden carriage guard rejects unsupported variants
+     # before generic planning; the strict subject finding must still remain.
+     self.assertEqual(old['status'],'plan_rejected')
+     self.assertEqual(new['status'],'plan_rejected')
+     self.assertEqual(new['subject_coverage']['route_evidence'],{})
+    else:
+     self.assertEqual(old['status'],'plan_valid_not_rendered')
+     self.assertEqual(new['status'],'visual_review_held')
+     self.assertEqual(new['plan_status'],old['status']);self.assertEqual(new['plan_id'],old['plan_id'])
+     self.assertEqual(new['routes'],old['routes'])
+    self.assertEqual(new['quality_unknown'],True)
     c=new['subject_coverage'];self.assertEqual(c['known_requirements_held'],1)
     self.assertEqual(c['findings'][0]['requirement'],requirement)
     self.assertNotIn(text,str(new))
@@ -83,6 +92,26 @@ class StrictSubjectTests(unittest.TestCase):
   self.assertEqual(report['subject_coverage']['known_requirements_held'],1)
   self.assertEqual(report['subject_coverage']['findings'][0]['line'],2)
   self.assertIn('volcano',report['subject_coverage']['route_evidence'])
+ def test_exact_horse_cart_only_same_literal_full_group(self):
+  from three.strict_subject_coverage import coverage_report
+  from plan_lab_job import build
+  text='Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti.'
+  unknowns=('A horse walks along the forest trail.','A rider travels on horseback.','Subah pahaadi raaste par ghoda chalta hai.')
+  rows,n,_=find_requirements(text);self.assertEqual(n,1);self.assertEqual(rows[0]['requirement'],'horse_or_carriage')
+  shots,_,meta=build(text)
+  for other in unknowns:
+   with self.subTest(other=other):
+    report=coverage_report(text+'\n'+other,shots,meta)
+    self.assertEqual(report['known_requirements_held'],1);self.assertEqual(report['findings'][0]['line'],2)
+    self.assertEqual(find_requirements(other)[1],1)
+  self.assertEqual(coverage_report(text,shots,meta)['known_requirements_held'],0)
+  # Exact route cannot clear a different sentence, incomplete caption, a
+  # smoke-shortened group, or a second occurrence without its own route.
+  self.assertEqual(coverage_report(unknowns[0],shots,meta)['known_requirements_held'],1)
+  short,_,sm=build(text,smoke_frames=1)
+  self.assertEqual(coverage_report(text,short,sm)['known_requirements_held'],1)
+  self.assertEqual(coverage_report(text+'\n'+text,shots,meta)['known_requirements_held'],1)
+  self.assertEqual(preflight(text+'\n'+unknowns[0],strict_subject_coverage=True)['status'],'plan_rejected')
  def test_roman_hinglish_unverified_requirements(self):
   phrases={
    'horse_or_carriage':'Subah pahaadi raaste par ghoda chalta hai.',

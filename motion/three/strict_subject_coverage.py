@@ -9,12 +9,12 @@ import re
 
 MAX_FINDINGS=64
 GENERIC_ROUTES=frozenset(('procedural','grounded','crowd'))
-# Each rule is deliberately narrow. None of these five capabilities currently
-# has an exact approved route+clause guard. Future route integrations must add
+# Each rule is deliberately narrow. Only explicitly listed same-clause
+# provenance-checked capabilities can clear a requirement. Future integrations must add
 # a reviewed requirement-specific same-clause proof, not clear a requirement
 # because some unrelated route exists elsewhere in the plan.
 RULES={
- 'horse_or_carriage':(r'horse(?:s)?(?!\s+chestnut)|horse-drawn|carriages?(?!\s+(?:return|bolt))|chariots?|ghod[aei]|ghor[aei]|rath|tanga|tonga',),
+ 'horse_or_carriage':(r'horse(?:s)?(?!\s+chestnut)|horse-drawn|horseback|carriages?(?!\s+(?:return|bolt))|chariots?|ghodagadi|ghoda gaadi|ghode ki gaadi|ghod[aei]|ghor[aei]|rath|tanga|tonga',),
  'volcano_eruption':(r'volcano(?:es)?|volcanic|jwala ?mukhi|jwalamukhi',
                      r'erupt\w*|eruption\w*|lava\s+(?:flows?|spews?|bursts?|nikal\w*)|phat\w*|visphot'),
  'fish_swimming':(r'fish(?:es)?|machh?li|machhali|machhliyan|machliyan',
@@ -171,16 +171,56 @@ def _clear_exact_volcanoes(raw,findings,shots,meta,routes):
         else:kept.append(f)
     return kept,cleared
 
+def _clear_exact_horse_carts(raw,findings,shots,meta,routes):
+    # Only the complete registered generic horse-cart route can clear its
+    # same literal exact original clause. Never clear horseback or an
+    # unsupported animal/carriage, or infer a recurring cast from this scene.
+    if not shots or not meta or not isinstance(raw,str):return findings,0
+    coverage=routes.get('horse_cart',{})
+    if 'horse_cart' not in coverage.get('registered_contracts',[]):return findings,0
+    from planner import generic_horse_cart,plan
+    from scene_route import horse_cart_eligible,route_world_key
+    groups={}
+    for q,route in zip(shots,meta['routes']):
+        if route=='horse_cart' and horse_cart_eligible(q):groups.setdefault(q['carriage_group'],[]).append(q)
+    norm=lambda text:' '.join(text.strip().rstrip('.!?').casefold().split())
+    tokens=Counter()
+    for group,values in groups.items():
+        ordered=sorted(values,key=lambda q:q['start'])
+        if (not ordered or ordered[0]['start']!=group or not 1<=sum(q['frames'] for q in ordered)<=151
+            or len({route_world_key(q) for q in ordered})!=1
+            or any(a['start']+a['frames']!=b['start'] for a,b in zip(ordered,ordered[1:]))):continue
+        original=' '.join(q['text'] for q in ordered)
+        if not generic_horse_cart(original):continue
+        # Recheck complete unshortened literal caption segmentation, not a smoke
+        # frame cap or forged partial group; safe offline existing planner only.
+        try:expected=plan(original,stationary=True)
+        except ValueError:continue
+        if [(q['text'],q['frames']) for q in ordered]!=[(q['text'],q['frames']) for q in expected]:continue
+        if not all(horse_cart_eligible(q) for q in expected):continue
+        tokens[norm(original)]+=1
+    clauses={(line_no,clause_no):c for line_no,line in enumerate(raw.replace('|','\n').splitlines(),1)
+             if line.strip() and not line.lstrip().startswith('#')
+             for clause_no,c in enumerate(re.split(r'(?<=[.!?])\s+',line.strip()),1)}
+    kept=[];cleared=0
+    for f in findings:
+        c=clauses.get((f['line'],f['clause']),'');k=norm(c)
+        if f['requirement']=='horse_or_carriage' and generic_horse_cart(c) and tokens[k]>0:
+            tokens[k]-=1;cleared+=1
+        else:kept.append(f)
+    return kept,cleared
+
 def coverage_report(raw,shots=None,meta=None):
     findings,total,scanned=find_requirements(raw)
     routes=route_evidence(shots,meta) if shots is not None and meta is not None else {}
     findings,cleared=_clear_exact_pickups(raw,findings,shots,meta,routes);total-=cleared
     findings,cleared=_clear_exact_volcanoes(raw,findings,shots,meta,routes);total-=cleared
+    findings,cleared=_clear_exact_horse_carts(raw,findings,shots,meta,routes);total-=cleared
     if total:status='visual_review_held'
     elif not scanned or not routes:status='not_planned'
     elif any(r in GENERIC_ROUTES for r in routes):status='generic_environment_or_mixed_route_only'
     else:status='bounded_route_contracts_checked_not_rendered'
-    report={'status':status,'scope':'five known subject/action families; exact carton pickup and fictional volcano only when same literal clause and pinned route checked; not comprehensive semantic or rendered visual validation',
+    report={'status':status,'scope':'five known subject/action families; exact carton pickup, fictional volcano and generic wooden horse cart only when same literal clause and pinned route checked; not comprehensive semantic or rendered visual validation',
             'scanned_original_clauses':scanned,'known_requirements_held':total,'findings':findings,'route_evidence':routes}
     if total>len(findings):report['omitted_findings']=total-len(findings)
     return report
