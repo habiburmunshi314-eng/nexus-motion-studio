@@ -195,6 +195,9 @@ def crowd_world_id(q):
     if not crowd_eligible(q):raise ValueError('Unsupported crowd world')
     return '-'.join(map(str,(q['layout'],q['location'],q['light'],q['crowd_count'],(q.get('actor_profile') or {}).get('id','none'))))
 def validate_plan_routes(plan,backend):
+    try:from .story_context import validate_context_bindings
+    except ImportError:from story_context import validate_context_bindings
+    validate_context_bindings(plan)
     routes=[resolve_route(q,backend) for q in plan]
     if 'bicycle' in routes and (set(routes)!={'bicycle'} or len({route_world_key(q)for q in plan})!=1):raise ValueError('The pinned illustrative cyclist is standalone only, not a reusable story cast')
     validate_story_identity(plan)

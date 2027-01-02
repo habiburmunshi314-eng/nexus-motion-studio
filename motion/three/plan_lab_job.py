@@ -16,11 +16,12 @@ from alpine_contract import select_alpine
 from tropical_contract import select_tropical
 from rocketbox_backdrop_contract import select_backdrop
 LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'city_bus':15,'civilian_ferry':15,'bicycle':12,'market_cloth':12,'rocketbox':12,'rocketbox_walk':12,'rocketbox_seat':12,'rocketbox_sit':12,'rocketbox_pickup':12,'schwarzschild':24,'windmill':12,'historical_fort':12,'historical_library':12,'autumn':12,'rain_path':12,'alpine_snow':12,'tropical_valley':12,'rbc':12,'volcano':12}
-def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semantic_synonyms=False):
+def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semantic_synonyms=False,semantic_context=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
     if not isinstance(smoke_frames,int) or smoke_frames<0 or smoke_frames>12:raise ValueError('Proof frame limit 0..12')
-    shots=plan(raw,stationary=True,semantic_synonyms=semantic_synonyms)
+    if type(semantic_context) is not bool or semantic_context and smoke_frames:raise ValueError('Contextual route proof requires an unchanged full plan')
+    shots=plan(raw,stationary=True,semantic_synonyms=semantic_synonyms,semantic_context=semantic_context)
     if any(q.get('stationary_track') for q in shots):
         if smoke_frames:raise ValueError('Stationary tracks cannot be shortened by smoke_frames')
         if not textured_lead:raise ValueError('Stationary route requires the audited high-detail textured lead')

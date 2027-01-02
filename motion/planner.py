@@ -150,9 +150,11 @@ def stationary_parts(line):
   m=re.fullmatch(pattern,line,re.I)
   if m:return list(m.groups())
  return None
-def plan(raw,*,stationary=False,semantic_synonyms=False):
+def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
+ from three.story_context import scoped_weather,is_actor_pronoun,bind,next_context
+ if type(semantic_context) is not bool or (semantic_context and not stationary):raise ValueError('Contextual routes require explicit native lab mode')
  if type(semantic_synonyms) is not bool:raise ValueError('Invalid semantic synonym mode')
- shots=[];frame=0;wet=False
+ shots=[];frame=0;wet=False;lead_context=None
  for line in raw.replace('|','\n').splitlines():
   line=line.strip()
   if not line or line.startswith('#'):continue
@@ -168,7 +170,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    for part,duration in zip(parts,durations):
     shots.append(dict(clause=part,forced='forest',text=part,scene='forest',start=frame,frames=duration,wet=False,parked=True,stationary_group=group,stationary_version='backdrop-v2',ground_cover='curl-v1',camera_version='director-v1',stationary_frames=n,stationary_track=track))
     frame+=duration
-   wet=False
+   wet=False;lead_context=None
    continue
   m=re.match(r'^\[([a-z]+)\]\s*',line)
   forced=m[1] if m else None
@@ -177,7 +179,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    line=line[m.end():]
   sentences=re.split(r'(?<=[.!?])\s+',line)
   def explicit_alias(text):
-   if not stationary or not semantic_synonyms or wet:return None
+   if not stationary or not semantic_synonyms or scoped_weather(wet,text):return None
    from three.explicit_route_aliases import match_clause
    return match_clause(text,forced,{'civilian_ferry':calm_coastal_ferry,'city_bus':quiet_city_bus,'windmill':windmill_requested,'historical_fort':fort_requested})
   def scene_parts():
@@ -185,16 +187,21 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    # comma after its time/location cue. Keep original splitting otherwise.
    for sentence in sentences:
     parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence) or held_device_claim(sentence) or sit_transition_claim(sentence) or pickup_carton_claim(sentence)) else locations.split(sentence)
-    if len(parts)>1 and stationary and semantic_synonyms and not wet:
+    if len(parts)>1 and stationary and semantic_synonyms and not scoped_weather(wet,sentence):
      from three.semantic_aliases import select_exact_alias
      if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat) or explicit_alias(sentence):parts=[sentence]
     yield from parts
   for sent in scene_parts():
+   wet=scoped_weather(wet,sent)
    gesture=generic_gesture(sent) if stationary and forced in (None,'forest') else None
+   binding=None
+   if semantic_context and is_actor_pronoun(sent):
+    if forced not in (None,'forest') or wet:raise ValueError('Inherited actor continuation requires same dry woodland context')
+    binding=bind(sent,lead_context,generic_gesture);gesture=binding['clip']
    if gesture:
     # Explicit generic adult and daylight dry forest only. Caption cuts share
     # one immutable source clip timeline and the same pinned story actor.
-    sex='female' if has(r'woman|mahila|aurat',sent) else 'male'
+    sex=binding['sex'] if binding else 'female' if has(r'woman|mahila|aurat',sent) else 'male'
     words=sent.split();count=math.ceil(len(words)/10)
     duration=101 if gesture=='phone_text' else 71 if gesture=='phone_talk' else 95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='walk':duration=min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
@@ -205,8 +212,11 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
      shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
+     if binding:shots[-1]['context_binding']=binding
      frame+=n
+    lead_context=next_context(sent,group,binding,generic_gesture,gesture) if semantic_context else None
     continue
+   lead_context=None
    if stationary and pickup_carton_claim(sent):raise ValueError('Exact pickup supports only generic adult man picking up slim carton from table in dry daylight woodland; no arbitrary boxes, women or put-down/release')
    if stationary and sit_transition_claim(sent):raise ValueError('Sit transition supports only generic dry daylight woodland adult man sitting down on a chair; no female or stand-up transition')
    if stationary and held_device_claim(sent):raise ValueError('Device-reading route verifies only generic dry daylight woodland adult woman looking at an already-held phone; no literal tap/text/pickup')
@@ -265,8 +275,6 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    words=sent.split()
    if not words:continue
    if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
-   if has(r'rain|rainy|storm|toofan\w*|baarish|barish|bheeg\w*|wet',sent):wet=True
-   if has(r'dry|sookh\w*|clear sky|rain stopped|(?:baarish|barish|rain) (?:ruk|band|nahi|nahin)',sent):wet=False
    count=math.ceil(len(words)/10)
    for i in range(count):
     txt=' '.join(words[i*len(words)//count:(i+1)*len(words)//count])

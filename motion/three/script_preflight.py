@@ -44,7 +44,7 @@ def _summary(shots, tasks, meta):
         'quality_unknown': True,
     }
 
-def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False, strict_subject_coverage=False, semantic_route_hints=False):
+def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False, strict_subject_coverage=False, semantic_route_hints=False, semantic_context=False):
     if type(strict_subject_coverage) is not bool:raise ValueError('Invalid strict subject coverage mode')
     if type(semantic_route_hints) is not bool:raise ValueError('Invalid semantic route hints mode')
     def complete(report):
@@ -52,10 +52,20 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
             from three.semantic_route_hints import hint_manifest
             report['route_hints']=hint_manifest(raw,textured_lead=textured_lead,textured_forest=textured_forest)
         return report
-    flags = dict(textured_lead=textured_lead, textured_forest=textured_forest, semantic_synonyms=semantic_synonyms)
+    if type(semantic_context) is not bool:raise ValueError('Invalid semantic context mode')
+    flags = dict(textured_lead=textured_lead, textured_forest=textured_forest, semantic_synonyms=semantic_synonyms, semantic_context=semantic_context)
     try:
         shots,tasks,meta=build(raw, **flags)
         report=_summary(shots,tasks,meta)
+        if semantic_context:
+            bindings={}
+            for q in shots:
+                if q.get('context_binding') is not None:
+                    bindings.setdefault(q['rocketbox_group'],{**q['context_binding'],
+                        'group':q['rocketbox_group'],'actor':q['actor_profile']['id'],
+                        'source_asset':q['rocketbox_asset'],'layout':q['layout']})
+            report['semantic_context']={'status':'bound_full_plan_not_rendered','bindings':list(bindings.values()),
+                                        'caption_rewritten':False,'continuous_pose_transition_proven':False}
         if strict_subject_coverage:
             from three.strict_subject_coverage import coverage_report
             coverage=coverage_report(raw,shots,meta)
@@ -70,6 +80,7 @@ def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synon
         # line can plan by itself. Never silently drop those failed lines.
         report = {'status': 'plan_rejected', 'reason': str(error), 'quality_unknown': True,
                   'diagnostic_scope': 'independent lines; not a replacement full plan', 'lines': []}
+        if semantic_context:report['semantic_context']={'status':'held_full_story','caption_rewritten':False}
         if strict_subject_coverage:
             from three.strict_subject_coverage import coverage_report
             report['subject_coverage']=coverage_report(raw)
@@ -96,10 +107,11 @@ def main():
     parser.add_argument('--semantic-synonyms', action='store_true')
     parser.add_argument('--strict-subject-coverage', action='store_true',help='Hold known unsupported subject/action requirements even if generic planning succeeds')
     parser.add_argument('--semantic-route-hints', action='store_true',help='Advisory local exact route/alias evidence; never changes captions, plan or status')
+    parser.add_argument('--semantic-context', action='store_true',help='Opt-in immediately adjacent exact solo actor continuation; no caption rewriting')
     args = parser.parse_args()
     report = preflight(args.script.read_text(encoding='utf-8'),
                        textured_lead=args.textured_lead, textured_forest=args.textured_forest,
-                       semantic_synonyms=args.semantic_synonyms, strict_subject_coverage=args.strict_subject_coverage, semantic_route_hints=args.semantic_route_hints)
+                       semantic_synonyms=args.semantic_synonyms, strict_subject_coverage=args.strict_subject_coverage, semantic_route_hints=args.semantic_route_hints, semantic_context=args.semantic_context)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report['status'] == 'plan_valid_not_rendered' else 2
 
