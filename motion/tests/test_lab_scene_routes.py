@@ -122,3 +122,30 @@ class SceneRoutes(unittest.TestCase):
         self.assertEqual(validate_manifests(shots,m),m)
         m[1]['shots'][0]['dune_clearance']=0
         with self.assertRaises(ValueError):validate_manifests(shots,m)
+
+    def test_run_gait_track_preserves_world_and_fails_closed(self):
+        from plan_lab_job import build
+        from scene_route import validate_plan_routes,route_world_key
+        s='Subah aadmi jungle mein chalta hai. | Woh jungle mein daudta hai. | Woh jungle mein paidal chalta hai.'
+        q,t,m=build(s,3,textured_lead=True)
+        self.assertEqual(m['routes'],['grounded']*3)
+        self.assertEqual(len({route_world_key(x) for x in q}),1)
+        self.assertEqual(len({x['actor_profile']['id'] for x in q}),1)
+        track=[dict(start=0,end=3,gait='walk'),dict(start=3,end=6,gait='run'),dict(start=6,end=9,gait='walk')]
+        self.assertTrue(all(x['gait_track']==track for x in q))
+        q[1]['gait_track']=[dict(start=0,end=3,gait='run')]
+        with self.assertRaises(ValueError):validate_plan_routes(q,'mixed')
+        for text in ('Subah aadmi jungle ki bheed mein daudta hai.','Subah aadmi shehar mein bhaagta hai.','Subah 17 saal ki ladki jungle mein daudti hai.'):
+            with self.assertRaises(ValueError):build(text,3)
+        self.assertNotIn('gait',build('Subah aadmi jungle mein daud nahi raha hai.',3)[0][0])
+
+    def test_run_shard_requires_gait_evidence(self):
+        from plan_lab_job import build
+        from shard_contract import ranges,validate_manifests
+        q,_,_=build('Subah aadmi jungle mein daudta hai.',3)
+        a=ranges(q,3)[0];a.update(status='shard_rendered_lab',frames=3,size=[1080,1920],fps=30,backend='mixed',shots=[dict(shot=0,global_start=0,global_end=3,world_offset=0,world_frame_start=0,world_frame_end=3,route='grounded',actor=q[0]['actor_profile']['id'],modelSha256='a'*64,gait='run',gait_speed_start=0.,gait_speed_end=.2,gait_speed_max=.2,gait_min_sole_gap=-.009,gait_max_trail_offset=.003,gait_flight_frames=0)])
+        self.assertEqual(validate_manifests(q,[a]),[a])
+        a['shots'][0]['gait_min_sole_gap']=-.021
+        with self.assertRaises(ValueError):validate_manifests(q,[a])
+        a['shots'][0]['gait_min_sole_gap']=-.009;a['shots'][0]['gait']='walk'
+        with self.assertRaises(ValueError):validate_manifests(q,[a])

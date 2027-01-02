@@ -1,0 +1,30 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import * as locomotion from './vendor/human-locomotion/dist/index.js';
+import {planLandscaping} from './vendor/rocks/src/landscaping-planner.js';
+import {compileLandscapingV10} from './vendor/rocks/src/landscaping-compiler.js';
+import {addTriplanarProjection} from './vendor/rocks/src/landscaping-materials.js';
+import {createRockFeature} from './rocks.mjs';
+import {createGrove,growLevels,createMatureGrove} from './vendor/WeedsJS/src/grove.js';
+import {growTree} from './vendor/WeedsJS/src/trees.js';
+import {createLandscape} from './landscape.mjs';
+import {createGroundedCast} from './grounded_cast.mjs';
+const inventory=await fetch('./vendor/ara-human/profile_tests/cast_manifest.json').then(r=>r.json());
+const record=inventory.actors.find(x=>x.id==='5e1bae15fc79e3e9');
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(46,innerWidth/innerHeight,.04,1400),world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed:3074300917,biome:'forest',light:'day',assetRoot:'./assets/',quality:'preview',wrap:true,trailHalfWidth:2.5});
+const fill=new T.PointLight(0xe5efff,24,7,2);scene.add(fill);
+const mixed=new URLSearchParams(location.search).has('mixed'),track=mixed?[{start:0,end:45,gait:'walk'},{start:45,end:135,gait:'run'},{start:135,end:210,gait:'walk'}]:null;
+const actor=await createGroundedCast({scene,world,profile:record.profile,modelRecord:record,T,dependency:locomotion,GLTFLoader,walk:true,gait:'run',gaitTrack:track,route:{startZ:12,endZ:-14,laneOffset:0,walkSpeed:1.3}});
+let last=-1,rows=[];
+window.frame=(n,view=0)=>{
+ if(!Number.isInteger(n)||n<=last||n>=(mixed?210:151))throw Error('Bad fixed clock');
+ for(;last<n;){last++;rows.push(actor.frame(last));}
+ const row=rows.at(-1),p=row.position;
+ const offsets=[[3.8,3.5,1.8],[-4.6,-.4,1.7],[1.8,-5.2,1.7]][view];
+ camera.position.set(p.x+offsets[0],Math.max(p.y+offsets[2],world.heightAt(p.x+offsets[0],p.z+offsets[1])+1.6),p.z+offsets[1]);camera.lookAt(p.x,p.y+1.05,p.z);
+ fill.position.set(p.x+offsets[0]*.3,p.y+2.3,p.z+offsets[1]*.3);world.update(camera,n/30);renderer.render(scene,camera);
+ return {...row,view,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1],triangles:renderer.info.render.triangles};
+};
+window.metrics=()=>rows;
+window.ready=true;

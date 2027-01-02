@@ -47,6 +47,8 @@ def validate_manifests(plan,manifests):
                     actor=q['actor_profile']['id'];digest=r.get('modelSha256')
                     if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('No verified shard actor')
                     if cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Actor identity changed across shards')
+                    if q.get('gait_track'):
+                        if r.get('gait')!=q.get('gait','walk') or any(not isinstance(r.get(k),(int,float)) or not 0<=r[k]<=3.85 for k in ('gait_speed_start','gait_speed_end','gait_speed_max')) or not isinstance(r.get('gait_min_sole_gap'),(float,int)) or r['gait_min_sole_gap']<-.014 or not isinstance(r.get('gait_max_trail_offset'),(int,float)) or not 0<=r['gait_max_trail_offset']<.65 or not isinstance(r.get('gait_flight_frames'),int) or not 0<=r['gait_flight_frames']<=seg['end']-seg['start']:raise ValueError('Missing verified gait evidence')
                 elif route=='crowd':
                     expected_count=q['crowd_count']+bool(q.get('actor_profile'));digest=r.get('rosterSha256')
                     if r.get('crowdCount')!=expected_count or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('Missing crowd roster evidence')

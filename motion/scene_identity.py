@@ -78,7 +78,7 @@ def annotate(raw, shots):
     lead = _profile(raw)
     # The same exact descriptor object is copied into each planned actor shot;
     # never regenerate it as the camera/lighting/weather changes.
-    person_words = r'person|man|woman|girl|boy|human|people|character|aadmi|insaan|ladki|ladka|mahila|aurat|log|saathi|walk\w*|paidal|chal\w*|guzar\w*|daud\w*|run\w*'
+    person_words = r'person|man|woman|girl|boy|human|people|character|aadmi|insaan|ladki|ladka|mahila|aurat|log|saathi|walk\w*|paidal|chal\w*|guzar\w*|daud\w*|daur\w*|bhaag\w*|bhag\w*|run\w*|jog\w*'
     continue_words = r'woh|wo|usne|she|he|they|saathi'
     last_visible = False
     for shot in shots:

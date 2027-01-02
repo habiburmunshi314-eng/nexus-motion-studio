@@ -356,3 +356,30 @@ Water and light behavior are useful; the fixed pavilion/rock/vegetation
 art is stylized and is HELD for general realistic narrative use. The
 component is available for further isolated integration, not an automatic
 route or premium environment. No claims of a real location.
+
+### Real running and walk/run/walk continuity
+The existing pinned MIT procedural human locomotion includes actual
+running dynamics and flight phases. Its `moveTo(run:true)` only targets
+jog speed; the first actual proof confirmed ~2.52 m/s, so the bounded
+trail controller now explicitly commands source speed/heading (3.60 m/s
+run, 1.25 m/s walk) with corridor enforcement. Correct shallow terrain
+penetration in all fast-gait phases with visible-mesh two-bone IK while
+preserving the underlying simulation state; fail on >14 mm penetration.
+No new motion downloads or baked pose approximations.
+Actual same high-detail lead model 962ed5166e14ae8c08843aabd5e59a5889d18e6ba4bbfc23ca757f56e380b3e9:
+121 continuous fixed ticks, 9.535m travel, 3.60m/s peak, 10 contacts,
+25 observed flight ticks, max planted shoe gap 8.96mm, no browser errors.
+Separate 210 continuous fixed ticks walk→run→walk: 14.314m travel,
+3.60m/s peak and 1.25m/s final, 17 contacts, 35 flight ticks, actual
+max planted gap 8.87mm, minimum all-phase sole gap -8.97mm, trail
+offset <=20.11mm. Eight actual frames at 540x960, same actor and
+scene; viewed proof, no errors. Running is deliberately restricted to
+solo adult dry forest/mountain trails, 8 seconds per world. No crowd
+running, jump/sit, other terrains or premium-quality claim.
+The planner now recognizes explicit Roman Hinglish running verbs and
+attaches an immutable world-clock gait track across the original walk,
+run and later walk; late shard seeks replay it. Per-shard checks verify
+actual gait, speeds, ground, trail and identity. Earlier no-run public
+plan inputs remain bit-for-bit unchanged. 26 Python and 27 JS tests pass.
+A separate full public female-lead 236-frame script proof is required
+to verify end-to-end native output and shard joins before wider use.

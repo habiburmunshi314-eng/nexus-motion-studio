@@ -5,7 +5,7 @@ from pathlib import Path
 import sys,json,os
 ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
 from planner import plan
-from scene_route import validate_plan_routes
+from scene_route import validate_plan_routes, route_world_key
 from shard_contract import plan_id
 LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60}
 def build(raw,smoke_frames=0,*,textured_lead=False):
@@ -20,6 +20,19 @@ def build(raw,smoke_frames=0,*,textured_lead=False):
         start=0
         for q in shots:
             q['frames']=min(q['frames'],smoke_frames);q['start']=start;start+=q['frames']
+    # Each same-world gait timeline is immutable and copied to every shot,
+    # including the first walk; seeking through a later shard replays it exactly.
+    groups={}
+    for q in shots:
+        if q.get('actor_profile') and not q.get('crowd_count') and q.get('scene')=='walk' and not q.get('parked'):
+            groups.setdefault(route_world_key(q),[]).append(q)
+    for group in groups.values():
+        if not any(q.get('gait')=='run' for q in group):continue
+        track=[];start=0
+        for q in group:
+            end=start+q['frames'];track.append({'start':start,'end':end,'gait':q.get('gait','walk')});start=end
+        if start>240:raise ValueError('Running trail world supports at most eight seconds before an explicit new world')
+        for q in group:q['gait_track']=track
     routes=validate_plan_routes(shots,'mixed')
     tasks=[];start=0
     for j,(q,route) in enumerate(zip(shots,routes)):

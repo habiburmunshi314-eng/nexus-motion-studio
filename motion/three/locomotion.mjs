@@ -11,7 +11,7 @@ export function createGroundedActor({model,mapping,terrain,dependency,fps=30,con
   human.on('footstep',({side,position})=>contacts.push({frame,side,position:position.toArray()}));
   return {
     human,contacts,fps,
-    moveTo(point){human.moveTo(point);},
+    moveTo(point,options){human.moveTo(point,options);},
     renderFrame(index){
       if(!Number.isInteger(index)||index<frame)throw new RangeError('frame must be monotonically increasing; rebuild actor to seek backwards');
       while(frame<index){frame++;human.update(1/fps);}

@@ -10,7 +10,7 @@ rules={
 'letter':r'khat|chitthi|chithi|lifafa|letters?|envelope|note',
 'room':r'chair|table|lamp|kursi|mez|kamr\w*|kamre|room|desk',
 'wheel':r'train|railway|steam engine|locomotive',
-'walk':r'walk\w*|aadmi|insaan|ladki|ladka|mahila|aurat|person|man|woman|girl|boy|paidal|kad[a]?m|boots?|chal(?:ta|ti|te|na|ne)\b|chal rah[aiye]+|chal pad[aiye]+|guzar(?:ta|ti|te|na|ne|gayi|gaya)|daud\w*|run(?:s|ning)?',
+'walk':r'walk\w*|aadmi|insaan|ladki|ladka|mahila|aurat|person|man|woman|girl|boy|paidal|kad[a]?m|boots?|chal(?:ta|ti|te|na|ne)\b|chal rah[aiye]+|chal pad[aiye]+|guzar(?:ta|ti|te|na|ne|gayi|gaya)|daud\w*|daur\w*|bhaag\w*|bhag\w*|run(?:s|ning)?',
 'house':r'house|ghar|chimney|cabin|jhopdi|makan|makaan',
 'sea':r'samund[ae]r|samudra|ocean|sea|waves?|lah[ae]r\w*|sagar|tsunami|coast',
 'space':r'space|stars?|taare|taaron|universe|brahmand|antariksh|galaxy|cosmos',
@@ -23,6 +23,9 @@ def identify(s):
    if has(r'(?:'+p+r')\s+(?:(?:wahan|kahin|bilkul|bhi|dikh|tha|thi)\s+){0,2}(?:nahi|nahin|nhi)|(?:no|without|bina)\s+(?:a |the )?(?:'+p+r')',s):continue
    return k
  return 'card'
+RUN_WORDS=r'daud\w*|daur\w*|bhaag\w*|bhag\w*|run(?:s|ning)?|jog(?:s|ging)?'
+def requested_run(sent):
+ return has(RUN_WORDS,sent) and not has(r'nahi|nahin|nhi|no|without|not|bina',sent)
 def coastal_room(sent):
  # Deliberately narrow: the source house is a modern daylight seaside interior,
  # not arbitrary architecture. Match the whole sentence before caption splitting.
@@ -88,6 +91,7 @@ def plan(raw):
     parked=has(r'parked|khad[ia]|ruki|ruka|stationary|stopped|band|nahi chali|nahi chal',sent)
     if kind in ('disc','truck') and has(r'udne|udti|flying away|takeoff|take off',sent) and not forced:kind='card'
     shot=dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked)
+    if requested_run(sent):shot['gait']='run'
     if interior:
      # Whole-sentence visual meaning survives caption segmentation.
      shot.update(forced='room',scene='room',interior_kind=interior,coastal_interior=True,interior_day=has(r'morning|subah|din|daylight|sunrise',sent))

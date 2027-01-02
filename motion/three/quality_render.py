@@ -105,7 +105,7 @@ def render(plan,out,frame_range=None):
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
     cap=caption_overlay(q['text'],fictional=route=='planet');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
-    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[]
+    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0
     try:
      for i in range(lo,hi):
       if route=='city':
@@ -125,6 +125,11 @@ def render(plan,out,frame_range=None):
        for value in sole.values():
         if value['phase']=='PLANTED':sole_gaps.append(abs(value['minGap']))
        if sole_gaps and max(sole_gaps)>.03:raise ValueError('Planted shoe contact exceeded scene tolerance: '+str(max(sole_gaps)))
+       if q.get('gait_track'):
+        if res.get('gait')!=q.get('gait','walk') or not 0<=res.get('speed',-1)<=3.85 or not 0<=res.get('trailOffset',1)<.65:raise ValueError('Gait or bounded trail mismatch')
+        gait_speeds.append(res['speed']);gait_offsets.append(res['trailOffset']);gait_min_gaps.extend(v['minGap'] for v in sole.values())
+        if min(gait_min_gaps)<-.014:raise ValueError('Gait shoe penetrated displayed terrain')
+        if all(v['phase']!='PLANTED' and v['minGap']>.015 for v in sole.values()):flight_frames+=1
        contacts=res.get('contactCount',0)
       if route=='crowd':
        h=res.get('rosterSha256');expected=q['crowd_count']+bool(q.get('actor_profile'))
@@ -164,7 +169,9 @@ def render(plan,out,frame_range=None):
     if route=='city':report.update(citySeed=meta['citySeed'],city_clock=res['clock'],city_collisions=0,city_triangles=res['renderInfo']['triangles'])
     if route=='planet':report.update(preset=q['space_preset'],celestial_bodies=meta.get('bodies'),fictional=True)
     if route=='interior':report.update(room=q['interior_kind'],camera_clearance_m=res['clearance'])
-    if route=='grounded':report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
+    if route=='grounded':
+     report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
+     if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames)
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))

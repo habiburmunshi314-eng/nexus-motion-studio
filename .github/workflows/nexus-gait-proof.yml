@@ -1,0 +1,15 @@
+name: NEXUS - Full walk run walk continuity proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-gait-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah ladki jungle mein chalti hai. | Woh jungle mein tezi se daudti hai. | Woh jungle mein paidal chalti hai."
+      smoke_frames: 0
+      textured_lead: true
