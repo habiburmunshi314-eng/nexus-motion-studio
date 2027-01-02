@@ -1,0 +1,77 @@
+name: NEXUS - dormant F01 approach/stop/turn two-frame native 1080p public smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: [.github/workflows/nexus-native-f01-approach-smoke.yml]
+permissions:
+  contents: read
+concurrency:
+  group: nexus-native-f01-approach-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify committed F01 closure and run audit mutation tests
+        run: |
+          python three/representative_native_female_approach.py verify-source
+          python -m unittest discover -s tests -p 'test_native_f01_smoke.py'
+      - name: Provision only exact audited native dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1' 'playwright==1.52.0'
+          python -m playwright install --with-deps chromium
+          npm --prefix three/vendor ci --ignore-scripts --no-audit --no-fund
+          python three/prepare_rocketbox.py --avatar Female_Adult_01
+          python three/representative_native_female_approach.py verify-all
+      - name: Replay all 152 native numeric states, 6 seeks and exactly two native 1080x1920 rasters
+        run: python -u three/representative_native_female_approach.py render output/f01-approach-smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-f01-approach-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/f01-approach-smoke/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+  independent-audit:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexus-f01-approach-smoke-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/f01-approach-audit-input
+      - name: Independently audit fixed native tick evidence and actual two raster hashes
+        run: |
+          python -m pip install --disable-pip-version-check 'Pillow==11.2.1'
+          python three/representative_native_female_approach.py verify-source
+          python three/representative_native_female_approach.py audit output/f01-approach-audit-input --receipt output/f01-approach-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nexus-f01-approach-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: motion/output/f01-approach-audit.json
+          retention-days: 7
+          if-no-files-found: error
