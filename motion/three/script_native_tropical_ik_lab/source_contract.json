@@ -1,0 +1,41 @@
+{
+  "source": {
+    "repository": "https://github.com/PabloMesquida/three-procedural-locomotion",
+    "commit": "55513e46e0998af456953eefc95942ba53b1b90c",
+    "license": "MIT",
+    "git_blob_ids": {
+      "TwoBoneIK.ts": "5caa390091386e4ca35b8a6c2a6557e361e145ea",
+      "pose.ts": "2663ff5bf26e1b1b48479f67f226900aa71a5ef3",
+      "LICENSE": "8fdaf5b13e233f54c6f2eb14075ce9fd505454cf"
+    }
+  },
+  "files_sha256": {
+    "README.md": "db44b3f3c3cce237a8627ecbe83d96a2ae9938d01dd40a582b0e16d19c270446",
+    "proposal.json": "cf506ce6dc815dc70ef4f0ae00b4428a0b9c701ca65801012e6643a46857b51a",
+    "source_curve.mjs": "076afd276203f1927d2b5f241b3ce711a429a1878200adb22f77111be942bf8c",
+    "tracking_camera.mjs": "89596dea313f52fde614bf54cffbddc9717335a014566e32a313408f74e4703d",
+    "gate.mjs": "e760700fc22dbc2cbe9d7da044cc27b1c010cf79744fccdd6320b877bf597db2",
+    "run.py": "5b5c4b29613db153a9f1c028529b80de219353834537fc33458facd74ef1492a",
+    "index.html": "96c47a2b19bfc1b1be7ff4b3e712d5db8a9f1c41ed46b4b08399d25bec382f0c",
+    "diagnostic_gate.mjs": "959ba81aba37585722381ff6053ed9dae05757d5771b2fe8043656f22d34335d",
+    "diagnostic_run.py": "abd7b3f0ca6e00fefa1a7e9aecbb62e100e686ad4d109bdc639608e227d27e2e",
+    "diagnostic.html": "c1d3a5730f45270beb4b4f23b570f675e9873954a50387ddd32be700f9cb6978",
+    "diagnostic.json": "fb591f51f243b1c318126909641c7292310882ae02af7d0a6555a80635e815e5",
+    "original_pose_hold.json.txt": "0f812d2cf53e72d2151c5db92ebaffbc3e737c3078b0f92aa04077be37741bf3",
+    "original_camera_hold.json.txt": "d7d0f9ec4d6691d856e08fc162bb0e7485dcaeccf43946b8f1536bdd15f7dcac",
+    "initial_measurement_bug_hold.json.txt": "d9c760ec5ae7c5d3c90f9cd106e090b2d3fba3d2113ef98a01232c600e9a7862",
+    "initial_measurement_bug_gate.mjs.txt": "76abab4710fb9b2b01ba57ffb22e099eb6f2688175e4e3e1aa0743b5324892e2",
+    "corrected_pose_receipt.json.txt": "87f5639200ce0e6be023ef518d80514bc27aa8fdfdba84030277a120a8e845a6",
+    "corrected_original_camera_hold.json.txt": "12f5667aca9fe85aa5fa3f0abd62daab8fcb8e5b8c8378ce6df3e90993599db7",
+    "corrected_tracking_receipt.json.txt": "4c2392e6c8b83043f493edc5e2abccd23aab201419c91603168784aa610c4f99",
+    "TwoBoneIK.ts": "138b2c828bbdfde068b2c036405086f07811d60f66ccff3672a00818cadb987b",
+    "pose.ts": "b5f965fa4164faa43327ebdeb674ca4d75dda3235a9125eb760590c11bb34e30",
+    "TwoBoneIK.mjs": "0ea14e5fcba0e862dabf4f9594d843f23c09fd09b90ba4318d0f5e52aded088b",
+    "pose.mjs": "4a72064e00bab6f62466a093fafb49d042041cd126059b4d758e6d1e2119626b",
+    "LICENSE": "bd50c5c224350d10f66415aae40f62cadf80ee8006aac7ddea16869d6898d2af",
+    "test_receipts.py": "470da99970833404b672e66d94e7060dccf71e04058ca752675c6086431d6d90"
+  },
+  "status": "source_specific_actual_pose_and_tracking_geometry_pass",
+  "rasterCount": 0,
+  "renderAuthorized": false
+}

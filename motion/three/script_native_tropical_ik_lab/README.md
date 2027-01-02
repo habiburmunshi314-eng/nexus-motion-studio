@@ -1,0 +1,16 @@
+# One explicit tropical F01 source-specific foot IK correction — actual pose + tracking geometry PASS / no raster
+
+Immutable original actual HOLD receipt included SHA0f812d2cf53e72d2151c5db92ebaffbc3e737c3078b0f92aa04077be37741bf3. Exact female source on script-grounded tropical kapok world, 121 poses. Original source toe-off tick102 two coincident indexed skin vertices (2:2859, 2:2958) 100% L_Toe0 weighted, measured left foot support points 16→2→0, gap8.92mm, horizontal displacement22.09586mm. Targeted diagnostic re-evaluates seven exact ticks 99–105, preserved as diagnostic.json.
+
+Separate explicit correction uses previously audited MIT PabloMesquida/three-procedural-locomotion commit55513e46e0998af456953eefc95942ba53b1b90c TwoBoneIK.ts + pose.ts exact source Git blob IDs, license included. Node24 strip-types generated mjs equivalents with only relative import path adjusted. No actor/model substitute, no root translation or time change, no shoe masking and no threshold relaxation. Apply at one diagnosed source-specific transition only: 1mm world-horizontal ankle target in opposite actual slip direction, smooth weights .5/1/.5 ticks101/102/103, authentic hip/knee/foot chain, preserve world ankle orientation, exact original bone lengths and toe local transforms. This is not generic automatic foot correction. First correction audit measured a false nonchain angle on all ticks even no correction (static unnormalized source quaternion compared to itself); initial_measurement_bug_hold.json.txt retains this receipt. Same one unchanged correction, repaired **measurement only** to compare raw components exactly. No physical correction change or threshold change.
+
+Actual final full 121 ticks/41,745 visible sole vertex samples; all original thresholds pass. Maximum slip21.59586mm (<22), max drift48.225mm (<55), maximum limb length change7.22e-16m, ankle world orientation error4.21e-8rad, max local rotation change0.002777rad, max correction-angle transition step0.001544rad, exact root/nonchain transform unchanged. Only ticks101–103 actual audit rows differ from original; all hip and rootY values identical. Original auto camera remains HOLD. New explicit tracking solution separately passed 121 actual skin AABB frames after reproducing corrected pose in camera evaluation; 4m/40°/1.6m/36mm, coverage46.69–49.50%, min margin0.4556, speed1.207m/s, acceleration0.3027m/s², terrain clearance1.6m. Foliage visibility not claimed. No raster, no remote edit.
+
+## Reproduce
+Use exact known isolated Chromium, existing two MIT Rocketbox GLBs, pinned Three.js 0.187 dependencies, and original repo source closure. No GLB or raster binaries included. From directory:
+```
+python diagnostic_run.py --browser /path/to/chromium --assets /path/to/pinned/glbs --three /path/to/pinned/three --repo /path/to/nexus_repo
+python run.py --browser /path/to/chromium --assets /path/to/pinned/glbs --three /path/to/pinned/three --repo /path/to/nexus_repo
+python -m unittest -v test_receipts.py
+```
+The first diagnostic runner writes diagnostic.json; full runner writes live receipts. Immutable proof copies are *.json.txt. Source IK exact upstream TS + MIT notices, converted JS included. Neither script implements any raster path. Do not treat a source-specific result as generic character physics approval.
