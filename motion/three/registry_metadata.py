@@ -136,6 +136,12 @@ METADATA = MappingProxyType({r.name:r for r in (
         (('fort_pins.json','f35b5f7d5c7c5b1534ffde41e341c6c39f1e3b3b5ab3c3fed4829b143ed55247'),
          ('fort_provenance.md','82a1cc497181d4e586e99c81aa3cb2a87cc7d2c0082a0a4ec5dc8e8320d86a17')),
         'fort_contract.eligible','fort_contract.verify_fort','fort_contract.verify_frame',None),
+    RouteMetadata('historical_library','fictional-historic-library-v1','library_version',None,'historical_library','historic_library_native.html',
+        ('prepare_quality.py','prepare_historic_library.py'),12,151,
+        (('historic_library_pins.json','6ae2f024d4a8426f75407fbaefdb7afe4f7521f6c1d239f3a704c805cb000233'),
+         ('fort_pins.json','f35b5f7d5c7c5b1534ffde41e341c6c39f1e3b3b5ab3c3fed4829b143ed55247'),
+         ('historic_library_provenance.json','4446b44f3098e8274bcf4adf2e89652100492a0bbccc6c2e024bec8803885aed')),
+        'historic_library_contract.eligible','historic_library_contract.verify_library','historic_library_contract.verify_frame',None),
 )})
 
 # Other existing primary capabilities that cannot coexist with a registered
@@ -147,7 +153,7 @@ OTHER_PRIMARY=('waterfall_route','waterfall_group','ocean_route','ocean_group',
 AUXILIARY={'rocketbox_version':('rocketbox_clip','rocketbox_asset','rocketbox_prop','rocketbox_source_start'),
            'market_cloth_route':('market_cloth_roles',),
            'schwarzschild_route':('blackhole_style',),
-           'fort_version':('fort_fictional','fort_alias',)}
+           'fort_version':('fort_fictional','fort_alias',),'library_version':('library_fictional',)}
 
 
 def describe_existing(q, backend='mixed', *, resolve_route):

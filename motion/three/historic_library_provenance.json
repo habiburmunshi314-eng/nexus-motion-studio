@@ -1,0 +1,274 @@
+{
+  "status": "14 actual representative sample renders: 6 rejected initial views, 6 revised views, one corrected table visual recheck, one exact native adapter frame. Accepted fictional actor-free generic historic hall; no person/read/contact or named site claim.",
+  "license": "CC0-1.0 official Poly Haven asset pages and license https://polyhaven.com/license",
+  "sourceAssets": [
+    {
+      "slug": "wooden_bookshelf_worn",
+      "page": "https://polyhaven.com/a/wooden_bookshelf_worn",
+      "infoSHA256": "0bd95c69db8a7a4e81b75bdda06414a31b90be2b4246e72620fe2673a67af6c3",
+      "filesSHA256": "eb25862e2bb967d5243cfa098fea55b8a8c9b1a91aa1e372eedc4b66a9b8efbb"
+    },
+    {
+      "slug": "book_encyclopedia_set_01",
+      "page": "https://polyhaven.com/a/book_encyclopedia_set_01",
+      "infoSHA256": "3adde2b3517ba9122f1a4efd75ba4e906bd966061518215a5d8b10f34dccbec3",
+      "filesSHA256": "1ccbc44e55bc8e392887abfed561776faf654ffa3cabed2cb1142fff7f29ca5c"
+    },
+    {
+      "slug": "small_wooden_table_01",
+      "page": "https://polyhaven.com/a/small_wooden_table_01",
+      "infoSHA256": "305d9e0e567c70709df1778f205d766ab1c2a3decc381db265d17f707e851fd8",
+      "filesSHA256": "45e5d8ad9656c3670c85f615d87f0f721f774bfb57e3414768cac70f23d1bc71"
+    },
+    {
+      "slug": "large_castle_door",
+      "page": "https://polyhaven.com/a/large_castle_door",
+      "infoSHA256": "c59636c30f6fa6586c41d44bd5d87ba66aa29ec04c187c4350bf1646ddc84344",
+      "filesSHA256": "9b93f9665a0ca5bbc9e2077e357d698beee5970ac4e881711c1ffeb25c4031d1"
+    }
+  ],
+  "manifestSHA256": "6ae2f024d4a8426f75407fbaefdb7afe4f7521f6c1d239f3a704c805cb000233",
+  "exactBytes": 9724009,
+  "stoneTextureManifest": "Existing fort_pins.json exact CC0 modular_fort_01 surface maps; no new source attribution beyond existing notice.",
+  "originalGeometry": "vault, arch stones, stone stairs, wood ladder, timber beams, procedural distant books, original communal table. No specific site claim.",
+  "renders": [
+    {
+      "path": "proof/1732887418_0.jpg",
+      "sha256": "1a5710a638e12682e0f4e2172a338e795534c58c1c8fee1fdbabb2bda1ab798e"
+    },
+    {
+      "path": "proof/1732887418_1.jpg",
+      "sha256": "2d09792ad17ae2839015c3f78a7395eb75e61a0bc5077a10fcf61fca8cb18a79"
+    },
+    {
+      "path": "proof/1732887418_2.jpg",
+      "sha256": "e75def45c9171df1f08ac4e642daea15c374e006751e93e14a4db36facae33af"
+    },
+    {
+      "path": "proof/671492_0.jpg",
+      "sha256": "ad4ef3bdf0f573f002ac8b655eb98960a64082d7cf21d683cfb37ff12e722d83"
+    },
+    {
+      "path": "proof/671492_1.jpg",
+      "sha256": "6f65bc86c5f2058ae9791627a3d77b3c6d91ffbd2a7cd425af9c8d259228b748"
+    },
+    {
+      "path": "proof/671492_2.jpg",
+      "sha256": "1f2a3d32cd2c5cc0f8322b0a4eac1786ac8694c36f1e2fe452728a037049548d"
+    },
+    {
+      "path": "recheck/671492_0.jpg",
+      "sha256": "2c7bbff64109705fed7095ce13a50d3a333c5e0666c8438967a66518518b07a6"
+    }
+  ],
+  "proofRecords": [
+    {
+      "meta": {
+        "version": "fictional-historic-library-v1",
+        "seed": 671492,
+        "sourceFiles": 23,
+        "fortTextureFiles": 9,
+        "sourceShelves": 40,
+        "realBookSets": 12,
+        "sourceBookVolumes": 240,
+        "proceduralBookVolumes": 3413,
+        "sourceTables": 4,
+        "sourceDoor": 1,
+        "archStones": 150,
+        "placements": 45,
+        "shelfSupport": [
+          0.3918779209099348,
+          0.6715468481027385,
+          0.9604533031428487,
+          1.276523407532809,
+          1.6633825860760294
+        ],
+        "sourceTriangles": {
+          "wooden_bookshelf_worn": 10106,
+          "book_encyclopedia_set_01": 67306,
+          "small_wooden_table_01": 3410,
+          "large_castle_door": 12640
+        }
+      },
+      "samples": [
+        {
+          "eye": [
+            -0.6,
+            1.72,
+            3.25
+          ],
+          "target": [
+            -0.6,
+            2.45,
+            -8.8
+          ],
+          "view": 0,
+          "u": 0,
+          "triangles": 1801180
+        },
+        {
+          "eye": [
+            -0.7,
+            1.68,
+            -2.1
+          ],
+          "target": [
+            -1.9,
+            2,
+            -7.1
+          ],
+          "view": 1,
+          "u": 1,
+          "triangles": 1712332
+        },
+        {
+          "eye": [
+            0.7,
+            2.05,
+            -5.1
+          ],
+          "target": [
+            0,
+            2.8,
+            -15.1
+          ],
+          "view": 2,
+          "u": 1,
+          "triangles": 1587326
+        }
+      ]
+    },
+    {
+      "meta": {
+        "version": "fictional-historic-library-v1",
+        "seed": 1732887418,
+        "sourceFiles": 23,
+        "fortTextureFiles": 9,
+        "sourceShelves": 40,
+        "realBookSets": 12,
+        "sourceBookVolumes": 240,
+        "proceduralBookVolumes": 3367,
+        "sourceTables": 4,
+        "sourceDoor": 1,
+        "archStones": 150,
+        "placements": 45,
+        "shelfSupport": [
+          0.3918779209099348,
+          0.6715468481027385,
+          0.9604533031428487,
+          1.276523407532809,
+          1.6633825860760294
+        ],
+        "sourceTriangles": {
+          "wooden_bookshelf_worn": 10106,
+          "book_encyclopedia_set_01": 67306,
+          "small_wooden_table_01": 3410,
+          "large_castle_door": 12640
+        }
+      },
+      "samples": [
+        {
+          "eye": [
+            -0.6,
+            1.72,
+            3.25
+          ],
+          "target": [
+            -0.6,
+            2.45,
+            -8.8
+          ],
+          "view": 0,
+          "u": 0,
+          "triangles": 1796764
+        },
+        {
+          "eye": [
+            -0.7,
+            1.68,
+            -2.1
+          ],
+          "target": [
+            -1.9,
+            2,
+            -7.1
+          ],
+          "view": 1,
+          "u": 1,
+          "triangles": 1707916
+        },
+        {
+          "eye": [
+            0.7,
+            2.05,
+            -5.1
+          ],
+          "target": [
+            0,
+            2.8,
+            -15.1
+          ],
+          "view": 2,
+          "u": 1,
+          "triangles": 1582910
+        }
+      ]
+    }
+  ],
+  "correctedTableRecheck": {
+    "meta": {
+      "version": "fictional-historic-library-v1",
+      "seed": 671492,
+      "sourceFiles": 23,
+      "fortTextureFiles": 9,
+      "sourceShelves": 40,
+      "realBookSets": 12,
+      "sourceBookVolumes": 240,
+      "proceduralBookVolumes": 3413,
+      "sourceTables": 4,
+      "sourceDoor": 1,
+      "archStones": 150,
+      "placements": 45,
+      "shelfSupport": [
+        0.3918779209099348,
+        0.6715468481027385,
+        0.9604533031428487,
+        1.276523407532809,
+        1.6633825860760294
+      ],
+      "sourceTriangles": {
+        "wooden_bookshelf_worn": 10106,
+        "book_encyclopedia_set_01": 67306,
+        "small_wooden_table_01": 3410,
+        "large_castle_door": 12640
+      }
+    },
+    "rows": [
+      {
+        "eye": [
+          -0.6,
+          1.72,
+          3.25
+        ],
+        "target": [
+          -0.6,
+          2.45,
+          -8.8
+        ],
+        "view": 0,
+        "u": 0,
+        "triangles": 1801228
+      }
+    ],
+    "errors": []
+  },
+  "nativeFrame": {
+    "jpgSHA256": "5840224a70ed26da550c5caf070157dae399f1d70a750f5f451919a7f88d7284",
+    "fixtureSHA256": "0c7ae375bc9cc0a2132562d1c8034ccc8d88800d823d75fac6923db5f540c7b0",
+    "tableSupport": {
+      "legs": 4,
+      "connections": 6,
+      "maxGroundError": 1.6093254326388085e-08
+    }
+  }
+}

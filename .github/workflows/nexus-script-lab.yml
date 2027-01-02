@@ -270,6 +270,9 @@ jobs:
       - name: Prepare exact pinned CC0 autumn maples
         if: matrix.route == 'autumn' || matrix.route == 'rain_path'
         run: python three/prepare_autumn.py
+      - name: Prepare exact pinned CC0 fictional historic library
+        if: matrix.route == 'historical_library'
+        run: python three/prepare_historic_library.py
       - name: Prepare exact pinned CC0 fictional stone fort
         if: matrix.route == 'historical_fort'
         run: python three/prepare_fort.py

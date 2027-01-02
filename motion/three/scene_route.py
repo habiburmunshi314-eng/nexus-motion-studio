@@ -4,6 +4,7 @@ from far_fir_contract import validate_far_fir
 from woodland_dressing_contract import validate_woodland_dressing
 from rocketbox_backdrop_contract import validate_tag as validate_backdrop_tag
 from fort_contract import eligible as fort_eligible, VERSION as FORT_VERSION
+from historic_library_contract import eligible as library_eligible, VERSION as LIBRARY_VERSION
 from alpine_contract import eligible as alpine_eligible, VERSION as ALPINE_VERSION
 from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
 from rocketbox_walk_contract import eligible_walk as rb_walk_eligible, WALK_VERSION
@@ -55,6 +56,9 @@ def civilian_aircraft_eligible(q):
 def schwarzschild_eligible(q):
     return q.get('scene')=='blackhole' and q.get('location')=='space' and q.get('schwarzschild_route')=='schwarzschild-disk-v1' and type(q.get('blackhole_group')) is int and q['blackhole_group']>=0 and q.get('blackhole_style') in ('push','arc','pull') and q.get('action')=='default' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=180
 def resolve_route(q,backend):
+    if q.get('library_version') is not None or q.get('library_fictional') is not None:
+        if backend in ('mixed','historical_library') and library_eligible(q) and q.get('library_version')==LIBRARY_VERSION and q.get('library_fictional') is True:return 'historical_library'
+        raise ValueError('Unsupported fictional historic library')
     if q.get('alpine_version') is not None or q.get('alpine_fictional') is not None:
         if backend in ('mixed','alpine_snow') and alpine_eligible(q) and q.get('alpine_version')==ALPINE_VERSION and q.get('alpine_fictional') is True:return 'alpine_snow'
         raise ValueError('Unsupported fictional alpine panorama')
@@ -157,6 +161,7 @@ def route_world_key(q):
     if q.get('alpine_version'):return ('alpine_snow',q.get('layout'),q.get('alpine_version'))
     if q.get('rain_route') is not None:return ('rain_path',q.get('layout'),q.get('rain_group'),q.get('rain_route'))
     if q.get('autumn_route') is not None:return ('autumn',q.get('layout'),q.get('autumn_group'),q.get('autumn_route'))
+    if q.get('library_version'):return ('historical_library',q.get('layout'),q.get('library_version'))
     if q.get('fort_version'):return ('historical_fort',q.get('layout'),q.get('fort_version'))
     if q.get('windmill_route') is not None:return ('windmill',q.get('layout'),q.get('windmill_group'),q.get('windmill_route'))
     if q.get('schwarzschild_route') is not None:return ('schwarzschild',q.get('layout'),q.get('blackhole_group'),q.get('blackhole_style'))
@@ -201,9 +206,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','schwarzschild','windmill','historical_fort','autumn','rain_path','alpine_snow','rbc'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','rbc'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'civilian_ferry':151,'bicycle':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151,'autumn':181,'rain_path':181,'alpine_snow':151,'rbc':181}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'civilian_ferry':151,'bicycle':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151,'historical_library':151,'autumn':181,'rain_path':181,'alpine_snow':151,'rbc':181}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

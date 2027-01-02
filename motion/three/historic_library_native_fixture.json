@@ -1,0 +1,104 @@
+{
+  "q": {
+    "text": "A fictional old stone library reading hall in daylight.",
+    "scene": "card",
+    "start": 0,
+    "frames": 1,
+    "wet": false,
+    "parked": false,
+    "location": "card",
+    "layout": 2206346892,
+    "camera": "push",
+    "light": "day",
+    "action": "default",
+    "actor_profile": null,
+    "crowd_count": 0,
+    "library_version": "fictional-historic-library-v1",
+    "library_fictional": true
+  },
+  "meta": {
+    "world": "[\"historical_library\",2206346892,\"fictional-historic-library-v1\"]",
+    "actor": null,
+    "meta": {
+      "version": "fictional-historic-library-v1",
+      "seed": 2206346892,
+      "sourceFiles": 23,
+      "fortTextureFiles": 9,
+      "sourceShelves": 40,
+      "realBookSets": 12,
+      "sourceBookVolumes": 240,
+      "proceduralBookVolumes": 3382,
+      "sourceTables": 4,
+      "sourceDoor": 1,
+      "archStones": 150,
+      "placements": 45,
+      "shelfSupport": [
+        0.3918779209099348,
+        0.6715468481027385,
+        0.9604533031428487,
+        1.276523407532809,
+        1.6633825860760294
+      ],
+      "tableSupport": {
+        "legs": 4,
+        "connections": 6,
+        "maxGroundError": 1.6093254326388085e-08
+      },
+      "sourceTriangles": {
+        "wooden_bookshelf_worn": 10106,
+        "book_encyclopedia_set_01": 67306,
+        "small_wooden_table_01": 3410,
+        "large_castle_door": 12640
+      }
+    }
+  },
+  "row": {
+    "frame": 0,
+    "eye": [
+      -0.6,
+      1.72,
+      3.25
+    ],
+    "target": [
+      -0.6,
+      2.45,
+      -8.8
+    ],
+    "triangles": 1798252
+  },
+  "signature": [
+    2206346892,
+    3382,
+    0.3918779209099348,
+    0.6715468481027385,
+    0.9604533031428487,
+    1.276523407532809,
+    1.6633825860760294,
+    4,
+    6,
+    1.6093254326388085e-08
+  ],
+  "actual": {
+    "actor": null,
+    "pos": [
+      -0.6,
+      1.72,
+      3.25
+    ],
+    "view": [
+      -0.6,
+      1.72,
+      3.25
+    ],
+    "target": [
+      -0.6,
+      2.45,
+      -8.8
+    ],
+    "triangles": 1798252,
+    "draws": 1048,
+    "library_version": "fictional-historic-library-v1",
+    "library_seed": 2206346892,
+    "library_frame": 0
+  }
+}

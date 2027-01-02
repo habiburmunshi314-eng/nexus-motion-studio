@@ -1,0 +1,14 @@
+name: NEXUS - Fictional historic stone library native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-historic-library-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "A fictional old stone library reading hall in daylight."
+      smoke_frames: 1

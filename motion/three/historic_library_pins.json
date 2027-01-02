@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "textures/book_encyclopedia_set_01_cover_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg",
+    "bytes": 126794,
+    "md5": "00a10b1b5a28efa4670d68a089a64ef3",
+    "sha256": "a456aae6ef0ab24769527cccac5313a802ad253584c49fc10a377ce75969d382",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "book_encyclopedia_set_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/book_encyclopedia_set_01/book_encyclopedia_set_01.bin",
+    "bytes": 2547932,
+    "md5": "ac617be6503e537c5d1a16a94313e866",
+    "sha256": "bbc726698b6e40ab5537b73e082f7bb4db97b9e6f978f52cdaf763dddc85d9ba",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+    "bytes": 193390,
+    "md5": "816a51a0b6520cf5e08751089722fc46",
+    "sha256": "705f4380c654c44d086ceb120595078e562438c6e4ba01458d2d23fd61483d9d",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "textures/book_encyclopedia_set_01_cover_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg",
+    "bytes": 189997,
+    "md5": "0e5788b0ee9ce810823356e187c31a8c",
+    "sha256": "ab19b627092da77770de2212a04785940feb2df0957cab8993742a6b8b3f7bff",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+    "bytes": 19941,
+    "md5": "488fa9696ad4f1773a2d81f3af7b6c76",
+    "sha256": "17ad410f2d1aab487e47c729a5b988ea4e4d196679c8696331b7960e77a91c17",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "textures/book_encyclopedia_set_01_paper_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg",
+    "bytes": 115297,
+    "md5": "7798b8e38721a4fc1ed45319ecc81b67",
+    "sha256": "b552d6829b75db7a75012bb761068c63507b69e8e944597ea53f6d1a70efa36c",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "textures/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness_1k.jpg",
+    "bytes": 12684,
+    "md5": "b8e5b8431b0c53b20d83ec0bcff51747",
+    "sha256": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "book_encyclopedia_set_01",
+    "file": "book_encyclopedia_set_01_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf",
+    "bytes": 55011,
+    "md5": "d0a77d421a6ea2c9d82bcaaa64e8479b",
+    "sha256": "89eb80fffd619ebbe5043d632bd8cf25b2d68a3614aee2f356e850c69ae498ba",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "wooden_bookshelf_worn",
+    "file": "textures/wooden_bookshelf_worn_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_nor_gl_1k.jpg",
+    "bytes": 993276,
+    "md5": "0e6f33c00eec432dd17178a4e5feb4f2",
+    "sha256": "90ffb1b3f7bb638d5a7e1a2b244a260d623e314a6010a6b8c23c57203e510ac9",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "wooden_bookshelf_worn",
+    "file": "wooden_bookshelf_worn.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_bookshelf_worn/wooden_bookshelf_worn.bin",
+    "bytes": 267964,
+    "md5": "3842de1943f58cdafb3a25d384b2400f",
+    "sha256": "170758113b50132380ab46943f6eab18f2714460dead065aae37241a94abf0f9",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "wooden_bookshelf_worn",
+    "file": "textures/wooden_bookshelf_worn_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_arm_1k.jpg",
+    "bytes": 713979,
+    "md5": "7252efe4bd18f6dfdc014a9f4ccdf065",
+    "sha256": "41b3aca38fb55cb300d971016a597c80425da3744a6d33d82fe78f9dbe609eaa",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "wooden_bookshelf_worn",
+    "file": "textures/wooden_bookshelf_worn_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_diff_1k.jpg",
+    "bytes": 799126,
+    "md5": "8f92c92e6473010e7df9b11f32d1234a",
+    "sha256": "970f60178decadd0d8fb1e5872f718350a49b027fd69469210c41ead350cba56",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "wooden_bookshelf_worn",
+    "file": "wooden_bookshelf_worn_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.gltf",
+    "bytes": 2849,
+    "md5": "f8bb25dfb3c646e5c4f420d800276928",
+    "sha256": "a1c5b3f1e71ae0b5eb73047e8097bceaa5f17e5d2d0d7ae1b8053d5ec0878fc6",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "small_wooden_table_01",
+    "file": "textures/small_wooden_table_01_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/small_wooden_table_01/small_wooden_table_01_arm_1k.jpg",
+    "bytes": 154335,
+    "md5": "a208088048520cc6d774316c3b49cd53",
+    "sha256": "e1d01aaf54338b61f224e8b08c5b9e9879126ae3908a92cb8ad161bf54078c34",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "small_wooden_table_01",
+    "file": "small_wooden_table_01.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/small_wooden_table_01/small_wooden_table_01.bin",
+    "bytes": 92428,
+    "md5": "d4384b662a532853084edd70adb16ed5",
+    "sha256": "f0ca88dac6cf094e1ba260ee1bc21756a84a27b5456bcf45bda2227819458d84",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "small_wooden_table_01",
+    "file": "textures/small_wooden_table_01_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/small_wooden_table_01/small_wooden_table_01_diff_1k.jpg",
+    "bytes": 138301,
+    "md5": "cc2a3aad1992a1cb09dd407def42d102",
+    "sha256": "ef587bffaf9f65ec81e0777fa6f25d835ed354cef055669c8a783086fd45b9dd",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "small_wooden_table_01",
+    "file": "textures/small_wooden_table_01_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/small_wooden_table_01/small_wooden_table_01_nor_gl_1k.jpg",
+    "bytes": 26935,
+    "md5": "f0165b5497307f371746815d7bd5d526",
+    "sha256": "7f675805966ce02cd7678687c4fc86c0dfe4b20106486bb0c772143ea8ca3b4b",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "small_wooden_table_01",
+    "file": "small_wooden_table_01_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/small_wooden_table_01/small_wooden_table_01_1k.gltf",
+    "bytes": 2764,
+    "md5": "716b66952dc473d09a3ac5f48ef50a68",
+    "sha256": "2a33fb09785a9553c3cd4d0c5f8b874bb0fb9f26c8ef2613b65607524411f352",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "large_castle_door",
+    "file": "large_castle_door.bin",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/large_castle_door/large_castle_door.bin",
+    "bytes": 422436,
+    "md5": "ed0cee2626677b1a520de7bd868d09cc",
+    "sha256": "7db2eb9d2b81207a30c849ba5de0f2c25085add88e437bc69764ce792758ff76",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "large_castle_door",
+    "file": "textures/large_castle_door_nor_gl_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_castle_door/large_castle_door_nor_gl_1k.jpg",
+    "bytes": 1023095,
+    "md5": "4a0e452157d95c0d18a2f79429ec471d",
+    "sha256": "297929524f3a2e6634543ec1c6f0278369d3649a2eba888fa3bf9caf72ab2af1",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "large_castle_door",
+    "file": "textures/large_castle_door_arm_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_castle_door/large_castle_door_arm_1k.jpg",
+    "bytes": 1016111,
+    "md5": "e742bcceba429ca946edc788dac922ff",
+    "sha256": "2b1e832840d7393ac8a4d058630f8a8378254ad56f6601da08f1135851861955",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "large_castle_door",
+    "file": "textures/large_castle_door_diff_1k.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_castle_door/large_castle_door_diff_1k.jpg",
+    "bytes": 803253,
+    "md5": "641c090895f68f3be02f8db278385174",
+    "sha256": "06b9640df9702ceee23cfd042e858ca03b8c68818a691c55d4ea2a65258db97a",
+    "license": "CC0-1.0"
+  },
+  {
+    "slug": "large_castle_door",
+    "file": "large_castle_door_1k.gltf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/large_castle_door/large_castle_door_1k.gltf",
+    "bytes": 6111,
+    "md5": "40c7debfb0e9f51826b294d642bc0bfe",
+    "sha256": "e43e0a7bf56cb4f37402a133ae8bed3a010120362ef1a52ff4e59b0d83b2d656",
+    "license": "CC0-1.0"
+  }
+]

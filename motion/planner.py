@@ -8,6 +8,7 @@ from three.autumn_selector import requested as autumn_requested,claim as autumn_
 from three.rain_selector import requested as rain_requested,claim as rain_claim,fields as rain_fields
 from three.rbc_selector import requested as rbc_requested,claim as rbc_claim,fields as rbc_fields
 from three.fort_contract import fort_requested
+from three.historic_library_contract import requested as library_requested
 from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, held_device_claim, sit_transition_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
@@ -271,6 +272,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     parked=has(r'parked|khad[ia]|ruki|ruka|stationary|stopped|band|nahi chali|nahi chal',sent)
     if kind in ('disc','truck') and has(r'udne|udti|flying away|takeoff|take off',sent) and not forced:kind='card'
     shot=dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked)
+    if stationary and forced in (None,'card') and library_requested(sent) and count==1:
+     shot.update(forced='card',scene='card',_library_request=True)
     if stationary and forced in (None,'card') and fort_requested(sent) and count==1:
      shot.update(forced='card',scene='card',_fort_request=True)
     elif ext_route=='historical_fort' and count==1:

@@ -32,6 +32,7 @@ class MetadataTests(unittest.TestCase):
    'civilian_ferry':'A car ferry sails through calm coastal waters in daylight.',
    'windmill':'Subah pahaadi maidan mein purani hawa ki chakki ghoomti hai.',
    'historical_fort':'A fictional stone fort courtyard in daylight.',
+   'historical_library':'A fictional old stone library reading hall in daylight.',
   }
   self.assertEqual(set(rows),set(METADATA))
   for name,text in rows.items():
