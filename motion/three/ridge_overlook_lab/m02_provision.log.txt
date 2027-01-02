@@ -1,0 +1,2 @@
+selective model bytes 2146139
+[('Male_Adult_02.mid.glb', '1bca345fc1197b2a1447ef8f277acf7eab015e8454605d7e1cf591e429227112', True), ('rocketbox-anims-male.glb', 'a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887', True)]

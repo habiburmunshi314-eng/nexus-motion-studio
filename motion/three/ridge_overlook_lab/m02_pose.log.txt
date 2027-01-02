@@ -1,0 +1,44 @@
+{
+  "status": "actual_walk_pose_geometry_pass_native_render_hold",
+  "metrics": {
+    "maxRootXZError": 0,
+    "maxCutXZError": 0,
+    "maxPenetration": 2.842170943040401e-14,
+    "maxSupportGap": 2.842170943040401e-14,
+    "maxSwingGap": 0.055837830482374784,
+    "maxVerticalCorrectionFromRootGround": 0.012762178653659362,
+    "maxSlip": 0.018483092336126807,
+    "maxContactDrift": 0.033445050977102,
+    "minStep": 0.0263671875,
+    "maxStep": 0.04101565480232239,
+    "commonContactSamples": 3895,
+    "doubleSupport": 37,
+    "singleSupport": 84,
+    "supportFrames": {
+      "left": 80,
+      "right": 78
+    },
+    "totalSoleSamples": 49247
+  },
+  "failures": [],
+  "source": {
+    "model": "1bca345fc1197b2a1447ef8f277acf7eab015e8454605d7e1cf591e429227112",
+    "anim": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+    "tracks": 53,
+    "triangles": 7312,
+    "bones": 80,
+    "skinMeshes": 3,
+    "restMax": 0.0005232817909378318,
+    "clipDuration": 1.2000000476837158,
+    "stride": [
+      0,
+      -0.00048828125,
+      1.2138671875
+    ],
+    "speed": 1.0115559493877113,
+    "soleSamples": {
+      "left": 206,
+      "right": 201
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "ch-bas/rocketbox-threejs v0.3.1",
+  "index_sha256": "9fdc67d34f0f060ad925488cc46ad2ca328af8d0262d699569a3562f086daf47",
+  "avatar_id": "Male_Adult_02",
+  "category": "adults",
+  "gender": "male",
+  "age": "adult",
+  "profession": null,
+  "bones": 80,
+  "model": {
+    "file": "Male_Adult_02.mid.glb",
+    "bytes": 1093964,
+    "gzipBytes": 883795,
+    "sha256": "1bca345fc1197b2a1447ef8f277acf7eab015e8454605d7e1cf591e429227112",
+    "triangles": 7312,
+    "vertices": 4576,
+    "morphTargets": 67,
+    "textures": 7
+  },
+  "animation": {
+    "file": "rocketbox-anims-male.glb",
+    "skeleton": "male",
+    "rig": "Male_Adult_01",
+    "bytes": 1532740,
+    "gzipBytes": 984416,
+    "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887"
+  },
+  "wardrobe_visual_verified": false,
+  "license": "MIT",
+  "render_authorized": false
+}
