@@ -23,6 +23,14 @@ def identify(s):
    if has(r'(?:'+p+r')\s+(?:(?:wahan|kahin|bilkul|bhi|dikh|tha|thi)\s+){0,2}(?:nahi|nahin|nhi)|(?:no|without|bina)\s+(?:a |the )?(?:'+p+r')',s):continue
    return k
  return 'card'
+def coastal_room(sent):
+ # Deliberately narrow: the source house is a modern daylight seaside interior,
+ # not arbitrary architecture. Match the whole sentence before caption splitting.
+ if not has(r'seaside|coastal|samund[ae]r|samudra|sea|ocean|beach',sent):return None
+ if has(r'nahi|nahin|without|no|night|raat|ancient|prachin|historical',sent):return None
+ for name,words in [('kitchen',r'kitchen|rasoi'),('gallery',r'gallery|art gallery'),('hall',r'hall|living room')]:
+  if has(words,sent):return name
+ return None
 def plan(raw):
  shots=[];frame=0;wet=False
  for line in raw.replace('|','\n').splitlines():
@@ -34,6 +42,7 @@ def plan(raw):
    if forced not in (*rules,*locations.PLACES,*locations.ACTIONS,'card'):raise ValueError('Unknown scene tag')
    line=line[m.end():]
   for sent in [part for sentence in re.split(r'(?<=[.!?])\s+',line) for part in locations.split(sentence)]:
+   interior=coastal_room(sent) if forced in (None,'room') else None
    words=sent.split()
    if not words:continue
    if any(len(w)>27 for w in words):raise ValueError('Use short speakable words, no URLs')
@@ -48,7 +57,11 @@ def plan(raw):
     if frames>180:raise ValueError('Split long line for caption readability')
     parked=has(r'parked|khad[ia]|ruki|ruka|stationary|stopped|band|nahi chali|nahi chal',sent)
     if kind in ('disc','truck') and has(r'udne|udti|flying away|takeoff|take off',sent) and not forced:kind='card'
-    shots.append(dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked))
+    shot=dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked)
+    if interior:
+     # Whole-sentence visual meaning survives caption segmentation.
+     shot.update(forced='room',scene='room',interior_kind=interior,coastal_interior=True,interior_day=has(r'morning|subah|din|daylight|sunrise',sent))
+    shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')
  return scene_identity.annotate(raw, locations.arrange(raw,shots))

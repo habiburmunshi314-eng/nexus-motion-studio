@@ -81,5 +81,11 @@
     "commit": "c4e8c601c2d1ccdae6486ddcf7f0f456b0e3016e",
     "license": "MIT",
     "approval": "Six actual painted skiff/sea samples on clean pinned source passed, 19.893m travel, source water height span .4185m; scripted course/float springs, not arbitrary collision. No score module provisioned, audio disabled, original rider hidden. Fixed geography and painterly style; standalone lab only."
+  },
+  "glass_house_candidate": {
+    "repository": "https://github.com/StarKnightt/glass-house",
+    "commit": "ba4203e87b83cb0a580ac9c407326e3f9c70ed04",
+    "license": "MIT",
+    "approval": "Actual pinned source world-only kitchen/gallery/hall with original procedural props and seeded decor. Eight actual revised views, 4.42% fixed-camera moving pixels, camera clearance >.537m, zero browser errors. Initial native 3-frame actual script proof passed; public mixed route pending. Fixed coastal daylight architecture; no actors, input, game or audio."
   }
 }

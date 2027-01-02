@@ -155,3 +155,23 @@ course and buoyancy response, not an arbitrary navigation/collision proof.
 The vessel is deliberately unoccupied in this geometry/environment test.
 Source fixed geography and painterly style are not photoreal or universal.
 Run prepare_bay.py then bay_proof.py; isolated lab component only.
+
+Glass House world-only MIT candidate: original baked daylight architecture
+and procedural furniture with ocean outside, three room kinds (kitchen,
+gallery, hall), added original seed-dependent ceramics, books, fruit and plant
+plus coherent decor schemes and tabletop arrangement. Two actual initial
+seed proofs and a revised full eight-view proof (seed 761) passed. Revised
+fixed-camera curtain/ocean changed 4.42% pixels over one second; camera
+clearance >=0.537 m at sampled views, no errors. Revised cool scheme and
+rearranged props visibly differ from the first warm scheme (67.94% of pixels
+changed on same kitchen camera vs first proof); architecture remains fixed.
+Native 3-frame script-driven kitchen proof (before broad scheme addition)
+produced decoded 1080x1920 30 fps, original procedural SFX and actual camera
+dolly, with 44.22% moving pixels. New mixed route automatically selects exact
+verified modern adult outdoor or unoccupied coastal daylight interior; the
+planner carries whole-sentence coastal interior semantics through caption
+splits. Unsupported interiors/characters/crowds/night fail closed, not
+random forest filler. Original production remains separate. Mixed public
+three-cut proof will verify exact model identity across a room cut, original
+world clock and output encoding. Cross-shard join now rejects route/range or
+model digest changes. No claim of arbitrary whole-story generation yet.

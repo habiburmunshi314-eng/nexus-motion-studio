@@ -11,12 +11,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 from shard_contract import segments, plan_id
+from scene_route import resolve_route, outdoor_eligible
 ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
 SIZE=(1080,1920)
 FPS=30
 def eligible(q):
- return (q.get('scene') in ('walk','forest','mountain','road') and q.get('location') in ('forest','mountain') and q.get('light') in ('day','twilight') and not q.get('wet') and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and (q['scene']!='walk' or bool((q.get('actor_profile') or {}).get('id'))))
+ return outdoor_eligible(q)
 def world_key(q):
  return (q['layout'],q['location'],q['light'],(q.get('actor_profile') or {}).get('id'),q['scene']=='walk' and not q.get('parked'))
 def caption_overlay(text):
@@ -57,9 +58,9 @@ def sfx(plan,out):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded'):raise ValueError('Unknown explicit lab backend')
- if backend=='grounded' and any(not q.get('actor_profile') or q['actor_profile'].get('age',0)<18 or q['actor_profile'].get('wardrobe')!='modern_neutral' for q in plan):raise ValueError('Grounded lab supports only modern adult cast shots')
- if not plan or any(not eligible(q) for q in plan):raise ValueError('Quality lab refuses unsupported scenes. Existing main renderer remains separate.')
+ if backend not in ('procedural','grounded','interior','mixed'):raise ValueError('Unknown explicit lab backend')
+ if not plan:raise ValueError('Empty plan')
+ routes=[resolve_route(q,backend) for q in plan] # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
  total=sum(q['frames'] for q in plan)
  shard=frame_range is not None
@@ -80,9 +81,13 @@ def render(plan,out,frame_range=None):
    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) or route.request.url.startswith(('blob:','data:')) else route.abort())
    page.on('pageerror',lambda error:errors.append(str(error)))
    page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
-   page.goto(origin+('grounded_cast.html' if backend=='grounded' else 'quality.html'),wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=120000)
+   active_route=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
+    route=routes[j];page_key=(route,q['layout'] if route=='interior' else None)
+    if page_key!=active_route:
+     href={'grounded':'grounded_cast.html','procedural':'quality.html','interior':f'interior_scene.html?seed={q["layout"]}'}[route]
+     page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route=='interior' else 120000);active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=page.evaluate('q=>window.setup(q)',q)
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
@@ -94,7 +99,7 @@ def render(plan,out,frame_range=None):
       res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset])
       if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
-      if backend=='grounded':
+      if route=='grounded':
        sha=res.get('modelSha256')
        if not isinstance(sha,str) or len(sha)!=64 or sha!=meta.get('modelSha256'):raise ValueError('Missing or changed actor model hash')
        prior=cast_hashes.setdefault(res['actor'],sha)
@@ -105,9 +110,11 @@ def render(plan,out,frame_range=None):
         if value['phase']=='PLANTED':sole_gaps.append(abs(value['minGap']))
        if sole_gaps and max(sole_gaps)>.03:raise ValueError('Planted shoe contact exceeded scene tolerance: '+str(max(sole_gaps)))
        contacts=res.get('contactCount',0)
+      if route=='interior' and (res.get('room')!=q['interior_kind'] or res.get('clearance',0)<.15):raise ValueError('Interior room or camera mismatch')
 
       im=Image.open(io.BytesIO(base64.b64decode(res['jpeg']))).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
+      if route=='interior' and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank interior frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -123,8 +130,9 @@ def render(plan,out,frame_range=None):
      except (BrokenPipeError,OSError):pass
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
-    report={'shot':j,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
-    if backend=='grounded':report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
+    report={'shot':j,'route':route,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
+    if route=='interior':report.update(room=q['interior_kind'],camera_clearance_m=res['clearance'])
+    if route=='grounded':report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
    browser.close()

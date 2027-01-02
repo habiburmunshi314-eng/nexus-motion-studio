@@ -40,7 +40,7 @@ def arrange(raw,shots):
   act=next((k for k,p in ACTIONS.items() if positive(s,p)),None)
   if forced in PLACES:place=forced
   if contains(s,'night|raat|andhera|midnight'):light='night'
-  elif contains(s,'morning|subah|din|daylight|sunrise'):light='day'
+  elif contains(s,'morning|subah|din|daylight|sunrise') or q.get('interior_day'):light='day'
   elif contains(s,'shaam|sunset|evening'):light='twilight'
   if place:location=place
   if contains(s,'ruk gayi|ruk gaya|ruk gai|ruk gyi|stop|stops|halted'):q['parked']=True

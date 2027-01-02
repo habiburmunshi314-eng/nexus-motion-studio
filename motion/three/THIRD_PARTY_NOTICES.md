@@ -297,3 +297,11 @@ Source procedural model/world code, no downloaded media according to README.
 The original authored heroine model is loaded only by the isolated source
 world, hidden in the proof. No source audio or score scripts are provisioned
 or imported; the audio class is replaced by an inert stub before mounting.
+
+## Glass House world-only interior candidate (MIT)
+Copyright (c) 2026 Prasenjit (StarKnightt). MIT License text reproduced above.
+Pinned source StarKnightt/glass-house ba4203e87b83cb0a580ac9c407326e3f9c70ed04.
+Only world architecture, geometry, procedural surface / bake / curtain and
+render modules are used. No game, breakable-object interactions, tools,
+damage mechanics, input controls, music, audio or copied reference images.
+Original script-seeded decorative additions use procedural geometry.
