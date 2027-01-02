@@ -1,0 +1,148 @@
+{
+  "source": {
+    "upstream": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT \u00a9 2020 Microsoft",
+    "converted": "https://github.com/ch-bas/rocketbox-threejs",
+    "converterCommit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "release": "v0.3.1",
+    "noticesRetained": true
+  },
+  "scope": "Exact male M01 authored sit_down_chair to first 1s seated idle, fixed calibrated chair with bounded compressible pad; dry daylight woodland. NOT stand/female/kneel/arbitrary furniture or force simulation, no perfect foot-slide claim.",
+  "meta": {
+    "asset": "Male_Adult_01",
+    "modelSha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+    "animSha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+    "triangles": 7440,
+    "skinned": 3,
+    "bones": 80,
+    "hipScale": 1,
+    "spec": {
+      "sit_down_chair": {
+        "duration": 2.9000000953674316,
+        "tracks": 56,
+        "maxRestAngle": 0.0005607961709382886
+      },
+      "sit_chair_idle": {
+        "duration": 36.099998474121094,
+        "tracks": 57,
+        "maxRestAngle": 0.0005607961709382886
+      },
+      "stand_up_chair": {
+        "duration": 2.5,
+        "tracks": 55,
+        "maxRestAngle": 0.0005607961709382886
+      }
+    },
+    "vertexCounts": {
+      "left": 197,
+      "right": 199,
+      "seat": 430
+    },
+    "trees": 48,
+    "treeTriangles": 317298,
+    "grassClusters": 8500,
+    "environment": "woodland-clearing-v1",
+    "license": "CC0",
+    "terrainMeshes": 3,
+    "chair": {
+      "cx": 2.36309062595641e-12,
+      "cz": -0.4854492187534236,
+      "w": 0.5,
+      "d": 0.4,
+      "top": 0.4460785816993832,
+      "backZ": -0.7754492187534235,
+      "hipZ": -0.4604492187534236,
+      "basis": "actual final pose underside"
+    },
+    "world": "[\"rocketbox-sit-idle-v1\",1732887418,0,118,\"Male_Adult_01\",\"sit_idle\",{\"id\":\"a7d147abae560201\",\"age\":27,\"female\":false,\"wardrobe\":\"modern_neutral\"}]",
+    "actor": "a7d147abae560201",
+    "clip": "sit_down_chair+sit_chair_idle",
+    "maxFrames": 118,
+    "transitionFrame": 87
+  },
+  "renderedFrames": 12,
+  "resolution": [
+    432,
+    768
+  ],
+  "fixedTicks": 118,
+  "seatContactFirstFrame": 38,
+  "seatContactContinuousFrom38": true,
+  "minContactVerticesAfter38": 3,
+  "maxCushionCompressionM": 0.012682781223253283,
+  "maxActualPadOverlapM": 0,
+  "maxHardChairVertices": 0,
+  "maxBackrestVertices": 0,
+  "maxGroundedShoeGapM": 5.551115123125783e-16,
+  "maxOtherShoeGapM": 0.011675760195001189,
+  "maxHipStepM": 0.021365909543896264,
+  "maxCompressionStepM": 0.0047986434426121605,
+  "maxBoneStepRad": 0.1260396509099961,
+  "sourceSeamHipM": 3.852652514903377e-06,
+  "sourceSeamMaxBoneRad": 0.005253514484048227,
+  "playedSeamHipM": 2.0003706897253906e-05,
+  "playedSeamMaxBoneRad": 0.005253514484048227,
+  "frames": [
+    {
+      "image": "sit_000.jpg",
+      "imageSha256": "8e82cfb9c218193aaea03b311319381d0219ae2799df255a4a925a80ed1280a7"
+    },
+    {
+      "image": "sit_009.jpg",
+      "imageSha256": "f815cb87cf29dbb8ad482f43575abcdcd7d9e30eea6cb98e18adf08912a0a445"
+    },
+    {
+      "image": "sit_018.jpg",
+      "imageSha256": "dbbc29052eb53b23c7b8663f522af4b0dcb8764e36b0bc72da25870a5f68421b"
+    },
+    {
+      "image": "sit_027.jpg",
+      "imageSha256": "fecf787e9bdbd34bb562724c96095427b21d5e8063f74944463fbf36ada73aad"
+    },
+    {
+      "image": "sit_036.jpg",
+      "imageSha256": "45097410338cda8d7d1d81a02f3aaf70f6fe9118b771ba2a617ec7b6c719e55b"
+    },
+    {
+      "image": "sit_040.jpg",
+      "imageSha256": "b261795f8ec5951b16459087c825ac9779353b2e75c5f6d6b8f20bb6e020055a"
+    },
+    {
+      "image": "sit_044.jpg",
+      "imageSha256": "f9525599237d3048eb2dbb72d9c1cc9e625f5d8e605adc89a5ef40b89d921ed0"
+    },
+    {
+      "image": "sit_050.jpg",
+      "imageSha256": "599317c27c63624c9e6f34f6b0612518cb53640ee432e3a6e3ad381013679035"
+    },
+    {
+      "image": "sit_057.jpg",
+      "imageSha256": "4ae67d7f2cfdeae9e3d7414e15034407f97fd70f63e58389aaa7368f352e530e"
+    },
+    {
+      "image": "sit_066.jpg",
+      "imageSha256": "65b32035bfc284310cb751e11ed9d784afdb72b40dbfd41d9a399cc07115ef88"
+    },
+    {
+      "image": "sit_077.jpg",
+      "imageSha256": "0fa53f920ecf7004915e851ce130d8e9dbe6419e8b120af4a6c3c83f76ad3ed9"
+    },
+    {
+      "image": "sit_086.jpg",
+      "imageSha256": "b332f94aa5086439406f34f080c3a8c0acb8b0a5a0c746942b49ca497b236295"
+    }
+  ],
+  "hashes": {
+    "rocketbox_sit_scene.mjs": "deb30a0364ba0d35839738d3f175d098ef576935f46f7f0981c5c8165bd28913",
+    "proof/records.json": "8c64be91f249d178d2c5507cc7b942373785c772becf0a4b63ee2c15b790aebc",
+    "proof/continuity.json": "c595bbcaab3df20152df5d8fc35695e6d1c39d9cf1a068dbcd21e5f8e69c0fc2",
+    "proof/contact_sheet.jpg": "a4da022802308fa187ac80a068a4982f937b5d6c77006edac9336819d0a74d4b"
+  },
+  "nativeSetupAudit": {
+    "purpose": "Post-render strict setup seam gate and source sample ranges; actual browser setup; 43,44,87,88,117 exact full-row matches against previously rendered source test",
+    "sourceSha256": "aaf0cf3dc0f2667a08ff3894c03231a475cbd283cebdfb0956c17ca0345fc000",
+    "native_metadata_sha256": "6d961613cc340cb277fda34c4befcd34fd6a81ebdaa18662c27c8cb35c939d31",
+    "all_rendered_rows_and_fixed_steps_verified": true
+  }
+}

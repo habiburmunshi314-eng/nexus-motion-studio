@@ -18,6 +18,10 @@ try:
     from .rocketbox_seat_contract import SEAT_VERSION,eligible_seat,seat_world_key
 except ImportError:
     from rocketbox_seat_contract import SEAT_VERSION,eligible_seat,seat_world_key
+try:
+    from .rocketbox_sit_contract import SIT_VERSION,eligible_sit,sit_world_key
+except ImportError:
+    from rocketbox_sit_contract import SIT_VERSION,eligible_sit,sit_world_key
 def integer(x):return type(x) is int
 def number(x):return type(x) in (int,float) and math.isfinite(x)
 def bounded(x,lo,hi):return number(x) and lo<=x<=hi
@@ -26,7 +30,7 @@ def actor_choices(*,story_key,actor_id,clip,sex=None,used_assets=()):
     Pass prior role asset IDs for unique allocation across a batch. Exhaustion
     fails instead of silently changing identity. Separate video runs without
     a shared exclusion ledger may choose the same asset."""
-    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door','walk','phone_talk','seat_idle') or sex not in (None,'male','female'):
+    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door','walk','phone_talk','seat_idle','sit_idle') or sex not in (None,'male','female'):
         raise ValueError('Unsupported generic adult selection')
     used=set(used_assets)
     candidates=[k for k,v in PINS['models'].items() if (sex is None or v['sex']==sex) and clip in PINS['approvedPairs'][k] and k not in used]
@@ -55,7 +59,10 @@ def plan_gesture(q,*,story_key,clip,used_assets=(),asset=None):
     a=q.get('actor_profile')
     if not isinstance(a,dict) or type(a.get('female')) is not bool:raise ValueError('Generic adult sex profile required')
     if asset is None:asset=choose_actor(story_key=story_key,actor_id=a['id'],clip=clip,sex='female' if a['female'] else 'male',used_assets=used_assets)
-    out={**q,'rocketbox_version':SEAT_VERSION if clip=='seat_idle' else WALK_VERSION if clip=='walk' else VERSION,'rocketbox_asset':asset,'rocketbox_clip':clip,'rocketbox_group':q.get('rocketbox_group',q.get('start')),'rocketbox_frames':q.get('rocketbox_frames',q.get('frames'))}
+    out={**q,'rocketbox_version':SIT_VERSION if clip=='sit_idle' else SEAT_VERSION if clip=='seat_idle' else WALK_VERSION if clip=='walk' else VERSION,'rocketbox_asset':asset,'rocketbox_clip':clip,'rocketbox_group':q.get('rocketbox_group',q.get('start')),'rocketbox_frames':q.get('rocketbox_frames',q.get('frames'))}
+    if clip=='sit_idle':
+        if not eligible_sit(out):raise ValueError('Unsupported authored male sit transition')
+        return out
     if clip=='seat_idle':
         if not eligible_seat(out):raise ValueError('Unsupported exact already seated adult')
         return out
@@ -66,6 +73,7 @@ def plan_gesture(q,*,story_key,clip,used_assets=(),asset=None):
     if not eligible(out):raise ValueError('Unsupported stationary adult gesture plan')
     return out
 def world_key(q):
+    if q.get('rocketbox_version')==SIT_VERSION:return sit_world_key(q)
     if q.get('rocketbox_version')==SEAT_VERSION:return seat_world_key(q)
     if q.get('rocketbox_version')==WALK_VERSION:return walking_world_key(q)
     if not eligible(q):raise ValueError('Invalid Rocketbox route')
@@ -126,6 +134,10 @@ def continuity(previous_digest,rows,offset):
 # Narrow lexical opt-in for generic staged gestures. The caller must parse
 # full clauses, not split at commas before matching these exact conditions.
 _PATTERNS={
+ 'sit_idle':[
+  r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult |a )?man sits down on a chair',
+  r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek aadmi kursi par baithta hai',
+ ],
  'seat_idle':[
   r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult |a )?(?:man|woman) (?:is already seated on a chair|is seated on a chair|rests seated on a chair)',
   r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aadmi kursi par baitha hai|mahila kursi par baithi hai|aurat kursi par baithi hai)',
@@ -179,6 +191,11 @@ def held_phone_claim(text):
     if not isinstance(text,str):return False
     t=' '.join(text.casefold().split())
     return bool(re.search(r'\b(?:forest|woodland|jungle|jangal)\b',t) and re.search(r'\b(?:phone|mobile|telephone)\b',t) and re.search(r'\b(?:ear|kaan|phone call|picks? up|calls?)\b',t))
+def sit_transition_claim(text):
+    if not isinstance(text,str):return False
+    t=' '.join(text.casefold().split())
+    if not re.search(r'\b(?:forest|woodland|jungle|jangal)\b',t):return False
+    return bool(re.search(r'\b(?:sits? down|stands? up)\b.{0,40}\bchair\b',t) or re.search(r'\bkursi\b.{0,25}\b(?:baitht[ai]|utht[ai]|uth kar)\b',t))
 def assign_story_assets(plan,story_key,used_assets=()):
     """Pass plan after semantic classification with rocketbox_clip candidate
     field on each generic stationary gesture clause. All visible shots of a
@@ -190,7 +207,7 @@ def assign_story_assets(plan,story_key,used_assets=()):
         if a:by_id.setdefault(a['id'],[]).append(q)
     chosen={};seen=set(used_assets)
     for name,shots in sorted(by_id.items()):
-        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door','walk','phone_talk','seat_idle') for q in shots]
+        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door','walk','phone_talk','seat_idle','sit_idle') for q in shots]
         if not any(flags):continue
         if not all(flags):raise ValueError('Mixed unsupported actor route: preserve same Ara actor throughout instead of recasting')
         profile=shots[0]['actor_profile']
@@ -218,8 +235,8 @@ def validate_story_identity(plan):
     for q in plan:
         a=q.get('actor_profile')
         if not a:continue
-        if q.get('rocketbox_version') in (VERSION,WALK_VERSION,SEAT_VERSION):
-            valid=eligible_seat(q) if q.get('rocketbox_version')==SEAT_VERSION else eligible_walk(q) if q.get('rocketbox_version')==WALK_VERSION else eligible(q)
+        if q.get('rocketbox_version') in (VERSION,WALK_VERSION,SEAT_VERSION,SIT_VERSION):
+            valid=eligible_sit(q) if q.get('rocketbox_version')==SIT_VERSION else eligible_seat(q) if q.get('rocketbox_version')==SEAT_VERSION else eligible_walk(q) if q.get('rocketbox_version')==WALK_VERSION else eligible(q)
             if not valid:raise ValueError('Unsupported selected Rocketbox route')
             k=('rocketbox-model-v1',q['rocketbox_asset'],PINS['models'][q['rocketbox_asset']]['sha256'])
         else:k=('existing',)

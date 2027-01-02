@@ -11,7 +11,7 @@ from scenic_mist_contract import select_scenic_mist
 from far_fir_contract import select_far_fir
 from woodland_dressing_contract import select_woodland_dressing
 from fort_contract import select_fort
-LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'city_bus':15,'civilian_ferry':15,'market_cloth':12,'rocketbox':12,'rocketbox_walk':12,'rocketbox_seat':12,'schwarzschild':24,'windmill':12,'historical_fort':12,'autumn':12}
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'city_bus':15,'civilian_ferry':15,'market_cloth':12,'rocketbox':12,'rocketbox_walk':12,'rocketbox_seat':12,'rocketbox_sit':12,'schwarzschild':24,'windmill':12,'historical_fort':12,'autumn':12}
 def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semantic_synonyms=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
@@ -76,7 +76,7 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semanti
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)
     assert all(a['end']==b['start'] for a,b in zip(tasks,tasks[1:]))
-    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'needs_vehicle':'road_vehicle' in routes,'needs_rocketbox':any(r in ('rocketbox','rocketbox_walk','rocketbox_seat') for r in routes),'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
+    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'needs_vehicle':'road_vehicle' in routes,'needs_rocketbox':any(r in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit') for r in routes),'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
 def main():
     batch=os.getenv('NEXUS_SYNTHETIC_BATCH_JSON','')
     selected=os.getenv('NEXUS_SYNTHETIC_BATCH_STORY','')

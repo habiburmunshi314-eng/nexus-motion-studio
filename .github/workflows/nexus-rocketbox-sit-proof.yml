@@ -1,0 +1,14 @@
+name: NEXUS - Authored male sit transition native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-rocketbox-sit-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "In a dry forest in daylight, an adult man sits down on a chair."
+      smoke_frames: 1

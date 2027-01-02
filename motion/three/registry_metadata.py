@@ -1,4 +1,4 @@
-"""Read-only examples of ten existing route contracts/overlay capabilities.
+"""Read-only examples of eleven existing route contracts/overlay capabilities.
 
 Catalog metadata is not the runtime selector. This does not register new
 routes, infer flags from narration, execute hooks, or supply synthetic proof
@@ -89,7 +89,7 @@ METADATA = MappingProxyType({r.name:r for r in (
         'far_fir_contract.validate_far_fir','far_fir_contract.verify_far_fir',None,None),
     RouteMetadata('rocketbox','rocketbox-stationary-v1','rocketbox_version','rocketbox_group','rocketbox','rocketbox_route.html',
         ('prepare_quality.py','prepare_rocketbox.py'),12,181,
-        (('rocketbox_pins.json','6743f70ac8dd9f62f2d68ff40863b83e66361a7744898219530f07feaf90fe17'),
+        (('rocketbox_pins.json','c17132ecb6f251cbeb461f322883947104e9c56589364e092e9d4cb08f4fd46f'),
         ('rocketbox_environment_pins.json','b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94'),
         ('rocketbox_prop_provenance.json','a933b712ba2bf93271b791a2e7879d310e56b90417d147b78bc51f4e97e546e3'),
         ('rocketbox_door_provenance.json','7c269799e00b37e2d694326d1ec7d1957c0de407f4146e4d6e0891c029aa2cb6'),
@@ -97,16 +97,22 @@ METADATA = MappingProxyType({r.name:r for r in (
         'rocketbox_contract.eligible','rocketbox_contract.validate_meta','rocketbox_contract.validate_row','previousRocketboxPose'),
     RouteMetadata('rocketbox_walk','rocketbox-walk-v1','rocketbox_version','rocketbox_group','rocketbox_walk','rocketbox_walk.html',
         ('prepare_quality.py','prepare_rocketbox.py'),12,181,
-        (('rocketbox_pins.json','6743f70ac8dd9f62f2d68ff40863b83e66361a7744898219530f07feaf90fe17'),
+        (('rocketbox_pins.json','c17132ecb6f251cbeb461f322883947104e9c56589364e092e9d4cb08f4fd46f'),
         ('rocketbox_environment_pins.json','b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94'),
         ('rocketbox_walk_provenance.json','d1e19fb30dd16be69d7d76bc40b2177c3a005baaf351583eb3930fa43072a830')),
         'rocketbox_walk_contract.eligible_walk','rocketbox_walk_contract.verify_walk_meta','rocketbox_walk_contract.verify_walk_row','advanceRocketboxWalk'),
     RouteMetadata('rocketbox_seat','rocketbox-seat-v1','rocketbox_version','rocketbox_group','rocketbox_seat','rocketbox_seat.html',
         ('prepare_quality.py','prepare_rocketbox.py'),12,120,
-        (('rocketbox_pins.json','6743f70ac8dd9f62f2d68ff40863b83e66361a7744898219530f07feaf90fe17'),
+        (('rocketbox_pins.json','c17132ecb6f251cbeb461f322883947104e9c56589364e092e9d4cb08f4fd46f'),
         ('rocketbox_environment_pins.json','b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94'),
         ('rocketbox_seat_provenance.json','66df635f7a991b8b84d54518e38d55850162023755ed6fefd81f2d6cf177df17')),
         'rocketbox_seat_contract.eligible_seat','rocketbox_seat_contract.verify_meta','rocketbox_seat_contract.verify_row','advanceRocketboxSeat'),
+    RouteMetadata('rocketbox_sit','rocketbox-sit-idle-v1','rocketbox_version','rocketbox_group','rocketbox_sit','rocketbox_sit.html',
+        ('prepare_quality.py','prepare_rocketbox.py'),12,118,
+        (('rocketbox_pins.json','c17132ecb6f251cbeb461f322883947104e9c56589364e092e9d4cb08f4fd46f'),
+        ('rocketbox_environment_pins.json','b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94'),
+        ('rocketbox_sit_provenance.json','906c13906fdb175af17de799bc8ea5329470ee79d3315539a10e43856023daad')),
+        'rocketbox_sit_contract.eligible_sit','rocketbox_sit_contract.verify_meta','rocketbox_sit_contract.verify_row','advanceRocketboxSit'),
     RouteMetadata('city_bus','non-step-city-bus-v1','city_bus','bus_group','city_bus','city_bus_scene.html',
         ('prepare_quality.py','prepare_city_bus.py'),15,151,
         (('city_bus_pins.json','85f5e2f2a925e7690fdd799ad020bbb4f1c85a6cef361f47658be3d6e896d44c'),),
@@ -121,7 +127,7 @@ METADATA = MappingProxyType({r.name:r for r in (
 # primary or scenic overlay. Never mutate the original plan.
 OTHER_PRIMARY=('waterfall_route','waterfall_group','ocean_route','ocean_group',
                'road_vehicle','road_vehicle_group','stationary_track','stationary_group')
-# A flag family can have multiple verified versions (stationary, walk and already-seated).
+# A flag family can have multiple verified versions (stationary, walk, already-seated and male sit transition).
 # Select only one already-tagged version; never infer it from auxiliary data.
 AUXILIARY={'rocketbox_version':('rocketbox_clip','rocketbox_asset','rocketbox_prop','rocketbox_source_start'),
            'market_cloth_route':('market_cloth_roles',),

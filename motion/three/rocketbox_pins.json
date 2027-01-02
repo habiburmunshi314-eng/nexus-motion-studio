@@ -135,7 +135,8 @@
       "talk",
       "drink",
       "walk",
-      "seat_idle"
+      "seat_idle",
+      "sit_idle"
     ],
     "Male_Adult_04": [
       "wave",
