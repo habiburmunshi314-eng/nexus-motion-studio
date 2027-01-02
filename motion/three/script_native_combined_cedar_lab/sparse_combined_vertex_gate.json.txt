@@ -1,0 +1,112 @@
+{
+  "status": "actual_combined_skin_geometry_pass_environment_hold",
+  "renderAuthorized": false,
+  "rasterCount": 0,
+  "worldId": "cedar",
+  "actorId": "actor-158de5f113d26847",
+  "sourceCurveSha256": "c3067b4e86d0ecb3e8e90512cf548411f1e2d426f9c49cb4c869ac1944c13102",
+  "metrics": {
+    "maxActorBoundsError": 0,
+    "totalActualSkinVertices": 581163,
+    "totalActualSkinTriangles": 900240,
+    "maxSkinTerrainPenetration": 2.7755575615628914e-16,
+    "minSkinTerrainGap": -2.7755575615628914e-16,
+    "maxCameraActualFrameError": 0,
+    "minActorFrameMargin": 0.4437160454576615,
+    "minCameraGround": 1.7999999999999998,
+    "groundProbes": 581284,
+    "maxGroundRayError": 7.355227538141662e-15,
+    "staticMeshes": 76,
+    "staticInstances": 76,
+    "staticTriangles": 368600,
+    "candidateTriangles": 0,
+    "skinAABBTests": 0,
+    "sightTests": 0,
+    "camTests": 0,
+    "skinCollisionCandidates": 0,
+    "sightOcclusionCandidates": 0,
+    "cameraCollisionCandidates": 0
+  },
+  "forestStats": {
+    "seed": 2317164661,
+    "biome": "temperate_forest",
+    "requestedCover": 0.72,
+    "localCrownEnvelopeProxy": 0.566574839302112,
+    "localCoverageProbeCount": 1089,
+    "canonical": 467,
+    "selected": 68,
+    "hero": 8,
+    "mid": 30,
+    "reservedFar": 30,
+    "triangles": 368600,
+    "upperTriangles": 368660,
+    "shadowTriangles": 94142,
+    "rootProbes": 25008,
+    "independentRays": 68,
+    "maxRootError": 2.4868995751603507e-14,
+    "minRouteGap": 3.5301449728573635,
+    "minActualLowGap": 3.5301449728573635,
+    "fullRootRatio": 0.9433962264150946,
+    "midRootRatio": 0.9310545920273681,
+    "leafHullVertices": [
+      21,
+      21,
+      19
+    ],
+    "cameraOcclusions": 0,
+    "actorSightlineRays": 605,
+    "actualTrackingSourceHashes": {
+      "tracking": "5915204bd1272da248e1857529b0edc5da77c1772b357695aad474e4e672c41d",
+      "curve": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+      "proposal": "bc4c0c60e1efd438bd723a431892f22c107e21903b4ebda3a6e799ce0e8e16c7"
+    },
+    "actualTrackingRootError": 2.7755575615628914e-17,
+    "minActualCameraGround": 1.7999999999999998,
+    "actualBoxReceipts": 121,
+    "species": [
+      "English Oak",
+      "European Beech",
+      "Scots Pine"
+    ],
+    "sourceHeroTriangles": [
+      27220,
+      21564,
+      18138
+    ],
+    "sourceMidTriangles": [
+      7586,
+      6096,
+      4784
+    ],
+    "cameraViews": 121,
+    "nominalActorRootSamples": 122,
+    "actualSourceCurveSamples": 121,
+    "actualPriorActorRigReceipt": true,
+    "combinedSkinCollisionVerified": false,
+    "farLimit": 178,
+    "worldFarRequested": 2600,
+    "rejected": {
+      "density": 97,
+      "route": 0,
+      "root": 0,
+      "slope": 0
+    },
+    "elapsedMs": 7408.399999999907,
+    "geometryPass": true,
+    "reasons": [
+      "HOLD requested local crown coverage not met",
+      "HOLD full far vegetation scope unsupported",
+      "HOLD native far impostor raster not bound"
+    ]
+  },
+  "failures": [],
+  "environmentHolds": [
+    "HOLD requested local crown coverage not met",
+    "HOLD full far vegetation scope unsupported",
+    "HOLD native far impostor raster not bound"
+  ],
+  "collisionExamples": [],
+  "occlusionExamples": [],
+  "cameraExamples": [],
+  "scope": "conservative actual source full skin AABB exclusion against static transformed forest triangles; convex hull of eye plus actual skin AABB protects all actor sight rays; whole skin terrain vertex test; no wind shader deformation, no raster or production visual claim"
+}

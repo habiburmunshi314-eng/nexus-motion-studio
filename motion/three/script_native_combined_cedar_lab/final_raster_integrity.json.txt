@@ -1,0 +1,206 @@
+{
+  "frames": [
+    {
+      "name": "tick-000.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "c1507eee7a439ea640b63b814a6a6d881c2c6025dabdb5da27ea7b6d6c62fd3c",
+      "sampleColors": 15499
+    },
+    {
+      "name": "tick-012.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "925b561c794cbc003d67a42bfd1e5f732053fa017089ecd11d64946633120945",
+      "sampleColors": 15594
+    },
+    {
+      "name": "tick-024.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "233f23ac91c8d0566b392ee507cb7b8d074c20cb11e9af581f5e516eaf543322",
+      "sampleColors": 15728
+    },
+    {
+      "name": "tick-036.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "27bcae9ce6b6872a6bbc75b9d83325d1811dc109a44498757ea9b8cb55f3a589",
+      "sampleColors": 15818
+    },
+    {
+      "name": "tick-048.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "a7f14ecbf07f002325596e7deaa49a0812baa0f0477a4655c093b9185daeeaa6",
+      "sampleColors": 15897
+    },
+    {
+      "name": "tick-059.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "872b8ba7f6946d05612372e3349942edb91c7615f2dc65670e6df5b8dd5083b6",
+      "sampleColors": 15857
+    },
+    {
+      "name": "tick-060.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "9818ccbf5f32d5f0ce64fd5fa1e1dafdd52b7bed0431feae4f007485fefdb1fa",
+      "sampleColors": 15865
+    },
+    {
+      "name": "tick-072.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "964f2fa841474fb30960274a039ad0ebc6546211ddebfaa4bcd71f6da757ed97",
+      "sampleColors": 15851
+    },
+    {
+      "name": "tick-096.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "6724f638474feaa24dbe9034fab2032632f7efc6fe2ec5ff5b77db35f5f88b03",
+      "sampleColors": 15928
+    },
+    {
+      "name": "tick-119.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "f39c6085853039442f15cc16104df10087131681a17dad1300762586404338de",
+      "sampleColors": 16033
+    }
+  ],
+  "all10Unique": true,
+  "nativeRenderStats": [
+    {
+      "tick": 0,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 746048,
+      "drawCalls": 128,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 1,
+      "sha256": "c1507eee7a439ea640b63b814a6a6d881c2c6025dabdb5da27ea7b6d6c62fd3c"
+    },
+    {
+      "tick": 12,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 746048,
+      "drawCalls": 128,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 2,
+      "sha256": "925b561c794cbc003d67a42bfd1e5f732053fa017089ecd11d64946633120945"
+    },
+    {
+      "tick": 24,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 747456,
+      "drawCalls": 129,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 3,
+      "sha256": "233f23ac91c8d0566b392ee507cb7b8d074c20cb11e9af581f5e516eaf543322"
+    },
+    {
+      "tick": 36,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 748918,
+      "drawCalls": 130,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 4,
+      "sha256": "27bcae9ce6b6872a6bbc75b9d83325d1811dc109a44498757ea9b8cb55f3a589"
+    },
+    {
+      "tick": 48,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 747510,
+      "drawCalls": 129,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 5,
+      "sha256": "a7f14ecbf07f002325596e7deaa49a0812baa0f0477a4655c093b9185daeeaa6"
+    },
+    {
+      "tick": 59,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 717064,
+      "drawCalls": 127,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 6,
+      "sha256": "872b8ba7f6946d05612372e3349942edb91c7615f2dc65670e6df5b8dd5083b6"
+    },
+    {
+      "tick": 60,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 720386,
+      "drawCalls": 128,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 7,
+      "sha256": "9818ccbf5f32d5f0ce64fd5fa1e1dafdd52b7bed0431feae4f007485fefdb1fa"
+    },
+    {
+      "tick": 72,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 720386,
+      "drawCalls": 128,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 8,
+      "sha256": "964f2fa841474fb30960274a039ad0ebc6546211ddebfaa4bcd71f6da757ed97"
+    },
+    {
+      "tick": 96,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 723708,
+      "drawCalls": 129,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 9,
+      "sha256": "6724f638474feaa24dbe9034fab2032632f7efc6fe2ec5ff5b77db35f5f88b03"
+    },
+    {
+      "tick": 119,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 723708,
+      "drawCalls": 129,
+      "glError": 0,
+      "actorId": "actor-158de5f113d26847",
+      "worldId": "cedar",
+      "renderedCount": 10,
+      "sha256": "f39c6085853039442f15cc16104df10087131681a17dad1300762586404338de"
+    }
+  ],
+  "contactSheetSHA256": "0fd78c5cc60b51d2847093435f28d88afdc4fa0a00cf4a13f20dd983c125c51b",
+  "visualGrade": "HOLD premium; coherent native combined diagnostic only",
+  "review": [
+    "Full consistent character visible in each sampled frame; body scale varies naturally and gait changes with source phase.",
+    "Textured forest floor and tree shadows, no obvious foreground tree intersection.",
+    "Background local trees visible but far scenery mostly occluded or plain green; not rich distant atmosphere.",
+    "Repeated ground texture and smooth grey trunks; no visible low foliage/grass understory; contact shadow does not always visually anchor shoe despite exact measured contact.",
+    "No full motion video or dynamic wind quality review."
+  ]
+}

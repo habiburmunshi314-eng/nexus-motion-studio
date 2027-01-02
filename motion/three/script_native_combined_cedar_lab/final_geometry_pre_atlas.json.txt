@@ -1,0 +1,357 @@
+{
+  "status": "actual_combined_skin_geometry_pass_environment_hold",
+  "renderAuthorized": false,
+  "rasterCount": 0,
+  "worldId": "cedar",
+  "actorId": "actor-158de5f113d26847",
+  "sourceCurveSha256": "c3067b4e86d0ecb3e8e90512cf548411f1e2d426f9c49cb4c869ac1944c13102",
+  "metrics": {
+    "maxActorBoundsError": 0,
+    "totalActualSkinVertices": 581163,
+    "totalActualSkinTriangles": 900240,
+    "maxSkinTerrainPenetration": 2.7755575615628914e-16,
+    "minSkinTerrainGap": -2.7755575615628914e-16,
+    "maxCameraActualFrameError": 0,
+    "minActorFrameMargin": 0.4437160454576615,
+    "minCameraGround": 1.7999999999999998,
+    "groundProbes": 581284,
+    "maxGroundRayError": 7.355227538141662e-15,
+    "exactSkinGroundTriangles": 900240,
+    "exactSkinGroundOverlapPolygons": 6023,
+    "maxTriangleGroundPenetration": 2.7755575615628914e-16,
+    "triangleAboveTerrainFastReject": 894456,
+    "staticMeshes": 111,
+    "staticInstances": 111,
+    "staticTriangles": 582606,
+    "candidateTriangles": 0,
+    "skinAABBTests": 0,
+    "sightTests": 0,
+    "camTests": 0,
+    "skinCollisionCandidates": 0,
+    "sightOcclusionCandidates": 0,
+    "cameraCollisionCandidates": 0
+  },
+  "forestStats": {
+    "geometryPass": true,
+    "reasons": [
+      "HOLD native source depth atlas binding pending"
+    ],
+    "local": {
+      "seed": 2317164661,
+      "biome": "temperate_forest",
+      "requestedCover": 0.72,
+      "spacing": 9.00364239023253,
+      "localCenterCount": 57,
+      "meanLocalCrownArea": 157.6868710096505,
+      "sourceCrownAreas": [
+        132.21185957265493,
+        190.13919063281895,
+        136.1463678440062
+      ],
+      "calibration": {
+        "observedDensity": 0.0037,
+        "targetDensity": 0.005633695470929756,
+        "overlapFactor": 1.435716509210767,
+        "meanLocalCrownArea": 157.38184477714677,
+        "baselineSpacing": 11.11,
+        "spacing": 9.00364239023253,
+        "observedCover": 0.566574839302112,
+        "targetCover": 0.72
+      },
+      "localCrownEnvelopeProxy": 0.7667584940312213,
+      "localCoverageProbeCount": 1089,
+      "canonical": 706,
+      "selected": 102,
+      "hero": 13,
+      "mid": 32,
+      "reservedFar": 57,
+      "triangles": 472552,
+      "upperTriangles": 472666,
+      "shadowTriangles": 164490,
+      "rootProbes": 37766,
+      "independentRays": 102,
+      "maxRootError": 2.4868995751603507e-14,
+      "minRouteGap": 2.0963102161572964,
+      "minActualLowGap": 2.0963102161572964,
+      "fullRootRatio": 0.9433962264150946,
+      "midRootRatio": 0.9310545920273681,
+      "leafHullVertices": [
+        21,
+        21,
+        19
+      ],
+      "cameraOcclusions": 0,
+      "actorSightlineRays": 605,
+      "actualTrackingSourceHashes": {
+        "tracking": "5915204bd1272da248e1857529b0edc5da77c1772b357695aad474e4e672c41d",
+        "curve": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+        "proposal": "bc4c0c60e1efd438bd723a431892f22c107e21903b4ebda3a6e799ce0e8e16c7"
+      },
+      "actualTrackingRootError": 2.7755575615628914e-17,
+      "minActualCameraGround": 1.7999999999999998,
+      "actualBoxReceipts": 121,
+      "species": [
+        "English Oak",
+        "European Beech",
+        "Scots Pine"
+      ],
+      "sourceHeroTriangles": [
+        27220,
+        21564,
+        18138
+      ],
+      "sourceMidTriangles": [
+        7586,
+        6096,
+        4784
+      ],
+      "cameraViews": 121,
+      "nominalActorRootSamples": 122,
+      "actualSourceCurveSamples": 121,
+      "actualPriorActorRigReceipt": true,
+      "combinedSkinCollisionVerified": false,
+      "farLimit": 178,
+      "worldFarRequested": 2600,
+      "rejected": {
+        "density": 149,
+        "route": 0,
+        "root": 0,
+        "slope": 0
+      },
+      "elapsedMs": 4165.5,
+      "geometryPass": true,
+      "reasons": [
+        "HOLD full far vegetation scope unsupported",
+        "HOLD native far impostor raster not bound"
+      ]
+    },
+    "far": {
+      "seed": 2317164661,
+      "scope": "actual aggregated far relief; no individual far trees or alpha foliage coverage",
+      "sourceProfiles": [
+        {
+          "radius": 7.670590886655014,
+          "height": 10.243084907531738,
+          "bins": [
+            0.959872458406393,
+            0.9870456665902901,
+            1,
+            0.9858270256007712,
+            0.9403499023755818,
+            0.8477357009857781,
+            0.8076565735807684,
+            0.7731868351021116
+          ],
+          "samples": [
+            826,
+            5864,
+            8163,
+            8408,
+            5636,
+            3636,
+            2006,
+            361
+          ],
+          "leafVertices": 34900,
+          "color": [
+            0.07435521496082431,
+            0.13730123544849765,
+            0.020179547185799913
+          ],
+          "opaqueColorPixels": 8983,
+          "textureWidth": 128,
+          "textureHeight": 128
+        },
+        {
+          "radius": 9.802081679863173,
+          "height": 18.619842529296875,
+          "bins": [
+            0.9765502716611897,
+            1,
+            0.975165229826186,
+            0.9224645979988035,
+            0.9077095642767584,
+            0.897974116384079,
+            0.8848239528956706,
+            0.7907043113409328
+          ],
+          "samples": [
+            1840,
+            5963,
+            6559,
+            5572,
+            3710,
+            1647,
+            594,
+            103
+          ],
+          "leafVertices": 25988,
+          "color": [
+            0.039476809386902734,
+            0.08845291553689373,
+            0.006477401136258299
+          ],
+          "opaqueColorPixels": 8997,
+          "textureWidth": 128,
+          "textureHeight": 128
+        },
+        {
+          "radius": 8.913797135232583,
+          "height": 15.899128913879395,
+          "bins": [
+            0.9474574039622841,
+            0.9778236979457989,
+            0.990906906989766,
+            0.9838992360890133,
+            1,
+            0.9599569803337383,
+            0.8296495594712996,
+            0.7970617423984544
+          ],
+          "samples": [
+            403,
+            3271,
+            6140,
+            5546,
+            2375,
+            541,
+            118,
+            22
+          ],
+          "leafVertices": 18416,
+          "color": [
+            0.06301180443822753,
+            0.10802430619808774,
+            0.044533543511222524
+          ],
+          "opaqueColorPixels": 4423,
+          "textureWidth": 128,
+          "textureHeight": 128
+        }
+      ],
+      "species": [
+        "English Oak",
+        "European Beech",
+        "Scots Pine"
+      ],
+      "crownSpacing": 9.00364239023253,
+      "inner": 178,
+      "limit": 2600,
+      "vertices": 32761,
+      "roofTris": 47070,
+      "combinedUpperTriangles": 519736,
+      "shadowTriangles": 164490,
+      "coverage": 0.7200131555526815,
+      "requestedCover": 0.72,
+      "possibleArea": 26913263.999989804,
+      "actualArea": 19377904.138855044,
+      "omittedLow": 0,
+      "roofMinClear": 10.863919463222317,
+      "maxOffset": 22.32448511660433,
+      "groundRays": 101,
+      "roofRayProof": 101,
+      "maxGroundRayError": 3.197442310920451e-14,
+      "cameras": 11,
+      "cameraSamples": 539,
+      "actualAabbRays": 605,
+      "farVisible": 0,
+      "farBehindLocal": 37,
+      "targetBlocked": 0,
+      "geometryPass": true,
+      "reasons": [
+        "HOLD aggregate canopy is not individually rooted trees or premium visual",
+        "HOLD local native far impostors unbound",
+        "HOLD prior actor AABB receipts only; combined native skin/scene render unverified"
+      ]
+    },
+    "lod": {
+      "geometryPass": true,
+      "cards": 47,
+      "promotions": 10,
+      "underresolved": 0,
+      "tiles": [
+        384,
+        384,
+        128
+      ],
+      "padding": 2,
+      "atlasPersistentBytes": 62259200,
+      "atlasScratchBytes": 1769472,
+      "peakAtlasEstimateBytes": 64028672,
+      "combinedUpperTriangles": 582700,
+      "shadowTriangles": 164490,
+      "minCardActorCameraGap": 117.24764048307337,
+      "midSightHits": 0,
+      "actualViews": 121,
+      "combinations": 81,
+      "maxPixelDemand": 454.31338771959895,
+      "maxRemainingPixelDemand": 366.43491463370094,
+      "actualCardMaxPxBySpecies": [
+        362.4181110594087,
+        366.43491463370094,
+        0
+      ],
+      "sourceBounds": [
+        {
+          "center": [
+            -0.417712926864624,
+            5.121542453765869,
+            0.05427813529968262
+          ],
+          "base": 0,
+          "height": 10.243084907531738,
+          "radius": 8.035861129327897,
+          "vertices": 45654
+        },
+        {
+          "center": [
+            -0.9356539249420166,
+            9.309921264648438,
+            0.5483531951904297
+          ],
+          "base": 0,
+          "height": 18.619842529296875,
+          "radius": 10.614245181054208,
+          "vertices": 34982
+        },
+        {
+          "center": [
+            -0.8055734634399414,
+            7.949564456939697,
+            -0.5062215328216553
+          ],
+          "base": 0,
+          "height": 15.899128913879395,
+          "radius": 9.372426013997472,
+          "vertices": 27819
+        }
+      ],
+      "sourceMidTriangles": [
+        7586,
+        6096,
+        4784
+      ],
+      "nativeAtlasNotYetBaked": true,
+      "qualityHold": true,
+      "productionEligible": false
+    },
+    "cardConservativeSightlineClearance": {
+      "minCardActorCameraGap": 117.24764048307337,
+      "maxEyeToActorBoundsDistance": 4.871467651289517,
+      "pass": true
+    },
+    "qualityCaveats": [
+      "Aggregate far canopy is source-profile geometry, not individual far trees",
+      "No visual quality, premium or scenic approval",
+      "No wind shader deformation in combined geometry proof"
+    ]
+  },
+  "failures": [],
+  "environmentHolds": [
+    "HOLD native source depth atlas binding pending"
+  ],
+  "collisionExamples": [],
+  "occlusionExamples": [],
+  "cameraExamples": [],
+  "scope": "conservative actual source full skin AABB exclusion against static transformed forest triangles; convex hull of eye plus actual skin AABB protects all actor sight rays; whole skin triangle/terrain overlap clipping and vertex test; no wind shader deformation, no raster or production visual claim"
+}

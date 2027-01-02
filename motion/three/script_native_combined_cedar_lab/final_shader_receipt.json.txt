@@ -1,0 +1,180 @@
+{
+  "programs": [
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    },
+    {
+      "linked": true,
+      "log": "",
+      "vertexLog": "",
+      "fragmentLog": ""
+    }
+  ],
+  "glError": 0,
+  "renderCalls": 0,
+  "textureProof": [
+    {
+      "filename": "forest_floor_Diffuse.jpg",
+      "sha": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "forest_floor_nor_gl.jpg",
+      "sha": "681f3de8c756c4d19bcda33039f953295498f38b1425ce9d56b37d6f97f6e518",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "forest_floor_Rough.jpg",
+      "sha": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "ambientcg_grass002_Diffuse.jpg",
+      "sha": "9d6d920f27a38376747e0ac9458ee6449a94d382d2626b3d215d769231a023fd",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "ambientcg_grass002_nor_gl.jpg",
+      "sha": "23ab371ce30f33f54fca8d4c9a0a35d7e70f54ad910e6e7eb5f747b989ab9889",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "ambientcg_grass002_Rough.jpg",
+      "sha": "3fd5990ed6677e8dde54d4e56e99697a770ccafcedaea74bd538eeb6cef4cf6b",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "rocky_terrain_Diffuse.jpg",
+      "sha": "429315865fd89c150272592f6d93def174c6f69804a565ff08e53627a885579b",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "rocky_terrain_nor_gl.jpg",
+      "sha": "a6556e1220c6e6c822e68ceeb9589719e4db8c87340199657cc705fea6ecf391",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "filename": "rocky_terrain_Rough.jpg",
+      "sha": "b37dfff29fff10a219bfe73886940625df63b345289ea6b71ec5f6ddadc8adcb",
+      "width": 1024,
+      "height": 1024
+    }
+  ],
+  "atlasProof": {
+    "actualNativeCards": 47,
+    "triangles": 94,
+    "actualAtlasBounds": [
+      {
+        "species": "English Oak",
+        "center": [
+          -0.417712926864624,
+          5.121542453765869,
+          0.05427813529968262
+        ],
+        "radius": 8.120449141215557,
+        "tile": 384,
+        "bytes": 29491200,
+        "scratchBytes": 1769472
+      },
+      {
+        "species": "European Beech",
+        "center": [
+          -0.9356539249420166,
+          9.309921264648438,
+          0.5483531951904297
+        ],
+        "radius": 10.725974077696883,
+        "tile": 384,
+        "bytes": 29491200,
+        "scratchBytes": 1769472
+      }
+    ],
+    "depthReconstruction": true,
+    "qualityHold": true,
+    "productionEligible": false,
+    "glError": 0,
+    "elapsedMs": 6121.299999999988,
+    "sourceCardSphereExclusion": {
+      "minCardActorCameraGap": 117.24764048307337,
+      "maxEyeToActorBoundsDistance": 4.871467651289517,
+      "pass": true
+    }
+  },
+  "geometry": {
+    "vertices": 25281,
+    "triangles": 48672,
+    "seamVertices": 632
+  },
+  "macroMaterialScope": "actual no-trail material, diagnostic only"
+}

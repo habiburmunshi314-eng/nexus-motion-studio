@@ -1,0 +1,47 @@
+{
+  "forest_source_sha256": {
+    "script_world_tracking_vegetation.mjs": "d5d47454339fab31f68794ea6472c2f5c68d23ad2abd571d8e7288733c73b5a2",
+    "script_world_tracking_far_canopy.mjs": "ad549d2305f2de77cf55b47c13ddaf89f17299a8e1d505cd559d715288137e26",
+    "script_world_tracking_native_lod.mjs": "3cbcc072722cec4796997c4f61d58e5a1b8259ece6a44a467fd6e1032aa88eca",
+    "script_world_triangle_sampler.mjs": "cbd4fd0b2d9598547c05e86cc0951bb432465b56e6dc69b847e2d3cb5a1a2aa9",
+    "forest_atlas_budget.mjs": "3e685c84b8aeeb2493f45bc5c9e3aa5bdf2ca430362763ca8d6d5da2e19deb76",
+    "view_forest_native.mjs": "88c360fd3f2e9de8e4552d528e1ffcdc362744b9d0450c1026cce91ff314c692",
+    "view_forest_plan.mjs": "8b6e904e866647c102d163212ccfd198bbb18e6bd1b07cc47cce02cfba7371d8",
+    "script_world_macro_guard.mjs": "2d01d0c15681284d782555336a9094fc8ce18a50da5b324f7ae172fec22c7e4c",
+    "landscape.mjs": "8b63d1dc7684d066da85f4adf5a176991c839f3ff911e7c9287ab01fc5688118",
+    "road_extension.mjs": "b5ab901692547754046b7af59bdc98b655d178f4e3abc328ef17fc2d7b4d61b4",
+    "view_forest_sources/poisson.mjs": "fc58fc967a8884f748df0066a373d8f31769578caeb6789ab74f8ac372187544",
+    "view_forest_sources/random.mjs": "315a3f03e95b99bfceb02ea25817eb4310aa6ab39dfbc72dfe779f70fdae1259",
+    "procedural_world_terrain_lab/terrain.mjs": "91381fa6780884699e939a3df80bf11704541b8828dff7444b2c91456f451098",
+    "script_native_path_lab/path_gate.mjs": "f2a0640988555dfd3f333d8fe4644c668c47b48e26e9bbce9db1c075b34c36ef"
+  },
+  "repo_source_sha256": {
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "script_world_macro_material.mjs": "9d136421e90f99ae4e0db74ff2ef0de7ff86b658039368ca6c230237d92922f9",
+    "script_world_macro_asset_receipt.json": "9dbc1c40b5f323e7a255543d52a1ee82ce3ced0a54b7cbafa26f12927177a39f",
+    "script_terrain_macro_statistics.json": "f59f27155022a63719de51aadbed77737b3aefb69e92e1f1749d179904e66dc5",
+    "script_world_macro_guard.mjs": "2d01d0c15681284d782555336a9094fc8ce18a50da5b324f7ae172fec22c7e4c",
+    "script_locomotion_lab/script_walk_speed_path.mjs": "b122af8f9156f8d4ebf83d4cb1be0330b587844becd3872bf3db34360d185e61",
+    "script_native_path_lab/path_gate.mjs": "f2a0640988555dfd3f333d8fe4644c668c47b48e26e9bbce9db1c075b34c36ef",
+    "procedural_world_terrain_lab/terrain.mjs": "91381fa6780884699e939a3df80bf11704541b8828dff7444b2c91456f451098",
+    "landscape.mjs": "8b63d1dc7684d066da85f4adf5a176991c839f3ff911e7c9287ab01fc5688118"
+  },
+  "source_model_sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+  "source_animation_sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+  "proof_files_sha256": {
+    "final_geometry_pre_atlas.json.txt": "47ca55fcac6df4112616cb8723d013e7466e828efb7a4f65c9cc28a39cb9b5d0",
+    "final_geometry_post_atlas.json.txt": "9e46fad90e6fd036056b234e7577f8480868d00916dacd8a039df7e371f37766",
+    "final_shader_receipt.json.txt": "5b0607f864244eb48adcd2d94103e07a5f745d4a5c1d5c51a0e255aec30ff19b",
+    "actual_tracking_receipt.json.txt": "5915204bd1272da248e1857529b0edc5da77c1772b357695aad474e4e672c41d",
+    "source_curve_receipt.json.txt": "46c0f700c692d478123a659abb1ae789c50f5127521df21b1811ab5db2bb1dc2",
+    "proposal.json": "bc4c0c60e1efd438bd723a431892f22c107e21903b4ebda3a6e799ce0e8e16c7",
+    "gate.mjs": "3dad06100c1c15023ffc0e3b14393ce77bfa3d037b986aa0bbad6b4e6fa35efa",
+    "combined_gate.mjs": "bc1fdb53959d52456df18aeb70a6ef3e7c22fe08dc2758371d96869043a1f7b9",
+    "run.py": "35440bae535cde8e21fed3710938dd1793b9a2c8f9fc1bcae190b1b23cdb076a",
+    "final_raster_receipt.json.txt": "f80436bb6bc744a75bd6b8df7e9c54b093f66c7416d49a8a87dd0b280e064a3b",
+    "final_raster_integrity.json.txt": "7e5664d410ec6df4aa5fd82797054198a66e547da0e157fd9042d4816bba2eda"
+  },
+  "renderAuthorized": false,
+  "visualGrade": "technical combined native proof PASS; premium visual HOLD",
+  "nativeRepresentativeCount": 10
+}
