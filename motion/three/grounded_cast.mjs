@@ -21,8 +21,8 @@ export function collectSoles(model,T){
  }
  return sole;
 }
-export function measureSoles({sole,controller,world,T}){
- const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0)),out={};
+export function measureSoles({sole,controller,world,T,verifyRaycast=false}){
+ const ray=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0)),out={},hit={point:new T.Vector3(),normal:new T.Vector3(),distance:0};
  for(const side of ['left','right']){
   let candidates=[];
   for(const {mesh,indices} of sole[side])for(const idx of indices){
@@ -32,7 +32,16 @@ export function measureSoles({sole,controller,world,T}){
    if(candidates.length<12||approx<candidates.at(-1).approx){candidates.push({p,approx});candidates.sort((a,b)=>a.approx-b.approx);if(candidates.length>12)candidates.pop();}
   }
   let min=Infinity,max=-Infinity;
-  for(const {p} of candidates){ray.ray.origin.set(p.x,p.y+2,p.z);const hit=ray.intersectObjects(world.walkMeshes,false)[0];if(!hit)throw Error('Rendered sole left ground mesh');const d=p.y-hit.point.y;min=Math.min(min,d);max=Math.max(max,d);}
+  for(const {p} of candidates){
+   ray.ray.origin.set(p.x,p.y+2,p.z);
+   let y;
+   if(world.groundDetector){
+    if(!world.groundDetector.castDown(ray.ray.origin,4,hit))throw Error('Rendered sole left ground mesh');
+    y=hit.point.y;
+    if(verifyRaycast){const exact=ray.intersectObjects(world.walkMeshes,false)[0];if(!exact||Math.abs(exact.point.y-y)>1e-5)throw Error('Accelerated mesh floor disagrees with independent exact raycast');}
+   }else{const exact=ray.intersectObjects(world.walkMeshes,false)[0];if(!exact)throw Error('Rendered sole left ground mesh');y=exact.point.y;}
+   const d=p.y-y;min=Math.min(min,d);max=Math.max(max,d);
+  }
   out[side]={phase:controller.human.footPhase(side),minGap:min,maxSampleGap:max,samples:candidates.length};
  }
  return out;
@@ -51,24 +60,25 @@ export async function createGroundedCast({scene,world,profile,modelRecord,T,depe
  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  // Start on exact displayed terrain, facing the forward direction of the trail.
  const z0=route?.startZ??7,lane=route?.laneOffset??0,dir=route?Math.sign(route.endZ-route.startZ):-1,x0=world.trail(z0)+lane;if(route&&(![-1,1].includes(dir)||!Number.isFinite(lane)||!Number.isFinite(z0)||Math.abs(lane)+.55>world.trailHalfWidth))throw Error('Invalid bounded walking route');model.position.set(x0,world.heightAt(x0,z0),z0);model.rotation.y=dir<0?Math.PI:0;model.updateMatrixWorld(true);scene.updateMatrixWorld(true);
- const ctrl=createGroundedActor({model,mapping:unprefix(dependency.mixamoMapping),terrain:world.walkMeshes,dependency,fps:30,config:route?{walkSpeed:route.walkSpeed}: {}});
+ world.groundDetector??=new dependency.StaticGroundDetector(world.walkMeshes);
+ const ctrl=createGroundedActor({model,mapping:unprefix(dependency.mixamoMapping),terrain:world.walkMeshes,dependency,groundDetector:world.groundDetector,fps:30,config:route?{walkSpeed:route.walkSpeed,...(route.stepLength?{stepLength:route.stepLength,stepFrequency:route.stepFrequency,walkLandingLead:.60}: {})}: {walkSpeed:.93,stepLength:.50,stepFrequency:1.85,walkLandingLead:.60}});
  ctrl.renderFrame(15);
- let nextZ=route?.endZ??(z0-6),frame=-1,visualRest=null,corrections=[];
+ let nextZ=route?.endZ??(z0-6),frame=-1,visualRest=null,corrections=[],lastSoles=null;
  const chains=Object.fromEntries(['left','right'].map(side=>{const k=side[0].toUpperCase()+side.slice(1);return [side,['UpLeg','Leg','Foot'].map(n=>model.getObjectByName(k+n))]}));
- const solver=route?new dependency.TwoBoneIK():null;
+ const solver=walk?new dependency.TwoBoneIK():null;
  // The controller uses an ankle estimate. Some real shoe shapes extend
  // differently on slopes. Correct the actual visible planted mesh with a
  // bounded two-bone IK pass, preserving limb lengths and ankle orientation.
  // Restore the simulation pose before advancing the controller clock.
  const restore=()=>{if(visualRest){for(const [bone,q] of visualRest)bone.quaternion.copy(q);model.updateMatrixWorld(true);visualRest=null;}};
- const sample=()=>measureSoles({sole,controller:ctrl,world,T});
+ const sample=()=>measureSoles({sole,controller:ctrl,world,T,verifyRaycast:frame===0});
  const correct=()=>{
   let report=sample();if(!solver||visualRest)return report;corrections=[];
   for(let pass=0;pass<2;pass++){
    let changed=false;
    for(const [side,value] of Object.entries(report)){
     const gap=value.minGap;if(value.phase!=='PLANTED'||Math.abs(gap)<.009)continue;
-    if(Math.abs(gap)>.075)throw Error('Actual shoe requires unsupported large IK correction: '+gap);
+    if(Math.abs(gap)>.075)throw Error('Actual shoe requires unsupported large IK correction: '+JSON.stringify({id:profile.id,frame,side,gap,position:ctrl.human.position.toArray()}));
     if(!visualRest)visualRest=Object.values(chains).flat().map(b=>[b,b.quaternion.clone()]);
     const [rootBone,middleBone,endBone]=chains[side];
     const target=endBone.getWorldPosition(new T.Vector3());target.y-=gap;
@@ -83,12 +93,22 @@ export async function createGroundedCast({scene,world,profile,modelRecord,T,depe
   return report;
  };
  const target=()=>ctrl.moveTo(new T.Vector3(world.trail(nextZ)+lane,world.heightAt(world.trail(nextZ)+lane,nextZ),nextZ));
- if(walk)target();
+ const startDelay=route?.startDelay??0;
+ if(walk&&startDelay===0)target();
  const at=(n,{measure=true}={})=>{
   if(!Number.isInteger(n)||n<frame||n>9000)throw RangeError('Non-monotonic or invalid actor frame');
-  if(n>frame){restore();corrections=[];}
-  while(frame<n){frame++;const p=ctrl.human.position;if(walk&&!route&&p.z<nextZ+.45&&nextZ>-50){nextZ-=6;target();}ctrl.renderFrame(frame+15);}
-  const p=ctrl.human.position,soles=measure?correct():null;return{id:profile.id,modelSha256:digest,frame,position:{x:p.x,y:p.y,z:p.z},speed:ctrl.human.speed,contactCount:ctrl.contacts.length,sole:soles,corrections:measure?corrections.slice():[]};
+  // The visual IK pass updates skeleton matrices that the next controller
+  // step observes. Every fixed tick must run the same correction/restoration
+  // sequence, even when a shard seeks directly to a later frame.
+  while(frame<n){
+   restore();corrections=[];frame++;
+   if(walk&&startDelay>0&&frame===startDelay)target();
+   const p=ctrl.human.position;
+   if(walk&&!route&&p.z<nextZ+.45&&nextZ>-50){nextZ-=6;target();}
+   ctrl.renderFrame(frame+15);lastSoles=correct();
+   for(const v of Object.values(lastSoles))if(v.phase==='PLANTED'&&Math.abs(v.minGap)>(route ? .035 : .03))throw Error('Continuous actual planted sole gate: '+JSON.stringify({id:profile.id,frame,gap:v.minGap}));
+  }
+  const p=ctrl.human.position,soles=measure?lastSoles:null;return{id:profile.id,modelSha256:digest,frame,position:{x:p.x,y:p.y,z:p.z},speed:ctrl.human.speed,contactCount:ctrl.contacts.length,sole:soles,corrections:measure?corrections.slice():[]};
  };
  return {id:profile.id,model,calibration,modelSha256:digest,frame:at,dispose(){scene.remove(model);model.traverse(o=>{o.geometry?.dispose();for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m){for(const x of Object.values(m))if(x?.isTexture)x.dispose();m.dispose()}});}};
 }

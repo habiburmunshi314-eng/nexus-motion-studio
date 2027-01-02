@@ -1,0 +1,190 @@
+name: NEXUS - Full gait recovery and verified reuse
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-gait-recovery-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nexus-gait-recovery-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PREVIOUS_RUN: '53233703521'
+  EXPECTED_PLAN: 'ad35e4c57e6bc52e1cf54b788f5cb69721db5d3579f156944904b062d88e3c2e'
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.recovery.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-plan-${{ env.PREVIOUS_RUN }}
+          path: motion/output
+      - name: Validate unchanged plan and select changed actor routes
+        id: recovery
+        working-directory: motion
+        run: |
+          PYTHONPATH=three python - <<'PY'
+          from plan_lab_job import build
+          from pathlib import Path
+          import json,os
+          out=Path('output')
+          p,t,m=build((out/'script.txt').read_text())
+          assert m['plan_id']==os.environ['EXPECTED_PLAN'] and m['frames']==408
+          assert p==json.loads((out/'plan.json').read_text())
+          assert t==json.loads((out/'shards.json').read_text())
+          changed=[x for x in t if x['route'] in ('grounded','crowd')]
+          reused=[x for x in t if x['route'] in ('interior','planet')]
+          assert [x['index'] for x in reused]==[9,10,11]
+          assert len(changed)==11 and sum(x['end']-x['start'] for x in reused)==161
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps({'include':changed},separators=(',',':'))+'\n')
+          print('Render 247 changed actor frames; reuse 161 untouched frames')
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: motion
+    env:
+      NEXUS_CAST_BACKEND: mixed
+      FIRST_FRAME: ${{ matrix.start }}
+      LAST_FRAME: ${{ matrix.end }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-plan-${{ env.PREVIOUS_RUN }}
+          path: motion/output
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-roster-${{ env.PREVIOUS_RUN }}
+          path: motion/three/vendor/ara-human/profile_tests
+      - name: Install audited native dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          python three/prepare_quality.py
+          cd three
+          python - <<'PY'
+          from prepare_humans import checkout, ROOT
+          checkout(ROOT/'vendor'/'human-locomotion','https://github.com/PabloMesquida/three-procedural-locomotion.git','55513e46e0998af456953eefc95942ba53b1b90c',['src','scripts','docs'])
+          PY
+          cd vendor/human-locomotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Render changed gait with exact saved model bytes
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test three/*.test.mjs
+          python -u three/quality_render.py output/plan.json output/shard "$FIRST_FRAME" "$LAST_FRAME"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: nexus-gait-repaired-${{ matrix.index }}-${{ github.run_id }}
+          path: |
+            motion/output/shard/Nexus_Quality_Shard.mp4
+            motion/output/shard/quality_manifest.json
+            motion/output/shard/proof_*.jpg
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: nexus-gait-failed-${{ matrix.index }}-${{ github.run_id }}
+          path: |
+            motion/output/shard/quality_manifest.json
+            motion/output/shard/proof_*.jpg
+          retention-days: 7
+          if-no-files-found: warn
+  join:
+    needs: [plan,render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-plan-${{ env.PREVIOUS_RUN }}
+          path: motion/output
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-shard-9-${{ env.PREVIOUS_RUN }}
+          path: motion/output/shards/previous-9
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-shard-10-${{ env.PREVIOUS_RUN }}
+          path: motion/output/shards/previous-10
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.PREVIOUS_RUN }}
+          github-token: ${{ github.token }}
+          name: nexus-lab-shard-11-${{ env.PREVIOUS_RUN }}
+          path: motion/output/shards/previous-11
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexus-gait-repaired-*-${{ github.run_id }}
+          path: motion/output/shards
+      - name: Verify all actor frames and 161 untouched frames before mux
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -u three/join_quality_shards.py output/plan.json output/joined output/shards/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NEXUS-Lab-recovered-1080p-${{ github.run_id }}
+          path: |
+            motion/output/joined/Nexus_Quality_Lab.mp4
+            motion/output/joined/joined_manifest.json
+            motion/output/plan.json
+            motion/output/lab_plan_manifest.json
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error

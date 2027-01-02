@@ -198,3 +198,78 @@ model digest changes. No claim of arbitrary whole-story generation yet.
   world-clock, actor and roster hashes, route and frame evidence checked
   before concat; only original procedural SFX. Public five-route proof
   scheduled. Unsupported scene combinations fail closed.
+
+### Full-duration gait regression and bounded correction
+Public multi-route 15-frame smoke 53231799652 passed and the 0.5 s native
+1080x1920, 30 fps H.264/AAC output decoded completely. Same exact lead GLB
+SHA across two walking cuts and the 33-person crowd; crowd spacing 1.410 m,
+planted max gap .002453 m, correct world clock resumed after the cut.
+Public real-duration 408-frame attempt 53233703521 exposed a regression in
+late gait: three crowd shards and one single-actor shard rejected large
+visible shoe errors. Reproduced with the exact original 33-actor GLBs and
+the identical near-terrain triangulation: planted ankle target unreachable
+at frame 60 and raw gaps up to .188662 m at frame 96. Do not label that
+video passed. A shorter, ordinary walking stride, staggered background
+starts and bounded planted-foot IK now apply to all walking casts. Shared
+pinned static triangle detector avoids rebuilding the same ground tree for
+each actor. At frame zero independently compare its actual floor hit to
+Three.js mesh raycast (<10 micrometre difference); all gap thresholds remain
+unchanged. Exact previous 33-actor roster, all 97 continuous simulation
+frames: max actual corrected shoe gap .008998 m, min spacing 1.408625 m,
+175 actual contacts, 110 bounded corrections, raw max .026353 m, no errors.
+Exact previous single lead, all 150 continuous frames: max .008758 m,
+9 contacts, 5 corrections, raw max .014150 m, no errors.
+The recovery workflow keeps the original plan/roster and reuses unchanged
+161 verified interior/planet frames, rendering 247 changed actor frames.
+Full recovery not approved until actual complete native video passes.
+
+### Wardrobe quality audit
+The pinned MakeHuman base system assets contain actual cloth folds, seams
+and original diffuse/normal maps. Four high-detail full-outfit actor samples
+visually pass (jacket, striped shirt, dark denim on two different bodies).
+Three separate CC0 top/pants combinations from MakeHuman shirts01/pants01
+were tested but rejected visually for skin/garment clipping; white tee
+held for source logo. Do not silently approve or use those held variants.
+Keep existing automated roster unchanged until separate wardrobe route is
+tested against the corrected motion and actual terrain. No source media
+or audio imported.
+
+The final fitted-wardrobe follow-up also passed a fifth distinct adult
+profile (same source jacket fitted to the female body); five distinct
+actual high-detail GLBs, 20 actual sample frames, five footsteps each,
+max sampled sole gap .004975 m, no browser errors. All five selected
+full-system outfits have no visible logo and no obvious clipping in those
+sample views. The three held layered combos and white branded shirt are
+not in the opt-in wardrobe chooser. This is a candidate, not the default
+story roster yet; actual native terrain integration remains to test.
+
+The native quiet-city bridge has rendered four successive actual native
+1080x1920 frames for seed 123, fixed-clock 0..3, no collision; motion
+fractions 2.34%, 5.62%, 8.71%. Earlier two-seed smaller renders proved
+4.05 m walking movement and seed-dependent detail. The source scene is
+modern golden-hour POV only, with stationary vehicles, not visible actors
+or crowds. Native second-seed proof and automatic route remain pending.
+
+Native bridge follow-up: both seeds 123/827 now passed all eight consecutive
+native 1080x1920 images, fixed clock and no contacts or browser errors;
+seed 827 changed-pixel fractions 2.16%, 5.41% and 8.65% (native actual
+motion over the first 0.13 s; prior 3-second proof supplies wider travel).
+Standalone bridge only, not a general city route.
+A late shard seek also exposed that the prior correction was only applied
+on rendered sample frames, changing the next skeleton update. The corrected
+cast now restores and applies actual sole correction on *every* fixed tick,
+even when the caller requests a later frame. The shortened-stride continuous
+diagnostic passed; actual native recovery is the final check. Reuse artifact
+IDs 18438924096, 18439828246, 18440720435 independently SHA-checked and decoded
+60/15/86 frames, all same previous plan. No actor bytes regenerated.
+Diagnostic reproduction uses the exact saved roster artifact 18438948144
+unpacked into vendor/ara-human/full_repro/ (not in git), pinned dependencies,
+then crowd_gait_diagnostic.py and --single for 97/150 ticks.
+
+Actual late native shard [170,172) now passes on the exact previous
+33-model roster after the every-tick repair: 2 H.264 1080x1920/30fps
+frames decoded, 175 observed contacts, min spacing 1.408625 m, maximum
+actual planted sole gap .008029 m, moving pixels 27.215%. Same actor and
+roster hashes. Actual render took 237 s in local CPU environment.
+The complete 408-frame recovery is a separate public test; no release
+approval implied.

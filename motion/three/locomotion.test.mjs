@@ -13,3 +13,8 @@ test('deterministic fixed-step frame advancement and contact event collection',(
 test('reject missing terrain or unvalidated rig',()=>{
  const f=fixture(['leg mapping warning']);assert.throws(()=>createGroundedActor(f.args),/unvalidated/);assert.throws(()=>createGroundedActor({...f.args,terrain:[]}));
 });
+test('reuse static ground detector for every actor in an unchanged scene',()=>{
+ const f=fixture();const detector={castDown(){return true}};let received;
+ const dep={...f.args.dependency,StaticGroundDetector:class{constructor(){throw Error('Duplicate ground index');}},createProceduralHuman(args){received=args.ground;return f.human;}};
+ const a=createGroundedActor({...f.args,dependency:dep,groundDetector:detector});assert.equal(received,detector);a.renderFrame(3);assert.equal(f.steps.length,3);
+});

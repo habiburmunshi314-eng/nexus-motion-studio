@@ -7,3 +7,9 @@ test('lead is separate from all 32 background paths',()=>{
  assert.ok(r.slice(1).every(p=>Math.abs(p.laneOffset)>=1.49&&Math.abs(p.laneOffset)+.55<4.2));
  assert.ok(minimumSpacing(r.map(p=>({x:p.laneOffset,z:p.startZ})))>1.3);
 });
+test('pedestrian gait uses shorter reach and varied deterministic start phases',()=>{
+ const a=crowdRoutes(33,{lead:true,seed:175021059}),b=crowdRoutes(33,{lead:true,seed:175021059});
+ assert.deepEqual(a,b);assert.equal(a[0].startDelay,0);
+ assert.ok(a.every(r=>r.stepLength===.50&&r.stepFrequency===1.85&&r.walkSpeed>=.83&&r.walkSpeed<=.99));
+ assert.ok(new Set(a.slice(1).map(r=>r.startDelay)).size>=8);
+});
