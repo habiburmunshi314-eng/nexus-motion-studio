@@ -1,5 +1,5 @@
 """Exact fictional library guard and actual native proof replay."""
-import sys,unittest,copy,json,math
+import sys,unittest,copy,json,math,subprocess,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'three')]
@@ -45,6 +45,13 @@ class HistoricLibraryTests(unittest.TestCase):
    with self.subTest(key=key),self.assertRaises(ValueError):validate_manifests(p,[bad])
   bad=copy.deepcopy(shard);bad['shots'][0]['fictional']=False
   with self.assertRaises(ValueError):validate_manifests(p,[bad])
+ def test_direct_renderer_import_mode(self):
+  # Native workers execute quality_render.py / join_quality_shards.py directly;
+  # only their script directory is automatically on sys.path.
+  script="import json,sys; from historic_library_contract import verify_library,verify_frame; assert \'three\' not in sys.modules; f=json.load(open(\'historic_library_native_fixture.json\')); verify_library(f[\'q\'],f[\'meta\']);verify_frame(f[\'q\'],0,f[\'actual\'])"
+  env=dict(os.environ);env.pop("PYTHONPATH",None)
+  result=subprocess.run([sys.executable,"-c",script],cwd=ROOT/"three",env=env,capture_output=True,text=True,check=False)
+  self.assertEqual(result.returncode,0,result.stderr)
  def test_camera_paths_bound_direct_seek(self):
   q=build(SCRIPT)[0][0]
   for cam,v in [('push',0),('arc',1),('pull',2)]:

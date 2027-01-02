@@ -7,7 +7,10 @@ def requested(text):
     return isinstance(text,str) and bool(re.fullmatch(r'(?:'+EN+'|'+HI+')',text.strip(),re.I)) and len(text.split())<=10
 
 def eligible(q):
-    from three.scene_registry import PRIMARY_ROUTE_FLAGS
+    try:
+        from .scene_registry import PRIMARY_ROUTE_FLAGS
+    except ImportError:  # Direct quality_render.py and join_quality_shards.py entrypoints.
+        from scene_registry import PRIMARY_ROUTE_FLAGS
     others=PRIMARY_ROUTE_FLAGS-{'library_version','library_fictional'}
     return bool(requested(q.get('text')) and q.get('scene')=='card' and q.get('location')=='card' and q.get('light')=='day' and q.get('actor_profile') is None and q.get('crowd_count')==0 and q.get('wet') is False and q.get('parked') is False and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151 and not any(q.get(k) is not None for k in others|{'alpine_version','alpine_fictional','rain_route','rbc_route','bicycle_route','quiet_city','historical_town','fictional_space','coastal_interior','dune_illustration'}))
 

@@ -12,3 +12,5 @@ jobs:
     with:
       script: "A fictional old stone library reading hall in daylight."
       smoke_frames: 1
+
+# Retry direct-entry import regression.
