@@ -18,6 +18,7 @@ from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, r
 from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
 from far_fir_contract import verify_far_fir
+from woodland_dressing_contract import verify_woodland_dressing
 from rocketbox_contract import validate_meta as rb_meta, validate_row as rb_row, pose_digest as rb_pose
 from rocketbox_walk_contract import verify_walk_meta as rbw_meta,verify_walk_row as rbw_row,verify_walk_step as rbw_step,verify_audit as rbw_audit,walk_pose as rbw_pose
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
@@ -174,6 +175,7 @@ def render(plan,out,frame_range=None):
     if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
     verify_scenic_mist(q,meta)
     verify_far_fir(q,meta)
+    verify_woodland_dressing(q,meta)
     if q.get('distant_stands'):verify_stands(meta.get('stands'))
     if q.get('distant_relief'):
      ev=meta.get('relief',{});
@@ -227,6 +229,7 @@ def render(plan,out,frame_range=None):
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
       if res.get('scenic_mist')!=q.get('scenic_mist'):raise ValueError('Rendered scenic mist version differs from plan')
       if res.get('far_fir')!=q.get('far_fir'):raise ValueError('Rendered distant fir version differs from plan')
+      if res.get('woodland_dressing')!=q.get('woodland_dressing') or res.get('woodland_focus')!=q.get('woodland_focus'):raise ValueError('Rendered woodland focus/version differs from plan')
       if q.get('scenic_forest'):
        row=rail_row(res.get('railRow'),i)
        if res.get('railPathHash')!=meta['rail']['railPathHash'] or res.get('view')!=row['eye']:raise ValueError('Rendered camera differs from audited rail')
@@ -360,6 +363,7 @@ def render(plan,out,frame_range=None):
     if q.get('scenic_forest'):report.update(scenic_forest=q['scenic_forest'],landscape_camera=q['landscape_camera'],scenic=meta['scenic'],rail=meta['rail'],rail_rows=rail_rows)
     if q.get('scenic_mist'):report.update(scenic_mist=q['scenic_mist'],mist=meta['mist'])
     if q.get('far_fir'):report.update(far_fir=q['far_fir'],fir=meta['fir'])
+    if q.get('woodland_dressing'):report.update(woodland_dressing=q['woodland_dressing'],woodland_focus=q['woodland_focus'],dressing=meta['dressing'])
     if q.get('distant_stands'):report.update(distant_stands=q['distant_stands'],stands=meta['stands'])
     if q.get('distant_relief'):report.update(distant_relief=q['distant_relief'],relief=meta['relief'])
     reports.append(report);print(report,flush=True)

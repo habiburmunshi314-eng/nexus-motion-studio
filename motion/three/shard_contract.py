@@ -6,6 +6,7 @@ from schwarzschild_contract import verify_meta as bh_meta,verify_row as bh_row
 from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
 from far_fir_contract import verify_far_fir
+from woodland_dressing_contract import verify_woodland_dressing
 from rocketbox_contract import validate_meta as rb_meta, validate_compact_row as rb_row, validate_story_identity
 from rocketbox_walk_contract import verify_walk_meta as rbw_meta,verify_compact_walk_row as rbw_row,verify_walk_step as rbw_step,verify_audit as rbw_audit
 from distant_stand_contract import verify_stands
@@ -37,7 +38,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};market_groups={};rocketbox_groups={};rocketbox_walk_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};market_groups={};rocketbox_groups={};rocketbox_walk_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};woodland_signatures={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     validate_story_identity(plan)
     for m in ordered:
@@ -52,7 +53,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') or q.get('woodland_dressing') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -64,6 +65,8 @@ def validate_manifests(plan,manifests):
                     raise ValueError('Shard shot route/range mismatch')
                 if q.get('textured_lead') and (r.get('wardrobeMode')!='textured_full_v1' or r.get('modelDetail')!='high' or r.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05')):raise ValueError('Missing planned textured actor proof')
                 verify_scenic_mist(q,r)
+                woodland_sig=verify_woodland_dressing(q,r)
+                if woodland_sig is not None and woodland_signatures.setdefault(route_world_key(q),woodland_sig)!=woodland_sig:raise ValueError('Woodland scan placement changed across shards')
                 fir_sig=verify_far_fir(q,r)
                 if fir_sig is not None and fir_signatures.setdefault(route_world_key(q),fir_sig)!=fir_sig:raise ValueError('Distant textured fir changed across shards')
                 if q.get('scenic_mist'):

@@ -240,6 +240,9 @@ jobs:
       - name: Prepare exact pinned CC0 forest models
         if: matrix.tevy == true
         run: python three/prepare_tevy_trees.py
+      - name: Verify and prepare exact CC0 woodland scan models
+        if: matrix.woodland_scans == true
+        run: python three/prepare_woodland_scans.py
       - name: Prepare exact walking controller
         if: matrix.route == 'grounded' || matrix.route == 'crowd' || matrix.route == 'stationary'
         run: |

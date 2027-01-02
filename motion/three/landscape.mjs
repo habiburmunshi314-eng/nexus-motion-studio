@@ -32,7 +32,7 @@ export function landscapeField(seed,biome='forest',wrap=false,site=null){
  const h=site?(x,z)=>{const base=mix(site.y,rawHeight(x,z),smooth(distance(x,z)/site.margin)),q=extra(x,z);return q&&distance(x,z)>0?mix(q.grade,base,smooth((q.distance-q.halfWidth)/q.margin)):base;}:rawHeight;
  return {trail,heightAt:h,noise,fbm,pathPhase:[a,b],excluded,spurDistance,isSpur};
 }
-export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false,mossForest=false,stationaryBackdrop=false,curledGroundFactory=null,distantReliefFactory=null,distantMaterialFactory=null,distantStandFactory=null}){
+export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false,mossForest=false,stationaryBackdrop=false,curledGroundFactory=null,distantReliefFactory=null,distantMaterialFactory=null,distantStandFactory=null,groundDressingFactory=null}){
  if(mossForest&&biome!=='forest')throw Error('Moss forest material requires forest biome');
  if(!Number.isFinite(trailHalfWidth)||trailHalfWidth<.8||trailHalfWidth>4.7)throw Error('Unsupported trail width');
  const field=landscapeField(seed,biome,wrap,site),relief=distantReliefFactory?.(field.heightAt,{wrap});if(relief)field.heightAt=relief.heightAt;const {trail,heightAt:h,noise,fbm,excluded,isSpur}=field,r=random(seed^0x17A35);
@@ -93,8 +93,12 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  const wood=new T.MeshStandardMaterial({vertexColors:true,roughness:.96}),leaves=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.9});
  const safePlaces=site?places.filter(p=>!excluded(p.at[0],p.at[2],4)):places;
  const grove=forestKit?await forestKit({scene,places:safePlaces,seed,heightAt:h,trail,trailHalfWidth,terrainMeshes,excluded,gaitCameraCorridor,stationaryBackdrop}):dependency.createGrove(levels,safePlaces,{wood,leaves,cull:true});if(!forestKit)scene.add(grove.group);
- let mature=null;if(!forestKit&&dependency.growTree&&dependency.createMatureGrove){const kinds=['oak','birch'].map((n,i)=>dependency.growTree(n,{detail:'mature',height:9+i,seed:seed+97+i*63,age:.55}));const close=[];for(let i=0;i<6;i++){const z=5-i*6.5,x=trail(z)+(i%2?1:-1)*(Math.max(gaitCameraCorridor?8.5:4.9,trailHalfWidth+1.0)+r()*2.5);if(!excluded(x,z,4))close.push({at:[x,h(x,z),z],tree:i%2,scale:.75+r()*.25,turn:r()*6.28,tone:1})}mature=dependency.createMatureGrove(kinds,close,{reach:[10,60]});scene.add(mature.group);}
+ let mature=null,maturePlaces=[];if(!forestKit&&dependency.growTree&&dependency.createMatureGrove){const kinds=['oak','birch'].map((n,i)=>dependency.growTree(n,{detail:'mature',height:9+i,seed:seed+97+i*63,age:.55}));const close=[];for(let i=0;i<6;i++){const z=5-i*6.5,x=trail(z)+(i%2?1:-1)*(Math.max(gaitCameraCorridor?8.5:4.9,trailHalfWidth+1.0)+r()*2.5);if(!excluded(x,z,4))close.push({at:[x,h(x,z),z],tree:i%2,scale:.75+r()*.25,turn:r()*6.28,tone:1})}maturePlaces=close;mature=dependency.createMatureGrove(kinds,close,{reach:[10,60]});scene.add(mature.group);}
  const distantStands=distantStandFactory?.({scene,THREE:T,seed,trail,terrainMeshes,places:grove.rootAnchors??safePlaces});
+ const dressing=groundDressingFactory?await groundDressingFactory({scene,THREE:T,seed,terrainMeshes,walkMeshes,heightAt:h,trail,trailHalfWidth,excluded,isSpur,places:[...(grove.rootAnchors??safePlaces),...maturePlaces]}):null;
+ let dressingBlockedGroundSamples=0;
+ const propBlocked=(x,z,margin=0)=>{const blocked=!!dressing?.exclude(x,z,margin);if(blocked)dressingBlockedGroundSamples++;return blocked;};
+
  // Low geometry blade clusters with shader animation; actual 3D blades, not billboards.
  const bladeP=[],bladeC=[],bladeI=[];
  for(let b=0;b<9;b++){const angle=r()*Math.PI*2,bx=(r()-.5)*.19,bz=(r()-.5)*.19,w=.004+r()*.013,H=.14+r()*.22,dx=Math.cos(angle),dz=Math.sin(angle),k=bladeP.length/3;
@@ -105,7 +109,7 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  const windTime={value:0},grassMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:1});
  grassMat.onBeforeCompile=s=>{s.uniforms.uTime=windTime;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime;').replace('#include <begin_vertex>',`#include <begin_vertex>\nfloat sway=sin(uTime*2.0+instanceMatrix[3].x*.43+instanceMatrix[3].z*.55)*.19; transformed.x+=sway*position.y*position.y*2.; transformed.z+=sway*position.y*position.y;`)};
  const N=quality==='preview'?24000:40000,o=new T.Object3D(),tiles=new Map();let j=0;
- for(let i=0;i<N*2&&j<N;i++){const z=18-r()*(i%3===0?65:36),x=(r()-.5)*(i%3===0?45:25);if(excluded(x,z)||isSpur(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.03+r()*.22||noise(x*.6,z*.6)<.19)continue;o.position.set(x,h(x,z)-.01,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.55+r()*.75);o.updateMatrix();const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.67+r()*.63)]);j++}
+ for(let i=0;i<N*2&&j<N;i++){const z=18-r()*(i%3===0?65:36),x=(r()-.5)*(i%3===0?45:25);if(excluded(x,z)||isSpur(x,z)||propBlocked(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.03+r()*.22||noise(x*.6,z*.6)<.19)continue;o.position.set(x,h(x,z)-.01,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.55+r()*.75);o.updateMatrix();const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.67+r()*.63)]);j++}
  // The original grass pass was one-sided (z<=18); the front camera
  // exposed a bare midground. Add rooted, scattered patches on the fine
  // terrain grid only, keeping the existing travel/camera corridor empty.
@@ -113,12 +117,12 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  function probeMoss(x,z){if(mossUnderstory%500!==0)return;scene.updateMatrixWorld(true);mossRay.ray.origin.set(x,h(x,z)+2,z);const hit=mossRay.intersectObjects(walkMeshes,false)[0];if(!hit)throw Error('Moss patch outside fine terrain');mossGroundSamples++;mossGroundError=Math.max(mossGroundError,Math.abs(hit.point.y-h(x,z)));}
  if(mossForest){
   for(let i=0;i<24000&&mossUnderstory<10500;i++){
-   const z=17+r()*12,x=(r()-.5)*68;if(excluded(x,z)||isSpur(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.7||noise(x*.39,z*.48)<.37)continue;
+   const z=17+r()*12,x=(r()-.5)*68;if(excluded(x,z)||isSpur(x,z)||propBlocked(x,z)||Math.abs(x-trail(z))<trailHalfWidth+.7||noise(x*.39,z*.48)<.37)continue;
    probeMoss(x,z);o.position.set(x,h(x,z)-.015,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.7+r()*.72);o.updateMatrix();
    const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setRGB(.65+r()*.3,.81+r()*.18,.65+r()*.3)]);mossUnderstory++;
   }
   for(let i=0;i<18000&&mossUnderstory<15000;i++){
-   const z=10-r()*69,x=(i%2?1:-1)*(15+r()*27);if(excluded(x,z)||isSpur(x,z)||noise(x*.39,z*.48)<.43)continue;
+   const z=10-r()*69,x=(i%2?1:-1)*(15+r()*27);if(excluded(x,z)||isSpur(x,z)||propBlocked(x,z)||noise(x*.39,z*.48)<.43)continue;
    probeMoss(x,z);o.position.set(x,h(x,z)-.015,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.6+r()*.65);o.updateMatrix();
    const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.66+r()*.3)]);mossUnderstory++;
   }
@@ -127,7 +131,7 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  if(stationaryBackdrop){
   for(let i=0;i<18000&&stationaryBackdropGrass<9000;i++){
    const z=16+r()*13,x=(r()-.5)*58;
-   if(excluded(x,z)||noise(x*.39,z*.48)<.30||Math.abs(x-trail(z))<trailHalfWidth+.5&&z<19)continue;
+   if(excluded(x,z)||propBlocked(x,z)||noise(x*.39,z*.48)<.30||Math.abs(x-trail(z))<trailHalfWidth+.5&&z<19)continue;
    if(stationaryBackdropGrass%500===0){scene.updateMatrixWorld(true);mossRay.ray.origin.set(x,h(x,z)+2,z);const hit=mossRay.intersectObjects(walkMeshes,false)[0];if(!hit)throw Error('Backdrop grass outside exact terrain');backdropGroundSamples++;backdropGroundError=Math.max(backdropGroundError,Math.abs(hit.point.y-h(x,z)));}
    o.position.set(x,h(x,z)-.015,z);o.rotation.set(0,r()*Math.PI*2,0);o.scale.setScalar(.65+r()*.82);o.updateMatrix();
    const key=Math.floor(x/6)+','+Math.floor(z/6);if(!tiles.has(key))tiles.set(key,[]);tiles.get(key).push([o.matrix.clone(),new T.Color().setScalar(.69+r()*.55)]);stationaryBackdropGrass++;
@@ -135,24 +139,24 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
   if(stationaryBackdropGrass<8000||backdropGroundError>.08)throw Error('Stationary backdrop ground proof failed');
  }
  const curled=curledGroundFactory?curledGroundFactory({scene,tiles,field,walkMeshes,trailHalfWidth,seed,sunLight:sun,stationaryBackdrop}):null;
- for(const entries of curled?[]:tiles.values()){const grass=new T.InstancedMesh(grassG,grassMat,entries.length);entries.forEach(([a,c],i)=>{grass.setMatrixAt(i,a);grass.setColorAt(i,c)});grass.computeBoundingSphere();grass.boundingSphere.radius+=.4;grass.receiveShadow=true;scene.add(grass);}
+ for(const entries of curled?[]:tiles.values()){const grass=new T.InstancedMesh(grassG,grassMat,entries.length);entries.forEach(([a,c],i)=>{grass.setMatrixAt(i,a);grass.setColorAt(i,c)});grass.computeBoundingSphere();grass.boundingSphere.radius+=.4;grass.receiveShadow=true;if(dressing)grass.userData.nexusDressingGrass=true;scene.add(grass);}
  // stones rooted in same h. Low poly but actual textured geometry and silhouettes.
  const rockG=new T.IcosahedronGeometry(1,1),rp=rockG.attributes.position;for(let i=0;i<rp.count;i++){const x=rp.getX(i),y=rp.getY(i),z=rp.getZ(i),k=.8+.2*noise(x*8+3,z*8+5);rp.setXYZ(i,x*k,y*k*.67,z*k)}rockG.computeVertexNormals();rockG.setAttribute('color',new T.Float32BufferAttribute(Array(rp.count*3).fill(1),3));
- const rocks=new T.InstancedMesh(rockG,rockMat,85);for(let i=0;i<85;i++){const z=15-r()*55,x=trail(z)+(r()<.5?-1:1)*(trailHalfWidth+.25+r()*13),s=.07+Math.pow(r(),3)*.8;if(excluded(x,z)||isSpur(x,z)){o.scale.setScalar(0);o.position.set(x,-999,z);o.updateMatrix();rocks.setMatrixAt(i,o.matrix);continue;}o.position.set(x,h(x,z)+s*.14,z);o.rotation.set(r()*.3,r()*6.28,r()*.3);o.scale.set(s,s*(.55+r()*.4),s*(.7+r()*.6));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);rocks.setColorAt(i,new T.Color().setScalar(.7+r()*.28))}rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks);
+ const rocks=new T.InstancedMesh(rockG,rockMat,85);for(let i=0;i<85;i++){const z=15-r()*55,x=trail(z)+(r()<.5?-1:1)*(trailHalfWidth+.25+r()*13),s=.07+Math.pow(r(),3)*.8;if(excluded(x,z)||isSpur(x,z)||propBlocked(x,z)){o.scale.setScalar(0);o.position.set(x,-999,z);o.updateMatrix();rocks.setMatrixAt(i,o.matrix);continue;}o.position.set(x,h(x,z)+s*.14,z);o.rotation.set(r()*.3,r()*6.28,r()*.3);o.scale.set(s,s*(.55+r()*.4),s*(.7+r()*.6));o.updateMatrix();rocks.setMatrixAt(i,o.matrix);rocks.setColorAt(i,new T.Color().setScalar(.7+r()*.28))}rocks.receiveShadow=true;rocks.castShadow=true;scene.add(rocks);
  let features=0,rockFailures=0;
- if(dependency.createRockFeature&&dependency.addTriplanarProjection){
+ if(!dressing&&dependency.createRockFeature&&dependency.addTriplanarProjection){
   const solid=rockMat.clone();dependency.addTriplanarProjection(solid,{metresPerTile:2.1,normalStrength:.95,strata:0});
   const talusMaterial=new T.MeshStandardMaterial({color:0x77756b,roughness:1});
   const ranges=[{z:-8,side:1,radius:1.4,kind:'rockfield',type:'granite'},{z:-24,side:-1,radius:2.1,kind:'rockfield',type:'limestone'}];
   if(biome==='mountain')ranges.push({z:-44,side:1,radius:4,kind:'cliff',type:'limestone'});
   for(const [i,feature] of ranges.entries()){
    const x=trail(feature.z)+feature.side*(feature.radius+Math.max(3.2,trailHalfWidth+.8));
-   if(excluded(x,feature.z,feature.radius))continue;
+   if(excluded(x,feature.z,feature.radius)||propBlocked(x,feature.z,feature.radius))continue;
    for(let attempt=0;attempt<3;attempt++){try{
     dependency.createRockFeature({scene,THREE:T,dependency,heightAt:h,material:solid,talusMaterial,seed:(seed+i*23+193+attempt*7919)>>>0,rockType:feature.type,kind:feature.kind,center:[x,feature.z],radius:feature.radius*(1-attempt*.12),height:3});
     features++;break;
    }catch(e){if(!String(e).includes('topology validation failed'))throw e;rockFailures++;}}
   }
  }
- return {...field,walkMeshes,terrainMeshes,trailHalfWidth,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,...(mossForest?{mossUnderstory,mossGroundSamples,mossGroundError}:{}),...(stationaryBackdrop?{stationaryBackdropGrass,backdropGroundSamples,backdropGroundError}:{}),rocks:features,rockFailures,...(curled?.counts??{}),...(relief?.stats??{}),...(distantStands?.stats??{}),...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;curled?.update(camera,t);grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
+ return {...field,walkMeshes,terrainMeshes,trailHalfWidth,dressing,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,...(mossForest?{mossUnderstory,mossGroundSamples,mossGroundError}:{}),...(stationaryBackdrop?{stationaryBackdropGrass,backdropGroundSamples,backdropGroundError}:{}),rocks:features,rockFailures,...(curled?.counts??{}),...(relief?.stats??{}),...(distantStands?.stats??{}),...(dressing?{...dressing.stats,dressingBlockedGroundSamples}:{}),...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;curled?.update(camera,t);grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
 }

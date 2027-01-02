@@ -1,0 +1,14 @@
+name: NEXUS - Exact CC0 woodland scans grounded native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-woodland-scans-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "A woodland forest trail in daylight with fallen logs."
+      smoke_frames: 1
