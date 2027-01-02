@@ -69,5 +69,11 @@
     "commit": "15685fe5011d4645e27b68e68547912ae7f0f327",
     "license": "MIT",
     "approval": "lab city environment candidate: procedural golden-hour streets, distinct seeded buildings/props, fixed step POV walker; parked traffic only, no actors/crowds, not final production route"
+  },
+  "fjord_flight_candidate": {
+    "repository": "https://github.com/StarKnightt/fjord-flight",
+    "commit": "25123a9493eaac2ad1c52c00621a700e7b6ce634",
+    "license": "MIT",
+    "approval": "Actual civilian seaplane geometry and fixed-step cinematic flight component passed six sample frames and repeat-state equality; 115.69m displacement, 35.49m minimum center clearance. No source audio; simplified own backdrop not premium; full upstream WebGPU world failed. Isolated lab only."
   }
 }

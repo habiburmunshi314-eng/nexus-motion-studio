@@ -94,3 +94,16 @@ quality remains visibly synthetic. All new render logic is lab-only and
 explicitly selected using NEXUS_CAST_BACKEND=grounded; no silent fallback.
 The native combined proof workflow generates immutable GLBs from actual
 planned script profiles, then renders 30 native frames across two shots.
+
+The Fjord Flight geometry-only WebGL candidate uses pinned MIT civilian
+seaplane model geometry, hinged control surfaces, and source cinematic
+kinematic flight. Six actual 540x960 samples over 75 fixed ticks (2.5 s)
+showed 115.69 m forward displacement at 47 m/s, bank/pitch/prop and control
+surface changes, center clearance >=35.49 m, no browser errors, and exact
+repeat-frame state equality. Three camera angles frame the entire plane.
+Source geometry is detailed, but simplified cliff/water/sky world remains
+illustrated, not premium. This is not aerodynamic or collision validation,
+nor approval for the upstream WebGPU world, which failed on software GPU.
+No source audio is imported. To reproduce: provision standard dependencies
+using prepare_quality.py, then prepare_seaplane.py and seaplane_proof.py.
+Isolated lab candidate, not connected to the script planner or production.

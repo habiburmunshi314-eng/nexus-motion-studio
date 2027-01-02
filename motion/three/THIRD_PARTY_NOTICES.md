@@ -283,3 +283,9 @@ All environment textures/geometry are procedural. Render-only adaptation
 removes upstream audio generation entirely, source UI gate, and hardcoded
 building seeds. No external media. Not approved for people, moving traffic,
 historical reconstruction or another time of day.
+
+## Fjord Flight seaplane components (MIT)
+Pinned StarKnightt/fjord-flight 25123a9493eaac2ad1c52c00621a700e7b6ce634.
+Only procedural plane geometry and flight spline helpers imported. Same MIT
+license and copyright notice by Prasenjit (StarKnightt) reproduced above.
+No original audio, pilot, media, TSL materials or full WebGPU scene.
