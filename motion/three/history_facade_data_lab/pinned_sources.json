@@ -1,0 +1,130 @@
+{
+  "files": {
+    "LICENSE-Facade-crafter": "fa655f413edefb7d5416d743714e4cdd7899134b2fb4003732b2ef9eecac4fd4",
+    "LICENSE-OSM-grammar": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "LICENSE-Worldgen-city": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "LICENSE-Worldgen-props": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream/osm/config.py": "bfbee556be7e62378bef26aba881369af362de3a1216933ae1ef9e508693e4a9",
+    "upstream/osm/german_building_grammar_config.json": "342152e45d71342fe8cb2fb0bf6d42c2b8a51f163842e997f66a3a67bf962d20",
+    "upstream/osm/grammar.py": "627ad5e0b6c903f0a22e9d4d4ed4745c159c1b0f4ebe2757c4c07e37f4c75c44"
+  },
+  "source_refs": [
+    {
+      "commit": "a66ba67e0eb1c7df62cb2c3977622481a46c07d8",
+      "files": {
+        "LICENSE": {
+          "gitBlob": "c5acf57c36b44a93f369ca406ea611b63690c916",
+          "sha256": "fa655f413edefb7d5416d743714e4cdd7899134b2fb4003732b2ef9eecac4fd4"
+        },
+        "README.md": {
+          "gitBlob": "ffb86f9df9264a498d5e8929352b8fd6b933c003",
+          "sha256": "43b0447689fccfe49982046d0a881e03decb9e322a99562eb2983f3f23d41a6e"
+        },
+        "src/building/geometryBatcher.ts": {
+          "gitBlob": "a3e9a3063de9c8c9cc6c97e556b7449f5ad2f67f",
+          "sha256": "64bf150a5c3a32319a9b25dbeaa49b58d046ff4677440af12ebe934ccefb73bd"
+        },
+        "src/building/pbrHelpers.ts": {
+          "gitBlob": "92b1709be6109a8b5772070b225bcb9969bae36f",
+          "sha256": "5b8f2ffea60527a64b5d68efe17e28d594ac6b83d9ab6159a64220b810546fcc"
+        },
+        "src/core/massingEngine.ts": {
+          "gitBlob": "e161e62743c4f8a557146b3b2a147ad8c0d2d24d",
+          "sha256": "f3c824231fd4b2c48569c95d38d4516b3ea85614b9313aac5a72815ddbe585fb"
+        },
+        "src/project/generator.ts": {
+          "gitBlob": "07007f083680ed992a7f5bd63f16d13631071c68",
+          "sha256": "f9bf545994003f8b68677c0266dba6c806ba78f250d377ba47abcb1f7a72551d"
+        },
+        "src/project/materials.ts": {
+          "gitBlob": "8604b76e1d4671f795fba817a8e83f5ec069cfca",
+          "sha256": "cd67f2b1bea777e8c69fdd9bb5890d5802a777035091e05f98bb6995fc1ae66c"
+        }
+      },
+      "license": "MIT",
+      "repository": "https://github.com/achrefelouafi/Facade-crafter-threejs.git",
+      "scope": "source-only all bundled assets excluded; generated canvas textures in materials.ts allowed only after audit"
+    },
+    {
+      "commit": "81f1b50eae048645b2e620056a7cb2c84709bcfa",
+      "files": {
+        "LICENSE": {
+          "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "README.md": {
+          "gitBlob": "5cca955d3886197bdc5d2b05f16e432689b52a0d",
+          "sha256": "43c39acd4249f4b01b74041311a7d321e0ba4d2561f56e67798197c1e4318365"
+        },
+        "blender_adapter.py": {
+          "gitBlob": "85ce05d2ca2c60a98af2306a3ca3caccce3c8771",
+          "sha256": "2730f0fe9868ec8798968cdf3b7baf94606116d50da6731d9b31f820f99becff"
+        },
+        "builder.py": {
+          "gitBlob": "ad612afc27131bf32e49dcf4ac906378f2a23adc",
+          "sha256": "d3c362ef2d2bf287d62019b0db5394b3810690e9e952b5322506baab8c77e455"
+        },
+        "config.py": {
+          "gitBlob": "aedd401c0ad2cd311d284017314a95cc31a98cce",
+          "sha256": "bfbee556be7e62378bef26aba881369af362de3a1216933ae1ef9e508693e4a9"
+        },
+        "exporter.py": {
+          "gitBlob": "7855c611af011025bc4bff5d2de3d5e1a35de5fe",
+          "sha256": "3120b75687e57b4c0e624ea609ccf0087c990b7d2c1d444dc31a8b8f5827d920"
+        },
+        "german_building_grammar_config.json": {
+          "gitBlob": "863a918cd1e57b524f0cd91ea71a74267d441020",
+          "sha256": "342152e45d71342fe8cb2fb0bf6d42c2b8a51f163842e997f66a3a67bf962d20"
+        },
+        "grammar.py": {
+          "gitBlob": "5da62ebae9553c0d4e04910632486a344742b89b",
+          "sha256": "627ad5e0b6c903f0a22e9d4d4ed4745c159c1b0f4ebe2757c4c07e37f4c75c44"
+        }
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/p-schulz/osm_building_grammar.git",
+      "scope": "pure grammar/config and trim geometry source only; no OSM external data or modern antenna, sign, HVAC roles"
+    },
+    {
+      "commit": "bccac76b2ff038ca6e98fc974207e9eb6ecba26b",
+      "files": {
+        "packages/city/LICENSE": {
+          "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "packages/city/src/facade-material.ts": {
+          "gitBlob": "87222583359f67ae6098d2e29868e8a3a68094a0",
+          "sha256": "e6fa596cab9fb4786c7e5e2603f7beaeb170299ad6b5776eb40f5db3aed7f3e3"
+        },
+        "packages/city/src/gd-building-roof.ts": {
+          "gitBlob": "e99aaa6f6ec0bea19a7cce6b40f6402359b00212",
+          "sha256": "8c748504c125e97810af93a99b8328932e2b52072c54f50c2185e40c436b42d8"
+        },
+        "packages/city/src/road-mesh.ts": {
+          "gitBlob": "017c7a1fa08c53663158c7892cefd69b11281a2d",
+          "sha256": "3d2c3bbd33098fe7c06227b4955e757a1294056433db15aaa34895ab3f449782"
+        },
+        "packages/city/test/buildings-facades.test.ts": {
+          "gitBlob": "28ee77f5670bc12e4e60c8f43eb6a3f3d2dd2449",
+          "sha256": "f33880fdb74adf49d00fc13a039af70306a33d42bcd734b00eeeef749a4f4623"
+        },
+        "packages/city/test/road-markings.test.ts": {
+          "gitBlob": "732b3e5de0d1d0280e137f37ab223196c52eaeca",
+          "sha256": "83aeeb48737741fefb6bfee3dfa70be767288fd9554ce490fe3bb13df636febe"
+        },
+        "packages/props/LICENSE": {
+          "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "packages/props/src/roads.ts": {
+          "gitBlob": "31ba28e773ad2bdb78b0bd637d966913d93b0ca1",
+          "sha256": "0d879886bb2071d09d16da6a7a9ccfbe54e00eeed8b342548ab9509661020e91"
+        }
+      },
+      "license": "Apache-2.0",
+      "repository": "https://github.com/askalice/threejs-worldgen.git",
+      "scope": "city/props package road coordinate math and cobble shader only; no imported asset bundles or WebGPU runtime"
+    }
+  ],
+  "version": 1
+}

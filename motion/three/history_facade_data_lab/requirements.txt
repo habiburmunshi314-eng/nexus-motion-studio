@@ -1,0 +1,2 @@
+# CPython 3.12.16 isolated data-lab dependencies
+shapely==2.2.0
