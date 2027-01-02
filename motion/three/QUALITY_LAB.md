@@ -729,3 +729,6 @@ Explicit calm daylight coastal car ferry cruise selects civilian_ferry, e.g. Sub
 
 ### Generic female cyclist candidate (standalone illustration only)
 Explicit quiet dry paved mountain road daylight generic female cyclist selects bicycle, e.g. Subah shaant sookhi pakki pahadi sadak par mahila cyclist chalti hai. One standalone same-world scene only, no story cast/reuse or unique character claim. Exact CC0 rider/bicycle plus shared 13 immutable Tevy tree/fern LODs and actual PBR roadside foliage; original fixed tick rolling and two-bone IK, actual skin contact; no authored cycling clip or physical dynamic balance certification.
+
+### Generic historic wooden horse cart (standalone illustration only)
+Exact generic dry daylight woodland dirt-road wooden horse cart selects horse_cart; smoke: Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti. No driver/rider, named event or recurring cast; no collision/force or scientific animal biomechanics claim. Original four-beat source weighted hoof contact controller, separate authored cart X-axis wheel pivots, validated hitch geometry, weathered CC0 timber, curved actual terrain-following dirt road continuation, distal pinned tree/fern dressing, and full-fit swept-source-bound camera. Maximum 151 continuous frames, no mixed scenes.

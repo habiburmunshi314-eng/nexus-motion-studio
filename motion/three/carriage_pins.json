@@ -1,0 +1,21 @@
+{
+  "horse": {
+    "url": "https://grab3d.com/dl/arabian-horse-rigged/arabian-horse-rigged.glb",
+    "source": "https://grab3d.com/models/animals/arabian-horse/",
+    "license_url": "https://grab3d.com/dl/arabian-horse-rigged/LICENSE.txt",
+    "bytes": 15435068,
+    "sha256": "0e2bed6698adcad5aebb4da7bd2d6193317b85714b11f2c2ac817c6082275617",
+    "triangles": 300000,
+    "license": "CC0-1.0",
+    "file": "horse.glb"
+  },
+  "modular-cart": {
+    "url": "https://grab3d.com/dl/horse-cart/horse-cart.glb",
+    "source": "https://grab3d.com/models/vehicles/horse-cart/",
+    "bytes": 1542168,
+    "sha256": "f2c7d09ff7bade067395eb58e007998bc2e758ed431e5d64a62a12433c8983e6",
+    "triangles": 15232,
+    "license": "CC0-1.0",
+    "file": "modular-cart.glb"
+  }
+}

@@ -74,6 +74,13 @@ CIVILIAN_AIRCRAFT_WORDS=r'regional turboprop(?: airliner)?|twin turboprop airlin
 CITY_BUS_WORDS=r'city bus(?:es)?|urban bus(?:es)?|shehri bus(?:es)?|local bus(?:es)?'
 FERRY_WORDS=r'car ferr(?:y|ies)|civilian ferr(?:y|ies)|passenger ferr(?:y|ies)'
 CYCLIST_WORDS=r'female cyclist|woman cyclist|mahila cyclist|aurat cyclist'
+HORSE_CART_WORDS=r'horse[- ]drawn (?:cart|carriage)|horse cart|wooden carriage|ghodagadi|ghoda gaadi|ghode ki gaadi'
+def generic_horse_cart(sent):
+ # Exact generic standalone historic civilian wood-cart illustration; no named event/driver/rider.
+ t=' '.join(sent.strip().rstrip('.!?').split()).lower()
+ english=r'(?:daylight|morning):? (?:a )?(?:historic |medieval )?wooden horse[- ]drawn (?:cart|carriage) (?:moves|travels|rolls) (?:along|on) (?:a )?(?:quiet|calm) dry (?:woodland|forest) (?:dirt|unpaved) road'
+ hindi=r'(?:subah|din mein) (?:shaant|shant) (?:sookhi|sukhi) (?:jangli|jungle ki) (?:kacchi|kachchi) sadak par (?:ek )?lakdi ki (?:ghodagadi|ghoda gaadi|ghode ki gaadi) (?:chalti|chalti hai|chal rahi hai)'
+ return bool(re.fullmatch(english,t) or re.fullmatch(hindi,t))
 def standalone_cyclist(sent):
  if not all(has(w,sent)for w in (CYCLIST_WORDS,r'quiet|calm|shaant|shant',r'dry|sookh\w*|sukh\w*',r'paved|pakki|asphalt',r'road|sadak',r'mountain\w*|pahad\w*|pahaad\w*|ghati|hills?|hilly',r'daylight|morning|subah|din',r'cycling|pedal\w*|rid\w*|chal\w*')):return False
  if has(r'girl|child|ladki|ladka|crowd|bheed|passengers?|traffic|busy|race|racing|stunt|jump\w*|crash|accident|wreck|downhill|uphill|turn\w*|brak\w*|stop\w*|park\w*|rain|baarish|barish|wet|snow|barf|fog|kohra|night|raat|shaam|named|real|asli|two|three|multiple|do|teen|kai|many|no|not|without|bina|nahi|nahin',sent):return False
@@ -253,6 +260,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    city_bus=quiet_city_bus(sent) if stationary and forced in (None,'truck','city') else False
    civilian_ferry=calm_coastal_ferry(sent) if stationary and forced in (None,'ship','sea') else False
    bicycle=standalone_cyclist(sent) if stationary and forced in (None,'road','mountain') else False
+   horse_cart=generic_horse_cart(sent) if stationary and forced in (None,'road','mountain','forest') else False
+   if stationary and has(HORSE_CART_WORDS,sent) and not horse_cart:raise ValueError('Horse cart route verifies one generic wood cart moving on quiet dry daylight woodland dirt road only')
    if stationary and has(CYCLIST_WORDS,sent) and not bicycle:raise ValueError('Cyclist route verifies one standalone generic adult female cycling in quiet dry paved daylight mountain road only')
    if ext_route=='city_bus':city_bus=True
    if ext_route=='civilian_ferry':civilian_ferry=True
@@ -260,10 +269,11 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
    # Preserve all prior route precedence, original clauses and captions.
    if bicycle and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry))):raise ValueError('Standalone cyclist cannot overlap another explicit route')
+   if horse_cart and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano))):raise ValueError('Standalone horse cart cannot overlap another explicit route')
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,autumn,windmill,rain_path,rbc,volcano)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,autumn,windmill,rain_path,rbc,volcano)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -341,6 +351,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
     if bicycle:
      if wet:raise ValueError('Cyclist route requires dry daylight')
      shot.update(forced='mountain',scene='road',bicycle_route='generic-female-cyclist-v1',bicycle_group=vehicle_group,parked=False)
+    if horse_cart:
+     if wet:raise ValueError('Horse cart route requires dry daylight')
+     shot.update(forced='mountain',scene='road',carriage_route='generic-wooden-horse-cart-v1',carriage_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

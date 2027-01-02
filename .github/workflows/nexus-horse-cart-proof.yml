@@ -1,0 +1,14 @@
+name: NEXUS - Generic historic horse cart native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-horse-cart-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti."
+      smoke_frames: 1
