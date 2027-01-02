@@ -94,6 +94,12 @@ def standalone_cyclist(sent):
  if not all(has(w,sent)for w in (CYCLIST_WORDS,r'quiet|calm|shaant|shant',r'dry|sookh\w*|sukh\w*',r'paved|pakki|asphalt',r'road|sadak',r'mountain\w*|pahad\w*|pahaad\w*|ghati|hills?|hilly',r'daylight|morning|subah|din',r'cycling|pedal\w*|rid\w*|chal\w*')):return False
  if has(r'girl|child|ladki|ladka|crowd|bheed|passengers?|traffic|busy|race|racing|stunt|jump\w*|crash|accident|wreck|downhill|uphill|turn\w*|brak\w*|stop\w*|park\w*|rain|baarish|barish|wet|snow|barf|fog|kohra|night|raat|shaam|named|real|asli|two|three|multiple|do|teen|kai|many|no|not|without|bina|nahi|nahin',sent):return False
  return True
+YACHT_WORDS=r'sailing yacht|sailboat'
+def calm_sailing_yacht(sent):
+ t=' '.join(sent.strip().rstrip('.!?').split()).lower()
+ english=r'(?:a|the|one) (?:generic |fictional )?(?:sailing yacht|sailboat) (?:sails|cruises|travels|moves) (?:on|in|through|along) (?:the )?(?:calm|quiet) coastal waters (?:in daylight|in the morning|during daylight)'
+ hindi=r'(?:subah|din mein) (?:shaant|shant) (?:samundari|samudri) tat par (?:ek )?(?:sailing yacht|sailboat) (?:chalti hai|chal rahi hai|guzarti hai)'
+ return bool(re.fullmatch(english,t) or re.fullmatch(hindi,t))
 def calm_coastal_ferry(sent):
  # A deliberately bounded generic illustration, not a named vessel or event.
  t=' '.join(sent.strip().rstrip('.!?').split()).lower()
@@ -271,6 +277,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
    city_bus=quiet_city_bus(sent) if stationary and forced in (None,'truck','city') else False
    civilian_ferry=calm_coastal_ferry(sent) if stationary and forced in (None,'ship','sea') else False
+   sailing_yacht=calm_sailing_yacht(sent) if stationary and forced in (None,'ship','sea') else False
+   if stationary and has(YACHT_WORDS,sent) and not sailing_yacht:raise ValueError('Sailing yacht verifies only generic calm daylight coastal fixed-trim cruise, no crew, motor, docking or named event')
    bicycle=standalone_cyclist(sent) if stationary and forced in (None,'road','mountain') else False
    horse_cart=generic_horse_cart(sent) if stationary and forced in (None,'road','mountain','forest') else False
    articulated_truck=generic_articulated_hauler(sent) if stationary and forced in (None,'truck','road','mountain') else False
@@ -285,11 +293,12 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    if bicycle and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry))):raise ValueError('Standalone cyclist cannot overlap another explicit route')
    if medaka and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,horse_cart,rain_path,rbc,volcano))):raise ValueError('Medaka macro freshwater cannot overlap another explicit route')
    if horse_cart and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano))):raise ValueError('Standalone horse cart cannot overlap another explicit route')
+   if sailing_yacht and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano,horse_cart,articulated_truck))):raise ValueError('Standalone sailing yacht cannot overlap another explicit route')
    if articulated_truck and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano,horse_cart))):raise ValueError('Standalone articulated truck cannot overlap another explicit route')
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,articulated_truck,autumn,windmill,rain_path,rbc,volcano,medaka)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,articulated_truck,sailing_yacht,autumn,windmill,rain_path,rbc,volcano,medaka)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -366,6 +375,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
     if civilian_ferry:
      if wet:raise ValueError('Ferry route requires clear calm daylight')
      shot.update(forced='sea',scene='ship',civilian_ferry='car-ferry-v1',ferry_group=vehicle_group,parked=False)
+    if sailing_yacht:
+     if wet:raise ValueError('Sailing yacht route requires daylight calm water')
+     shot.update(forced='sea',scene='ship',sailing_yacht='sailing-yacht-v1',yacht_group=vehicle_group,parked=False)
     if bicycle:
      if wet:raise ValueError('Cyclist route requires dry daylight')
      shot.update(forced='mountain',scene='road',bicycle_route='generic-female-cyclist-v1',bicycle_group=vehicle_group,parked=False)

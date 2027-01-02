@@ -735,3 +735,6 @@ Exact generic dry daylight woodland dirt-road wooden horse cart selects horse_ca
 
 ### Generic civilian articulated construction hauler
 Exact standalone dry daylight graded dirt-road turning exterior, smoke: Subah shaant sookhi kacchi sadak par articulated dump truck mudta. No operator, dumping, load, named event, recurring cast or force dynamics certification. Exact CC0 source hinge/wheel/ram parts, original bounded planar articulated steering with differential rolling and disclosed small rear tandem scrub. Actual terrain, road contact and representative full-fit visibility evidence only. Maximum151 continuous frames.
+
+### Generic civilian fixed-trim sailing yacht
+Exact daylight calm coastal sailboat cruise, no crew, cloth simulation, tacking, motor, docking, named event, real navigation or CFD. Original linear wind-drive/heel and five wave supports, true source set-only sails, source waterline. Maximum 151 continuous frames; representative full-fit and ray surface evidence.

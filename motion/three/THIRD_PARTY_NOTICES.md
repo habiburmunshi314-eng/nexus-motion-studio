@@ -635,3 +635,5 @@ SOFTWARE.
 - All fixed chair geometry and native source code pins are listed in `rocketbox_chair_chain_candidate_sources.json`. This is one specific synthetic continuity candidate proof, not generic narrative release.
 
 - Tevy generic Articulated Dump Truck exact CC0 v1 source 47,410 submitted triangles; immutable model SHA and source in articulated_truck_pins.json. Original dynamic articulated steering and wheel distance/ram transform adaptation, existing verified CC0 forest/terrain and original road extension. No imported audio.
+
+- Tevy sailing yacht CC0 v1 exact SHA 67f96c2fafba81596b38d88f5d93fe7667ea6c0a2170f058b2b42df05f83705f, 2,848,940 bytes / 26,771 source triangles (https://tevy.dev/models/sailing-yacht/v1/lod0.glb). Existing MIT CPU ocean spectrum and CC0 surface textures, original illustrative fixed-trim wind-drive and wave-following, no imported audio.

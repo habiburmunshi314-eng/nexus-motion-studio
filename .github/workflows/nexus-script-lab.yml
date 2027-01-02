@@ -258,6 +258,9 @@ jobs:
       - name: Prepare exact pinned standalone generic cyclist and bicycle
         if: matrix.route == 'bicycle'
         run: python three/prepare_bicycle.py
+      - name: Prepare exact pinned generic civilian sailing yacht
+        if: matrix.route == 'sailing_yacht'
+        run: python three/prepare_yacht.py
       - name: Prepare exact pinned generic civilian ferry
         if: matrix.route == 'civilian_ferry'
         run: python three/prepare_ferry.py
