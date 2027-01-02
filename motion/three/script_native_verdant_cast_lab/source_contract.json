@@ -1,0 +1,56 @@
+{
+  "status": "PASS_ACTUAL_WALK_GEOMETRY_ONLY_APPEARANCE_CAMERA_VISUAL_HOLD",
+  "files_sha256": {
+    "README.md": "4e0382849eebf4aca78e8188722331af6f864b6ee2750503a339bd2eb69e963a",
+    "proposal.json": "8a5a68470807edd25c64e6db80f8dffb0d4d4c72ee748b23d6c1477bcab540ae",
+    "provision.py": "5249ba5cf8ecc5d752645f49c18ae633408405bae4261f06d8b4ba08ac9d41af",
+    "provision.log": "3f0e1d99ec96b7246ef5da3008236807e031e1a6dc41dd496aaf2e1679d26cf6",
+    "run.mjs": "80785708a81f85739393fd8d1c0b28f33015d09e206302a5077430d3c6be7536",
+    "source_curve.mjs": "8345e6e6b501bd13a6e5ae6acf975f4632b699bafcb01d41a605342394724166",
+    "gate.mjs": "ec10a78ba4d697262c05d331889ca1a46cc8748e6a24b157c18da4da45de7e4c",
+    "actual_pose_receipt.json.txt": "90389307ea617bc83de2d535515eaeae371cf1f9abe4d1a3d1af93cc9dc1d1a3",
+    "actual_boxes.json.txt": "63136db476df25e52b82c0bf2b7aa9401b72e39eb60dee2abf7676b89cb1a9eb",
+    "original_camera_hold.json.txt": "ceacbd1b67ffdaad7867963cc42268721b3ca98a0b1e0ca3be31eebd0b67ec12",
+    "receipts.test.mjs": "55b87af98dbf1d3086656dbf46780b9b6b302cd17520b642547cf89275bccfd4"
+  },
+  "repo_source_sha256": {
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "prepare_rocketbox.py": "8afc0d03caf3361f2cbb3ed578613844b461133ddf71ee5e9d9a825f9ad85751",
+    "notice/MICROSOFT-ROCKETBOX-MIT.md": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+    "notice/ROCKETBOX-THREEJS-MIT.md": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c",
+    "notice/ROCKETBOX-CREDITS.md": "05fc20126f73a3e03b963d53265854d0675213a65f02608d100cdcc1888f9d32",
+    "procedural_world_terrain_lab/terrain.mjs": "91381fa6780884699e939a3df80bf11704541b8828dff7444b2c91456f451098",
+    "script_native_path_lab/path_gate.mjs": "f2a0640988555dfd3f333d8fe4644c668c47b48e26e9bbce9db1c075b34c36ef",
+    "landscape.mjs": "8b63d1dc7684d066da85f4adf5a176991c839f3ff911e7c9287ab01fc5688118",
+    "script_native_mountain_preflight_lab/gate.mjs": "2de74fcb05d70ceb6af3c554c5175dbfa57c6b3bede825c0e0c5d8ebc4e0462e",
+    "script_native_mountain_preflight_lab/source_curve.mjs": "eb52e7f068dd621adc50a9535b1f36aaedb0e8bfe31ad1a788ef9c524530110d"
+  },
+  "forest_source_sha256": {
+    "verdant_compiled.json": "53c82a1b34e1ee79cc13dc71ff13bdd6676e9f6794b70fdf724e67d5833b826e",
+    "verdant_geologic_terrain.mjs": "cb99e6646dabee821e23176ac8fb95ea9fffb80d54b1acc7daf6cccdd9442852",
+    "landscape.mjs": "8b63d1dc7684d066da85f4adf5a176991c839f3ff911e7c9287ab01fc5688118",
+    "script_world_triangle_sampler.mjs": "cbd4fd0b2d9598547c05e86cc0951bb432465b56e6dc69b847e2d3cb5a1a2aa9",
+    "script_world_macro_guard.mjs": "2d01d0c15681284d782555336a9094fc8ce18a50da5b324f7ae172fec22c7e4c",
+    "verdant_erosion_source/erosion.mjs": "13e5933166975afee666361aa5d5764d0b899c9eabac7e11431e98eaf50467b7"
+  },
+  "assets": {
+    "Male_Adult_04.mid.glb": {
+      "bytes": 1310556,
+      "sha256": "c72120a146114550aa5fe6fe601465c94e1da01cb23eb2c212ffedd46f59773f"
+    },
+    "rocketbox-anims-male.glb": {
+      "bytes": 1532740,
+      "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887"
+    }
+  },
+  "three_module_sha256": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+  "three_core_sha256": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+  "priorSourceExclusions": [
+    "Male_Adult_01",
+    "Female_Adult_01",
+    "Male_Adult_12"
+  ],
+  "rasterCount": 0,
+  "renderAuthorized": false,
+  "testsPassed": 3
+}
