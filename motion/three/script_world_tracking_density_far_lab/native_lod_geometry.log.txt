@@ -1,0 +1,10 @@
+{"geometryPass":true,"cards":47,"promotions":10,"underresolved":0,"tiles":[384,384,128],"padding":2,"atlasPersistentBytes":62259200,"atlasScratchBytes":1769472,"peakAtlasEstimateBytes":64028672,"combinedUpperTriangles":582700,"shadowTriangles":164490,"minCardActorCameraGap":117.24764048307337,"midSightHits":0,"actualViews":121,"combinations":81,"maxPixelDemand":454.31338771959895,"maxRemainingPixelDemand":366.43491463370094,"actualCardMaxPxBySpecies":[362.4181110594087,366.43491463370094,0],"sourceBounds":[{"center":[-0.417712926864624,5.121542453765869,0.05427813529968262],"base":0,"height":10.243084907531738,"radius":8.035861129327897,"vertices":45654},{"center":[-0.9356539249420166,9.309921264648438,0.5483531951904297],"base":0,"height":18.619842529296875,"radius":10.614245181054208,"vertices":34982},{"center":[-0.8055734634399414,7.949564456939697,-0.5062215328216553],"base":0,"height":15.899128913879395,"radius":9.372426013997472,"vertices":27819}],"sourceMidTriangles":[7586,6096,4784],"nativeAtlasNotYetBaked":true,"qualityHold":true,"productionEligible":false}
+✔ actual native reserved depth atlas data and mid promotions, all 121 tracking views (23485.707318ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25672.378581
