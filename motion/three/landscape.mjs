@@ -31,10 +31,10 @@ export function landscapeField(seed,biome='forest',wrap=false,site=null){
  const h=site?(x,z)=>mix(site.y,rawHeight(x,z),smooth(distance(x,z)/site.margin)):rawHeight;
  return {trail,heightAt:h,noise,fbm,pathPhase:[a,b],excluded,spurDistance,isSpur};
 }
-export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false,mossForest=false,stationaryBackdrop=false,curledGroundFactory=null}){
+export async function createLandscape({scene,THREE:T,dependency,seed,biome='forest',light='day',assetRoot='./assets/',quality='preview',wrap=false,trailHalfWidth=.8,forestKit=null,site=null,gaitCameraCorridor=false,mossForest=false,stationaryBackdrop=false,curledGroundFactory=null,distantReliefFactory=null,distantMaterialFactory=null}){
  if(mossForest&&biome!=='forest')throw Error('Moss forest material requires forest biome');
  if(!Number.isFinite(trailHalfWidth)||trailHalfWidth<.8||trailHalfWidth>4.7)throw Error('Unsupported trail width');
- const field=landscapeField(seed,biome,wrap,site),{trail,heightAt:h,noise,fbm,excluded,isSpur}=field,r=random(seed^0x17A35);
+ const field=landscapeField(seed,biome,wrap,site),relief=distantReliefFactory?.(field.heightAt,{wrap});if(relief)field.heightAt=relief.heightAt;const {trail,heightAt:h,noise,fbm,excluded,isSpur}=field,r=random(seed^0x17A35);
  const color=light==='twilight'?0xe5b984:0xc3d5e4;
  scene.background=new T.Color(color);scene.fog=new T.FogExp2(color,biome==='mountain'?.0026:.004);
  const hemi=new T.HemisphereLight(0xd7e8ff,0x787052,2.1);scene.add(hemi);
@@ -44,6 +44,7 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
  const loader=new T.TextureLoader();
  async function material(asset,color,roughness=.9){const [diff,norm,rough]=await Promise.all(['Diffuse','nor_gl','Rough'].map(k=>loader.loadAsync(assetRoot+asset+'_'+k+'.jpg')));diff.colorSpace=T.SRGBColorSpace;for(const t of [diff,norm,rough]){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;}return new T.MeshStandardMaterial({map:diff,normalMap:norm,normalScale:new T.Vector2(.65,.65),roughnessMap:rough,roughness,color,vertexColors:true});}
  const [ground,path,far,rockMat]=await Promise.all([material(biome==='forest'?(mossForest?'forest_leaves_02':'forest_floor'):'aerial_grass_rock',mossForest?0x82966c:0x91a37c),material('rocky_trail',0xb9b49d),material('aerial_grass_rock',mossForest?0x82996c:0xa6ae9b),material('rocky_terrain',0x9c9987)]);
+ if(distantMaterialFactory)distantMaterialFactory(T,far,rockMat);
  // Continuous, irregular transition from trail stone to dirt and leaf litter.
  // The same shader and world coordinate are used for all three adjacent strips.
  ground.onBeforeCompile=shader=>{
@@ -151,5 +152,5 @@ export async function createLandscape({scene,THREE:T,dependency,seed,biome='fore
    }catch(e){if(!String(e).includes('topology validation failed'))throw e;rockFailures++;}}
   }
  }
- return {...field,walkMeshes,terrainMeshes,trailHalfWidth,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,...(mossForest?{mossUnderstory,mossGroundSamples,mossGroundError}:{}),...(stationaryBackdrop?{stationaryBackdropGrass,backdropGroundSamples,backdropGroundError}:{}),rocks:features,rockFailures,...(curled?.counts??{}),...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;curled?.update(camera,t);grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
+ return {...field,walkMeshes,terrainMeshes,trailHalfWidth,counts:{trees:safePlaces.length,grass:j,grassTiles:tiles.size,...(mossForest?{mossUnderstory,mossGroundSamples,mossGroundError}:{}),...(stationaryBackdrop?{stationaryBackdropGrass,backdropGroundSamples,backdropGroundError}:{}),rocks:features,rockFailures,...(curled?.counts??{}),...(relief?.stats??{}),...(grove.counts??{})},update(camera,t){sky.position.copy(camera.position);sky.material.uniforms.time.value=t;windTime.value=t;curled?.update(camera,t);grove.update(camera,t,{x:.55,z:.25});mature?.update(camera,t,{x:.55,z:.25});}};
 }

@@ -447,3 +447,21 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
   whole-shot samples in shot_camera.mjs. NEXUS additionally checks every
   frame against actual terrain triangles and conservative full-body bounds;
   no source actor rig, models, demos, textures, music, sound or scripts run.
+
+### Optional distant mountain relief and rock-layer material
+- xiaokekeq/threejs-terrain-erosion-simulator, MIT ©2026 Ke Zehua,
+  exact commit a821519e52081de020444c6e5db311dccbf26184. Original
+  Webgl-Erosion attribution MIT ©2021 Lan lou preserved in
+  licenses/terrain-erosion-upstream-notices.md. Source LICENSE hash
+  722b444f8485e745ecc07b0e79c2bb27869fa20a52dc758cdae9b2c3e5b99ed0.
+  Source ThermalFluxPass.ts SHA e9bc6d28ae78fc6777d60b7b0930a60c8bcce4519dcef935e7f767a3859f81e6
+  and ThermalApplyPass.ts SHA ebc067335521223a355233d81aff769d8cdb05140150f3b4d5664b08e.
+  Adaptation: finite CPU thermal exchange algorithm, not GPU source/assets.
+- IceCreamYou/THREE.Terrain, MIT ©2010–2014 Isaac Sukin, exact commit
+  74296e0dd8ed402de1d4bddac608bee992a53881, LICENSE hash
+  8a15ff970a854e22d3a3d5b72147abc019774255f4271f0a5a690c603fc05130.
+  Source src/materials.js SHA e162734a807cfecc87443518f403feec355f68e002d278cdc1a9df8ee76f92a0.
+  Adaptation: slope/height-controlled layered material, original
+  world-space noise and triplanar projection, existing audited Poly Haven
+  CC0 ground maps only. MIT notices included. No source images, audio,
+  models, or source shaders copied wholesale.

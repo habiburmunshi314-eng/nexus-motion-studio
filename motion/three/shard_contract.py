@@ -48,6 +48,9 @@ def validate_manifests(plan,manifests):
                 if r.get('shot')!=seg['shot'] or r.get('global_start')!=seg['global_start'] or r.get('global_end')!=seg['global_end'] or r.get('route')!=route or r.get('world_offset')!=seg['offset'] or r.get('world_frame_start')!=seg['offset']+seg['start'] or r.get('world_frame_end')!=seg['offset']+seg['end']:
                     raise ValueError('Shard shot route/range mismatch')
                 if q.get('textured_lead') and (r.get('wardrobeMode')!='textured_full_v1' or r.get('modelDetail')!='high' or r.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05')):raise ValueError('Missing planned textured actor proof')
+                if q.get('distant_relief'):
+                    ev=r.get('relief',{});
+                    if r.get('distant_relief')!=q['distant_relief'] or ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not isinstance(ev.get('reliefMassError'),(int,float)) or not 0<=ev['reliefMassError']<=.001 or not isinstance(ev.get('reliefMoved'),(int,float)) or ev['reliefMoved']<=0 or not isinstance(ev.get('reliefPeakDelta'),(int,float)) or ev['reliefPeakDelta']<=0:raise ValueError('Invalid distant relief report')
                 if route=='grounded':
                     actor=q['actor_profile']['id'];digest=r.get('modelSha256')
                     if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('No verified shard actor')

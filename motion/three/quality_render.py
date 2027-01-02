@@ -120,6 +120,9 @@ def render(plan,out,frame_range=None):
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
+    if q.get('distant_relief'):
+     ev=meta.get('relief',{});
+     if ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not 0<=ev.get('reliefMassError',1)<=.001 or ev.get('reliefMoved',0)<=0 or ev.get('reliefPeakDelta',0)<=0:raise ValueError('Missing validated distant relief evidence')
     if q.get('textured_lead'):
      if meta.get('wardrobeMode')!='textured_full_v1' or meta.get('modelDetail')!='high' or meta.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05'):raise ValueError('Missing planned textured lead evidence')
     if q.get('tevy_forest') and (meta.get('tevyTrees',0)<100 or meta.get('tevyFerns',0)<25 or meta.get('tevyAnchorError',1)>.026 or meta.get('tevyWindVertices',0)<10000 or len(meta.get('tevyLODs',[]))!=3 or not all(meta['tevyLODs'])):raise ValueError('Missing exact textured forest evidence')
@@ -224,6 +227,7 @@ def render(plan,out,frame_range=None):
      if q.get('moss_forest'):report.update(mossUnderstory=meta['mossUnderstory'],mossGroundSamples=meta['mossGroundSamples'],mossGroundError=meta['mossGroundError'])
      if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames,gait_visibility_samples=camera_vis,gait_min_visibility=min(v['ratio'] for v in camera_vis))
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
+    if q.get('distant_relief'):report.update(distant_relief=q['distant_relief'],relief=meta['relief'])
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
    browser.close()

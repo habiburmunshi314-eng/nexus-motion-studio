@@ -580,3 +580,35 @@ tests pass; no-run and no-opt-in prior plans retain identical hash.
   c00a523f003f709154f62d4250d641d68374128e6f998782c39acd2cdfd7769c;
   actual depth visibility 1.0. Eleven total rendered samples. 38 Python
   and 37 JS tests pass; source-only integration, no full movie rerender.
+
+### 2027-01-02 — distant mountain relief and rock-layer surfaces
+- Combined thermal erosion flux/apply mechanism (MIT terrain-erosion-simulator)
+  and slope/height layering mechanism (MIT THREE.Terrain). Adapted to the
+  existing deterministic mountain terrain, leaving the complete near
+  collision corridor bit-for-bit unchanged; no alteration to existing
+  actors, gait, forest, vehicle or other route. 145×141 CPU grid, 4m spacing,
+  12 conservative iterations and an explicit distant-only fade. Seed
+  671492: mass error 3.0268e-9, 46590.76 exchanged height units, peak raw
+  relief change 13.9365m, 2.2762m max change in seven representative
+  far samples, 20 unchanged near-height checks, 27 independent mesh
+  raycasts. Far terrain is visual-only; analytic heights are not claimed
+  exact between coarse far vertices (sample mismatch max .4406m).
+- Five original baseline + five erosion-only comparative views; early
+  regular rock tiling rejected, replaced by dual-scale warped triplanar
+  slope/height rock blend using existing CC0 maps. Five final actual
+  540×960 views; render triangle counts exactly unchanged at matched
+  camera. Distant silhouette and rocky slope definition improved; still
+  stylized, not top-quality photorealism. Final gate used five baseline,
+  five final views and one native render. No full-length rerender.
+- Automatic new actor-free dry daylight mountain shots select
+  thermal-slope-v1; older plans remain valid, route refuses unsupported
+  actor/weather/version combinations and shard validation checks exact
+  reported relief fields. Script-derived plan
+  8c406e9c0119a043d32c6c5963b05eb3cf489b6225e14b68dd25698eceeb3270,
+  different seed 1043709334, native independent frame45 passed full decode
+  1080×1920 H264 at 30fps; SHA
+  7722a38ca70a96ce46560ec6b9a7bc2fb2b85d265ba8d68c7e1d349d8621ab40,
+  mass error 3.0268e-9, peak relief 12.0852m. Existing 38 Python and
+  two new route tests passed; 44 local JS tests including isolated vehicle
+  and relief experiments passed. Only tested terrain modules included in
+  lab source integration; newer car candidate held pending actual proof.

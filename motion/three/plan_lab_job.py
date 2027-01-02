@@ -44,6 +44,8 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
         for q in group:
             q.update(gait_track=track,gait_camera_version='clearance-v1')
             if moss:q['moss_forest']=True
+    for q in shots:
+        if outdoor_eligible(q) and q.get('location')=='mountain' and q.get('scene') in ('mountain','forest','road') and q.get('actor_profile') is None and q.get('light')=='day':q['distant_relief']='thermal-slope-v1'
     routes=validate_plan_routes(shots,'mixed')
     tasks=[];start=0
     for j,(q,route) in enumerate(zip(shots,routes)):
