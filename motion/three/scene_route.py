@@ -2,6 +2,7 @@
 from scenic_mist_contract import validate_scenic_mist
 from far_fir_contract import validate_far_fir
 from woodland_dressing_contract import validate_woodland_dressing
+from fort_contract import eligible as fort_eligible, VERSION as FORT_VERSION
 from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
 from rocketbox_walk_contract import eligible_walk as rb_walk_eligible, WALK_VERSION
 from market_cloth_selector import market_eligible
@@ -45,6 +46,9 @@ def resolve_route(q,backend):
     validate_scenic_mist(q,backend)
     validate_far_fir(q,backend)
     validate_woodland_dressing(q,backend)
+    if q.get('fort_version') is not None or q.get('fort_fictional') is not None:
+        if backend in ('mixed','historical_fort') and fort_eligible(q) and q.get('fort_version')==FORT_VERSION and q.get('fort_fictional') is True:return 'historical_fort'
+        raise ValueError('Unsupported fictional historical fort')
     if any(q.get(k) is not None for k in ('schwarzschild_route','blackhole_group','blackhole_style')):
         if backend in ('mixed','schwarzschild') and schwarzschild_eligible(q):return 'schwarzschild'
         raise ValueError('Unsupported generic Schwarzschild disk illustration')
@@ -112,6 +116,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('fort_version'):return ('historical_fort',q.get('layout'),q.get('fort_version'))
     if q.get('windmill_route') is not None:return ('windmill',q.get('layout'),q.get('windmill_group'),q.get('windmill_route'))
     if q.get('schwarzschild_route') is not None:return ('schwarzschild',q.get('layout'),q.get('blackhole_group'),q.get('blackhole_style'))
     if q.get('rocketbox_version') is not None:return rocketbox_world_key(q)
@@ -152,9 +157,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','schwarzschild','windmill'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','schwarzschild','windmill','historical_fort'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'market_cloth':120,'schwarzschild':180,'windmill':151}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

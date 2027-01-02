@@ -19,6 +19,7 @@ from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
 from far_fir_contract import verify_far_fir
 from woodland_dressing_contract import verify_woodland_dressing
+from fort_contract import verify_fort,verify_frame as fort_frame
 from rocketbox_contract import validate_meta as rb_meta, validate_row as rb_row, pose_digest as rb_pose
 from rocketbox_walk_contract import verify_walk_meta as rbw_meta,verify_walk_row as rbw_row,verify_walk_step as rbw_step,verify_audit as rbw_audit,walk_pose as rbw_pose
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
@@ -52,7 +53,7 @@ def route_url(q,route):
  if route=='market_cloth':return f'market_cloth_scene.html?seed={q["layout"]}&roles={",".join(q["market_cloth_roles"])}'
  if route=='road_vehicle':return f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive'
  if route=='planet':return f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}'
- seeded={'windmill':'windmill_scene.html','schwarzschild':'schwarzschild_scene.html','civilian_aircraft':'turboprop_scene.html','city_bus':'city_bus_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
+ seeded={'historical_fort':'fort_native.html','windmill':'windmill_scene.html','schwarzschild':'schwarzschild_scene.html','civilian_aircraft':'turboprop_scene.html','city_bus':'city_bus_scene.html','steam_rail':'steam_rail_scene.html','waterfall':'waterfall_scene.html','ocean':'ocean_scene.html','historical':'roamwright_town.html','interior':'interior_scene.html'}
  if route in seeded:return f'{seeded[route]}?seed={q["layout"]}'
  raise ValueError('Unknown local render page route')
 def caption_overlay(text,fictional=False,scientific=False):
@@ -125,7 +126,7 @@ def sfx(plan,out,landings=(),walk_steps=()):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild','windmill','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild','windmill','historical_fort','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -153,7 +154,7 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','rocketbox_walk','schwarzschild','city_bus','windmill') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','rocketbox_walk','schwarzschild','city_bus','windmill','historical_fort') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
@@ -172,6 +173,7 @@ def render(plan,out,frame_range=None):
     if route=='rocketbox_walk':rbw_meta(q,meta)
     if route=='market_cloth':market_meta(q,meta)
     if route=='windmill':windmill_meta(q,meta)
+    if route=='historical_fort':verify_fort(q,meta)
     if route=='civilian_aircraft':aircraft_meta(meta)
     if route=='city_bus':city_bus_meta(meta)
     if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
@@ -189,7 +191,7 @@ def render(plan,out,frame_range=None):
     if route=='stationary' and (meta.get('stationaryBackdropTrees',0)<32 or meta.get('stationaryBackdropGrass',0)<8000 or meta.get('backdropGroundSamples',0)<16 or meta.get('backdropGroundError',1)>.08):raise ValueError('Missing stationary background terrain evidence')
     if q.get('ground_cover')=='curl-v1' and (meta.get('curlGrassBlades',0)<10000 or meta.get('curlGrassGroundSamples',0)<5 or meta.get('curlGrassGroundError',1)>.00002 or meta.get('curlGrassMinClearance',0)<.1799):raise ValueError('Missing exact curled ground cover evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
-    cap=caption_overlay(q['text'],fictional=route in ('planet','historical','market_cloth','windmill'),scientific=route=='schwarzschild');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    cap=caption_overlay(q['text'],fictional=route in ('planet','historical','market_cloth','windmill','historical_fort'),scientific=route=='schwarzschild');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     vehicle_previous_pose=vehicle_pose(page.evaluate('n=>window.previousVehicleState(n)',offset+lo-1)) if route=='road_vehicle' and offset+lo>0 else None
     ocean_previous_pose=ocean_pose(page.evaluate('n=>window.previousOceanState(n)',offset+lo-1)) if route=='ocean' and offset+lo>0 else None
     rail_rows=[]
@@ -207,7 +209,7 @@ def render(plan,out,frame_range=None):
     steam_rows=[]
     waterfall_previous_pose=waterfall_pose(page.evaluate('n=>window.previousWaterfallState(n)',offset+lo-1),meta['fallH']) if route=='waterfall' and offset+lo>0 else None
     windmill_previous_pose=windmill_boundary(q,offset+lo-1,page.evaluate('n=>window.windmillPose(n)',offset+lo-1)) if route=='windmill' and offset+lo>0 else None
-    windmill_rows=[]
+    windmill_rows=[];fort_rows=[]
     market_previous_pose=market_boundary(q,offset+lo-1,page.evaluate('n=>window.marketPose(n)',offset+lo-1)) if route=='market_cloth' and offset+lo>0 else None
     market_rows=[]
     waterfall_rows=[]
@@ -288,6 +290,7 @@ def render(plan,out,frame_range=None):
       if route=='waterfall':waterfall_rows.append(waterfall_row(q,offset+i,res,meta))
       if route=='market_cloth':market_rows.append(market_row(q,offset+i,res,meta))
       if route=='windmill':windmill_rows.append(windmill_row(q,offset+i,res,meta))
+      if route=='historical_fort':fort_rows.append(fort_frame(q,i,res))
       if route=='city_bus':
        row=city_bus_row(q,offset+i,res,meta)
        if city_bus_rows:city_bus_step(city_bus_rows[-1]['steps'][-1],row['steps'][0])
@@ -322,7 +325,7 @@ def render(plan,out,frame_range=None):
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild','windmill') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild','windmill','historical_fort') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -343,6 +346,7 @@ def render(plan,out,frame_range=None):
     if route=='waterfall':report.update(waterfall_meta=meta,waterfall_rows=waterfall_rows,waterfall_previous_pose=waterfall_previous_pose)
     if route=='market_cloth':report.update(market_meta=meta,market_rows=market_rows,market_previous_pose=market_previous_pose,fictional=True)
     if route=='windmill':report.update(windmill_meta=meta,windmill_rows=windmill_rows,windmill_previous_pose=windmill_previous_pose,fictional=True)
+    if route=='historical_fort':report.update(fort_meta=meta,fort_rows=fort_rows,fictional=True)
     if route=='steam_rail':report.update(steam_meta=meta,steam_rows=steam_rows,steam_previous_pose=steam_previous_pose)
     if route=='rocketbox':report.update(modelSha256=meta['modelSha256'],rocketbox_meta=meta,rocketbox_rows=rocketbox_rows,rocketbox_previous_pose=rocketbox_previous_pose)
     if route=='rocketbox_walk':
