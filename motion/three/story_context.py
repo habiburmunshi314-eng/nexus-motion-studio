@@ -1,7 +1,7 @@
 """Bounded original-caption scene context and weather disambiguation.
 
 Only a contiguous singular, already verified dry daylight woodland actor may
-supply context to a small closed English actor-pronoun grammar. The static
+supply context to a small closed English/Roman Hinglish actor-pronoun grammar. The static
 canonical guard input is evidence, never narration. No inferred named person,
 weather, world, unsupported action, or continuous pose-transition claim.
 """
@@ -28,8 +28,9 @@ def scoped_weather(previous,text):
     value=True if _WET.search(evidence) else previous
     return False if _DRY.search(evidence) else value
 
-_PRONOUN=re.compile(r'^(?:then\s+)?(?:he|she|they|woh|wo|usne)\b',re.I)
+_PRONOUN=re.compile(r'^(?:(?:then|phir)\s+)?(?:he|she|they|woh|wo|usne)\b',re.I)
 _EXACT=re.compile(r'^(?:then\s+)?(?P<pronoun>he|she)\s+(?P<action>.+)$',re.I)
+_ROMAN=re.compile(r'^(?:phir\s+)?(?:woh|wo)\s+(?P<action>.+)$',re.I)
 _STANDING=frozenset(('walk','wave','talk'))
 # Restrict implicit action requests to reviewed exact templates; avoid
 # guessing a missing person's identity, new location, or object/action.
@@ -38,6 +39,17 @@ _ACTIONS=(
  ('wave',r'waves(?: a hand| hello)?'),
  ('talk',r'makes conversational hand gestures|gestures while speaking|makes hand gestures'),
  ('sit_idle',r'sits down on a chair'),
+)
+# Gender is encoded in these exact present-tense action endings. Require
+# agreement with the prior cast, never infer gender from an ambiguous pronoun.
+_ROMAN_ACTIONS=(
+ ('walk','male',r'(?:raaste par )?chalta hai'),
+ ('walk','female',r'(?:raaste par )?chalti hai'),
+ ('wave','male',r'haath hilata hai'),
+ ('wave','female',r'haath hilati hai'),
+ ('talk','male',r'baat karte hue haath se ishara karta hai'),
+ ('talk','female',r'baat karte hue haath se ishara karti hai'),
+ ('sit_idle','male',r'kursi par baithta hai'),
 )
 @dataclass(frozen=True)
 class LeadContext:
@@ -69,16 +81,26 @@ def bind(text,previous,guard):
     """
     if not is_actor_pronoun(text):return None
     if previous is None:raise ValueError('Actor continuation requires one immediately preceding verified woodland actor')
-    m=_EXACT.fullmatch(_norm(text).rstrip('.!?'))
-    if not m:raise ValueError('Ambiguous or unsupported actor continuation')
-    sex='male' if m.group('pronoun')=='he' else 'female'
+    text_normal=_norm(text).rstrip('.!?')
+    m=_EXACT.fullmatch(text_normal)
+    roman=_ROMAN.fullmatch(text_normal)
+    if m:
+        sex='male' if m.group('pronoun')=='he' else 'female'
+        action=m.group('action')
+        clip=next((clip for clip,regex in _ACTIONS if re.fullmatch(regex,action)),None)
+        canonical='In a dry forest in daylight, an adult '+('man' if sex=='male' else 'woman')+' '+action+'.'
+    elif roman:
+        action=roman.group('action')
+        matches=[(clip,sex) for clip,sex,regex in _ROMAN_ACTIONS if re.fullmatch(regex,action)]
+        if len(matches)!=1:raise ValueError('Ambiguous or unsupported Roman Hinglish actor continuation')
+        clip,sex=matches[0]
+        canonical='Din mein sookhe jungle mein ek '+('aadmi' if sex=='male' else 'mahila')+' '+action+'.'
+    else:
+        raise ValueError('Ambiguous or unsupported actor continuation')
     if sex!=previous.sex:raise ValueError('Actor continuation conflicts with explicit prior sex')
-    action=m.group('action')
-    clip=next((clip for clip,regex in _ACTIONS if re.fullmatch(regex,action)),None)
     if not clip or previous.clip not in _STANDING or (clip=='sit_idle' and sex!='male'):
         raise ValueError('Unverified inherited actor action or required transition')
     # Static grammar evidence only; the original input caption is untouched.
-    canonical='In a dry forest in daylight, an adult '+('man' if sex=='male' else 'woman')+' '+action+'.'
     if guard(canonical)!=clip:raise ValueError('Inherited action is not admitted by the existing exact gesture guard')
     return {'version':VERSION,'world':WORLD,'previous_group':previous.group,
             'previous_caption_sha256':previous.caption_sha256,'sex':sex,'clip':clip}

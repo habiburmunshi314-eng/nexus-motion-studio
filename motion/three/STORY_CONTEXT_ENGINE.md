@@ -10,6 +10,12 @@ the full original clause, so unsupported or wet scene claims cannot bypass
 their restrictions.
 
 **Context, explicit local opt-in only.**
+Roman Hinglish present-tense examples: `Woh haath hilata hai.` and
+`Phir woh kursi par baithta hai.` after a verified male woodland lead;
+`Wo haath hilati hai.` binds only the prior female lead. Exact gendered
+verbs must agree with the prior actor. Unsupported places, negation, past-tense
+pronouns, and unverified transitions remain held. The native preview schedule
+CLI also accepts `--semantic-context`, without rasterizing or shortening frames.
 ```sh
 python motion/three/script_preflight.py local-script.txt --semantic-context --strict-subject-coverage
 ```

@@ -90,8 +90,9 @@ def main():
     p.add_argument('--textured-lead',action='store_true')
     p.add_argument('--textured-forest',action='store_true')
     p.add_argument('--semantic-synonyms',action='store_true')
+    p.add_argument('--semantic-context',action='store_true',help='Opt-in exact adjacent actor binding on full original clock')
     args=p.parse_args()
     shots,_,meta=build(args.script.read_text(encoding='utf-8'),textured_lead=args.textured_lead,
-                       textured_forest=args.textured_forest,semantic_synonyms=args.semantic_synonyms)
+                       textured_forest=args.textured_forest,semantic_synonyms=args.semantic_synonyms,semantic_context=args.semantic_context)
     print(json.dumps(schedule(shots,meta,args.budget),indent=2))
 if __name__=='__main__':main()
