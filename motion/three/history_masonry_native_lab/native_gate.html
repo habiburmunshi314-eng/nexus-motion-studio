@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"./three.module.js","nexus-fir":"./natural_fir_stands.mjs","nexus-daylight":"./woodland_daylight.mjs","nexus-mantle":"./forest_far_groundcover.mjs","nexus-ground-grid":"./road_extension.mjs"}}</script></head><body><script type="module">
+import * as T from 'three';import {build} from './variant_scene.mjs';import {installMasonry} from './masonry_upload.mjs';
+try{
+ let guard=0;for(const f of [()=>build(null,new T.Scene()),()=>installMasonry(null)])try{await f()}catch(e){if(/Dormant/.test(String(e)))guard++}if(guard!==2)throw Error('Lab-only negative guard failed');
+ const data=await(await fetch('./native_input.json')).json(),scene=new T.Scene();scene.background=new T.Color('#c3cbd0');scene.fog=new T.FogExp2('#c2cbd1',.0026);
+ scene.add(new T.HemisphereLight('#f4f1e8','#9b967a',1.65));
+ const sun=new T.DirectionalLight('#fff0d4',2.05);sun.position.set(-36,53,32);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=sun.shadow.camera.bottom=-55;sun.shadow.camera.right=sun.shadow.camera.top=55;sun.shadow.camera.far=180;sun.shadow.normalBias=.024;sun.shadow.bias=-.00012;sun.target.position.set(0,0,0);scene.add(sun,sun.target);
+ const built=await build(data,scene,{labOnly:true});const patch=await installMasonry(built,{labOnly:true,expectedManifestSHA:'757ce70c75f4a342f2e5cb527f03687d17c15841cb206c00b82bb38dc81a7862'});
+ window.proofMetrics={geometry:built.metrics,upload:patch.metrics,labOptInNegatives:guard};window.pilotReady=true;
+ let renderer,cam,linked=false,rendered=false;
+ window.linkGate=()=>{if(renderer)throw Error('Link gate already allocated');renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(1280,720);renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
+ const c=built.cameras[0];cam=new T.PerspectiveCamera(63,1280/720,.1,850);cam.position.fromArray(c.position);cam.quaternion.fromArray(c.quaternion);cam.updateMatrixWorld(true);const gl=renderer.getContext();
+ for(const t of patch.textures)renderer.initTexture(t);renderer.compile(scene,cam);gl.finish();
+ const programs=renderer.info.programs??[];let linkedPrograms=0;for(const p of programs){if(!p.program||!gl.getProgramParameter(p.program,gl.LINK_STATUS))throw Error('Actual GL program link failed');linkedPrograms++;}
+ const err=gl.getError();if(err!==0||linkedPrograms<3||renderer.info.render.calls!==0)throw Error('Actual GL link/upload gate failed '+err);
+ linked=true;return {linkedPrograms,glError:err,textureCount:patch.textures.length,textureMaxSize:gl.getParameter(gl.MAX_TEXTURE_SIZE),renderCallsBeforePilot:renderer.info.render.calls};};
+
+}catch(e){window.pilotError=String(e.stack||e);console.error(e)}
+</script></body></html>

@@ -1,0 +1,347 @@
+{
+  "manifestSHA": "757ce70c75f4a342f2e5cb527f03687d17c15841cb206c00b82bb38dc81a7862",
+  "memory": {
+    "activePatches": 3,
+    "pixels": 1164939,
+    "bytesRGBA8FullMipChain": 18620616,
+    "MiB": 17.75800323486328,
+    "budgetMiB": 48,
+    "status": "PASS_DATA_MEMORY",
+    "visualHold": true
+  },
+  "patches": [
+    {
+      "id": "plot-2:2",
+      "building": "plot-2",
+      "side": 2,
+      "width": 5.460044989410049,
+      "height": 2.691030728866425,
+      "ny": 345,
+      "nx": 699,
+      "maps": {
+        "albedo": {
+          "file": "patch-0-albedo.rgba",
+          "sha256": "3ccb321ee38e87340a9775175a1d702e84e8796f4da3cec5740671a68f540751",
+          "bytes": 964620
+        },
+        "normal": {
+          "file": "patch-0-normal.rgba",
+          "sha256": "5ec9c1593449beefdb735a90ebb19815d9e4c0f76fce97f2b4111cca088a4e10",
+          "bytes": 964620
+        },
+        "roughness": {
+          "file": "patch-0-roughness.rgba",
+          "sha256": "ff81f9f7d9145351f1158948345ecb585063cabbf31a73bcfd26b8ab805a0348",
+          "bytes": 964620
+        }
+      },
+      "generatorSHA": "b6556861ab1d7b7f739e5ce4bf3a36c3ce443560bae8f385c1acc993a8f8954d",
+      "uv": {
+        "metricEdgeChecks": 92,
+        "sharedPhaseChecks": 56,
+        "area_m2": 14.693148847495598
+      },
+      "style": "limestone"
+    },
+    {
+      "id": "infill-2142-03:2",
+      "building": "infill-2142-03",
+      "side": 2,
+      "width": 5.799999999999997,
+      "height": 5.712744562722674,
+      "ny": 732,
+      "nx": 743,
+      "maps": {
+        "albedo": {
+          "file": "patch-1-albedo.rgba",
+          "sha256": "a358a641848e50b438c086869dbc4b1eddd4b88e53c41c6678499e48a426e087",
+          "bytes": 2175504
+        },
+        "normal": {
+          "file": "patch-1-normal.rgba",
+          "sha256": "acfecbc01c552aff65ccee8e51038b119afcc35afdd6978845126082eace976f",
+          "bytes": 2175504
+        },
+        "roughness": {
+          "file": "patch-1-roughness.rgba",
+          "sha256": "0d7111943ede133a36810e7000a83c82b4751ee0d3ea0de7cb9c66f8f3ba838e",
+          "bytes": 2175504
+        }
+      },
+      "generatorSHA": "190beef1298d80bea4be74272372e60b780b0eb070f9b2c0d809250fb3636d36",
+      "uv": {
+        "metricEdgeChecks": 132,
+        "sharedPhaseChecks": 84,
+        "area_m2": 33.13391846379148
+      },
+      "style": "sandstone"
+    },
+    {
+      "id": "infill-2142-03:3",
+      "building": "infill-2142-03",
+      "side": 3,
+      "width": 4.050000000000002,
+      "height": 5.712744562722674,
+      "ny": 732,
+      "nx": 519,
+      "maps": {
+        "albedo": {
+          "file": "patch-2-albedo.rgba",
+          "sha256": "6da23f2ade72ccff1ea9a7919dcbe6ad24a2a451ad26b5a9703e832ac1e51537",
+          "bytes": 1519632
+        },
+        "normal": {
+          "file": "patch-2-normal.rgba",
+          "sha256": "feefa71f7d947383ab65cb60980999e7a944e3e79b9ed13a64ee828003f541a5",
+          "bytes": 1519632
+        },
+        "roughness": {
+          "file": "patch-2-roughness.rgba",
+          "sha256": "25159d02b1b473e3c11229fba4e3e9da281b8af0d8b78ffe89364e0b8996eb49",
+          "bytes": 1519632
+        }
+      },
+      "generatorSHA": "8ed1985f33229b2d90a65eea6077cd66c46e190815cc7eca12af4edb7a10967a",
+      "uv": {
+        "metricEdgeChecks": 60,
+        "sharedPhaseChecks": 36,
+        "area_m2": 23.136615479026837
+      },
+      "style": "sandstone"
+    }
+  ],
+  "sourceData": [
+    {
+      "id": "plot-2:2",
+      "actualVisiblePanelSamples": 19,
+      "projectedScore": 0.16635248004657963,
+      "stats": {
+        "style": "limestone",
+        "shape": [
+          345,
+          699
+        ],
+        "metres": [
+          5.460044989410049,
+          2.691030728866425
+        ],
+        "pixelMetres": [
+          0.007811223160815521,
+          0.007800089069178043
+        ],
+        "uniqueBlocks": 282,
+        "completeBlocks": 219,
+        "stoneWidthRange_m": [
+          0.20194016348991362,
+          0.4187680639338165
+        ],
+        "stoneHeightRange_m": [
+          0.1551553303197244,
+          0.23932632977568113
+        ],
+        "mortarFraction": 0.1212042047645705,
+        "heightRange_m": [
+          -0.0002228123921668157,
+          0.026860522106289864
+        ],
+        "roughnessRange": [
+          0.703823447227478,
+          0.9462990760803223
+        ],
+        "normalMaxUnitError": 1.1920928955078125e-07,
+        "oldPeriodProbe": [
+          {
+            "period_m": 0.56,
+            "meanAlbedoDelta": 0.04387485235929489,
+            "heightNearEqual": 0.16938723620645818
+          },
+          {
+            "period_m": 1.18,
+            "meanAlbedoDelta": 0.04485766589641571,
+            "heightNearEqual": 0.14664127790119538
+          }
+        ],
+        "courseEdges_m": [
+          -0.085,
+          0.08430484509600687,
+          0.24415120998019313,
+          0.4188544095569904,
+          0.6442938506885101,
+          0.8836201804641912,
+          1.0512266934633925,
+          1.2063820237831169,
+          1.3839672466655588,
+          1.6170746089812287,
+          1.8138782879086721,
+          2.0228949861712104,
+          2.2421692277944207,
+          2.436035482291513,
+          2.5983951480341165,
+          2.794928872695531
+        ]
+      }
+    },
+    {
+      "id": "infill-2142-03:2",
+      "actualVisiblePanelSamples": 13,
+      "projectedScore": 0.021178911890814472,
+      "stats": {
+        "style": "sandstone",
+        "shape": [
+          732,
+          743
+        ],
+        "metres": [
+          5.799999999999997,
+          5.712744562722674
+        ],
+        "pixelMetres": [
+          0.007806191117092863,
+          0.007804295850714035
+        ],
+        "uniqueBlocks": 403,
+        "completeBlocks": 318,
+        "stoneWidthRange_m": [
+          0.2507028110283773,
+          0.5181004996278671
+        ],
+        "stoneHeightRange_m": [
+          0.18747429716944208,
+          0.27995467085796166
+        ],
+        "mortarFraction": 0.09866035640476874,
+        "heightRange_m": [
+          -0.0003953961131628603,
+          0.02197427488863468
+        ],
+        "roughnessRange": [
+          0.7041301727294922,
+          0.9462997317314148
+        ],
+        "normalMaxUnitError": 1.1920928955078125e-07,
+        "oldPeriodProbe": [
+          {
+            "period_m": 0.56,
+            "meanAlbedoDelta": 0.04558629170060158,
+            "heightNearEqual": 0.19061347145195573
+          },
+          {
+            "period_m": 1.18,
+            "meanAlbedoDelta": 0.044336993247270584,
+            "heightNearEqual": 0.178426377196869
+          }
+        ],
+        "courseEdges_m": [
+          -0.085,
+          0.12870292040291048,
+          0.3201568388635394,
+          0.5076311360329815,
+          0.7845085434948,
+          1.0644632143527617,
+          1.2743371906574372,
+          1.5433800590557245,
+          1.8172185933335006,
+          2.0326775241636663,
+          2.2440342694301783,
+          2.4358540639812625,
+          2.67714155203335,
+          2.932185585257187,
+          3.1432220202940333,
+          3.415508773281545,
+          3.6629924338893685,
+          3.8681768232783384,
+          4.100851675284459,
+          4.333632474368123,
+          4.540074894811844,
+          4.753799792470364,
+          5.009810121040543,
+          5.221524645425406,
+          5.44486830472259,
+          5.7127765477044585,
+          5.953650664743879
+        ]
+      }
+    },
+    {
+      "id": "infill-2142-03:3",
+      "actualVisiblePanelSamples": 8,
+      "projectedScore": 0.019040052207289427,
+      "stats": {
+        "style": "sandstone",
+        "shape": [
+          732,
+          519
+        ],
+        "metres": [
+          4.050000000000002,
+          5.712744562722674
+        ],
+        "pixelMetres": [
+          0.007803468208092489,
+          0.007804295850714035
+        ],
+        "uniqueBlocks": 296,
+        "completeBlocks": 222,
+        "stoneWidthRange_m": [
+          0.25272298058435183,
+          0.5178217254127615
+        ],
+        "stoneHeightRange_m": [
+          0.18747429716944208,
+          0.27995467085796166
+        ],
+        "mortarFraction": 0.09903450309022184,
+        "heightRange_m": [
+          -0.00024393190687987953,
+          0.02201145328581333
+        ],
+        "roughnessRange": [
+          0.7040812969207764,
+          0.9462995529174805
+        ],
+        "normalMaxUnitError": 1.1920928955078125e-07,
+        "oldPeriodProbe": [
+          {
+            "period_m": 0.56,
+            "meanAlbedoDelta": 0.042656414210796356,
+            "heightNearEqual": 0.18839928607229742
+          },
+          {
+            "period_m": 1.18,
+            "meanAlbedoDelta": 0.04374394565820694,
+            "heightNearEqual": 0.1792178961748634
+          }
+        ],
+        "courseEdges_m": [
+          -0.085,
+          0.12870292040291048,
+          0.3201568388635394,
+          0.5076311360329815,
+          0.7845085434948,
+          1.0644632143527617,
+          1.2743371906574372,
+          1.5433800590557245,
+          1.8172185933335006,
+          2.0326775241636663,
+          2.2440342694301783,
+          2.4358540639812625,
+          2.67714155203335,
+          2.932185585257187,
+          3.1432220202940333,
+          3.415508773281545,
+          3.6629924338893685,
+          3.8681768232783384,
+          4.100851675284459,
+          4.333632474368123,
+          4.540074894811844,
+          4.753799792470364,
+          5.009810121040543,
+          5.221524645425406,
+          5.44486830472259,
+          5.7127765477044585,
+          5.953650664743879
+        ]
+      }
+    }
+  ]
+}

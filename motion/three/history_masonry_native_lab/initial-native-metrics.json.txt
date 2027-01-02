@@ -1,0 +1,179 @@
+{
+  "stoneCandidates": [
+    {
+      "id": "plot-2:2",
+      "building": "plot-2",
+      "side": 2,
+      "width": 5.460044989410049,
+      "height": 2.691030728866425,
+      "visiblePanelSamples": 19,
+      "totalPanelSamples": 19,
+      "score": 0.16635248004657963,
+      "distance": 8.68220193726551
+    },
+    {
+      "id": "infill-2142-03:2",
+      "building": "infill-2142-03",
+      "side": 2,
+      "width": 5.799999999999997,
+      "height": 5.712744562722674,
+      "visiblePanelSamples": 13,
+      "totalPanelSamples": 16,
+      "score": 0.021178911890814472,
+      "distance": 22.394320661445317
+    },
+    {
+      "id": "infill-2142-03:3",
+      "building": "infill-2142-03",
+      "side": 3,
+      "width": 4.050000000000002,
+      "height": 5.712744562722674,
+      "visiblePanelSamples": 8,
+      "totalPanelSamples": 8,
+      "score": 0.019040052207289427,
+      "distance": 23.569239406959618
+    }
+  ],
+  "variantCounts": {
+    "stoneFull": 5,
+    "timberBase": 5,
+    "stoneBase": 3,
+    "plasterLime": 5
+  },
+  "roofCounts": {
+    "gable": 14,
+    "halfHip": 4
+  },
+  "braceCount": 39,
+  "joinedPosts": 45,
+  "joinedBearingChecks": 168,
+  "joinedMeshTriangles": 1008,
+  "joinedApertureRays": 459,
+  "structuralAreaChecks": 72,
+  "stoneMetric": {
+    "wallTile_m": 1.18,
+    "pavingSourcePeriod_m": [
+      1.12,
+      0.96
+    ],
+    "pavingSampleRepeat": [
+      2,
+      1.3333333333333333
+    ],
+    "effectivePavingTile_m": [
+      0.56,
+      0.72
+    ]
+  },
+  "mantle": {
+    "protectedSamples": 1914,
+    "grassSamples": 145057,
+    "farSamples": 63232,
+    "meanFarCover": 0.8544442774462079,
+    "lowSlopeCover": 0.8575809621845143,
+    "maxProtected": 0,
+    "townMaxRadius": 45.7919570037439,
+    "farMeshes": 1,
+    "unchangedTerrainTriangles": 64800,
+    "addedGeometry": 0,
+    "addedDraws": 0,
+    "materialClones": 1,
+    "qualityLabel": "far-groundcover-lab-preview-not-premium"
+  },
+  "distant": {
+    "trees": 1285,
+    "triangles": 215880,
+    "rootRayChecks": 1285,
+    "maxGroundError": 0,
+    "minTownClearance": 3.254946326814313
+  },
+  "sky": {
+    "source": "original procedural clouds plus exact CC0 baked daylight SH",
+    "coeffCount": 27,
+    "skyTriangles": 1216
+  },
+  "nativeWallPanels": 1629,
+  "trim": 1466,
+  "doors": 18,
+  "windows": 222,
+  "roofCount": 44,
+  "actualWallRayChecks": 2160,
+  "uvChecks": 1098,
+  "uvMax": 3.152212782003581e-14,
+  "buildingCount": 18,
+  "terrainSupport": true,
+  "supportChecks": 428,
+  "best": {
+    "position": [
+      13.911456556259768,
+      1.78,
+      28.971310943659308
+    ],
+    "quaternion": [
+      0.0411027817104911,
+      -0.17905719169406223,
+      0.007487399998678512,
+      0.9829511800082216
+    ],
+    "visible": [
+      {
+        "id": "plot-2",
+        "distance": 8.416512854832778
+      },
+      {
+        "id": "plot-9",
+        "distance": 29.120075043999346
+      },
+      {
+        "id": "infill-2142-00",
+        "distance": 3.5981241824960444
+      },
+      {
+        "id": "infill-2142-03",
+        "distance": 22.332346001551702
+      },
+      {
+        "id": "infill-2142-06",
+        "distance": 13.580559315338379
+      }
+    ],
+    "score": 54.44410652842106
+  },
+  "candidateCount": 60,
+  "second": {
+    "position": [
+      20.47314764304584,
+      1.78,
+      20.0354380399634
+    ],
+    "quaternion": [
+      0.0411027817104911,
+      -0.17905719169406223,
+      0.007487399998678512,
+      0.9829511800082216
+    ],
+    "visible": [
+      {
+        "id": "plot-1",
+        "distance": 18.12644357353356
+      },
+      {
+        "id": "plot-8",
+        "distance": 37.287043367372405
+      },
+      {
+        "id": "plot-9",
+        "distance": 18.04528089490593
+      },
+      {
+        "id": "infill-2142-03",
+        "distance": 11.453270546330947
+      },
+      {
+        "id": "infill-2142-06",
+        "distance": 3.70079728176253
+      }
+    ],
+    "score": 54.022429985879995
+  }
+}

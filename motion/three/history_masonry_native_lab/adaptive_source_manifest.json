@@ -1,0 +1,38 @@
+{
+  "schema": "adaptive-visible-masonry-native-candidate-v1",
+  "seed": 2142,
+  "visualHold": true,
+  "originalSixHoldSHA": "8d9cf1d8a885013aee191b3a99fa3f340edd79bf71f43dcfb292a8d033f28031",
+  "actualPriorCameraGeometrySHA": "662acd690a388c44403735a27f832d181a651fd90241e328c46b1116405bf163",
+  "nativeInputSHA": "a88e42a3c76ce089a9628048f7cc2e3636768a9957ace306a35a8bf9f30b2893",
+  "patchDataReceiptSHA": "4dc3955f84710c26af87cdf1b2055cd7bd22288ab6c50867dc786bebcbca2402",
+  "patchManifestSHA": "757ce70c75f4a342f2e5cb527f03687d17c15841cb206c00b82bb38dc81a7862",
+  "originalGeneratorSHA": "98f48103cfc24a2ef8f5c82fae3d13b047cf78f1572d087243f180c58960aea6",
+  "localSceneSource": {
+    "variant_scene.mjs": "a99a3c8a2ed33f87316c6a2d0d9aa0602f47afcf0a9863ac51b646e786af3b1e",
+    "facade_variants.mjs": "ef891f5c074f2d266d467c1e480ce945290c5b397df01fd00a45564d4f747665",
+    "landscape_variants.mjs": "6de8bb46ee5dd8efe96be30604da5376675ce6be5129afc970501693f67bd710",
+    "town_groundcover.mjs": "59970a12f6e958e6fb610f48975f3a94529c67b13d2cc4ed067c1bf4a79afb02",
+    "masonry_upload.mjs": "04295e231904e33412a983689bfc66170331123ddd4958cb87db3c1ba0323832"
+  },
+  "dependencyFiles": {
+    "three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "natural_fir_stands.mjs": "ee1dc34c3922372c86fa31505f430bb519dc7a812c56c966072ce631f46ea5f9",
+    "woodland_daylight.mjs": "b7c4013c4cb1e0dddf127ca86e0645fa8bf253c1b1a3f578c312dac535d54be2",
+    "forest_far_groundcover.mjs": "b7555f38310d1d79de1e97f266931818897cfef76a019164eac8e69523651ce5",
+    "road_extension.mjs": "b5ab901692547754046b7af59bdc98b655d178f4e3abc328ef17fc2d7b4d61b4",
+    "vendor/vegetation-fir/manifest.json": "fb28504c254f4188310eb0af1bbef598e591cd43374923cce849790fa717e12b",
+    "vendor/vegetation-fir/LICENSE": "810016299aa7b64e4514f89b7bdff65f7a46895716c7a75ff4d5c7b15f4685c0",
+    "vendor/vegetation-fir/trees/fir.mjs": "652846f04f613103e5fc28db67c7bd33c6d080cb2b6a682818486c3bebbdf58c",
+    "vendor/vegetation-fir/meshBuilder.mjs": "8dcde8429eec45b07a66ad537aae0d8696fa25b2c17d3e6b120ef456e716f367",
+    "vendor/vegetation-fir/primitives.mjs": "2fcb427229b0030d498f4003960a2cca85ebfb379db08756c7598d716d71c834",
+    "vendor/vegetation-fir/random.mjs": "32040548aa9ba82f70fb2c9ac017fa94be6d429158c5a3d8f20ee523a863c5c2",
+    "vendor/vegetation-fir/textureRegenerator.mjs": "998f8d3044374310edab71326a2ada65447c1c91d0291c396dfe64bbff836cfc",
+    "vendor/vegetation-fir/trees/stylizedTextures.mjs": "9e1dc60ede34fac9a1387ab4e70b9cbe5a096edcfbe1454b3542e78e42dcf89c",
+    "vendor/vegetation-fir/trees/stylized.mjs": "87a252efe638c2345759c7a86654976c35bfa9fb4adeb9391bfdc1f81cf940f0",
+    "vendor/vegetation-fir/impostor.mjs": "ba79a5d461bfd1d878750aab0ce3c04fce37e9acd0cae4ecd75d3c30049a37ad",
+    "vendor/vegetation-fir/color.mjs": "b765c2d82b54b8b9045f257fffa50616144e09d03586a577e7981e49b602d38d",
+    "vendor/vegetation-fir/textureMipmaps.mjs": "eb024425ecdb94052140db9c05f9e1c50d52cfdef5253e785a2d1b8f9b39cbd0"
+  }
+}

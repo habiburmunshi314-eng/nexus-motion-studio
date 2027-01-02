@@ -1,0 +1,56 @@
+{
+  "schema": "native-masonry-seed2142-hold-v1",
+  "seed": 2142,
+  "visualHold": true,
+  "initialNativeMetricsSHA": "662acd690a388c44403735a27f832d181a651fd90241e328c46b1116405bf163",
+  "nativeInputSHA": "a88e42a3c76ce089a9628048f7cc2e3636768a9957ace306a35a8bf9f30b2893",
+  "actualOriginalBestStoneFaces": [
+    {
+      "id": "plot-2:2",
+      "building": "plot-2",
+      "side": 2,
+      "width": 5.460044989410049,
+      "height": 2.691030728866425,
+      "visiblePanelSamples": 19,
+      "totalPanelSamples": 19,
+      "score": 0.16635248004657963,
+      "distance": 8.68220193726551
+    },
+    {
+      "id": "infill-2142-03:2",
+      "building": "infill-2142-03",
+      "side": 2,
+      "width": 5.799999999999997,
+      "height": 5.712744562722674,
+      "visiblePanelSamples": 13,
+      "totalPanelSamples": 16,
+      "score": 0.021178911890814472,
+      "distance": 22.394320661445317
+    },
+    {
+      "id": "infill-2142-03:3",
+      "building": "infill-2142-03",
+      "side": 3,
+      "width": 4.050000000000002,
+      "height": 5.712744562722674,
+      "visiblePanelSamples": 8,
+      "totalPanelSamples": 8,
+      "score": 0.019040052207289427,
+      "distance": 23.569239406959618
+    }
+  ],
+  "alternateSurvey": "bounded up to 12 eligible dense-route camera poses; no candidate yielded six unobstructed actual stone surfaces",
+  "holdError": "HOLD: no six actually visible stone facades on eligible dense route",
+  "mapsSynthesized": 0,
+  "mapsUploaded": 0,
+  "glLinkTested": false,
+  "sceneRasters": 0,
+  "sources": {
+    "variant_scene.mjs": "ceff9c8d14909bde4deffa5a2437939ed5b18d790cd26a2471257f3d7a4b35f2",
+    "README.md": "9cba6a3c1bfcff68d66508030d3a0782ee4f2fcb0325d5692c07e8a1fc0549e3",
+    "masonry_upload.mjs": "5e314def8bb120b9b1a0b15467fbfbf6c713433c4b41a28daf5d712341f70f47",
+    "facade_variants.mjs": "ef891f5c074f2d266d467c1e480ce945290c5b397df01fd00a45564d4f747665",
+    "town_groundcover.mjs": "59970a12f6e958e6fb610f48975f3a94529c67b13d2cc4ed067c1bf4a79afb02",
+    "landscape_variants.mjs": "6de8bb46ee5dd8efe96be30604da5376675ce6be5129afc970501693f67bd710"
+  }
+}

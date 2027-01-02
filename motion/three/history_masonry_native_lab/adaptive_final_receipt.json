@@ -1,0 +1,45 @@
+{
+  "schema": "adaptive-masonry-seed2142-held-receipt-v1",
+  "seed": 2142,
+  "visualHold": true,
+  "rasterFramesTotal": 1,
+  "originalSixHoldSHA": "8d9cf1d8a885013aee191b3a99fa3f340edd79bf71f43dcfb292a8d033f28031",
+  "adaptiveManifestSHA": "bb89e7676448d46753122c76c3dd0191338b7aa93206c83c3665b8f226dbc0cc",
+  "strictLinkReceiptSHA": "f1d78bcfe7be5486e5b8d7bfbd11a34d7cb7764bb8c08b6e87b725be2489be48",
+  "pilotReceiptSHA": "33943336c1c8c1a7af35a65cc278e548fdd2bcd961e259a64b0a60b3f9dfa37a",
+  "pilotSHA": "7d9e331f5801303bf91ad04598ccb0ef27adacaf786b63e91f3f7b0c3ab86ec8",
+  "renderInfo": {
+    "calls": 198,
+    "triangles": 374272
+  },
+  "sourceAdditions": {
+    "prepare_patches.py": "50f5f49743db9e24b63f48868309b246e368ae9a6b12364c91943d96e8f36699",
+    "native_gate.html": "e5c777090e2288bd20e68a7699f5c5c48b32a09e8bbece508515759d9775da83",
+    "ADAPTIVE_RECEIPT.md": "8606b310f3a893848ea37045a46fc560b7f99493d059868664577f9e29ffeec9"
+  },
+  "actualUpload": {
+    "selected": [
+      "plot-2:2",
+      "infill-2142-03:2",
+      "infill-2142-03:3"
+    ],
+    "selectedCount": 3,
+    "encodedMapChecks": 9,
+    "totalBytes": 18620616,
+    "MiB": 17.75800323486328,
+    "uvChecks": 288,
+    "uvError": 1.4480968069108258e-06,
+    "normalSamples": 1164939,
+    "normalError": 0.00609314993549237,
+    "roughSamples": 1164939,
+    "geometryUnchanged": true,
+    "visualHold": true
+  },
+  "actualGLLink": {
+    "linkedPrograms": 6,
+    "glError": 0,
+    "textureCount": 9,
+    "textureMaxSize": 8192,
+    "renderCallsBeforePilot": 0
+  }
+}
