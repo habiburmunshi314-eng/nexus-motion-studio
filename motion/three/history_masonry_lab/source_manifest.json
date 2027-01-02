@@ -1,0 +1,36 @@
+{
+  "schema": "dormant-metric-masonry-v1",
+  "visualHold": true,
+  "numpy": "2.3.5",
+  "references": {
+    "hex": {
+      "repo": "https://github.com/Ameobea/three-hex-tiling",
+      "commit": "b27c1107495eb5c85d5ceab4ea3cb6d03fe2e1bb",
+      "repoLicense": "MIT",
+      "disposition": "reference concept only, third-party shader license unresolved, no code used",
+      "files": {
+        "LICENSE": "cee1d14803a43ec8903eb671dd4509d796573246cb0479e3d8ce47b9f4f1e1c1",
+        "src/shaders.ts": "ad8247064303b602599155aa9f92fbcb22c11456d0910d150a30ffb280fb69cf",
+        "src/shaders/tileBreakingNeyret.frag": "4445bd271644ca48de060b215200279d6329379a86083dde722bb7bfc545913b"
+      }
+    },
+    "medieval": {
+      "repo": "https://github.com/danielgruginski/MedievalVillageKit",
+      "commit": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+      "license": "CC0-1.0",
+      "disposition": "source concept (shared physical channels), no copied code/media",
+      "sourceSHA": "c278baa4621caaa8ed19ffff60db302c5d9fc0558a0787f18673c78ab467fb72",
+      "noticeSHA": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    }
+  },
+  "priorDensityCommit": "a602e017a3411ac45dd6d9a9feb77699fc15b6fb",
+  "freshDataSHA": "ed79e8a575f6e5dc48ba9d5514bdc56737fddecf30cee95a53c3a7ae69830aa4",
+  "proofLogSHA": "cd1c7de737e2b8e5e5b3d8befdae221b86276685f3d51c1b449939fa34520785",
+  "localSources": {
+    "LICENSE-Hex-Tiling-MIT-audited-reference": "cee1d14803a43ec8903eb671dd4509d796573246cb0479e3d8ce47b9f4f1e1c1",
+    "README.md": "5c6e7f5a5aaa63b47409b1772e95780a0e3b4eedf8e0c3937d1ee387008667d9",
+    "LICENSE-MedievalVillageKit-CC0": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "metric_masonry.py": "98f48103cfc24a2ef8f5c82fae3d13b047cf78f1572d087243f180c58960aea6",
+    "test_masonry.py": "c2462851ec60bfdc84dd1787966fb52ee2d3c9b9797cfa1f91ad348e8eef79ab"
+  }
+}
