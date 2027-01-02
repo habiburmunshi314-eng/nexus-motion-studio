@@ -1,0 +1,62 @@
+[
+  {
+    "asset": "snow_02",
+    "file": "snow_02_diff_1k.jpg",
+    "kind": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+    "bytes": 325497,
+    "md5": "fc54766c6b36ff298699115a619d440b",
+    "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "snow_02",
+    "file": "snow_02_nor_gl_1k.jpg",
+    "kind": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg",
+    "bytes": 1081858,
+    "md5": "f16b5701f9ad521cdd6af10c1d6d2b48",
+    "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "snow_02",
+    "file": "snow_02_rough_1k.jpg",
+    "kind": "rough",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_rough_1k.jpg",
+    "bytes": 146089,
+    "md5": "1dbae0269e53dbf80d4fd1c4335f25a2",
+    "sha256": "b6dea8039ac2a5beaed6fd41834fb55540cc76b492edd1d48ba2da2f30f1cb75",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_05",
+    "file": "rock_05_diff_1k.jpg",
+    "kind": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_05/rock_05_diff_1k.jpg",
+    "bytes": 852453,
+    "md5": "f5fd871344f757187cd4bc2f289f5625",
+    "sha256": "53dd27ce270567a5c4053e5fa543f2379dd1a3b61751922c05babf19078b7571",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_05",
+    "file": "rock_05_nor_gl_1k.jpg",
+    "kind": "nor_gl",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_05/rock_05_nor_gl_1k.jpg",
+    "bytes": 831015,
+    "md5": "eda66fb3e7da2d09e55149831f51d6cc",
+    "sha256": "85624a33fa610055b883f67c5bfc88c8cd6c5a8fadf116fffd97e63fec73f700",
+    "license": "CC0-1.0"
+  },
+  {
+    "asset": "rock_05",
+    "file": "rock_05_rough_1k.jpg",
+    "kind": "rough",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_05/rock_05_rough_1k.jpg",
+    "bytes": 308377,
+    "md5": "5212e8e628c0dee8aa4c15d9618faa73",
+    "sha256": "f5a88d546e158aeec7826437dcdd85420a88c386675b407526d70f9890c45c42",
+    "license": "CC0-1.0"
+  }
+]

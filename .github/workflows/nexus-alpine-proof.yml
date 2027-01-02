@@ -1,0 +1,14 @@
+name: NEXUS - Fictional alpine snowy panorama native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-alpine-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "A snowy mountain panorama in daylight."
+      smoke_frames: 1
