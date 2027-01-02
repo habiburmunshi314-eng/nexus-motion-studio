@@ -1,0 +1,272 @@
+{
+  "T_VK_Stone_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "1d23f729b6666b08bb141343ba8f67ef58876c703e60b27f26bbdd6665290d51",
+    "rgbaSha256": "4eff92e5376714ebf4e7618063c2901500f2b88f32961d736e0d485b6e1c6774"
+  },
+  "T_VK_Stone_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "523702b07a496ff97def3a95f38405168f265cef08e96b6bfef1176702fc9bea",
+    "rgbaSha256": "59e7b58c5e2c7d133bd993446d27a8dceaf78f9c5a34b782ee7be2271354f14c"
+  },
+  "T_VK_Stone_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "d4f5faca65a0793bf796407f054b0e6dca3b24fa2bd86e0a37f44669463f1847",
+    "rgbaSha256": "1ff8ff47397a9e38c08447a89c56bbf8377a0170eb997e82c20f26c4ed60c107"
+  },
+  "T_VK_Stone_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "3caed516cbb3ea99dc2c1212c1459b76f4bcffd3973608e93e8b43a52b082801",
+    "rgbaSha256": "69a6c222cf65afbe8d3f6f293cffeef52c49e122ad7d94540ae665d2b0f1c52d"
+  },
+  "T_VK_Stone_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "fb8c23aab9031481520117e6d5c0729c3fabe071ecd9deba4a1d36c201c60ffa",
+    "rgbaSha256": "d050da266aeb5877d23c595994608e9c7daf3075f24df3de71624db9f330f866"
+  },
+  "T_VK_Plaster_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "c13b878793ba274b34d636e14de65c4db0620ae785dea2524f001d6ddc3f0882",
+    "rgbaSha256": "9bf4512fc833be2714f2d8495af1359922c0f5e9a2f4b722cb16a26cfccc8f51"
+  },
+  "T_VK_Plaster_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "2ba30e5770ad03c1b7449e5c35104300f7b6510d4b277f26c6ced501192527ef",
+    "rgbaSha256": "c1f1bdc23f0616ae51da61cb982f090135b80612482f6822e74e36a68c48b2c1"
+  },
+  "T_VK_Plaster_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "15715bd529f5648756c53bf3a30bd45433a9d8a67fdb6b3a0d1d02489b5be242",
+    "rgbaSha256": "a0e76a643c0fd813c7546428e4aa4b710093adbee073c12459a0f90971efe1a7"
+  },
+  "T_VK_Plaster_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "936bc5d39dd9fdc6dc08d4d3130b7cd5068fa7cb804871535c11c68d2347e2b2",
+    "rgbaSha256": "41fc01f7318c436190fd696e13e77bbc08316f17cb84ccef2f99638b511ee15d"
+  },
+  "T_VK_Plaster_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "020deb7ffa214b121105856cecb14360e739df2352e586be88360626b6b74241",
+    "rgbaSha256": "8a8aa231590831b9ba9012478aa79dfe9813dffce23b5693e33b7766d44252a5"
+  },
+  "T_VK_Wood_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "9b804aa057f19f91f89f123a6f45aa109257cee5276d74bc0541e43a3c862bb0",
+    "rgbaSha256": "4a37ba8b58740fa877aee523b52e6d9253f9f5d62520f1246d97ee0613ade51e"
+  },
+  "T_VK_Wood_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "a2b63c1aa32c62bc8fabb7e10346e4e697959121dc05748a9fab4390f6f9ad26",
+    "rgbaSha256": "33e632b4932b6fd43f2ee4609a9dca6b18dc608a65a68d4348745de1615d24d2"
+  },
+  "T_VK_Wood_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "74c06844137b440a671488e783d3dd0e07df15cda8e97bed5a15b0e4289efd81",
+    "rgbaSha256": "81992e81ea72f447c309143319f50e0ad7b3902588148889e21c26ab345c6a08"
+  },
+  "T_VK_Wood_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "30c140eda31ed3376ee0cf0a50239da17841a8624a35665f5129cf6a7e09e578",
+    "rgbaSha256": "3b9e24ac4dd1f645f16f7f67f82724c0e96624657231516b1655920329d9f2d1"
+  },
+  "T_VK_Wood_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "47cd7f2aa3d0b8a6bc22d7226dda15c5171bc66fdaa4c88f423359b7204b7809",
+    "rgbaSha256": "b6cd570d5aaaf0d8c558457c2182eeb3fe72788ca52d376e1e4646d8d9967335"
+  },
+  "T_VK_RoofRed_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "cd37860e80f183c0e205eb16a7212759f8342a6bb952886b6019ac1b8edaa11e",
+    "rgbaSha256": "273df2bb18a2fc302ab063c96773efae1bd9356795e68e80ab70551361921241"
+  },
+  "T_VK_RoofRed_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "944e07099a89cfeff53deadecad8e2cf72f4c363980587e1e232dd7b102d80f9",
+    "rgbaSha256": "f3e5b4eeec0f561dbe3c88ed24ee1efaa39686029dc208aad724ae1d38f994a1"
+  },
+  "T_VK_RoofBlue_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "fded1e70fd65c379fb434c5a2e0faa9c4b51bb199eaeea3cf5e487a9666b5dbe",
+    "rgbaSha256": "0909cef1fdd86af89e9448dece7091a9919528cd43f1e34ac0a62a4972f8cbd4"
+  },
+  "T_VK_RoofBlue_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "7390ec1f7b3570bad4018fe56c6ec19f111bf2885e3b0eea34ffa474e2ebf65f",
+    "rgbaSha256": "d79e16aa12a0bd7fb3ef244b9a77b1d974a4019388da4f6e7248693c5500253d"
+  },
+  "T_VK_RoofGreen_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "bbb5ddd7a9ee1272ded507c43d82f7ee12022f4a9b66eead7d43069f347fc3b2",
+    "rgbaSha256": "d37da7f1a6b8a29e428026355f26e919edc031c60ed476a057c272b59110a75a"
+  },
+  "T_VK_RoofGreen_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "d91944fa9203c40ea1c241d99e987d11debe93e51a6879da72a9c82f27629640",
+    "rgbaSha256": "af99d899ef266be34722e47ac2bae41658d0f5e922dd7123f3b4142bcaa89dae"
+  },
+  "T_VK_RoofRed_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "0dc6877a07855cfe4a6e6fda27c27369e66ee153888ba3b086d3659d8d2af1f7",
+    "rgbaSha256": "9e52c453e9218233c14df66370fe15f66ed40efc9b707a54f65ab092074b8f68"
+  },
+  "T_VK_RoofRed_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "b60c6a2f219bc0709b2d72418397120e232ccbf07093cc345c62842d41db1ec6",
+    "rgbaSha256": "630ae9286ca222ef759ecade3043d54a9d250b1f63e7dd0c8366b3d90479f743"
+  },
+  "T_VK_RoofRed_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "5284ed225e2bf316a956f7fd032ba8fd3de1c9981de8748ee6fa5996e747ebfb",
+    "rgbaSha256": "6cdc19d4ffc90580b5facc485d3fdc2b1dffba0dc6f61d712bdebbc0e0cc9b1d"
+  },
+  "T_VK_RoofBlue_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "0dc6877a07855cfe4a6e6fda27c27369e66ee153888ba3b086d3659d8d2af1f7",
+    "rgbaSha256": "9e52c453e9218233c14df66370fe15f66ed40efc9b707a54f65ab092074b8f68"
+  },
+  "T_VK_RoofBlue_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "b60c6a2f219bc0709b2d72418397120e232ccbf07093cc345c62842d41db1ec6",
+    "rgbaSha256": "630ae9286ca222ef759ecade3043d54a9d250b1f63e7dd0c8366b3d90479f743"
+  },
+  "T_VK_RoofBlue_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "5284ed225e2bf316a956f7fd032ba8fd3de1c9981de8748ee6fa5996e747ebfb",
+    "rgbaSha256": "6cdc19d4ffc90580b5facc485d3fdc2b1dffba0dc6f61d712bdebbc0e0cc9b1d"
+  },
+  "T_VK_RoofGreen_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "0dc6877a07855cfe4a6e6fda27c27369e66ee153888ba3b086d3659d8d2af1f7",
+    "rgbaSha256": "9e52c453e9218233c14df66370fe15f66ed40efc9b707a54f65ab092074b8f68"
+  },
+  "T_VK_RoofGreen_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "b60c6a2f219bc0709b2d72418397120e232ccbf07093cc345c62842d41db1ec6",
+    "rgbaSha256": "630ae9286ca222ef759ecade3043d54a9d250b1f63e7dd0c8366b3d90479f743"
+  },
+  "T_VK_RoofGreen_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "5284ed225e2bf316a956f7fd032ba8fd3de1c9981de8748ee6fa5996e747ebfb",
+    "rgbaSha256": "6cdc19d4ffc90580b5facc485d3fdc2b1dffba0dc6f61d712bdebbc0e0cc9b1d"
+  },
+  "T_VK_Thatch_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "ef9347c908c6a960391b2637ae70af4e0ca93e6e05630886e70fe0cf76336723",
+    "rgbaSha256": "55db44dfaef80c418f150246225aea8d941e2eeded46a3bca0002bdd9ad3e3cc"
+  },
+  "T_VK_Thatch_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "606be49b6853471a70ac83ec27ec15817039a4a8b9eaa89dcb08db5226816f25",
+    "rgbaSha256": "0e29d5717b0fe0a2a0f6007dd05ba5d6b24158335481dd6828724037666551c7"
+  },
+  "T_VK_Thatch_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "34a6171e685b5c62b63984120a673df4f0299853bcf37af5802150eb2f2b685a",
+    "rgbaSha256": "c628b4b06ca30f98667d6c9fb0d3db74a75fef07b1f315bf71bde65f224529d6"
+  },
+  "T_VK_Thatch_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "3f73f374c49db1c964f055b1a85a53c6c51aef98123b7bf83601e8df8fc726c3",
+    "rgbaSha256": "9d5f69f53b864536e7502b760838d26ef529e5c2d5a49a36b5beced96c09e09b"
+  },
+  "T_VK_Thatch_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "703735fa6e52b56bb2ab300f41cafe50678eef2f63b4dc1aab417e3ae6eb1620",
+    "rgbaSha256": "a0e3c5a6e64dc2075b441977a0145676375251d62baccaccfaade3fcd8525de0"
+  },
+  "T_VK_Soil_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "7bfb6828da3e5f2f1dd053fc67a2bfce3e6e92320c5e473a4bcb721bb8c72cdc",
+    "rgbaSha256": "714023e1bfab507a0710d22a4ce4b8b9c50b7ff16fc1b692b5ec03d7628d91af"
+  },
+  "T_VK_Soil_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "72e946739d3b3cdcd31b6b59b6a83539dd64d7f5de5f279cab58753fe1d4fac7",
+    "rgbaSha256": "a95c9ab1b946cdd7c343bf52584cb4645fc633786324fd6066dcd17483ce32f6"
+  },
+  "T_VK_Soil_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "d9f47d748d6aca676fc6ba42a582b52c91f5c5370386d68ea598cabb9b78921b",
+    "rgbaSha256": "617bb013610cba355f4e109b345c30fb6d24c8eb999ac27e4b36cc4b43939fa9"
+  },
+  "T_VK_Soil_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "546af217b1f997d98e9bf5427fc67cf1a248c33f2fec041e500de69a1d813e5b",
+    "rgbaSha256": "f4ab683e28d2f664657d28cbecfad24b4d3034244aa794e5249453aa370f728d"
+  },
+  "T_VK_Soil_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "60edea77af318466b22bd84b0f722dc1f6d449becc082bb718fcbb5ebac8ecc4",
+    "rgbaSha256": "2f2db3dac948c3154db5de3eb2a256a8331bc33fa1eec3c5368021217e7621c9"
+  },
+  "T_VK_Planks_BC.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "6a2a3642c0154471aa2c7a3e09f4996c8ac7c63fcea055d9d7d0f8c7963715be",
+    "rgbaSha256": "359d3d98d7dc8a4470bd69b0d976f330c7c6de0d37cbe1bbe27c8d096ee9d6e7"
+  },
+  "T_VK_Planks_N.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "f30193057c0d8e0ccba2a51ad9f4b0793cfbc4a9cd2780c0ae67e3559af2f2ed",
+    "rgbaSha256": "07b3b04658bf7f1c35ba1245965b195530379d36725661c2ff84ef1cc60b3690"
+  },
+  "T_VK_Planks_H.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "44b728c3b1badcd129208b1ebde0f971afff570fc9b3b21d3476b3468252c093",
+    "rgbaSha256": "0b1de12c9b567f62fc96a6f1ae656ac042db7b69cd97abd1a62592740caebe38"
+  },
+  "T_VK_Planks_R.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "0059d9a22b5b220ccef5fd9275ba7c1b9f4f4ae86c47ca33f6057d060545d337",
+    "rgbaSha256": "5ec4a99e0371071743b1000ef2645674a8dc602adf72cdbb385696d7f1d685a9"
+  },
+  "T_VK_Planks_AO.png": {
+    "width": 512,
+    "height": 512,
+    "pngSha256": "2dac67a40f5dc7467c2c0897b67f24e5a49e2851e4a239da995664aed13413c8",
+    "rgbaSha256": "0d93289ba05ca253a8c625c956e3ca746f635286f7519e9c48fc74a3f7b69c24"
+  }
+}

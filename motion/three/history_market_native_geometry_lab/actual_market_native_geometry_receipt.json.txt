@@ -1,0 +1,346 @@
+{
+  "status": "PASS_ACTUAL_WORLD_GEOMETRY_ONLY_HERO_CROWD_VISUAL_HOLD",
+  "proofSHA256": "d066325f58e8510d3483ae5a71cd6b97e92e64db3ee00fa904f381987e44b6bd",
+  "seed": 3338370601,
+  "world": "history-826861c148bac71a",
+  "actualNative": {
+    "stoneCandidates": [
+      {
+        "id": "infill-3338370601-03:2",
+        "building": "infill-3338370601-03",
+        "side": 2,
+        "width": 4.5,
+        "height": 2.696850852311432,
+        "visiblePanelSamples": 16,
+        "totalPanelSamples": 18,
+        "score": 0.42013143874248604,
+        "distance": 4.2939466147475125
+      },
+      {
+        "id": "plot-12:2",
+        "building": "plot-12",
+        "side": 2,
+        "width": 6.370976347594925,
+        "height": 2.7186068599175433,
+        "visiblePanelSamples": 19,
+        "totalPanelSamples": 19,
+        "score": 0.20884976898310384,
+        "distance": 8.701229778040389
+      },
+      {
+        "id": "plot-3:2",
+        "building": "plot-3",
+        "side": 2,
+        "width": 4.5118285527456425,
+        "height": 5.793425470830959,
+        "visiblePanelSamples": 25,
+        "totalPanelSamples": 25,
+        "score": 0.13541585573843762,
+        "distance": 8.72270392192685
+      },
+      {
+        "id": "infill-3338370601-01:0",
+        "building": "infill-3338370601-01",
+        "side": 0,
+        "width": 5.800000000000003,
+        "height": 2.7630083432702106,
+        "visiblePanelSamples": 3,
+        "totalPanelSamples": 13,
+        "score": 0.014388384481148899,
+        "distance": 15.014787438994025
+      }
+    ],
+    "variantCounts": {
+      "timberBase": 6,
+      "stoneFull": 6,
+      "plasterLime": 4,
+      "stoneBase": 4
+    },
+    "roofCounts": {
+      "gable": 16,
+      "halfHip": 4
+    },
+    "braceCount": 174,
+    "joinedPosts": 169,
+    "joinedBearingChecks": 686,
+    "joinedMeshTriangles": 4116,
+    "joinedApertureRays": 1350,
+    "structuralAreaChecks": 80,
+    "stoneMetric": {
+      "wallTile_m": 1.18,
+      "pavingSourcePeriod_m": [
+        1.12,
+        0.96
+      ],
+      "pavingSampleRepeat": [
+        2,
+        1.3333333333333333
+      ],
+      "effectivePavingTile_m": [
+        0.56,
+        0.72
+      ]
+    },
+    "mantle": {
+      "protectedSamples": 1977,
+      "grassSamples": 144975,
+      "farSamples": 63572,
+      "meanFarCover": 0.8496490124797181,
+      "lowSlopeCover": 0.862339310588711,
+      "maxProtected": 0,
+      "townMaxRadius": 44.274948442443296,
+      "farMeshes": 1,
+      "unchangedTerrainTriangles": 64800,
+      "addedGeometry": 0,
+      "addedDraws": 0,
+      "materialClones": 1,
+      "qualityLabel": "far-groundcover-lab-preview-not-premium"
+    },
+    "distant": {
+      "trees": 1286,
+      "triangles": 216048,
+      "rootRayChecks": 1286,
+      "maxGroundError": 0,
+      "minTownClearance": 3.171928081509904
+    },
+    "sky": {
+      "source": "original procedural clouds plus exact CC0 baked daylight SH",
+      "coeffCount": 27,
+      "skyTriangles": 1216
+    },
+    "nativeWallPanels": 2190,
+    "trim": 1889,
+    "doors": 20,
+    "windows": 307,
+    "roofCount": 48,
+    "actualWallRayChecks": 2943,
+    "uvChecks": 1098,
+    "uvMax": 3.0988280144020786e-14,
+    "buildingCount": 20,
+    "terrainSupport": true,
+    "supportChecks": 436,
+    "best": {
+      "position": [
+        -12.194489238337711,
+        1.78,
+        -24.394579801693066
+      ],
+      "quaternion": [
+        0.017814619617629254,
+        0.9037451846744644,
+        -0.03779072837297094,
+        0.42602716034853677
+      ],
+      "visible": [
+        {
+          "id": "plot-3",
+          "distance": 8.956822087022253
+        },
+        {
+          "id": "plot-11",
+          "distance": 25.88091311833316
+        },
+        {
+          "id": "plot-12",
+          "distance": 8.438452564630339
+        },
+        {
+          "id": "infill-3338370601-00",
+          "distance": 22.398662663364124
+        },
+        {
+          "id": "infill-3338370601-03",
+          "distance": 4.349851752794504
+        },
+        {
+          "id": "infill-3338370601-04",
+          "distance": 13.628203867718465
+        }
+      ],
+      "score": 65.4813184208731
+    },
+    "candidateCount": 60,
+    "second": {
+      "position": [
+        -25.50028464539416,
+        1.78,
+        -18.50404104479149
+      ],
+      "quaternion": [
+        0.03779072837297093,
+        -0.42602716034853677,
+        0.01781461961762925,
+        0.9037451846744643
+      ],
+      "visible": [
+        {
+          "id": "plot-3",
+          "distance": 6.967706201344683
+        },
+        {
+          "id": "plot-12",
+          "distance": 7.467281574661896
+        },
+        {
+          "id": "plot-14",
+          "distance": 24.96495303946975
+        },
+        {
+          "id": "infill-3338370601-02",
+          "distance": 12.917266711194305
+        },
+        {
+          "id": "infill-3338370601-03",
+          "distance": 11.797994274796546
+        }
+      ],
+      "score": 54.31701991716468
+    }
+  },
+  "actualMapCpuDecode": {
+    "count": 45,
+    "sourceMapLoads": [
+      "T_VK_Plaster_BC.png",
+      "T_VK_Plaster_N.png",
+      "T_VK_Plaster_R.png",
+      "T_VK_Wood_BC.png",
+      "T_VK_Wood_N.png",
+      "T_VK_Wood_R.png",
+      "T_VK_Stone_BC.png",
+      "T_VK_Stone_N.png",
+      "T_VK_Stone_R.png",
+      "T_VK_Planks_BC.png",
+      "T_VK_Planks_N.png",
+      "T_VK_Planks_R.png",
+      "T_VK_RoofRed_BC.png",
+      "T_VK_RoofRed_N.png",
+      "T_VK_RoofRed_R.png",
+      "T_VK_RoofGreen_BC.png",
+      "T_VK_RoofGreen_N.png",
+      "T_VK_RoofGreen_R.png",
+      "T_VK_RoofBlue_BC.png",
+      "T_VK_RoofBlue_N.png",
+      "T_VK_RoofBlue_R.png",
+      "T_VK_Soil_BC.png",
+      "T_VK_Soil_N.png",
+      "T_VK_Soil_R.png"
+    ],
+    "glUpload": false
+  },
+  "actualAwning": {
+    "anchors": [
+      {
+        "x": 0.065,
+        "y": 2.555,
+        "distance": 0.07500005405085945,
+        "point": [
+          -20.020047745795264,
+          2.555,
+          -24.429726796654585
+        ]
+      },
+      {
+        "x": 0.065,
+        "y": 2.4150000000000005,
+        "distance": 0.07500005405085945,
+        "point": [
+          -20.020047745795264,
+          2.4150000000000005,
+          -24.429726796654585
+        ]
+      },
+      {
+        "x": 1.395,
+        "y": 2.555,
+        "distance": 0.07499970889610372,
+        "point": [
+          -21.236200905335945,
+          2.555,
+          -23.891329645344015
+        ]
+      },
+      {
+        "x": 1.395,
+        "y": 2.4150000000000005,
+        "distance": 0.07499970889610372,
+        "point": [
+          -21.236200905335945,
+          2.4150000000000005,
+          -23.891329645344015
+        ]
+      }
+    ],
+    "undersideRays": 9,
+    "minAwningRoad": 0.35000025726704803,
+    "actualAwningTriangles": 120,
+    "groundY": 0,
+    "bounds": [
+      -21.287540435791016,
+      2.359999895095825,
+      -24.440480436907816,
+      -19.737966537475586,
+      2.609999895095825,
+      -23.362096786499023
+    ],
+    "sourceReservation": {
+      "role": "awning",
+      "building": "plot-12",
+      "xz": [
+        [
+          -19.9525154673991,
+          -24.43775135500132
+        ],
+        [
+          -21.287540893657358,
+          -23.846729264683233
+        ],
+        [
+          -21.072991778678873,
+          -23.36209674693195
+        ],
+        [
+          -19.737966352420614,
+          -23.953118837250038
+        ]
+      ],
+      "dimensions_m": [
+        1.46,
+        0.53,
+        0.25
+      ],
+      "bottom_y_m": 2.3600000000000003,
+      "min_road_clearance_m": 0.34999999999999504
+    },
+    "geometryOnly": true
+  },
+  "actualPavedRoute": {
+    "groundSamples": 954,
+    "groundErr": 4.321345625085682e-10,
+    "blockedSamples": 0,
+    "length": 25.808462831822702
+  },
+  "portraitCamera": {
+    "candidateCount": 50,
+    "best": {
+      "position": [
+        -26.97870635728932,
+        2.5,
+        -17.84953673846909
+      ],
+      "quaternion": [
+        -0.0020719762876184517,
+        -0.39796063627119355,
+        -0.0008988066937862119,
+        0.9173997117066353
+      ],
+      "dist": 8.85535608503637,
+      "visibleDoorCount": 3
+    },
+    "threshold": 3
+  },
+  "heroHold": true,
+  "crowdHold": true,
+  "fullVisualHold": true,
+  "rasterCount": 0,
+  "renderAuthorized": false
+}
