@@ -9,6 +9,10 @@ try:
  from .bridge_selector import eligible_tag as bridge_tag
 except ImportError:
  from bridge_selector import eligible_tag as bridge_tag
+try:
+ from .walk_alias_selector import eligible_tag as walk_alias_tag
+except ImportError:
+ from walk_alias_selector import eligible_tag as walk_alias_tag
 PINS=json.loads(Path(__file__).with_name('rocketbox_pins.json').read_text())
 WALK_VERSION='rocketbox-walk-v1'
 CYCLE=36
@@ -18,7 +22,7 @@ def bounded(v,a,b):return number(v) and a<=v<=b
 def vec(v,n):return isinstance(v,list) and len(v)==n and all(number(x) for x in v)
 def eligible_walk(q):
  a=q.get('actor_profile');r=PINS['models'].get(q.get('rocketbox_asset'));n=q.get('rocketbox_frames');start=q.get('start');group=q.get('rocketbox_group');count=q.get('frames')
- return bool(bridge_tag(q) and q.get('rocketbox_version')==WALK_VERSION and q.get('rocketbox_clip')=='walk' and q.get('scene')=='walk' and q.get('location')=='forest' and q.get('light')=='day' and q.get('wet') is False and q.get('parked') is False and integer(q.get('crowd_count')) and q['crowd_count']==0
+ return bool(bridge_tag(q) and walk_alias_tag(q) and q.get('rocketbox_version')==WALK_VERSION and q.get('rocketbox_clip')=='walk' and q.get('scene')=='walk' and q.get('location')=='forest' and q.get('light')=='day' and q.get('wet') is False and q.get('parked') is False and integer(q.get('crowd_count')) and q['crowd_count']==0
     and not any(q.get(k) for k in ('stationary_version','stationary_track','gait','gait_track','textured_lead','tevy_forest','rocketbox_prop','rocketbox_source_start'))
     and q.get('action') in (None,'default') and isinstance(a,dict) and isinstance(a.get('id'),str) and re.fullmatch(r'[a-f0-9]{16}',a['id'])
     and integer(a.get('age')) and 18<=a['age']<=65 and a.get('wardrobe')=='modern_neutral'
@@ -27,7 +31,7 @@ def eligible_walk(q):
     and q.get('camera') in ('push','arc','pull'))
 def walking_world_key(q):
  if not eligible_walk(q):raise ValueError('Invalid exact Rocketbox walk')
- return (WALK_VERSION,q['layout'],q['rocketbox_group'],q['rocketbox_frames'],q['rocketbox_asset'],'walk',json.dumps(q['actor_profile'],sort_keys=True,separators=(',',':')),*([q['bridge_version'],q['bridge_clause']] if q.get('bridge_version') else []))
+ return (WALK_VERSION,q['layout'],q['rocketbox_group'],q['rocketbox_frames'],q['rocketbox_asset'],'walk',json.dumps(q['actor_profile'],sort_keys=True,separators=(',',':')),*([q['bridge_version'],q['bridge_clause']] if q.get('bridge_version') else []),*([q['walk_alias_version'],q['walk_alias_clause']] if q.get('walk_alias_version') else []))
 def walk_pose(p):
  if not isinstance(p,list) or len(p)!=567 or not all(integer(v) and abs(v)<=100000000 for v in p):raise ValueError('Invalid actual walking pose values')
  return hashlib.sha256(json.dumps(p,separators=(',',':')).encode()).hexdigest()

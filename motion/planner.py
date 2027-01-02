@@ -204,11 +204,15 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    if not stationary or not semantic_synonyms or scoped_weather(wet,text):return None
    from three.explicit_route_aliases import match_clause
    return match_clause(text,forced,{'civilian_ferry':calm_coastal_ferry,'city_bus':quiet_city_bus,'windmill':windmill_requested,'historical_fort':fort_requested})
+  def walk_alias(text):
+   if not stationary or not semantic_synonyms or scoped_weather(wet,text):return None
+   from three.walk_alias_selector import match_clause
+   return match_clause(text,forced,generic_gesture)
   def scene_parts():
    # Preserve a complete, narrowly verified alias clause through an ordinary
    # comma after its time/location cue. Keep original splitting otherwise.
    for sentence in sentences:
-    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence) or held_device_claim(sentence) or sit_transition_claim(sentence) or pickup_carton_claim(sentence)) else locations.split(sentence)
+    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence) or held_device_claim(sentence) or sit_transition_claim(sentence) or pickup_carton_claim(sentence) or walk_alias(sentence)) else locations.split(sentence)
     if len(parts)>1 and stationary and semantic_synonyms and not scoped_weather(wet,sentence):
      from three.semantic_aliases import select_exact_alias
      if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat) or explicit_alias(sentence):parts=[sentence]
@@ -217,6 +221,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    wet=scoped_weather(wet,sent)
    bridge=stationary and forced in (None,'forest') and not wet and bridge_requested(sent)
    gesture='walk' if bridge else generic_gesture(sent) if stationary and forced in (None,'forest') else None
+   exact_walk_alias=walk_alias(sent) if not gesture else None
+   if exact_walk_alias:gesture='walk'
    binding=None
    if semantic_context and is_actor_pronoun(sent):
     if forced not in (None,'forest') or wet:raise ValueError('Inherited actor continuation requires same dry woodland context')
@@ -235,6 +241,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
      shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration,**({'bridge_version':BRIDGE_VERSION,'bridge_clause':sent} if bridge else {})))
+     if exact_walk_alias:
+      from three.walk_alias_selector import VERSION as WALK_ALIAS_VERSION
+      shots[-1].update(walk_alias_version=WALK_ALIAS_VERSION,walk_alias_clause=sent)
      if binding:shots[-1]['context_binding']=binding
      frame+=n
     lead_context=next_context(sent,group,binding,generic_gesture,gesture) if semantic_context else None

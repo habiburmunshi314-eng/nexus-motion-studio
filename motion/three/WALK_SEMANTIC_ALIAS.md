@@ -1,0 +1,7 @@
+# Exact subject-first dry woodland walk alias (opt-in)
+
+`semantic_synonyms=True` admits only closed English/Roman-Hinglish subject-first clauses with an explicit generic adult, ordinary walk, dry woodland/forest trail or path, and daylight. The old canonical `generic_gesture` must reject the raw clause and accept its exact equivalent. The existing Rocketbox native walk source/physics guard remains authoritative. No new terrain, animation, actor model, or physics claim is introduced.
+
+Original captions and original source story key/layout remain unchanged; exact existing source walk duration formula uses the original clause. A marker retains the full literal clause separately from caption cuts, checks actor sex, exact source group duration, all original caption cuts in order, and rejects additional/competing route flags, props, terrain, weather, running, or inferred actor continuation. Existing bounded smoke cap is still supported separately. Default semantic_synonyms=False and canonical exact routes are unchanged.
+
+The alias does not extend the adjacent actor-pronoun context binder. An unsupported subsequent same-actor transition or generic actor route remains held by the existing identity/continuity guard; no physical transition is inferred. Advisory route hints report the exact existing source route and original caption preservation, never a script rewrite. A valid plan is still not native/raster verification of a new story.

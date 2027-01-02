@@ -48,6 +48,7 @@ def _route_hint(clause,flags,known):
                          fort_requested,mountain_waterfall,coastal_fishing_boat)
     from three.explicit_route_aliases import match_clause
     from three.semantic_aliases import select_exact_alias
+    from three.walk_alias_selector import match_clause as match_walk_alias
     literal=_try_plan(clause,dict(flags,semantic_synonyms=False))
     # Same-clause strict coverage is authoritative. Only a currently admitted
     # exact capability with its registered source/route evidence may clear
@@ -61,7 +62,8 @@ def _route_hint(clause,flags,known):
         return {'status':'existing_route_guard_admitted',**exact}
     alias=match_clause(clause,None,{'civilian_ferry':calm_coastal_ferry,
           'city_bus':quiet_city_bus,'windmill':windmill_requested,'historical_fort':fort_requested})
-    expected=alias.route if alias else select_exact_alias(clause,None,
+    walk_alias=match_walk_alias(clause) if not alias else None
+    expected=alias.route if alias else 'rocketbox_walk' if walk_alias else select_exact_alias(clause,None,
            waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     if expected:
         opt=_try_plan(clause,dict(flags,semantic_synonyms=True))
@@ -70,10 +72,11 @@ def _route_hint(clause,flags,known):
             row={'status':'candidate_exact_existing_alias',**proof,
                  'action':'review existing semantic_synonyms opt-in using unchanged script',
                  'isolated_opt_in_caption_preserved':True}
-            if alias:
-                canon=_guard_evidence(_try_plan(alias.canonical,dict(flags,semantic_synonyms=False)))
+            if alias or walk_alias:
+                alternative=alias or walk_alias
+                canon=_guard_evidence(_try_plan(alternative.canonical,dict(flags,semantic_synonyms=False)))
                 if canon and canon['route']==expected:
-                    row.update(visual_prompt_example=alias.canonical,
+                    row.update(visual_prompt_example=alternative.canonical,
                                visual_prompt_scope='review-only canonical route wording; never replace narration/caption; may simplify lighting')
             return row
     if literal:

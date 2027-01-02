@@ -1,6 +1,7 @@
 """Explicit lab-only routing; never replace an unsupported story with random visuals."""
 from scenic_mist_contract import validate_scenic_mist
 from bridge_selector import verify_group as verify_bridge_group
+from walk_alias_selector import ALIAS_FLAGS as WALK_ALIAS_FLAGS,verify_group as verify_walk_alias_group
 from far_fir_contract import validate_far_fir
 from woodland_dressing_contract import validate_woodland_dressing
 from rocketbox_backdrop_contract import validate_tag as validate_backdrop_tag
@@ -67,6 +68,9 @@ def civilian_aircraft_eligible(q):
 def schwarzschild_eligible(q):
     return q.get('scene')=='blackhole' and q.get('location')=='space' and q.get('schwarzschild_route')=='schwarzschild-disk-v1' and type(q.get('blackhole_group')) is int and q['blackhole_group']>=0 and q.get('blackhole_style') in ('push','arc','pull') and q.get('action')=='default' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=180
 def resolve_route(q,backend):
+    if any(q.get(k) is not None for k in WALK_ALIAS_FLAGS) and q.get('rocketbox_version')!=WALK_VERSION:raise ValueError('Unrequested woodland walk alias marker')
+    if any(q.get(k) is not None for k in WALK_ALIAS_FLAGS) and not (backend in ('mixed','rocketbox_walk') and rb_walk_eligible(q)):
+        raise ValueError('Unsupported exact woodland walk alias')
     if any(q.get(k) is not None for k in ('medaka_route','medaka_group')):
         if backend in ('mixed','medaka') and medaka_eligible(q):return 'medaka'
         raise ValueError('Unsupported exact medaka freshwater macro route')
@@ -233,6 +237,7 @@ def validate_plan_routes(plan,backend):
         if r in ('rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup'):rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
     for shots in rocketbox_groups.values():
         verify_bridge_group(shots)
+        verify_walk_alias_group(shots)
         start=shots[0]['rocketbox_group']
         for q in shots:
             if q['start']!=start:raise ValueError('Discontinuous Rocketbox story clip')
