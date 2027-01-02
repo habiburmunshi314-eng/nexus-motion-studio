@@ -358,3 +358,15 @@ Sand maps: Poly Haven Aerial Beach 01 (Rob Tuytel) and Sand 03
 (Charlotte Baglioni), CC0 as published at
 https://polyhaven.com/a/aerial_beach_01 and https://polyhaven.com/a/sand_03.
 Pinned file hashes and exact official source URLs in prepare_dunes.py.
+
+The isolated civilian sandrail physics proof additionally provisions the same
+public-domain pinned source's `public/js/vehicle-physics.js`
+(SHA256 5949b92d64053d687142e245479dd1aa7419f2b0966fdf650dcdd09b436ae5ca),
+`public/js/sand-tracks.js`
+(db7afac5e10e83758305dfd484080c820428fc55c263794510d94b8f294fbf3b), and
+`public/js/sandrail-model.js`
+(2319f7c70f821c2fea06254fc500140fbec5ae26d0d345bc4fb20fe1220bebde).
+The same Unlicense applies. Only procedural geometry and vehicle physics,
+no reference photos, track texture art, source sound or game services used.
+Vehicle color/decals overridden; unoccupied test only, not a named vehicle
+or automatic narrative route.

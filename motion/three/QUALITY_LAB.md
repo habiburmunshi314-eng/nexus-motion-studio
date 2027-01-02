@@ -309,3 +309,20 @@ ridge geometry and foreground texture. Movement over 3 seconds exceeds
 changed pixels between consecutive frames. No person, real Sahara map,
 animal, moving vehicle, rain or night claim. The explicit empty
 generic golden-hour desert route fails closed for these.
+
+### Standalone civilian vehicle dynamics (not yet automatic)
+A pinned original procedural sandrail model and four-wheel suspension,
+steer and spin implementation from the same public-domain dunes source.
+A new nonuniform exact triangle-grid sampler uses the *same Float32
+vertices and triangles* as the visible terrain; two actual geometry
+tests pass and six sampled independent mesh raycasts agree to 2.05e-14m.
+Actual six 540x960 frames over four seconds, three camera angles,
+with far surrounding procedural dune layers: forward path 26.8m,
+maximum speed 11.38m/s, all four wheel contacts at every sample, no hull
+contact, actual sampled tire sink at most .076m, meaningful wheel spin,
+steer and suspension variation. First attempt failed due to auto reverse
+during settling; manual neutral settling then forward gear corrected the
+physics. New proof rejects backwards motion, excessive sink, missing
+wheel contacts, and hull contact. No driver, decorative ruts, external
+models, proprietary footage or audio. This is a reusable technical
+component, not a premium cinematic vehicle shot or full vehicle route.
