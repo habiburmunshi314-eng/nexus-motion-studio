@@ -21,6 +21,13 @@ Phir woh daayein mudta hai.
 Woh haath hilata hai.
 Woh usi kursi par baithta hai."""
 
+CARTON_ENGLISH = """In a dry forest in daylight, an adult man waves beside a table with a carton on it.
+He takes two short steps.
+He picks up the same carton with his left hand."""
+CARTON_HINGLISH = """Din ki roshni mein sookhe jungle mein ek aadmi mez par rakhe carton ke paas haath hilata hai.
+Woh do chhote kadam leta hai.
+Woh usi carton ko baayein haath se uthata hai."""
+
 class ReviewedRecipeBinding(unittest.TestCase):
     def test_original_and_alternative_captions_preserved(self):
         for raw in (SCRIPT,ENGLISH,HINGLISH):
@@ -67,6 +74,26 @@ class ReviewedRecipeBinding(unittest.TestCase):
         self.assertEqual(bound['reviewed_recipe']['status'],'reviewed_recipe_match_not_rendered')
         self.assertFalse(bound['reviewed_recipe']['live_route_authorized'])
         self.assertEqual({k:v for k,v in bound.items() if k!='reviewed_recipe'},baseline)
+
+    def test_verified_table_carton_recipe_binding(self):
+        for raw in (CARTON_ENGLISH,CARTON_HINGLISH):
+            x=propose_reviewed_recipe(raw)
+            self.assertEqual(x['status'],'reviewed_recipe_match_not_rendered')
+            self.assertEqual(x['source']['route'],'rocketbox_wave_pickup_chain')
+            self.assertEqual(x['frames'],182)
+            self.assertEqual([s['start'] for s in x['caption_map']],[0,86,146])
+            self.assertEqual([s['caption'] for s in x['recipe']['stages']],raw.splitlines())
+            self.assertEqual(x['source']['fixed_plan_id'],'40560fce98a77efc3b22d716d90f7ec189c4b1f568043b92ab53d999e7e2192b')
+            self.assertEqual(x['physical_objects'][1]['lifetime'],[0,182])
+            self.assertEqual(x['physical_objects'][1]['acquire_frame'],161)
+            self.assertEqual(x['physical_objects'][1]['support_id'],'table-01')
+            self.assertEqual(x['physical_objects'][1]['grip_id'],'87e0b964a8ff1452:left-hand')
+            self.assertFalse(x['live_route_authorized'])
+        for raw in (CARTON_ENGLISH.replace('left','right'), CARTON_ENGLISH.replace('same carton','another carton'),
+                    CARTON_ENGLISH.replace('dry','wet'),CARTON_ENGLISH.replace('two short steps','runs ten steps'),
+                    CARTON_HINGLISH.replace('baayein','daayein'),CARTON_ENGLISH.replace('adult man','adult woman'),
+                    CARTON_ENGLISH.replace('picks up','throws')):
+            self.assertEqual(propose_reviewed_recipe(raw)['status'],'held_no_reviewed_recipe')
 
     def test_held_output_never_contains_untrusted_text(self):
         raw='A unique private script about an unsupported idea.'

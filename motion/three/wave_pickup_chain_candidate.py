@@ -139,7 +139,8 @@ def dynamic_carton_requirements():
                                    'actual_body_and_fixture_collision_clearance','actual_original_clock_object_state'],
             'native_state_adapter_verified':False}
 
-def compile_typed_recipe():
+def typed_recipe_inputs():
+    """Code-owned stage and source pins for local caption binding."""
     sources=verify_native_source_files()['files']
     adapter=sources['rocketbox_wave_pickup_chain_scene.mjs']
     world=WorldSource(WORLD_ID,LAYOUT,ROUTE,adapter,ENVIRONMENT_PINS_SHA)
@@ -154,7 +155,10 @@ def compile_typed_recipe():
                                  ROUTE,adapter,ENVIRONMENT_PINS_SHA,LAYOUT,FPS,
                                  duration,tracks,entry,exit,kinds)
         beats.append(Beat(name,clip,caption,(TABLE_ID,) if kinds else ()))
-    typed=compile_scene_recipe(world=world,fps=FPS,actor=actor,catalog=catalog,beats=tuple(beats),props=(table,),target_frames=FULL_FRAMES)
+    return {'world':world,'fps':FPS,'actor':actor,'catalog':catalog,'beats':tuple(beats),'props':(table,),'target_frames':FULL_FRAMES}
+
+def compile_typed_recipe():
+    typed=compile_scene_recipe(**typed_recipe_inputs())
     _need([s['end']-1 for s in typed['stages']]==list(STAGE_ENDS),'Exact adapter source clocks changed')
     return typed
 
