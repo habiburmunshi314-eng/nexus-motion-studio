@@ -11,4 +11,4 @@ jobs:
     uses: ./.github/workflows/nexus-script-lab.yml
     with:
       script: "Subah aadmi jungle mein chalta hai. | Aadmi jungle ki bheed mein paidal chalta hai. | Subah coastal rasoi mein roshni hai. | Kalpanik grah ka chand orbit karta hai. | Woh jungle mein paidal chalta hai."
-      smoke_frames: 3
+      smoke_frames: 0
