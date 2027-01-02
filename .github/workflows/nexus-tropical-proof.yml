@@ -1,0 +1,14 @@
+name: NEXUS - Fictional tropical jungle valley native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-tropical-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "A fictional tropical jungle valley panorama in daylight."
+      smoke_frames: 1

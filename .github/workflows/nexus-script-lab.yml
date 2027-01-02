@@ -279,6 +279,9 @@ jobs:
       - name: Prepare exact pinned CC0 snow and rock terrain materials
         if: matrix.route == 'alpine_snow'
         run: python three/prepare_alpine.py
+      - name: Prepare exact CC0 tropical botanical models
+        if: matrix.route == 'tropical_valley'
+        run: python three/prepare_tropical.py
       - name: Prepare exact pinned CC0 forest models
         if: matrix.tevy == true
         run: python three/prepare_tevy_trees.py

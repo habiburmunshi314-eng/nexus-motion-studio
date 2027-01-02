@@ -1,0 +1,122 @@
+[
+  {
+    "lod": 2,
+    "path": "/models/bamboo-clump/v1/lod2.glb",
+    "bytes": 205664,
+    "sha256": "745d45905e41f44d5fec02e9e750264fa94abd61c36f378f00d2a622f46f5b47",
+    "triangles": 2508,
+    "slug": "bamboo-clump",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 7.666,
+      "y": 6.392,
+      "z": 8.336
+    },
+    "file": "bamboo-clump-lod2.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/banana-plant/v1/lod1.glb",
+    "bytes": 600076,
+    "sha256": "ee35e1b4795a9023e7d5271d60f121a89d1a6935a45ce4eb2d1da0fec26ab603",
+    "triangles": 7834,
+    "slug": "banana-plant",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 4.986,
+      "y": 4.227,
+      "z": 4.957
+    },
+    "file": "banana-plant-lod1.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/long-hanging-vine/v1/lod1.glb",
+    "bytes": 126752,
+    "sha256": "a3f47240a1a5f76cb45df22b1d60f23c133c3e3954394234edae62cd886845f5",
+    "triangles": 688,
+    "slug": "long-hanging-vine",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 0.917,
+      "y": 10.285,
+      "z": 0.73
+    },
+    "file": "long-hanging-vine-lod1.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/split-leaf-monstera/v1/lod1.glb",
+    "bytes": 103188,
+    "sha256": "69e45510e3d3fe3263273223f1fdb52a750b78397228b835f68107a5f207d620",
+    "triangles": 1020,
+    "slug": "split-leaf-monstera",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 2.543,
+      "y": 1.143,
+      "z": 2.87
+    },
+    "file": "split-leaf-monstera-lod1.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/strangler-fig/v1/lod1.glb",
+    "bytes": 1419024,
+    "sha256": "950573ff7b917d49b13f4c61e4f4b03f7544c3cccb472ced5f280d3be7141aed",
+    "triangles": 30560,
+    "slug": "strangler-fig",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 26.969,
+      "y": 19.307,
+      "z": 27.68
+    },
+    "file": "strangler-fig-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/strangler-fig/v1/lod2.glb",
+    "bytes": 470564,
+    "sha256": "8867c5cfa752f5684cc5168bf3ceff4d497fac707bba7f687219c6eaeb633b10",
+    "triangles": 5480,
+    "slug": "strangler-fig",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 26.969,
+      "y": 19.307,
+      "z": 27.68
+    },
+    "file": "strangler-fig-lod2.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/tree-fern/v1/lod1.glb",
+    "bytes": 582140,
+    "sha256": "2c4870d9aca131b8113946b7a51c43dd42577fda26972a5c72d74260d404b2bb",
+    "triangles": 7456,
+    "slug": "tree-fern",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 5.039,
+      "y": 5.476,
+      "z": 5.871
+    },
+    "file": "tree-fern-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/tree-fern/v1/lod2.glb",
+    "bytes": 179992,
+    "sha256": "481c613f123519550541bfcb55b224b22da84f19cac3960a9c776de21fee0cb4",
+    "triangles": 1590,
+    "slug": "tree-fern",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 5.039,
+      "y": 5.476,
+      "z": 5.871
+    },
+    "file": "tree-fern-lod2.glb"
+  }
+]

@@ -10,6 +10,7 @@ from woodland_dressing_contract import verify_woodland_dressing
 from fort_contract import verify_fort,verify_frame as fort_frame
 from historic_library_contract import verify_library,replay_frame as library_frame
 from alpine_contract import verify_alpine,verify_frame as alpine_frame
+from tropical_contract import verify_tropical,verify_frame as tropical_frame
 from rocketbox_contract import validate_meta as rb_meta, validate_compact_row as rb_row, validate_story_identity
 from rocketbox_walk_contract import verify_walk_meta as rbw_meta,verify_compact_walk_row as rbw_row,verify_walk_step as rbw_step,verify_audit as rbw_audit
 from rocketbox_seat_contract import verify_meta as rbs_meta,verify_compact as rbs_row,verify_step as rbs_step
@@ -50,7 +51,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};ferry_groups={};bike_groups={};market_groups={};windmill_groups={};autumn_groups={};rain_groups={};rbc_groups={};rocketbox_groups={};rocketbox_walk_groups={};rocketbox_seat_groups={};rocketbox_sit_groups={};rocketbox_pickup_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};woodland_signatures={};fort_signatures={};library_signatures={};alpine_signatures={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};ferry_groups={};bike_groups={};market_groups={};windmill_groups={};autumn_groups={};rain_groups={};rbc_groups={};rocketbox_groups={};rocketbox_walk_groups={};rocketbox_seat_groups={};rocketbox_sit_groups={};rocketbox_pickup_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};woodland_signatures={};fort_signatures={};library_signatures={};alpine_signatures={};tropical_signatures={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     validate_story_identity(plan)
     for m in ordered:
@@ -65,7 +66,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','rbc') or any(q.get('scenic_mist') or q.get('far_fir') or q.get('woodland_dressing') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','rocketbox','rocketbox_walk','rocketbox_seat','rocketbox_sit','rocketbox_pickup','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','tropical_valley','rbc') or any(q.get('scenic_mist') or q.get('far_fir') or q.get('woodland_dressing') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -180,6 +181,12 @@ def validate_manifests(plan,manifests):
                     for row,i in zip(rows,range(seg['start'],seg['end'])):
                         rb_row(q,i,seg['offset'],row,meta);g['last']=row
                     g['end']=end
+                elif route=='tropical_valley':
+                    signature=verify_tropical(q,r.get('tropical_meta',{}));k=route_world_key(q)
+                    if tropical_signatures.setdefault(k,signature)!=signature or r.get('actor') is not None or r.get('fictional') is not True:raise ValueError('Tropical world changed across shards')
+                    rows=r.get('tropical_rows',[])
+                    if len(rows)!=seg['end']-seg['start']:raise ValueError('Missing tropical camera rows')
+                    for i,row in zip(range(seg['start'],seg['end']),rows):tropical_frame(q,i,dict(actor=None,tropicalVersion=q['tropical_version'],tropicalSeed=q['layout'],tropicalFrame=row['frame'],tropicalCamera=row['camera'],triangles=row['triangles']))
                 elif route=='alpine_snow':
                     signature=verify_alpine(q,r.get('alpine_meta',{}));k=route_world_key(q)
                     if alpine_signatures.setdefault(k,signature)!=signature or r.get('actor') is not None or r.get('fictional') is not True:raise ValueError('Alpine terrain changed across shards')
