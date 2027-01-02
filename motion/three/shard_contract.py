@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json,math
 from pathlib import Path
+from shot_camera_contract import verify_camera
 def plan_id(plan):
     return sha256(json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 def ranges(plan,limit=150):
@@ -22,7 +23,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -78,6 +79,7 @@ def validate_manifests(plan,manifests):
                     for row,f in zip(rows,range(begin,end)):
                         pos=row.get('root')
                         if row.get('frame')!=f or not isinstance(pos,list) or len(pos)!=3 or not all(numeric(v) for v in pos) or not all(numeric(row.get(k)) for k in ('speed','crouch','min_gap','max_planted','hip_y','max_correction')) or not 0<=row['speed']<=.05 or not 0<=row['crouch']<=.83 or row['min_gap']<-.014 or not 0<=row['max_correction']<=limit or not 0<=row['max_planted']<=.03 or not isinstance(row.get('airborne'),bool) or row.get('phase') not in ('GROUNDED','TAKEOFF','AIRBORNE','LANDING') or row.get('accepted') not in (None,True):raise ValueError('Stationary frame physics evidence invalid')
+                        if q.get('camera_version')=='director-v1':camera_groups[seg['shot']]=verify_camera(q,f-seg['offset'],row.get('camera'),pos,camera_groups.get(seg['shot']))
                     samples=r.get('stationary_visibility_samples');frames=sorted({begin,seg['offset']+(seg['start']+seg['end'])//2,end-1})
                     if not isinstance(samples,list) or len(samples)!=len(frames):raise ValueError('Missing stationary depth evidence')
                     for v,f in zip(samples,frames):

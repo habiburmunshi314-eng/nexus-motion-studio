@@ -17,7 +17,7 @@ def adult(q):
     a=q.get('actor_profile')
     return bool(a and a.get('age',0)>=18 and a.get('wardrobe')=='modern_neutral')
 def stationary_eligible(q):
-    return (q.get('scene')=='forest' and q.get('location')=='forest' and q.get('light')=='day' and not q.get('wet') and q.get('parked') is True and q.get('crowd_count')==0 and adult(q) and q.get('textured_lead') is True and q.get('tevy_forest') is True and 1.45<=q['actor_profile'].get('height_m',0)<=1.95 and q['actor_profile'].get('appearance_version')=='clear-eyes-v1' and q.get('stationary_version') in ('backdrop-v1','backdrop-v2') and q.get('ground_cover') in (None,'curl-v1') and (q.get('ground_cover') is None or q.get('stationary_version')=='backdrop-v2') and isinstance(q.get('stationary_group'),int) and isinstance(q.get('stationary_frames'),int) and 60<=q['stationary_frames']<=240 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and not q.get('gait_track') and not q.get('gait'))
+    return (q.get('scene')=='forest' and q.get('location')=='forest' and q.get('light')=='day' and not q.get('wet') and q.get('parked') is True and q.get('crowd_count')==0 and adult(q) and q.get('textured_lead') is True and q.get('tevy_forest') is True and 1.45<=q['actor_profile'].get('height_m',0)<=1.95 and q['actor_profile'].get('appearance_version')=='clear-eyes-v1' and q.get('stationary_version') in ('backdrop-v1','backdrop-v2') and q.get('camera_version') in (None,'director-v1') and (q.get('camera_version') is None or q.get('ground_cover')=='curl-v1') and q.get('ground_cover') in (None,'curl-v1') and (q.get('ground_cover') is None or q.get('stationary_version')=='backdrop-v2') and isinstance(q.get('stationary_group'),int) and isinstance(q.get('stationary_frames'),int) and 60<=q['stationary_frames']<=240 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and not q.get('gait_track') and not q.get('gait'))
 def resolve_route(q,backend):
     if q.get('stationary_track') is not None or q.get('stationary_group') is not None:
         if backend in ('mixed','stationary') and stationary_eligible(q):return 'stationary'
@@ -49,7 +49,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
-    if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('stationary_version'),q.get('ground_cover'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
+    if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('stationary_version'),q.get('ground_cover'),q.get('camera_version'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
     return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0))
 def crowd_world_id(q):
     if not crowd_eligible(q):raise ValueError('Unsupported crowd world')

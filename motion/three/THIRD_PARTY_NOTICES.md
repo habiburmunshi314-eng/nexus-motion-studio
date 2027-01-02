@@ -436,3 +436,14 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
   backlight in curl_grass.mjs. Host world uses original explicit seeded
   roots and exact terrain triangles; no source textures, imagery, audio,
   branding or other assets imported.
+
+### Idea-to-3D cinematic director source adaptation
+- https://github.com/jackywest/idea-to-3d exact commit
+  9bb6749610223cd0ffc009abee38fc3bc62f3716. MIT ©2026 Jacky West,
+  license preserved in licenses/idea-to-3d-LICENSE, SHA256
+  51f0e8260bdbc827f4ab40c20c550ba260b13ae1189176805a56a7dc96791edf.
+  Reviewed cine.js SHA256 42b5bb2ab89dbd7ba4eb7ecc926312d8504534e413812f16a2e75e6a32f55075.
+  Adapted focus-relative spherical camera pose and single offset chosen from
+  whole-shot samples in shot_camera.mjs. NEXUS additionally checks every
+  frame against actual terrain triangles and conservative full-body bounds;
+  no source actor rig, models, demos, textures, music, sound or scripts run.

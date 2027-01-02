@@ -556,3 +556,27 @@ tests pass; no-run and no-opt-in prior plans retain identical hash.
   total real feature comparison samples including this route proof.
   Old plans without ground_cover remain supported. 37 Python / 34 JS
   tests passed. Source-only quality lab integration; main untouched.
+
+### 2027-01-02 — directed camera motion (targeted proof)
+- MIT idea-to-3d cinematic director mechanism adapted into pure shot_camera:
+  spherical focus-relative camera pose, eased push/arc/pull and one stable
+  offset selected over 13 samples; all shot frames also validated against
+  exact rendered terrain triangles and conservative full-body jump envelope.
+  No per-frame emergency angle switch, no source actor/media, no mutation
+  of physics cast during planning. Strict per-frame Python camera evidence
+  and per-shot offset/focus consistency across shards.
+- Exact generated plan 19e187e505edcf6ae34d1f036321a6a5960d8f8eb6e7dafb6b69f7301b160dc3
+  stationary camera_version=director-v1; legacy plans unchanged. Ten actual
+  representative frames 0/35/96/97/127/144/145/160/174/204, 540×960,
+  all 10 recorded depth ratios 1.0, full 205 tick physics, exact pose
+  equality at five shared baseline frames 0/35/127/174/204. Distances
+  push 5.45→4.5m, arc 4.9m (-18→22 degrees), pull 4.55→5.6m. Each
+  actual sampled shot selects zero rescue offset; unit test deliberately
+  obstructs center and validates stable alternate, all blocked fails closed.
+  Full shot contact and visual check pass. Native independent frame127
+  H264 1080×1920/30fps one frame, full decode SHA256
+  3ecb3650c4a6d3b639e2f2db8abf3999706ca329352965681a4645540d88d039;
+  identical preview/native actual camera proof and exact rig pose SHA
+  c00a523f003f709154f62d4250d641d68374128e6f998782c39acd2cdfd7769c;
+  actual depth visibility 1.0. Eleven total rendered samples. 38 Python
+  and 37 JS tests pass; source-only integration, no full movie rerender.

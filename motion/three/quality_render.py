@@ -14,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 from shard_contract import segments, plan_id
 from scene_route import resolve_route, outdoor_eligible, validate_plan_routes, route_world_key, crowd_world_id
+from shot_camera_contract import verify_camera
 ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
 SIZE=(1080,1920)
@@ -130,7 +131,7 @@ def render(plan,out,frame_range=None):
     stationary_previous_pose=None
     if route=='stationary' and offset+lo>0:stationary_previous_pose=pose_digest(page.evaluate('n=>window.previousPose(n)',offset+lo-1))
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
-    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0;camera_vis=[];stationary_rows=[]
+    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0;camera_vis=[];stationary_rows=[];camera_prior=None
     try:
      for i in range(lo,hi):
       if route=='city':
@@ -169,6 +170,8 @@ def render(plan,out,frame_range=None):
        gaps=[v['minGap'] for v in sole.values()];planted=[abs(v['minGap']) for v in sole.values() if v['phase']=='PLANTED']
        if min(gaps)<-.014 or max(planted,default=0)>.03 or max((abs(f['gap']) for f in row['fixes']),default=0)>meta['correctionLimit']:raise ValueError('Stationary rendered contact failed')
        stationary_rows.append({'frame':row['frame'],'root':row['position'],'hip_y':row['hip'][1],'speed':row['speed'],'crouch':row['crouch'],'airborne':row['airborne'],'phase':row['phase'],'accepted':row['accepted'],'min_gap':min(gaps),'max_planted':max(planted,default=0),'max_correction':max((abs(f['gap']) for f in row['fixes']),default=0),'pose':pose_digest(res['pose'])})
+       if q.get('camera_version')=='director-v1':
+        camera_prior=verify_camera(q,i,res.get('cameraProof'),row['position'],camera_prior);stationary_rows[-1]['camera']=res['cameraProof']
        if i in (lo,(lo+hi)//2,hi-1):
         v=page.evaluate('window.measureCameraVisibility()')
         if errors or not isinstance(v.get('actorPixels'),int) or v['actorPixels']<35 or not .90<=v.get('ratio',-1)<=1:raise ValueError('Stationary subject visibility failed: '+str(v))
