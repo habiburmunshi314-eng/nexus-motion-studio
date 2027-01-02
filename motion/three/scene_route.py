@@ -13,6 +13,7 @@ from market_cloth_selector import market_eligible
 from windmill_selector import windmill_eligible
 from autumn_selector import eligible as autumn_eligible
 from rain_selector import eligible as rain_eligible
+from rbc_selector import eligible as rbc_eligible
 def interior_eligible(q):
     return (q.get('scene')=='room' and q.get('location')=='room' and q.get('interior_kind') in ('kitchen','gallery','hall') and q.get('coastal_interior') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0)
 def planet_eligible(q):
@@ -79,6 +80,9 @@ def resolve_route(q,backend):
             raise ValueError('Unsupported exact dry woodland walking route')
         if backend in ('rocketbox','mixed') and rocketbox_eligible(q):return 'rocketbox'
         raise ValueError('Unsupported stationary Rocketbox gesture route')
+    if any(q.get(k) is not None for k in ('rbc_route','rbc_group')):
+        if backend in ('mixed','rbc') and rbc_eligible(q):return 'rbc'
+        raise ValueError('Unsupported generic nonclinical scientific RBC model')
     if any(q.get(k) is not None for k in ('rain_route','rain_group')):
         if backend in ('mixed','rain_path') and rain_eligible(q):return 'rain_path'
         raise ValueError('Unsupported generic gentle rainy woodland path')
@@ -149,6 +153,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('rbc_route') is not None:return ('rbc',q.get('layout'),q.get('rbc_group'),q.get('rbc_route'))
     if q.get('alpine_version'):return ('alpine_snow',q.get('layout'),q.get('alpine_version'))
     if q.get('rain_route') is not None:return ('rain_path',q.get('layout'),q.get('rain_group'),q.get('rain_route'))
     if q.get('autumn_route') is not None:return ('autumn',q.get('layout'),q.get('autumn_group'),q.get('autumn_route'))
@@ -196,9 +201,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','schwarzschild','windmill','historical_fort','autumn','rain_path','alpine_snow'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','market_cloth','schwarzschild','windmill','historical_fort','autumn','rain_path','alpine_snow','rbc'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'civilian_ferry':151,'bicycle':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151,'autumn':181,'rain_path':181,'alpine_snow':151}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'civilian_ferry':151,'bicycle':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151,'autumn':181,'rain_path':181,'alpine_snow':151,'rbc':181}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

@@ -1,0 +1,47 @@
+{
+  "kind": "original procedural educational mesh, no external media",
+  "source_files": {
+    "rbc_model.mjs": "a779155e5c0d016d88045406569c955c233cc4700a38350da1f9019b1834efba",
+    "rbc_native.mjs": "80cbf11adb33a562f719da1c55da62895d93b08eccbe1e4474b1e442395b2c28",
+    "rbc_native.html": "8c53ea6aaa185093c891fbb19f339e3905b53e60823cf4e1d6dae226edb4818e",
+    "rbc_selector.py": "0db00b21eccc18a2ff18efd29569bee37febb8528a9d8d462605f134afa9fbbe",
+    "rbc_contract.py": "0a6bf674ddc400b169c8e32251c06b82c4c5c78b34460b6cc0567c481f27323d",
+    "rbc_model.test.mjs": "be2e7e1765352e94ea428a86e73d7d39246f9e8410b5d0762da57ecc95b67644",
+    "test_rbc_route.py": "e55648a192b4589984aa46c2ef1947522872fe8004b6334775d14fa103e589ad",
+    "rbc_public_fixture.json": "aba369a881689eb9b6713e68b4045361b6fff8e360d500fef9dd179d09cc5111"
+  },
+  "geometry_reference": "https://www.mdpi.com/2297-8747/30/2/33",
+  "shape_coefficients": {
+    "R0_um": 3.91,
+    "C0": 0.207,
+    "C1": 2.002,
+    "C2": -1.122
+  },
+  "source_shape": {
+    "vertices": 1394,
+    "triangles": 2784,
+    "volume_um3": 93.35450005391725
+  },
+  "research_only_no_import": [
+    {
+      "repo": "UvaCsl/HemoCell",
+      "commit": "5a410848bd5c57d5ae1c171112e78eab4a82e650",
+      "license": "AGPL-3.0"
+    },
+    {
+      "repo": "yhtang/OpenRBC",
+      "commit": "18c8d266a1bbb4029b21c4cd5bfcccd0ef922230",
+      "license": "GPL-3.0"
+    },
+    {
+      "repo": "edisedis777/3D-Blood-Flow-Simulator",
+      "commit": "9932766a7d9bd10e5bb2b72cae803d9215d92c9e",
+      "license": "AGPL-3.0"
+    },
+    {
+      "repo": "edisedis777/Blood-Flow-Animation",
+      "commit": "6a72cde02176c92e714422f04be530c36233c601",
+      "license": "AGPL-3.0"
+    }
+  ]
+}

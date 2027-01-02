@@ -6,6 +6,7 @@ import scene_identity
 from three.windmill_selector import windmill_requested,windmill_claim,windmill_fields
 from three.autumn_selector import requested as autumn_requested,claim as autumn_claim,fields as autumn_fields
 from three.rain_selector import requested as rain_requested,claim as rain_claim,fields as rain_fields
+from three.rbc_selector import requested as rbc_requested,claim as rbc_claim,fields as rbc_fields
 from three.fort_contract import fort_requested
 from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, held_device_claim, sit_transition_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
@@ -221,6 +222,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
    cloth_roles=market_cloth_roles(sent) if stationary and forced in (None,'city') else ()
    if stationary and market_cloth_claim(sent) and not cloth_roles:raise ValueError('Market cloth route verifies fictional empty daylight historical awnings/banners only')
+   rbc=rbc_requested(sent) if stationary and forced in (None,'card') else False
+   if stationary and rbc_claim(sent) and not rbc:raise ValueError('RBC route verifies generic nonclinical capillary-flow scientific illustration only')
    rain_path=rain_requested(sent) if stationary and forced in (None,'forest') else False
    if stationary and rain_claim(sent) and not rain_path:raise ValueError('Rain route verifies generic empty gently rainy woodland path with reflective puddles in overcast daylight only')
    autumn=autumn_requested(sent) if stationary and forced in (None,'forest') else False
@@ -244,7 +247,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,autumn,windmill,rain_path)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,autumn,windmill,rain_path,rbc)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -297,6 +300,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
      shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
     if waterfall:
      shot.update(forced='mountain',scene='waterfall',waterfall_route='mountain-fall-v1',waterfall_group=vehicle_group,parked=False)
+    if rbc:
+     shot.update(rbc_fields(sent,group=vehicle_group))
     if rain_path:
      shot.update(rain_fields(sent,group=vehicle_group))
     if autumn:
