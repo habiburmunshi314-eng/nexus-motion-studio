@@ -1,6 +1,6 @@
 """Frame-accurate lab shard planning; identity and original per-shot clock preserved."""
 from hashlib import sha256
-import json
+import json,math
 from pathlib import Path
 def plan_id(plan):
     return sha256(json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
@@ -22,7 +22,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -30,9 +30,13 @@ def validate_manifests(plan,manifests):
         # All mixed/grounded shards must preserve the exact roster digest and
         # report the real route for every timeline-covered shot.
         backend=m.get('backend','procedural')
-        if mode is None:mode=backend
+        if mode is None:
+            mode=backend
+            if any(q.get('stationary_track') is not None for q in plan):
+                from scene_route import validate_plan_routes
+                validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical'):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary'):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -58,6 +62,30 @@ def validate_manifests(plan,manifests):
                         for v,f in zip(samples,frames):
                             if v.get('world_frame')!=f or not isinstance(v.get('actorPixels'),int) or v['actorPixels']<35 or not isinstance(v.get('visiblePixels'),int) or not 0<=v['visiblePixels']<=v['actorPixels']+3 or not isinstance(v.get('ratio'),(int,float)) or not .9<=v['ratio']<=1 or abs(v['ratio']-min(1,v['visiblePixels']/v['actorPixels']))>1e-6:raise ValueError('Invalid camera visibility evidence')
                         if r.get('gait_min_visibility')!=min(v['ratio'] for v in samples):raise ValueError('Camera visibility aggregate mismatch')
+                elif route=='stationary':
+                    from scene_route import route_world_key
+                    actor=q['actor_profile']['id'];digest=r.get('modelSha256')
+                    if r.get('actor')!=actor or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('Missing stationary actor evidence')
+                    if cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Stationary actor changed across shards')
+                    if r.get('tevyTrees',0)<100 or r.get('tevyFerns',0)<25 or r.get('tevyAnchorError',1)>.026 or r.get('tevyWindVertices',0)<10000 or len(r.get('tevyLODs',[]))!=3 or not all(r['tevyLODs']):raise ValueError('Missing stationary textured terrain evidence')
+                    if r.get('stationaryBackdropTrees',0)<32 or r.get('stationaryBackdropGrass',0)<8000 or r.get('backdropGroundSamples',0)<16 or not isinstance(r.get('backdropGroundError'),(int,float)) or not 0<=r['backdropGroundError']<=.08:raise ValueError('Missing stationary backdrop evidence')
+                    limit=min(.085,.075*q['actor_profile']['height_m']/1.70)
+                    if not isinstance(r.get('correctionLimit'),(float,int)) or abs(r['correctionLimit']-limit)>1e-8:raise ValueError('Stationary scale-relative correction contract mismatch')
+                    rows=r.get('stationary_rows');begin=seg['offset']+seg['start'];end=seg['offset']+seg['end']
+                    if not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing stationary per-frame evidence')
+                    def numeric(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
+                    for row,f in zip(rows,range(begin,end)):
+                        pos=row.get('root')
+                        if row.get('frame')!=f or not isinstance(pos,list) or len(pos)!=3 or not all(numeric(v) for v in pos) or not all(numeric(row.get(k)) for k in ('speed','crouch','min_gap','max_planted','hip_y','max_correction')) or not 0<=row['speed']<=.05 or not 0<=row['crouch']<=.83 or row['min_gap']<-.014 or not 0<=row['max_correction']<=limit or not 0<=row['max_planted']<=.03 or not isinstance(row.get('airborne'),bool) or row.get('phase') not in ('GROUNDED','TAKEOFF','AIRBORNE','LANDING') or row.get('accepted') not in (None,True):raise ValueError('Stationary frame physics evidence invalid')
+                    samples=r.get('stationary_visibility_samples');frames=sorted({begin,seg['offset']+(seg['start']+seg['end'])//2,end-1})
+                    if not isinstance(samples,list) or len(samples)!=len(frames):raise ValueError('Missing stationary depth evidence')
+                    for v,f in zip(samples,frames):
+                        if v.get('world_frame')!=f or not isinstance(v.get('actorPixels'),int) or v['actorPixels']<35 or not isinstance(v.get('visiblePixels'),int) or not 0<=v['visiblePixels']<=v['actorPixels']+3 or not numeric(v.get('ratio')) or not .9<=v['ratio']<=1 or abs(v['ratio']-min(1,v['visiblePixels']/v['actorPixels']))>1e-6:raise ValueError('Stationary visibility evidence invalid')
+                    group=stationary_groups.setdefault(route_world_key(q),{'track':q['stationary_track'],'frames':q['stationary_frames'],'rows':[]})
+                    prev=r.get('stationary_previous_pose')
+                    def valid_digest(v):return isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v)
+                    if not all(valid_digest(row.get('pose')) for row in rows) or (begin==0 and prev is not None) or (begin>0 and (not group['rows'] or not valid_digest(prev) or prev!=group['rows'][-1]['pose'])):raise ValueError('Stationary rig discontinuity across shards')
+                    group['rows'].extend(rows)
                 elif route=='crowd':
                     expected_count=q['crowd_count']+bool(q.get('actor_profile'));digest=r.get('rosterSha256')
                     if r.get('crowdCount')!=expected_count or not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):raise ValueError('Missing crowd roster evidence')
@@ -77,4 +105,10 @@ def validate_manifests(plan,manifests):
                 elif route=='planet' and (r.get('preset')!=q['space_preset'] or r.get('fictional') is not True):raise ValueError('Celestial illustration mismatch')
         next_frame=m['end']
     if next_frame!=total:raise ValueError('Incomplete timeline')
+    for g in stationary_groups.values():
+        rows=g['rows'];a,b,c=(x['frame'] for x in g['track']);first=rows[0];last=rows[-1]
+        if len(rows)!=g['frames'] or [r['frame'] for r in rows]!=list(range(g['frames'])):raise ValueError('Incomplete stationary action clock')
+        if max(r['crouch'] for r in rows[a:b])<.8 or first['hip_y']-min(r['hip_y'] for r in rows[a:b])<.20 or rows[c-1]['crouch']>.05:raise ValueError('Crouch or stand action did not occur')
+        if rows[c]['accepted'] is not True or sum(r['airborne'] for r in rows[c:])<10 or not any(r['phase']=='LANDING' for r in rows[c:]) or any(r['airborne'] for r in rows[:c]) or max(r['root'][1] for r in rows[c:])-first['root'][1]<.20 or last['phase']!='GROUNDED' or last['airborne'] or abs(last['root'][1]-first['root'][1])>.03:raise ValueError('Jump or landing action did not occur')
+        if max(math.hypot(r['root'][0]-first['root'][0],r['root'][2]-first['root'][2]) for r in rows)>.08:raise ValueError('Stationary horizontal drift exceeded tolerance')
     return ordered

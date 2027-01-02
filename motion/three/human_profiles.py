@@ -24,6 +24,12 @@ def from_profile(p):
     height=bounded(.5+(float(p['height_m'])-1.7)/1.5,.28,.68)
     top=TOPS[seed%len(TOPS)]; bottom=BOTTOMS[(seed//3)%len(BOTTOMS)]
     hair=(('ponytail01','long01','braid01')[(seed//7)%3] if p['hair_style']=='long' else ('bob01','bob02','short02')[(seed//7)%3]) if female else (('buzz','short01','short03')[(seed//7)%3] if p['hair_style']=='cropped' else ('short02','short03','short04')[(seed//7)%3])
+    appearance=p.get('appearance_version')
+    if appearance not in (None,'clear-eyes-v1'):raise ValueError('Unknown appearance version')
+    # Short03 in the pinned catalog is a long side fringe that occluded an
+    # eye in both actual portrait views. Keep the face and seed; choose one
+    # of two tested unobstructed short styles only for versioned new plans.
+    if appearance=='clear-eyes-v1' and hair=='short03':hair=('short04','short01')[seed%2]
     return {'seed':seed,'name':p['id'],'gender':0 if female else 1,'age':age_slider,
             'muscle':bounded(.5+(float(p['build'])-1)*1.5,.25,.7),'weight':bounded(.5+(float(p['build'])-1)*2,.2,.8),'height':height,
             'african':ancestry[0],'asian':ancestry[1],'caucasian':ancestry[2],'hair':hair,'hairTint':rgb(p['hair']),'hairColor':rgb(p['hair']),

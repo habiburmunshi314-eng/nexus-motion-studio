@@ -7,12 +7,17 @@ ROOT=Path(__file__).resolve().parent;sys.path.insert(0,str(ROOT.parent))
 from planner import plan
 from scene_route import validate_plan_routes, route_world_key, outdoor_eligible, adult
 from shard_contract import plan_id
-LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15}
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30}
 def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
     if not isinstance(smoke_frames,int) or smoke_frames<0 or smoke_frames>12:raise ValueError('Proof frame limit 0..12')
-    shots=plan(raw)
+    shots=plan(raw,stationary=True)
+    if any(q.get('stationary_track') for q in shots):
+        if smoke_frames:raise ValueError('Stationary tracks cannot be shortened by smoke_frames')
+        if not textured_lead:raise ValueError('Stationary route requires the audited high-detail textured lead')
+        for q in shots:
+            if q.get('stationary_track'):q['tevy_forest']=True
     if textured_lead:
         for q in shots:
             if q.get('actor_profile'):q['textured_lead']=True
@@ -49,7 +54,7 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)
     assert all(a['end']==b['start'] for a,b in zip(tasks,tasks[1:]))
-    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd') for r in routes),'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
+    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
 def main():
     raw=os.getenv('NEXUS_LAB_SCRIPT','').strip() or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
     smoke=int(os.getenv('NEXUS_SMOKE_FRAMES','0'))

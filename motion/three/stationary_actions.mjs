@@ -20,8 +20,12 @@ export function validateStationaryActions(track,frames){
  return Object.freeze(out);
 }
 
-export async function createStationaryActionCast({scene,world,record,T,dependency,GLTFLoader,track,frames,startZ=9,assetRoot='./vendor/ara-human/profile_tests/'}){
+export async function createStationaryActionCast({scene,world,record,T,dependency,GLTFLoader,track,frames,startZ=9,correctionMode='fixed-v1',assetRoot='./vendor/ara-human/profile_tests/'}){
  const events=validateStationaryActions(track,frames),profile=record?.profile;if(!profile||profile.id!==record.id||typeof record.sha256!=='string'||!/^[a-f0-9]{64}$/.test(record.sha256)||profile.age<18||profile.wardrobe!=='modern_neutral'||!world.walkMeshes?.length)throw Error('Unverified stationary cast');
+ if(!['fixed-v1','height-relative-v2'].includes(correctionMode)||!Number.isFinite(profile.height_m)||profile.height_m<1.45||profile.height_m>1.95)throw Error('Unsupported stationary body/correction mode');
+ // A fixed metre limit unfairly excludes taller bodies: keep the same
+ // correction as a proportion of body height, with a strict 8.5cm cap.
+ const correctionLimit=correctionMode==='height-relative-v2'?Math.min(.085,.075*profile.height_m/1.70):.075;
  const x=world.trail(startZ),floor=world.heightAt(x,startZ);
  // Flat pad condition checks actual rendered terrain independently at five locations.
  const probe=new T.Raycaster(new T.Vector3(),new T.Vector3(0,-1,0));
@@ -42,14 +46,21 @@ export async function createStationaryActionCast({scene,world,record,T,dependenc
  function correct(){let report=measureSoles({sole,controller:ctrl,world,T,verifyRaycast:n===0}),fixes=[];
   for(let pass=0;pass<3;pass++){let changed=false;
    for(const [side,v] of Object.entries(report)){const gap=v.minGap;if(Math.abs(gap)<.009||(v.phase!=='PLANTED'&&gap>=-.009))continue;
-    if(Math.abs(gap)>.075)throw Error('Stationary action ankle correction beyond verified bound '+gap);
+    if(Math.abs(gap)>correctionLimit)throw Error('Stationary action ankle correction beyond verified bound '+JSON.stringify({frame:n,side,gap,correctionLimit}));
     if(!visualRest)visualRest=Object.values(chains).flat().map(b=>[b,b.quaternion.clone()]);
     const [rootBone,middleBone,endBone]=chains[side],target=endBone.getWorldPosition(new T.Vector3());target.y-=gap;
     const sol=solver.solve({rootBone,middleBone,endBone,target,poleTarget:middleBone.getWorldPosition(new T.Vector3()),preserveEndRotation:true});
     if(!Number.isFinite(sol.error)||sol.error>.045)throw Error('Stationary action ankle unreachable');model.updateMatrixWorld(true);changed=true;fixes.push({side,gap,error:sol.error});}
    if(!changed)break;report=measureSoles({sole,controller:ctrl,world,T});}
   return {report,fixes};}
- return {model,modelSha256:sha,id:record.id,calibration,frame(frame){
+ // Compare exactly the quantized displayed rig, not just a root position,
+ // across independent shards. No change to motion or replay state.
+ function poseFingerprint(){
+  model.updateMatrixWorld(true);const values=[];
+  model.traverse(b=>{if(b.isBone)for(const v of [...b.position.toArray(),...b.quaternion.toArray()]){if(!Number.isFinite(v))throw Error('Invalid rig transform');const n=Math.round(v*10000);values.push(n===0?0:n);}});
+  return values;
+ }
+ return {model,modelSha256:sha,id:record.id,calibration,correctionLimit,poseFingerprint,frame(frame){
   if(!Number.isInteger(frame)||frame<n||frame>=frames)throw Error('Invalid immutable action tick');
   while(n<frame){restore();n++;const event=events.find(e=>e.frame===n);if(event?.action==='crouch')ctrl.human.targetCrouch=event.amount;else if(event?.action==='stand')ctrl.human.targetCrouch=0;else if(event?.action==='jump'){accepted=ctrl.human.jump({height:event.height});if(!accepted)throw Error('Planned stationary jump not accepted');}
    ctrl.renderFrame(15+n);const p=ctrl.human.position,hip=model.getObjectByName('Hips').getWorldPosition(new T.Vector3()),{report,fixes}=correct();

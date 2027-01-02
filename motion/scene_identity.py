@@ -76,6 +76,7 @@ def population(text, site):
 
 def annotate(raw, shots):
     lead = _profile(raw)
+    if any(s.get('stationary_track') for s in shots):lead['appearance_version']='clear-eyes-v1'
     # The same exact descriptor object is copied into each planned actor shot;
     # never regenerate it as the camera/lighting/weather changes.
     person_words = r'person|man|woman|girl|boy|human|people|character|aadmi|insaan|ladki|ladka|mahila|aurat|log|saathi|walk\w*|paidal|chal\w*|guzar\w*|daud\w*|daur\w*|bhaag\w*|bhag\w*|run\w*|jog\w*'
@@ -85,7 +86,7 @@ def annotate(raw, shots):
         text = shot['text']
         site = shot['location']
         scene = shot['scene']
-        visible = scene == 'walk' or _has(text, person_words) or (last_visible and _has(text, continue_words))
+        visible = shot.get('stationary_track') is not None or scene == 'walk' or _has(text, person_words) or (last_visible and _has(text, continue_words))
         if site == 'space' or scene in ('card','blackhole','satellite') or shot.get('quiet_city') is True or shot.get('dune_illustration') is True or shot.get('historical_town') is True:
             visible = False
         count=0 if shot.get('quiet_city') is True or shot.get('dune_illustration') is True or shot.get('historical_town') is True else population(text,site)

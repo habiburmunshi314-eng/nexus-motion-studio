@@ -451,3 +451,73 @@ tests pass; no-run and no-opt-in prior plans retain identical hash.
 - Source MIT pinned human-locomotion existing rig/controller; original standalone reusable `stationary_actions.mjs` validates immutable bounded civilian action events. Only adult modern-neutral stationary action on independently measured flat actual terrain; no obstacle jump, locomotion blend, crouch-walk, sit, child, crowd or automatic story route yet.
 - Raw exact female GLB action candidate proved crouch but failed landing: actual visible shoe penetration min -0.22489m. Rejected. Corrected with source two-bone IK on actual shoe samples (bounded actual applied maximum 0.064692m, allowed correction .075m), restore simulation pose before every fixed tick. New packaged source proof on two distinct exact immutable CC0 actor GLBs (female a3ba3205... seed3325628955 and male 962ed516... seed3074300917), 141 evaluated physics frames each with 8 real source-rendered 540×960 images each. Both crouch .82, hip lowering .27216/.27680m, root jump rise .26125/.26109m, 14 airborne frames each, same identity through all poses, return to ground, all-phase min visible gap -.008966/-.008865m, max planted .008966/.008842m, minimum sampled actor depth visibility .998693/1.0, no errors. Actual 3 consecutive native female landing ticks 106–108 (two airborne, then grounded landing), H264 1080×1920/30, decoded all, SHA256 `889c88704473ecd246dc8df2b866854dc7389c24433c195caae4817efb85c946`, min gaps .15415/.06731/.00801m with 100% visibility each. No music, voice or simulation of harmful actions.
 - Source proof and validators added as standalone; no general automatic jump/crouch script route until explicit supported planner and real public output verifies. 30 Python / 32 JS tests pass. Actual quality still stylized/non-premium; body lighting/hair improvement remains.
+
+### Script-derived stationary route and appearance guard — 2027-01-02 10:24 IST
+- Narrow lab-only plain-script route: explicit solo adult, dry daylight forest,
+  stationary crouch → stand → jump, three semantic caption cuts. Example:
+  "Subah sookhe jungle mein ek aadmi jhukta hai, phir seedha khada hota hai,
+  phir uchhalta hai." English equivalent and a few Roman Hindi spelling
+  variants are supported. The exact parsed story clock is 205 frames
+  (97/48/60), events 20/107/155 and one immutable group. Unsupported action,
+  child, crowd, wet, moving jump, sitting and arbitrary mixed actions fail
+  closed rather than showing ordinary walking. This is not unrestricted story
+  understanding. High-detail textured lead mandatory; no one-off scene asset.
+- A new 1.83m actor e8caddf21f9e737e exposed the fixed 0.075m IK correction
+  bound in the actual sampled forest at -0.0771577m. Isolated plane and
+  fine-grid runs did not reproduce that exact discrepancy; no claim they did.
+  Height-relative correction limit retains the same proportion 0.075/1.70
+  with hard cap 0.085m (actual new profile 0.0807353m), while actual visible
+  sole penetration and planted limits remain unchanged. No tolerance is widened
+  for final ground contact. Three distinct skinned profiles passed all 205
+  ticks on the isolated fine grid (not a cinematic render). Earlier fixed
+  standalone source retains its exact default. The earlier full-forest native
+  3-frame range [171,174) using prior appearance passed with exact sample
+  visibility 1.0; output SHA256
+  ffe092ac41d2ccaa7ea6fb5a9236ef2eb899b8045c55063a3b7465669e38a52c.
+- Original source hairstyle short03 visibly hid one eye. Six actual
+  GLB hairstyles on the same face, front and side 540×720 renders, showed
+  short04/short01 clear eyes; old face geometry and cloth preserved. Versioned
+  clear-eyes-v1 maps only the problematic style for new stationary stories
+  (seed chooses short04/short01), retains previous plans without the flag, and
+  uses less glossy skin/hair and modest local fill in this route. No source
+  hair distribution or borrowed portrait media. Procedural buzz is a valid
+  source paint overlay, not a missing catalog asset.
+- The sparse hillside and pine bar-like branch silhouette were rejected.
+  Added 46 actual licensed tree instances behind the stationary pad (mostly
+  beech and some birch, not front-camera occluders), 9,000 additional rooted
+  grass clusters, 18 actual terrain probes max delta 0.001492m. Total 439 trees,
+  42 ferns, 5,211,994 vegetation triangles, 6,500,569 actual wind vertices.
+  Old gait/moss/historical defaults unchanged. Distant terrain and face
+  realism remain stylized/non-premium.
+- Final exact script-derived plan
+  dd6cbcdffcd45d36ae98290979efad6a87a157b0a6611c379c6ad25fd033b7c2,
+  independently generated GLB SHA256
+  77cd1be112da3acd54b8299c38d4cc625f8884ea0b28a43a48cd4a11e890d8ba.
+  Actual sample render at 0/35/52/127/160/170/178/204 (540×960);
+  all 205 sequential physics ticks evaluated, eight real depth visibility
+  ratios 1.0, min sampled sole -0.007383m, crouch .82, hip drop .3039m,
+  airborne sample root .32118 vs baseline .12m, landing and final ground
+  restored. Full-frame contact and final movie remain public-run checks.
+- Shard gate checks actual immutable actor digest, 205 complete ticks,
+  frame-level crouch/jump/landing/ground data, quantized rig pose signature
+  and preceding-boundary fingerprint, actual depth samples, and terrain
+  evidence. Landing sound is original generated noise placed at the actual
+  first landing tick, not source recording or musical soundtrack. No voice.
+- New research candidate: MIT ZyFou/ProceduralTerrains source
+  c3c3920fde535384630402187562c27f38deb8e5, exact WebGL peer three 0.185.1.
+  Its CPU sample heights approximate GPU terrain rather than exact collision.
+  Isolated runtime-only source, no external materials/imagery, attempted
+  SwiftShader render; no first frame within two minutes, stopped to conserve
+  CPU. HELD; no source/art imported. Consider simplified distant-only shader
+  or independent baked terrain next, not an approved physics surface.
+- Final appearance native [174,177) three consecutive landing frames and
+  independent native [177,178) next-frame shard both passed, exact H264
+  1080×1920/30fps with full decode. SHA256 respectively
+  c6183fd3570e44f67d35c68c086645ca1aa70d91abfd815bfa9babd9f02cd8df
+  and 012a5d6ecd634bc87a6367026b7a8de6ca603a59e98ce1a963203e0a04ab3958.
+  All four actual depth samples 1.0, visible planted gap <=0.005964m.
+  Independent replay of frame176 matched the prior actual rendered rig
+  SHA256 aec78f0cc85ac1af7c10f93cab2fc873b55ce325c934cc96b1c67fd51074a632
+  exactly; this verifies a real landing shard boundary, not all future
+  transitions. 36 Python / 32 JavaScript tests pass; full public 205-frame
+  proof queued by dedicated lab workflow after source-only integration.

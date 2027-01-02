@@ -16,7 +16,13 @@ def outdoor_eligible(q):
 def adult(q):
     a=q.get('actor_profile')
     return bool(a and a.get('age',0)>=18 and a.get('wardrobe')=='modern_neutral')
+def stationary_eligible(q):
+    return (q.get('scene')=='forest' and q.get('location')=='forest' and q.get('light')=='day' and not q.get('wet') and q.get('parked') is True and q.get('crowd_count')==0 and adult(q) and q.get('textured_lead') is True and q.get('tevy_forest') is True and 1.45<=q['actor_profile'].get('height_m',0)<=1.95 and q['actor_profile'].get('appearance_version')=='clear-eyes-v1' and q.get('stationary_version')=='backdrop-v1' and isinstance(q.get('stationary_group'),int) and isinstance(q.get('stationary_frames'),int) and 60<=q['stationary_frames']<=240 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and not q.get('gait_track') and not q.get('gait'))
 def resolve_route(q,backend):
+    if q.get('stationary_track') is not None or q.get('stationary_group') is not None:
+        if backend in ('mixed','stationary') and stationary_eligible(q):return 'stationary'
+        raise ValueError('Unsupported stationary action route')
+
     if q.get('moss_forest') and (not q.get('tevy_forest') or not q.get('gait_track') or q.get('location')!='forest'):raise ValueError('Moss forest is verified only for a textured solo gait world')
     if q.get('tevy_forest') and (backend not in ('mixed','grounded') or q.get('location')!='forest' or not outdoor_eligible(q) or not adult(q)):raise ValueError('Textured forest kit is verified only with solo adult forest route')
     if q.get('gait')=='run' and (backend not in ('mixed','grounded') or not outdoor_eligible(q) or not adult(q) or not q.get('gait_track')):raise ValueError('Running is only verified for a solo adult on a bounded dry trail')
@@ -43,12 +49,21 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
     return (q.get('layout'),q.get('location'),q.get('light'),(q.get('actor_profile') or {}).get('id'),q.get('scene')=='walk' and not q.get('parked'),q.get('space_preset'),q.get('crowd_count',0))
 def crowd_world_id(q):
     if not crowd_eligible(q):raise ValueError('Unsupported crowd world')
     return '-'.join(map(str,(q['layout'],q['location'],q['light'],q['crowd_count'],(q.get('actor_profile') or {}).get('id','none'))))
 def validate_plan_routes(plan,backend):
     routes=[resolve_route(q,backend) for q in plan]
+    action_groups={}
+    for q,r in zip(plan,routes):
+        if r=='stationary':action_groups.setdefault(route_world_key(q),[]).append(q)
+    for shots in action_groups.values():
+        if len(shots)!=3:raise ValueError('Stationary route must preserve three continuous action beats')
+        a,b,c=shots;n=sum(q['frames'] for q in shots)
+        expected=[{'frame':20,'action':'crouch','amount':.82},{'frame':a['frames']+10,'action':'stand'},{'frame':a['frames']+b['frames']+10,'action':'jump','height':.28}]
+        if (not 60<=n<=240 or a['frames']<40 or b['frames']<24 or c['frames']<55 or a['stationary_group']!=a['start'] or b['start']!=a['start']+a['frames'] or c['start']!=b['start']+b['frames'] or any(q.get('stationary_track')!=expected or q.get('stationary_frames')!=n or q.get('actor_profile')!=a.get('actor_profile') for q in shots)):raise ValueError('Incomplete or divergent stationary track')
     totals={}
     for q,r in zip(plan,routes):
         if q.get('gait_track'):

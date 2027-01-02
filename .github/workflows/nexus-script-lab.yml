@@ -161,7 +161,7 @@ jobs:
         if: matrix.tevy == true
         run: python three/prepare_tevy_trees.py
       - name: Prepare exact walking controller
-        if: matrix.route == 'grounded' || matrix.route == 'crowd'
+        if: matrix.route == 'grounded' || matrix.route == 'crowd' || matrix.route == 'stationary'
         run: |
           cd three
           python - <<'PY'

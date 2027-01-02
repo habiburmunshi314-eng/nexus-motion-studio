@@ -8,7 +8,7 @@ from functools import partial
 from threading import Thread
 from contextlib import ExitStack
 from city_session import city_server,setup_city,city_frame
-import base64, os, json, sys, subprocess, wave, io, math, time
+import base64, os, json, sys, subprocess, wave, io, math, time, hashlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
@@ -18,6 +18,9 @@ ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
 SIZE=(1080,1920)
 FPS=30
+def pose_digest(pose):
+ if not isinstance(pose,list) or not 100<=len(pose)<=5000 or len(pose)%7 or not all(isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v) and v==int(v) for v in pose):raise ValueError('Invalid stationary pose signature')
+ return hashlib.sha256(json.dumps([int(v) for v in pose],separators=(',',':')).encode()).hexdigest()
 def eligible(q):
  return outdoor_eligible(q)
 def world_key(q):
@@ -46,11 +49,23 @@ def caption_overlay(text,fictional=False):
   y=1510+(j-(len(lines)-1)/2)*(size+10)
   d.text((510,y),line,font=font,fill='#ffd492' if j==len(lines)-1 else 'white',anchor='mm',stroke_width=4,stroke_fill='#10171c')
  return layer
-def sfx(plan,out):
- # Generated wind and brief ground steps only, neither soundtrack nor music.
+def stationary_landings(plan,reports):
+ # Actual physics evidence, never a guessed frame or audible music.
+ first={}
+ for report in reports:
+  if report.get('route')!='stationary':continue
+  q=plan[report['shot']];group=q['stationary_group']
+  for row in report['stationary_rows']:
+   if row['phase']=='LANDING':
+    f=report['global_start']+row['frame']-report['world_frame_start']
+    first[group]=min(first.get(group,f),f)
+ return sorted(first.values())
+def sfx(plan,out,landings=()):
+ # Generated wind, brief ground steps and evidenced landings; no music.
  rate=48000;rng=np.random.default_rng(233)
  with wave.open(str(out),'wb') as wav:
   wav.setparams((1,2,rate,0,'NONE','NONE'))
+  frame_start=0
   for q in plan:
    t=np.arange(q['frames']*(rate//FPS))/rate
    noise=rng.standard_normal(len(t))
@@ -58,11 +73,15 @@ def sfx(plan,out):
     c=np.cumsum(np.r_[np.zeros(k),noise]);return (c[k:]-c[:-k])/np.sqrt(k)
    a=np.zeros_like(t) if q.get('fictional_space') else low(160)*(.022+.005*np.sin(t*4))
    if (q['scene']=='walk' or q.get('quiet_city') is True) and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
+   for landing in landings:
+    dt=t+(frame_start-landing)/FPS
+    a+=low(75)*.21*np.exp(-24*np.maximum(dt,0))*((dt>=0)&(dt<.22))
    a*=np.minimum(1,np.minimum(t,t[-1]-t)*25)
+   frame_start+=q['frames']
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -90,13 +109,13 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
-      href={'historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
-      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical') else 120000)
+      href={'stationary':'stationary_route.html','historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
@@ -104,10 +123,13 @@ def render(plan,out,frame_range=None):
      if meta.get('wardrobeMode')!='textured_full_v1' or meta.get('modelDetail')!='high' or meta.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05'):raise ValueError('Missing planned textured lead evidence')
     if q.get('tevy_forest') and (meta.get('tevyTrees',0)<100 or meta.get('tevyFerns',0)<25 or meta.get('tevyAnchorError',1)>.026 or meta.get('tevyWindVertices',0)<10000 or len(meta.get('tevyLODs',[]))!=3 or not all(meta['tevyLODs'])):raise ValueError('Missing exact textured forest evidence')
     if q.get('moss_forest') and (meta.get('mossUnderstory',0)<12000 or meta.get('mossGroundSamples',0)<20 or meta.get('mossGroundError',1)>.08):raise ValueError('Missing verified moss understory terrain evidence')
+    if route=='stationary' and (meta.get('stationaryBackdropTrees',0)<32 or meta.get('stationaryBackdropGrass',0)<8000 or meta.get('backdropGroundSamples',0)<16 or meta.get('backdropGroundError',1)>.08):raise ValueError('Missing stationary background terrain evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
     cap=caption_overlay(q['text'],fictional=route in ('planet','historical'));clip=out/f'clip{j:03d}.mp4';clips.append(clip)
+    stationary_previous_pose=None
+    if route=='stationary' and offset+lo>0:stationary_previous_pose=pose_digest(page.evaluate('n=>window.previousPose(n)',offset+lo-1))
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
-    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0;camera_vis=[]
+    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0;crowd_spacing=[];gait_speeds=[];gait_min_gaps=[];gait_offsets=[];flight_frames=0;camera_vis=[];stationary_rows=[]
     try:
      for i in range(lo,hi):
       if route=='city':
@@ -139,6 +161,17 @@ def render(plan,out,frame_range=None):
          if errors or not isinstance(v.get('actorPixels'),int) or v['actorPixels']<35 or not .90<=v.get('ratio',-1)<=1:raise ValueError('Grounded gait subject visibility failed: '+str(v))
          camera_vis.append({'world_frame':offset+i,**v})
        contacts=res.get('contactCount',0)
+      if route=='stationary':
+       sha=res.get('modelSha256');row=res.get('stationary',{});sole=row.get('sole',{})
+       if not isinstance(sha,str) or len(sha)!=64 or sha!=meta.get('modelSha256') or cast_hashes.setdefault(res['actor'],sha)!=sha:raise ValueError('Stationary lead identity changed')
+       if row.get('frame')!=offset+i or set(sole)!=set(('left','right')) or not 0<=row.get('speed',1)<=.05 or not 0<=row.get('crouch',-1)<=.83:raise ValueError('Stationary clock/action mismatch')
+       gaps=[v['minGap'] for v in sole.values()];planted=[abs(v['minGap']) for v in sole.values() if v['phase']=='PLANTED']
+       if min(gaps)<-.014 or max(planted,default=0)>.03 or max((abs(f['gap']) for f in row['fixes']),default=0)>meta['correctionLimit']:raise ValueError('Stationary rendered contact failed')
+       stationary_rows.append({'frame':row['frame'],'root':row['position'],'hip_y':row['hip'][1],'speed':row['speed'],'crouch':row['crouch'],'airborne':row['airborne'],'phase':row['phase'],'accepted':row['accepted'],'min_gap':min(gaps),'max_planted':max(planted,default=0),'max_correction':max((abs(f['gap']) for f in row['fixes']),default=0),'pose':pose_digest(res['pose'])})
+       if i in (lo,(lo+hi)//2,hi-1):
+        v=page.evaluate('window.measureCameraVisibility()')
+        if errors or not isinstance(v.get('actorPixels'),int) or v['actorPixels']<35 or not .90<=v.get('ratio',-1)<=1:raise ValueError('Stationary subject visibility failed: '+str(v))
+        camera_vis.append({'world_frame':offset+i,**v})
       if route=='crowd':
        h=res.get('rosterSha256');expected=q['crowd_count']+bool(q.get('actor_profile'))
        if not isinstance(h,str) or len(h)!=64 or h!=meta.get('rosterSha256') or res.get('crowdCount')!=expected or res.get('crowdMinSpacing',0)<.75 or res.get('crowdMaxSoleGap',1)>.035:raise ValueError('Crowd frame evidence failed')
@@ -173,6 +206,7 @@ def render(plan,out,frame_range=None):
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
     report={'shot':j,'route':route,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'world_offset':offset,'world_frame_start':offset+lo,'world_frame_end':offset+hi,'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
+    if route=='stationary':report.update(modelSha256=meta['modelSha256'],stationary_rows=stationary_rows,stationary_visibility_samples=camera_vis,stationary_previous_pose=stationary_previous_pose,correctionLimit=meta['correctionLimit'],**{k:meta[k] for k in ('stationaryBackdropTrees','stationaryBackdropGrass','backdropGroundSamples','backdropGroundError','tevyTrees','tevyFerns','tevyLODs','tevyTriangles','tevyWindVertices','tevyAnchorError','tevyExactTerrainDelta','tevySpecies')})
     if route=='crowd':report.update(rosterSha256=meta['rosterSha256'],crowdCount=meta['crowdCount'],modelSha256=meta.get('modelSha256'),crowd_min_spacing=min(crowd_spacing),crowd_max_planted_sole_abs_m=max(sole_gaps),crowd_contacts=contacts)
     if route=='dune':report.update(duneSeed=meta['duneSeed'],dune_time=res['time'],dune_clearance=res['clearance'],dune_triangles=res['triangles'],dune_height_span=res['heightSpan'])
     if route=='city':report.update(citySeed=meta['citySeed'],city_clock=res['clock'],city_collisions=0,city_triangles=res['renderInfo']['triangles'])
@@ -194,7 +228,7 @@ def render(plan,out,frame_range=None):
   command=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing)]
   if shard:command+=['-an','-c:v','copy']
   else:
-   sfx(plan,out/'fx.wav')
+   sfx(plan,out/'fx.wav',stationary_landings(plan,reports))
    command+=['-i',str(out/'fx.wav'),'-c:v','copy','-c:a','aac','-b:a','160k']
   subprocess.run(command+['-movflags','+faststart',str(result)],check=True)
   probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(result)]))

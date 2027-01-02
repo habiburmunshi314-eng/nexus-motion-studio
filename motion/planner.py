@@ -68,11 +68,37 @@ def fictional_space(sent):
  if has(r'star|taara|tara|sitara|sitaara',sent):return 'sun'
  if has(r'planet|grah|duniya|world',sent):return 'terran'
  return None
-def plan(raw):
+# Narrow opt-in route: explicit solo dry forest, daylight, three stationary
+# actions. Unsupported jumps/crouches must not silently become walking.
+STATIONARY_WORDS=r'crouch\w*|squat\w*|jump\w*|leap\w*|hop(?:s|ping)?|bend(?:s|ing)?|jhuk\w*|uchhal\w*|uchal\w*|kood\w*|kud\w*|chhalaang'
+def stationary_parts(line):
+ line=line.strip().rstrip('.!?')
+ for pattern in (
+  r'((?:Subah|Din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aadmi jhukta hai|mahila jhukti hai)),? (phir seedh[ai] khad[ai] hot[ai] hai),? (phir (?:uchhalt[ai]|koodt[ai]|kudt[ai]|jump kart[ai]) hai)',
+  r'(In a dry forest in daylight,? an adult (?:man|woman) crouches),? (then stands),? (then jumps)',
+ ):
+  m=re.fullmatch(pattern,line,re.I)
+  if m:return list(m.groups())
+ return None
+def plan(raw,*,stationary=False):
  shots=[];frame=0;wet=False
  for line in raw.replace('|','\n').splitlines():
   line=line.strip()
   if not line or line.startswith('#'):continue
+  if stationary and has(STATIONARY_WORDS,line):
+   parts=stationary_parts(line)
+   if not parts:raise ValueError('Unsupported stationary action or scene; exact dry daylight solo crouch-stand-jump only')
+   # Three semantic cuts, exact action clock even when split into shards.
+   durations=[max(78,round(30*max(.36*len(parts[0].split())+.35,len(parts[0])/16))),48,60]
+   n=sum(durations)
+   if n>240:raise ValueError('Stationary route exceeds eight seconds')
+   track=[{'frame':20,'action':'crouch','amount':.82},{'frame':durations[0]+10,'action':'stand'},{'frame':durations[0]+durations[1]+10,'action':'jump','height':.28}]
+   group=frame
+   for part,duration in zip(parts,durations):
+    shots.append(dict(clause=part,forced='forest',text=part,scene='forest',start=frame,frames=duration,wet=False,parked=True,stationary_group=group,stationary_version='backdrop-v1',stationary_frames=n,stationary_track=track))
+    frame+=duration
+   wet=False
+   continue
   m=re.match(r'^\[([a-z]+)\]\s*',line)
   forced=m[1] if m else None
   if m:
