@@ -72,3 +72,25 @@ The exact city film adapter also produced six consecutive rendered frames
 with clock 1/30 s per frame, seed preserved, accelerating from rest to 1.029 m/s,
 with zero browser errors and no reported collisions. This proves the narrow
 POV component, not a complete actor/crowd/traffic city backend.
+
+Round 2 public run 53222376639 passed all five actual clothed models with
+new deterministic facial morphs, distinct hair/shoe choices and settled
+initial idle. Verified five footstep events per actor over 90 frames,
+3.196–3.378 m travel and planted shoe minimum-gap magnitude <=0.005072 m
+(sampled), no page errors. The public native parallel render proof
+53222376723 produced a decoded 1080x1920 30 fps H264 12-frame file with the
+correct 0.4s AAC duration; the inside-shot partition (frame 7) is continuous.
+
+The new optional grounded cast renderer combines two of those exact actual
+CC0 models with the displayed seeded forest/mountain terrain, raycasting
+visible near-ground meshes rather than approximating the floor. Four sampled
+frames over 90 simulation ticks per story: same immutable model SHA across
+camera views, two distinct model SHAs, 5 footsteps each, more than 3.2 m
+of travel, sampled planted shoe gap <=0.023 m, zero page errors.
+Optional full-surround terrain adds distant hills and foliage behind the
+actor when the camera faces toward the initial direction; nearby ground and
+path are unchanged. The face receives a soft local fill light. The illustrated
+quality remains visibly synthetic. All new render logic is lab-only and
+explicitly selected using NEXUS_CAST_BACKEND=grounded; no silent fallback.
+The native combined proof workflow generates immutable GLBs from actual
+planned script profiles, then renders 30 native frames across two shots.

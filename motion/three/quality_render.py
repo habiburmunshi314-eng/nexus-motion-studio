@@ -56,6 +56,9 @@ def sfx(plan,out):
    a*=np.minimum(1,np.minimum(t,t[-1]-t)*25)
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
+ backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
+ if backend not in ('procedural','grounded'):raise ValueError('Unknown explicit lab backend')
+ if backend=='grounded' and any(not q.get('actor_profile') or q['actor_profile'].get('age',0)<18 or q['actor_profile'].get('wardrobe')!='modern_neutral' for q in plan):raise ValueError('Grounded lab supports only modern adult cast shots')
  if not plan or any(not eligible(q) for q in plan):raise ValueError('Quality lab refuses unsupported scenes. Existing main renderer remains separate.')
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
  total=sum(q['frames'] for q in plan)
@@ -66,7 +69,7 @@ def render(plan,out,frame_range=None):
  handler=partial(SimpleHTTPRequestHandler,directory=str(ROOT))
  server=ThreadingHTTPServer(('127.0.0.1',0),handler);port=server.server_address[1]
  thread=Thread(target=server.serve_forever,daemon=True);thread.start()
- origin=f'http://127.0.0.1:{port}/';errors=[];reports=[]
+ origin=f'http://127.0.0.1:{port}/';errors=[];reports=[];cast_hashes={}
  clips=[]
  try:
   with sync_playwright() as pw:
@@ -77,7 +80,7 @@ def render(plan,out,frame_range=None):
    page.route('**/*',lambda route:route.continue_() if route.request.url.startswith(origin) or route.request.url.startswith(('blob:','data:')) else route.abort())
    page.on('pageerror',lambda error:errors.append(str(error)))
    page.on('console',lambda message:errors.append(message.text) if message.type=='error' else None)
-   page.goto(origin+'quality.html',wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=120000)
+   page.goto(origin+('grounded_cast.html' if backend=='grounded' else 'quality.html'),wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=120000)
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
@@ -85,12 +88,24 @@ def render(plan,out,frame_range=None):
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
     cap=caption_overlay(q['text']);clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
-    shot_started=time.monotonic();first=None;last=None;motion=[]
+    shot_started=time.monotonic();first=None;last=None;motion=[];sole_gaps=[];contacts=0
     try:
      for i in range(lo,hi):
       res=page.evaluate('([q,i,offset])=>window.drawFrame(q,i,offset)',[q,i,offset])
       if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
       if res['actor']!=(q.get('actor_profile') or {}).get('id'):raise ValueError('Actor identity changed')
+      if backend=='grounded':
+       sha=res.get('modelSha256')
+       if not isinstance(sha,str) or len(sha)!=64 or sha!=meta.get('modelSha256'):raise ValueError('Missing or changed actor model hash')
+       prior=cast_hashes.setdefault(res['actor'],sha)
+       if prior!=sha:raise ValueError('Recast within same story')
+       sole=res.get('sole',{})
+       if set(sole)!=set(('left','right')):raise ValueError('Missing rendered ground evidence')
+       for value in sole.values():
+        if value['phase']=='PLANTED':sole_gaps.append(abs(value['minGap']))
+       if sole_gaps and max(sole_gaps)>.03:raise ValueError('Planted shoe contact exceeded scene tolerance: '+str(max(sole_gaps)))
+       contacts=res.get('contactCount',0)
+
       im=Image.open(io.BytesIO(base64.b64decode(res['jpeg']))).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
@@ -109,6 +124,7 @@ def render(plan,out,frame_range=None):
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
     report={'shot':j,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
+    if backend=='grounded':report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
     reports.append(report);print(report,flush=True)
     (out/'quality_manifest.json').write_text(json.dumps({'status':'partial','fps':FPS,'size':SIZE,'shots':reports},indent=2))
    browser.close()
@@ -128,7 +144,7 @@ def render(plan,out,frame_range=None):
   if shard and audio is not None:raise ValueError('Shard must be silent until final concat')
   if not shard and (audio is None or abs(float(vs['duration'])-float(audio['duration']))>.05):raise ValueError('Final output audio sync mismatch')
   subprocess.run(['ffmpeg','-v','error','-i',str(result),'-f','null','-'],check=True)
-  (out/'quality_manifest.json').write_text(json.dumps({'status':'shard_rendered_lab' if shard else 'rendered_lab_not_production_approved','fps':FPS,'size':SIZE,'frames':expected,'duration':expected/30,'start':start,'end':end,'plan_id':plan_id(plan),'audio':'silent shard' if shard else 'original procedural SFX only','shots':reports},indent=2))
+  (out/'quality_manifest.json').write_text(json.dumps({'status':'shard_rendered_lab' if shard else 'rendered_lab_not_production_approved','fps':FPS,'size':SIZE,'frames':expected,'duration':expected/30,'start':start,'end':end,'plan_id':plan_id(plan),'backend':backend,'audio':'silent shard' if shard else 'original procedural SFX only','shots':reports},indent=2))
   print('LAB OUTPUT:',result,flush=True)
  finally:
   server.shutdown();server.server_close()

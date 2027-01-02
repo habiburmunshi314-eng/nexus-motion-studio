@@ -62,7 +62,7 @@
     "asset_license": "CC0-1.0",
     "makehuman_commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
     "system_asset_sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
-    "approval": "Component gait proof on five actual CC0 models passed after anatomically calibrated toe pivot; sampled planted shoe gap <0.009m; revised diversity and visual QA still pending, production not approved"
+    "approval": "Five source profiles and actual grounded gait passed public round 2, max sampled shoe gap .005072m. Two separate illustrated forest/mountain combined local proofs pass same immutable model across camera cuts and sampled exact displayed ground error <.023m. Native workflow pending; production not approved"
   },
   "night_street_candidate": {
     "repository": "https://github.com/StarKnightt/night-street",

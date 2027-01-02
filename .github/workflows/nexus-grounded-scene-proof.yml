@@ -1,0 +1,90 @@
+name: NEXUS - Grounded cast native scene proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-grounded-scene-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-grounded-scene-proof-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  scene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: forest
+            story: "Aadmi jungle mein chalta hai. | Woh pedon ke beech paidal aage badhta hai."
+          - name: mountain
+            story: "Ladki pahad mein paidal chalti hai. | Woh pahaad ki ghati mein chalti hai."
+    defaults:
+      run:
+        working-directory: motion
+    env:
+      STORY: ${{ matrix.story }}
+      NEXUS_CAST_BACKEND: grounded
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache verified character source data
+        uses: actions/cache@v4
+        with:
+          path: motion/three/vendor/ara-human/vendor
+          key: nexus-human-cc0-a8bc2d54-b542127a-v1
+      - name: Plan and bounded native test
+        run: |
+          python planner.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('output/plan.json');q=json.loads(p.read_text());assert len(q)==2
+          for i,s in enumerate(q):s['start']=i*15;s['frames']=15
+          p.write_text(json.dumps(q,ensure_ascii=False,indent=2))
+          PY
+      - name: Install audited render tools and dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
+          python three/prepare_quality.py
+          python three/prepare_humans.py
+          cd three
+          python - <<'PY'
+          from prepare_humans import checkout, ROOT
+          checkout(ROOT/'vendor'/'human-locomotion','https://github.com/PabloMesquida/three-procedural-locomotion.git','55513e46e0998af456953eefc95942ba53b1b90c',['src','scripts','docs'])
+          PY
+          cd vendor/human-locomotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Verify regression and generate exact story cast
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test three/*.test.mjs
+          python three/prepare_cast.py output/plan.json
+      - name: Render grounded native two-cut video
+        run: python -u three/quality_render.py output/plan.json output/grounded_native
+      - name: Upload native proof and exact cast identity
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grounded-native-${{ matrix.name }}-${{ github.run_id }}
+          path: |
+            motion/output/plan.json
+            motion/output/grounded_native/Nexus_Quality_Lab.mp4
+            motion/output/grounded_native/quality_manifest.json
+            motion/output/grounded_native/proof_*.jpg
+            motion/three/vendor/ara-human/profile_tests/
+            motion/three/vendor/ara-human/public/assets/nexus_provenance.json
+          retention-days: 7
