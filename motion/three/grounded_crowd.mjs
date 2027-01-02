@@ -1,0 +1,38 @@
+/** Audited grounded adult crowd, for a broad pedestrian path only.
+ * No wrapping/teleports, no route crossing and no substituted actors.
+ */
+export function crowdRoutes(count,{lanes=4,spacing=1.85,rowGap=4.0,startZ=19,travel=8}={}){
+ if(!Number.isInteger(count)||count<1||count>32||!Number.isInteger(lanes)||lanes<2||lanes>6||spacing<1.4||rowGap<3.5||travel<6||travel>12)throw new RangeError('Crowd route geometry out of range');
+ const out=Array.from({length:count},(_,i)=>{
+  const lane=i%lanes,row=Math.floor(i/lanes),dir=lane%2?1:-1;
+  const z=startZ-row*rowGap;
+  return {lane,row,laneOffset:(lane-(lanes-1)/2)*spacing,startZ:z,endZ:z+dir*travel,walkSpeed:1.05};
+ });
+ if(out.some(r=>Math.max(r.startZ,r.endZ)>29||Math.min(r.startZ,r.endZ)<-68))throw new RangeError('Crowd leaves near ground');
+ return out;
+}
+export function minimumSpacing(positions){
+ let min=Infinity;
+ for(let i=0;i<positions.length;i++)for(let j=0;j<i;j++)
+  min=Math.min(min,Math.hypot(positions[i].x-positions[j].x,positions[i].z-positions[j].z));
+ return min;
+}
+export async function createGroundedCrowd({scene,world,records,T,dependency,GLTFLoader,createCast,layout={} }){
+ if(!world?.walkMeshes?.length||!Array.isArray(records)||records.length<1||records.length>32||new Set(records.map(r=>r.id)).size!==records.length||new Set(records.map(r=>r.sha256)).size!==records.length)throw TypeError('Unique immutable crowd profiles required');
+ const routes=crowdRoutes(records.length,layout);
+ if(!Number.isFinite(world.trailHalfWidth)||routes.some(r=>Math.abs(r.laneOffset)+.55>world.trailHalfWidth))throw RangeError('Crowd path too narrow');
+ const actors=[];
+ for(let i=0;i<records.length;i++)actors.push(await createCast({scene,world,profile:records[i].profile,modelRecord:records[i],T,dependency,GLTFLoader,route:routes[i]}));
+ let last=-1,minSeen=Infinity;
+ return {actors,routes,
+  frame(n){
+   if(!Number.isInteger(n)||n<last||n>150)throw RangeError('Crowd proof supports monotonically increasing 5 second windows');
+   let states;
+   // Check every simulated frame, not just rendered samples. Actual shoe
+   // mesh tests run on displayed sample frames and never substitute a model.
+   while(last<n){last++;states=actors.map(a=>a.frame(last,{measure:last===n}));minSeen=Math.min(minSeen,minimumSpacing(states.map(s=>s.position)));if(minSeen<.75)throw Error('Crowd clearance violated');}
+   states=actors.map(a=>a.frame(n));
+   return {frame:n,minSpacing:minSeen,actors:states};
+  },dispose(){actors.forEach(a=>a.dispose());}
+ };
+}

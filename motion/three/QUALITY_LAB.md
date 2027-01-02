@@ -107,3 +107,23 @@ nor approval for the upstream WebGPU world, which failed on software GPU.
 No source audio is imported. To reproduce: provision standard dependencies
 using prepare_quality.py, then prepare_seaplane.py and seaplane_proof.py.
 Isolated lab candidate, not connected to the script planner or production.
+
+Public grounded native proof run 53224904969 passed two distinct planned
+forest/mountain scripts, exactly 30 frames per 1080x1920 H.264 file and
+1-second original SFX-only tracks, full decoding. Same exact GLB digest
+across two cuts of each story, actor digests distinct across separate stories.
+Native sampled sole error <=0.00255 m, 1 footstep in each 1-second proof,
+moving-pixel percentages 21–50%. Render cost remains high (322 s and 592 s
+for 30 frames), and actor/environment quality remains stylized.
+
+Grounded crowd lab uses genuinely distinct immutable source characters,
+bounded non-wrapping lanes, broad trail geometry, per-simulated-frame
+center-spacing gates and actual planted sole checks at displayed samples.
+Seven distinct existing CC0 models on separate paths, all travelled
+>=2.47 m and made 5 footsteps over 90 ticks, sampled planted shoe gap <=
+0.02684 m and min actor center spacing >=1.84288 m at every tick. Four real
+render samples inspected; framing corrected after a tree occluded a camera.
+Not a dense crowd/people collision simulator, only a bounded dry broad path.
+The new public workflow tests 32 genuinely unique script-derived model
+profiles, changing the terrain seed/biome and color/appearance from the
+actual script; only supported forest/mountain routes are accepted.

@@ -1,0 +1,73 @@
+name: NEXUS - Grounded crowd actual cast proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-grounded-crowd-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-grounded-crowd-proof-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  crowd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache verified character source data
+        uses: actions/cache@v4
+        with:
+          path: motion/three/vendor/ara-human/vendor
+          key: nexus-human-cc0-a8bc2d54-b542127a-v1
+      - name: Install audited render dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1' 'numpy==2.2.6'
+          python -m playwright install --with-deps chromium
+          python three/prepare_quality.py
+          python three/prepare_humans.py
+          cd three
+          python - <<'PY'
+          from prepare_humans import checkout, ROOT
+          checkout(ROOT/'vendor'/'human-locomotion','https://github.com/PabloMesquida/three-procedural-locomotion.git','55513e46e0998af456953eefc95942ba53b1b90c',['src','scripts','docs'])
+          PY
+          cd vendor/human-locomotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Validate planner and create unique script crowd
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test three/*.test.mjs
+          mkdir -p output
+          printf '%s\n' 'Bheed jungle ke khule raaste par paidal chal rahi hai. Log pedon ke beech chale.' > output/crowd_story.txt
+          python three/crowd_cast_plan.py output/crowd_story.txt
+          python - <<'PY'
+          import json
+          a=json.load(open('three/vendor/ara-human/profile_tests/crowd_manifest.json'))['actors']
+          assert len(a)==32 and len({r['sha256'] for r in a})==32
+          PY
+      - name: Render actual grounded cast samples
+        run: python -u three/grounded_crowd_proof.py
+      - name: Upload sample proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grounded-crowd-${{ github.run_id }}
+          path: |
+            motion/output/crowd_story.txt
+            motion/output/grounded_crowd_lab/
+            motion/three/vendor/ara-human/profile_tests/crowd_manifest.json
+            motion/three/vendor/ara-human/profile_tests/*.json
+            motion/three/vendor/ara-human/public/assets/nexus_provenance.json
+          retention-days: 7
