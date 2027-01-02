@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><style>html,body{margin:0;overflow:hidden;background:#94a9ab}canvas{display:block}</style></head><body><script type="module">
+import * as T from './vendor/node_modules/three/build/three.module.js';
+import {createFabricMesh} from './cloth_mesh.mjs';
+const seed=+(new URL(location.href).searchParams.get('seed')||3);
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;document.body.appendChild(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color('#a8c0c3');scene.fog=new T.FogExp2('#b9c9c6',.045);
+const camera=new T.PerspectiveCamera(35,innerWidth/innerHeight,.1,70);camera.position.set(4.5,2.35,8.2);camera.lookAt(0,1.7,.1);
+const sun=new T.DirectionalLight('#fff3df',3.8);sun.position.set(-3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:.1,far:15});sun.shadow.normalBias=.03;scene.add(sun,new T.HemisphereLight('#dceefe','#62594c',2.2));
+const tex=document.createElement('canvas');tex.width=1024;tex.height=768;const ctx=tex.getContext('2d');ctx.fillStyle=seed%2?'#b37838':'#7c3035';ctx.fillRect(0,0,1024,768);
+for(let y=0;y<768;y+=2){ctx.fillStyle=y%4?'rgba(30,24,17,.12)':'rgba(255,239,186,.12)';ctx.fillRect(0,y,1024,1)}
+for(let x=0;x<1024;x+=3){ctx.fillStyle=x%2?'rgba(255,238,175,.14)':'rgba(24,16,11,.13)';ctx.fillRect(x,0,1,768);}
+ctx.strokeStyle='#e7c58e';ctx.lineWidth=5;ctx.strokeRect(18,18,988,732);ctx.lineWidth=2;ctx.strokeRect(28,28,968,712);
+for(let k=0;k<7;k++){ctx.strokeStyle='rgba(237,210,157,.6)';ctx.beginPath();ctx.moveTo(45+k*11,45);ctx.lineTo(45+k*11,723);ctx.stroke();}
+const ct=new T.CanvasTexture(tex);ct.colorSpace=T.SRGBColorSpace;ct.anisotropy=4;const cloth=createFabricMesh(T,{seed,wind:8},new T.MeshStandardMaterial({map:ct,bumpMap:ct,bumpScale:.016,roughness:.88,side:T.DoubleSide}));const {sim,mesh}=cloth;scene.add(mesh);
+const wood=new T.MeshStandardMaterial({color:'#4e3826',roughness:.89});function cylinder(a,b,r,mat){const v=new T.Vector3(...a),w=new T.Vector3(...b),d=w.clone().sub(v),m=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),14),mat);m.position.copy(v.add(w).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+cylinder([-1.45,0,0],[-1.45,3.1,0],.075,wood);cylinder([1.45,0,0],[1.45,3.1,0],.075,wood);cylinder([-1.45,2.73,0],[1.45,2.73,0],.043,wood);const ringMat=new T.MeshStandardMaterial({color:'#66523b',metalness:.65,roughness:.35});for(let x=0;x<=sim.nx;x+=2){const m=new T.Mesh(new T.TorusGeometry(.045,.009,6,20),ringMat);m.rotation.y=Math.PI/2;m.position.set(-1.2+x*2.4/sim.nx,2.70,0);scene.add(m);}
+const gnd=new T.Mesh(new T.PlaneGeometry(40,40),new T.MeshStandardMaterial({color:'#9d9275',roughness:1}));gnd.rotateX(-Math.PI/2);gnd.receiveShadow=true;scene.add(gnd);
+const wall=new T.Mesh(new T.BoxGeometry(10,3,.3),new T.MeshStandardMaterial({color:'#8e9b92',roughness:.95}));wall.position.set(0,1.5,-2.7);wall.receiveShadow=true;scene.add(wall);
+const brickM=[0x847e6d,0x9d927c,0x9c9b8e,0x867f73].map(color=>new T.MeshStandardMaterial({color,roughness:.91}));for(let y=0;y<9;y++)for(let x=-9;x<=9;x++){const b=new T.Mesh(new T.BoxGeometry(.49,.28,.13),brickM[(x+20+y*3)%4]);b.position.set(x*.53+(y%2)*.25,y*.33+.155,-2.48);b.castShadow=true;b.receiveShadow=true;scene.add(b);}
+let last=-1;window.frame=(n)=>{if(n<last)throw Error('reverse frame');last=n;const metric=cloth.seekFrame(n);renderer.render(scene,camera);return {jpeg:renderer.domElement.toDataURL('image/jpeg',.92).split(',')[1],metric,triangles:renderer.info.render.triangles};};window.ready=true;
+</script></body></html>
