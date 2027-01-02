@@ -22,7 +22,7 @@ def actor_choices(*,story_key,actor_id,clip,sex=None,used_assets=()):
     Pass prior role asset IDs for unique allocation across a batch. Exhaustion
     fails instead of silently changing identity. Separate video runs without
     a shared exclusion ledger may choose the same asset."""
-    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door','walk') or sex not in (None,'male','female'):
+    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door','walk','phone_talk') or sex not in (None,'male','female'):
         raise ValueError('Unsupported generic adult selection')
     used=set(used_assets)
     candidates=[k for k,v in PINS['models'].items() if (sex is None or v['sex']==sex) and clip in PINS['approvedPairs'][k] and k not in used]
@@ -36,7 +36,7 @@ def eligible(q):
         and q.get('action') in (None,'default') and isinstance(a,dict) and isinstance(a.get('id'),str) and re.fullmatch(r'[a-f0-9]{16}',a['id'])
         and integer(a.get('age')) and 18<=a['age']<=65 and a.get('wardrobe')=='modern_neutral'
         and r and type(a.get('female')) is bool and ('female' if a['female'] else 'male')==r['sex']
-        and clip in ('talk','wave','drink','knock_door') and clip in PINS['approvedPairs'].get(q.get('rocketbox_asset'),[])
+        and clip in ('talk','wave','drink','knock_door','phone_talk') and clip in PINS['approvedPairs'].get(q.get('rocketbox_asset'),[])
         and integer(q.get('layout')) and 0<=q['layout']<=0xffffffff
         and integer(n) and 3<=n<=PINS['clipsBySex'][r['sex']][clip]['frames']
         and integer(group) and group>=0 and integer(start) and start>=group
@@ -69,7 +69,7 @@ def validate_meta(q,m):
     if not eligible(q) or not isinstance(m,dict):raise ValueError('Invalid Rocketbox route/setup')
     r=PINS['models'][q['rocketbox_asset']];a=PINS['animations'][r['sex']]
     duration=PINS['clipsBySex'][r['sex']][q['rocketbox_clip']]['duration']
-    expected={'wave':57,'talk':59,'drink':58,'knock_door':56}[q['rocketbox_clip']]
+    expected={'wave':57,'talk':59,'drink':58,'knock_door':56,'phone_talk':59}[q['rocketbox_clip']]
     if m.get('actor')!=q['actor_profile']['id'] or not isinstance(m.get('world'),str) or m.get('asset')!=q['rocketbox_asset'] or m.get('clip')!=q['rocketbox_clip'] or m.get('modelSha256')!=r['sha256'] or m.get('animSha256')!=a['sha256']:
         raise ValueError('Rocketbox actor/model/clip identity changed')
     if m.get('triangles')!=r['triangles'] or m.get('bones')!=80 or not integer(m.get('skinned')) or m['skinned']<2 or m.get('matches')!=expected or m.get('rotMatches')!=expected-1 or not bounded(m.get('maxRestAngle'),0,.025) or not bounded(m.get('baseHeight'),1.5,1.95) or not number(m.get('clipDuration')) or abs(m['clipDuration']-duration)>1e-5:
@@ -101,7 +101,8 @@ def validate_row(q,i,offset,res,m):
     p=row.get('proofSummary',{})
     if p.get('ticks')!=n+1 or not bounded(p.get('maxPositiveSoleGap'),max(gaps),.045) or not bounded(p.get('minSoleGap'),-.002,min(gaps)) or not bounded(p.get('maxAbsCorrection'),abs(row['correction']),.065) or not bounded(p.get('maxToeDrift'),row['drift'],.065):
         raise ValueError('Skipped intermediate pose/contact tick or invalid bounds')
-    if not vector(cam.get('position'),3) or cam.get('target')!=[0,1.075,0] or not bounded(cam.get('maxBoneX'),0,.90) or not bounded(cam.get('maxBoneY'),0,.91) or cam.get('visibleBones')!=80 or not integer(res.get('triangles')) or res['triangles']<100000:
+    close=q['rocketbox_clip']=='phone_talk'
+    if not vector(cam.get('position'),3) or cam.get('target')!=([0,1.25,0] if close else [0,1.075,0]) or not bounded(cam.get('maxBoneX'),0,.90) or not bounded(cam.get('maxBoneY'),0,.91) or cam.get('visibleBones')!=(72 if close else 80) or not integer(res.get('triangles')) or res['triangles']<100000:
         raise ValueError('Rendered gesture camera or environment mismatch')
     prop=verify_prop_row(q,n,row,cam)
     return {'frame':n,'pose':digest,'position':row['position'],'time':row['time'],'minGap':min(gaps),'maxGap':max(gaps),'drift':row['drift'],'correction':row['correction'],'summary':p,'poseValues':row['pose'],'sole':soles,'camera':cam,'hip':row['hip'],'head':row['head'],'hands':row['hands'],'triangles':res['triangles'],**({'propEvidence':prop} if prop else {})}
@@ -117,6 +118,11 @@ def continuity(previous_digest,rows,offset):
 # Narrow lexical opt-in for generic staged gestures. The caller must parse
 # full clauses, not split at commas before matching these exact conditions.
 _PATTERNS={
+ 'phone_talk':[
+  r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult |a )?woman (?:holds a phone to her ear|stands with a phone held to her ear)',
+  r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:mahila|aurat) (?:phone kaan par rakhe hai|phone kaan se lagakar khadi hai|phone kaan par pakde hai)',
+ ],
+ 
  'walk':[
   r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult )?(?:man|woman) walks(?: along (?:the|a) (?:trail|path))?',
   r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aadmi (?:raaste par )?chalta hai|mahila (?:raaste par )?chalti hai|aurat (?:raaste par )?chalti hai)',
@@ -157,6 +163,10 @@ def fixed_door_claim(text):
     english=re.search(r'\b(?:knock(?:s|ing)?|open(?:s|ing)?)\b.{0,45}\bdoor\b',t)
     roman=re.search(r'\bdarwaz[ae]\b.{0,30}\b(?:dastak|khatkhat\w*|khol\w*)\b',t)
     return bool(context and (english or roman))
+def held_phone_claim(text):
+    if not isinstance(text,str):return False
+    t=' '.join(text.casefold().split())
+    return bool(re.search(r'\b(?:forest|woodland|jungle|jangal)\b',t) and re.search(r'\b(?:phone|mobile|telephone)\b',t) and re.search(r'\b(?:ear|kaan|phone call|picks? up|calls?)\b',t))
 def assign_story_assets(plan,story_key,used_assets=()):
     """Pass plan after semantic classification with rocketbox_clip candidate
     field on each generic stationary gesture clause. All visible shots of a
@@ -168,7 +178,7 @@ def assign_story_assets(plan,story_key,used_assets=()):
         if a:by_id.setdefault(a['id'],[]).append(q)
     chosen={};seen=set(used_assets)
     for name,shots in sorted(by_id.items()):
-        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door','walk') for q in shots]
+        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door','walk','phone_talk') for q in shots]
         if not any(flags):continue
         if not all(flags):raise ValueError('Mixed unsupported actor route: preserve same Ara actor throughout instead of recasting')
         profile=shots[0]['actor_profile']

@@ -1,6 +1,6 @@
 /** Native renderer setup/draw/seek adapter, immutable stationary gesture. */
 import * as T from 'three';
-import {createRocketboxCast,validRocketboxPlan,identity} from './rocketbox_cast.mjs';
+import {createRocketboxCast,validRocketboxPlan,identity,boneKey} from './rocketbox_cast.mjs';
 import {createRocketboxClearing} from './rocketbox_environment.mjs';
 import {createDoorContext,doorCalibration} from './door_contact.mjs';
 const pins=await fetch('./rocketbox_pins.json').then(r=>{if(!r.ok)throw Error('Missing pinned cast manifest');return r.json();});
@@ -33,19 +33,29 @@ window.setup=async q=>{
 function cameraAt(q,i,row){
  const u=q.frames<2?0:i/(q.frames-1),v=u*u*(3-2*u);
  const specs={push:[-8,7,5.15,4.25],arc:[-22,21,4.85,4.85],pull:[8,-8,4.25,5.15]},[a,b,c,d]=specs[q.camera],az=T.MathUtils.degToRad(a+(b-a)*v),dist=c+(d-c)*v;
- if(doorContext){
+ const phoneClose=!!actor.heldPhone;
+ if(phoneClose){const a=-.68-(row.frame/70)*.12;camera.position.set(Math.sin(a)*2.45,1.63,Math.cos(a)*2.45);}
+ else if(doorContext){
  const doorSpecs={push:[-126,-112,4.85,4.25],arc:[-135,-116,4.65,4.65],pull:[-112,-126,4.25,4.85]},[da,db,dc,dd]=doorSpecs[q.camera],faz=T.MathUtils.degToRad(da+(db-da)*v),fd=dc+(dd-dc)*v;
  camera.position.set(Math.sin(faz)*fd,1.58+.08*v,Math.cos(faz)*fd);
- }else camera.position.set(Math.sin(az)*dist,1.48+.10*v,Math.cos(az)*dist);camera.lookAt(0,1.075,0);camera.updateMatrixWorld(true);
+ }else camera.position.set(Math.sin(az)*dist,1.48+.10*v,Math.cos(az)*dist);const target=[0,phoneClose?1.25:1.075,0];camera.lookAt(...target);camera.updateMatrixWorld(true);
  let maxX=0,maxY=0,visible=0;
- actor.model.traverse(o=>{if(o.isBone){const p=o.getWorldPosition(new T.Vector3()).project(camera);if(!Number.isFinite(p.x)||p.z< -1||p.z>1)throw Error('Actor bone outside camera depth');maxX=Math.max(maxX,Math.abs(p.x));maxY=Math.max(maxY,Math.abs(p.y));visible++;}});
- if(maxX>.90||maxY>.91||visible!==80)throw Error('Gesture not fully framed '+JSON.stringify({maxX,maxY,visible}));
+ actor.model.traverse(o=>{if(o.isBone&&(!phoneClose||!/^bip01 [lr] (?:toe0|foot|calf|thigh)$/.test(boneKey(o.name)))){const p=o.getWorldPosition(new T.Vector3()).project(camera);if(!Number.isFinite(p.x)||p.z< -1||p.z>1)throw Error('Actor bone outside camera depth');maxX=Math.max(maxX,Math.abs(p.x));maxY=Math.max(maxY,Math.abs(p.y));visible++;}});
+ if(maxX>.90||maxY>.91||visible!==(phoneClose?72:80))throw Error('Gesture not fully framed '+JSON.stringify({maxX,maxY,visible}));
  let propProjection;
  if(actor.held){const box=new T.Box3().setFromObject(actor.held.prop,true),points=[];
  for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])points.push(new T.Vector3(x,y,z).project(camera));
  const px=Math.max(...points.map(p=>Math.abs(p.x))),py=Math.max(...points.map(p=>Math.abs(p.y))),height=(Math.max(...points.map(p=>p.y))-Math.min(...points.map(p=>p.y)))/2;
  if(px>.98||py>.98||height<.012||points.some(p=>p.z< -1||p.z>1))throw Error('Held cup outside verified camera');
  propProjection={maxX:px,maxY:py,heightFraction:height};
+ }
+ if(phoneClose){
+ const box=new T.Box3().setFromObject(actor.heldPhone.prop,true),points=[];
+ for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z])points.push(new T.Vector3(x,y,z).project(camera));
+ const px=Math.max(...points.map(p=>Math.abs(p.x))),py=Math.max(...points.map(p=>Math.abs(p.y))),height=(Math.max(...points.map(p=>p.y))-Math.min(...points.map(p=>p.y)))/2;
+ const head=new T.Vector3(...row.head).project(camera),hand=new T.Vector3(...row.hands[1]).project(camera);
+ if(px>.98||py>.98||height<.035||points.some(p=>p.z< -1||p.z>1)||Math.abs(head.x)>.85||Math.abs(head.y)>.85||Math.abs(hand.x)>.90||Math.abs(hand.y)>.90)throw Error('Held phone upper-body view invalid');
+ propProjection={maxX:px,maxY:py,heightFraction:height,framing:'upper-body-phone-v1',headX:Math.abs(head.x),headY:Math.abs(head.y),handX:Math.abs(hand.x),handY:Math.abs(hand.y)};
  }
  if(doorContext){
  const cal=actor.doorCal,p=new T.Vector3(cal.x,1.53,cal.z),lo=new T.Vector3(cal.x,0,cal.z),hi=new T.Vector3(cal.x,2.06,cal.z),cp=p.project(camera),a=lo.project(camera),b=hi.project(camera),heightFraction=Math.abs(b.y-a.y)/2;
@@ -54,7 +64,7 @@ function cameraAt(q,i,row){
  if(Math.abs(hp.x)>.95||Math.abs(hp.y)>.95||hp.z< -1||hp.z>1)throw Error('Actual knocking hand outside camera');
  propProjection={maxX:Math.abs(cp.x),maxY:Math.abs(cp.y),heightFraction,contactDepth:cp.z,frontView:true,handX:Math.abs(hp.x),handY:Math.abs(hp.y),handDepth:hp.z};
  }
- return{position:camera.position.toArray(),target:[0,1.075,0],maxBoneX:maxX,maxBoneY:maxY,visibleBones:visible,...(propProjection?{propProjection}:{})};
+ return{position:camera.position.toArray(),target,maxBoneX:maxX,maxBoneY:maxY,visibleBones:visible,...(propProjection?{propProjection}:{})};
 }
 window.drawFrame=(q,i,offset)=>{
  if(!shotQ||identity(q)!==key||!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset!==q.start-q.rocketbox_group)throw Error('Invalid immutable gesture frame or offset');

@@ -1,0 +1,202 @@
+{
+  "scope": "single exact MIT female actor already holding unbranded phone to ear, no pickup/call/lip-sync",
+  "source": {
+    "repo": "https://github.com/ch-bas/rocketbox-threejs",
+    "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "tag": "v0.3.1",
+    "upstream": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "upstreamCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "modelSha256": "7babb8654de360c819570a4e0ebf81484e23e81b00811f5ecd22917986fa83e7",
+    "animationSha256": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76"
+  },
+  "sourceWindow": [
+    140,
+    210
+  ],
+  "moduleSha256": "dfeba4cca1b06d1ec4865918bf06349f404f3e5873584eec3e5314b0f706d126",
+  "bounds": {
+    "min": [
+      -0.057999998331069946,
+      -0.004800000023748726,
+      -0.027000000700354576
+    ],
+    "max": [
+      0.057999998331069946,
+      0.0037000000000000054,
+      0.027000000700354576
+    ]
+  },
+  "stats": {
+    "triangles": 8732,
+    "bones": 80,
+    "skinned": 3,
+    "baseHeight": 1.743347680849276,
+    "clipDuration": 41.16666793823242,
+    "matches": 59,
+    "rotMatches": 58,
+    "maxRestAngle": 0.0007117552084086,
+    "soleSamples": {
+      "left": 175,
+      "right": 170
+    }
+  },
+  "proof": {
+    "near": {
+      "min": 141,
+      "max": 145
+    },
+    "hPen": {
+      "min": 0.0030819703272988953,
+      "max": 0.0034652340763754825
+    },
+    "fPen": {
+      "min": 0,
+      "max": 0
+    },
+    "handGap": {
+      "min": 2.946993011485738e-06,
+      "max": 0.0001323612409617446
+    },
+    "faceGap": {
+      "min": 0.0031541719760117314,
+      "max": 0.013359950210333274
+    },
+    "drift": {
+      "min": 0.007782250188427983,
+      "max": 0.010878495897916018
+    },
+    "matrixError": {
+      "min": 0,
+      "max": 0
+    }
+  },
+  "contextualProof": {
+    "scope": "candidate only, close-up camera intentionally crops feet; actual CC0 woodland mesh, 5 contextual sample renders and 71 continuous ticks; no integrated planner or public runner",
+    "environment": {
+      "trees": 48,
+      "treeTriangles": 317298,
+      "grassClusters": 8500,
+      "environment": "woodland-clearing-v1",
+      "license": "CC0",
+      "terrainMeshes": 3
+    },
+    "samples": [
+      {
+        "frame": 140,
+        "sha256": "ee1e8d9faf872b3e3e5ea3a14fe925c32f9e3b71c3578d7e61813fbaf8e36e48"
+      },
+      {
+        "frame": 155,
+        "sha256": "6f65f7298b22ce4d12abedd4a0bb2a80599819fa4b9863dc73484592edcb8b74"
+      },
+      {
+        "frame": 170,
+        "sha256": "547f668d6a4843c0396fa05d2c10150041c3cf437d6dc29e9bed5a86eae05c49"
+      },
+      {
+        "frame": 190,
+        "sha256": "a949a466ab3b56d1979bfd2dd131de72b6e2c9db8372cfa5971dd079b4b1ee8c"
+      },
+      {
+        "frame": 210,
+        "sha256": "c0aa8fc963a3bd3ef0bfc8f1e2d6b8560c70de7358a31da419b8b88f05b405a0"
+      }
+    ]
+  },
+  "researchInitialFitOnly": [
+    {
+      "frame": 140,
+      "sha256": "efec20dcdd79ecedd8d50f29d811de19a6a7b7deaab739574ec78bc522e0fdb3"
+    },
+    {
+      "frame": 148,
+      "sha256": "b387bc0d617a6d628d7a662a4571e0868dfb5680cb98d2ffcbd03d8ca6e61241"
+    },
+    {
+      "frame": 156,
+      "sha256": "60a8cc87d7d55ed79fdd99bb714c2007a06cbdd7c3a30a0ca65b4950ee46c714"
+    },
+    {
+      "frame": 164,
+      "sha256": "647b5e6ff6abb98f67e7378fc440e83ce6683c4395fbfe87fa6d45cca7b6e2bb"
+    },
+    {
+      "frame": 172,
+      "sha256": "40612a119d1b35957f7640c27c55afd694b9ffb8100d621879a5c5629b4fbb41"
+    },
+    {
+      "frame": 180,
+      "sha256": "977f2d6d2deacac9fdd69d623c3ab730aab30bf576d12e537adae76635ad2996"
+    },
+    {
+      "frame": 188,
+      "sha256": "5f6eb7a595bae346e23aed7a01d547b9423c901e087635066fbc0601060ce5f5"
+    },
+    {
+      "frame": 196,
+      "sha256": "536a120fca67b0a267771473452dc8888cfb7c6cb82a0adcfd8a560c3aeebffb"
+    },
+    {
+      "frame": 204,
+      "sha256": "89a6580e73064130776bd912f43e9a91f19cf7aee8c628656a39798fb0597ecf"
+    },
+    {
+      "frame": 210,
+      "sha256": "6323c49f1660cf161369b055e9cca856b372000c8e663d217e19da2bba7fd39e"
+    }
+  ],
+  "nativeProof": {
+    "scope": "actual integrated native stationary route direct source window f140..210, two real planner caption shots, close framing explicitly upper 72 bones, 5 sample renders and all 71 continuous source ticks",
+    "story": "Subah sookhe jungle mein ek mahila phone kaan se lagakar khadi hai.",
+    "planMeta": {
+      "plan_id": "70a8fd850619fb6bc5e67811f81fb52699d9f39acf0b850f1707f3637fa282c6",
+      "frames": 71,
+      "routes": [
+        "rocketbox",
+        "rocketbox"
+      ],
+      "needs_cast": false,
+      "needs_vehicle": false,
+      "needs_rocketbox": true,
+      "proof": false
+    },
+    "lastSummary": {
+      "ticks": 71,
+      "minNearHand": 141,
+      "maxHandPen": 0.0034652340763754825,
+      "maxFacePen": 0,
+      "maxFaceGap": 0.013359950210333293,
+      "maxMatrixError": 0
+    },
+    "soleSummary": {
+      "ticks": 71,
+      "maxPositiveSoleGap": 0.009434834278357562,
+      "minSoleGap": -6.661338147750939e-16,
+      "maxAbsCorrection": 0.00949746729587786,
+      "maxToeDrift": 0.0037170004908190853
+    },
+    "images": [
+      {
+        "frame": 0,
+        "sha256": "36a1e5f5dde37363bf0e3c2dbaca4f54b6f1d7c3b9a02d6fddd54be4e1d9b2ce"
+      },
+      {
+        "frame": 17,
+        "sha256": "9dbc19db674937e2c4b545ad1be77e97d19dbdef2f94ebaecf407d90f396f9d0"
+      },
+      {
+        "frame": 34,
+        "sha256": "4bd08503b70fe9f10bb733736998fff37dadf614bc1867620976540e6ec78e56"
+      },
+      {
+        "frame": 51,
+        "sha256": "a5854edf51c61f3e460f2eadfc86c2587c4f31ef5579b1539eb0e8bc29352d18"
+      },
+      {
+        "frame": 70,
+        "sha256": "b3206b9e80280d1c77a2b356ffd830cb404b5e2e14067009603e222da60c1930"
+      }
+    ]
+  }
+}

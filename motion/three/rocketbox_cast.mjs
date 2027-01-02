@@ -5,6 +5,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {calibratedCups,createCup,bindProp,collectContactMesh,cupContactEvidence} from './prop_attach.mjs';
+import {PHONE,createHeldPhone,heldPhoneEvidence} from './phone_hold.mjs';
 import {doorCalibration,validDoorPlan,collectDoorSamples,doorEvidence,doorGeometry} from './door_contact.mjs';
 export const fps=30,version='rocketbox-stationary-v1';
 export const boneKey=n=>n.replace(/^.*[|:]/,'').trim().toLowerCase().replace(/[\s_-]+/g,' ');
@@ -16,6 +17,7 @@ export async function exactBytes(root,r){
  const data=await response.arrayBuffer();if(data.byteLength!==r.bytes||await sha256(data)!==r.sha256)throw Error('Changed exact asset '+r.file);return data;
 }
 export function validCupPlan(q){
+ if(q?.rocketbox_clip==='phone_talk')return q.rocketbox_asset===PHONE.asset&&q.rocketbox_prop==='held-phone-v1'&&q.rocketbox_frames===PHONE.frames&&q.rocketbox_source_start===PHONE.sourceStart;
  if(q?.rocketbox_clip==='knock_door')return validDoorPlan(q);
  if(q?.rocketbox_clip!=='drink')return q?.rocketbox_prop===undefined&&q?.rocketbox_source_start===undefined;
  const c=calibratedCups[q.rocketbox_asset],start=q.rocketbox_source_start;
@@ -118,13 +120,19 @@ export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,ass
   if(doorCal.sha256!==source.sha256)throw Error('Changed door actor');
   propMeta={version:'fixed-door-v1',x:doorCal.x,z:doorCal.z,hand:'right',samples:doorSamples.counts,closed:true,geometry:doorGeometry(doorMesh,doorCal)};
  }
+ const heldPhone=q.rocketbox_clip==='phone_talk'?createHeldPhone(model):null;
+ const phoneSummary={ticks:0,minNearHand:Infinity,maxHandPen:0,maxFacePen:0,maxFaceGap:0,maxMatrixError:0};
+ if(heldPhone){
+  if(source.sha256!==PHONE.sha256||animPin.sha256!==PHONE.animationSha256)throw Error('Changed held phone source');
+  propMeta={version:'held-phone-v1',sourceStart:PHONE.sourceStart,verifiedSourceFrames:PHONE.frames,position:PHONE.position,quaternion:PHONE.quaternion,outerHalf:PHONE.outerHalf,hand:'right',bounds:{min:heldPhone.bounds.min.toArray(),max:heldPhone.bounds.max.toArray()}};
+ }
  const firstToes={},proofSummary={ticks:0,maxPositiveSoleGap:0,minSoleGap:0,maxAbsCorrection:0,maxToeDrift:0};
  function poseFingerprint(){const v=[];for(const b of bones)for(const x of [...b.position.toArray(),...b.quaternion.toArray()]){if(!finite(x))throw Error('Invalid actual bone pose');v.push(Math.round(x*10000)||0);}v.push(0,Math.round(model.position.y*10000)||0,0,0,0,0,10000);return v;}
  const at=frame=>{
   if(!Number.isInteger(frame)||frame<tick||frame>=q.rocketbox_frames)throw RangeError('Invalid monotonic stationary clock');
   while(tick<frame){
    tick++;model.position.set(0,0,0);
-   const sourceFrame=tick+(cal?q.rocketbox_source_start:0),time=Math.min(sourceFrame/fps,clip.duration-1e-5);mix.setTime(time);model.updateMatrixWorld(true);
+   const sourceFrame=tick+((cal||heldPhone)?q.rocketbox_source_start:0),time=Math.min(sourceFrame/fps,clip.duration-1e-5);mix.setTime(time);model.updateMatrixWorld(true);
    const uncorrected=measureSoles(sole,ground);const correction=-Math.min(uncorrected.left.minGap,uncorrected.right.minGap);
    if(Math.abs(correction)>.065)throw Error('Excessive flat sole correction '+JSON.stringify({tick,correction,asset:q.rocketbox_asset,clip:clip.name}));
    model.position.y=correction;model.updateMatrixWorld(true);const grounded=measureSoles(sole,ground);
@@ -151,9 +159,14 @@ export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,ass
     if(tick===94&&(doorSummary.minRightGap>.005||doorSummary.contactTicks<5))throw Error('No actual closed door knock contact');
     propEvidence={...e,summary:{...doorSummary}};
    }
+   if(heldPhone){
+    const e=heldPhoneEvidence(heldPhone);
+    phoneSummary.ticks++;phoneSummary.minNearHand=Math.min(phoneSummary.minNearHand,e.near);phoneSummary.maxHandPen=Math.max(phoneSummary.maxHandPen,e.hPen);phoneSummary.maxFacePen=Math.max(phoneSummary.maxFacePen,e.fPen);phoneSummary.maxFaceGap=Math.max(phoneSummary.maxFaceGap,e.faceGap);phoneSummary.maxMatrixError=Math.max(phoneSummary.maxMatrixError,e.matrixError);
+    propEvidence={sourceFrame,...e,summary:{...phoneSummary}};
+   }
    last={frame:tick,time,correction,sole:grounded,drift,position:[0,correction,0],hip,head,hands,pose,proofSummary:{...proofSummary},...(propEvidence?{propEvidence}:{})};
   }
   return last;
  };
- return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,propMeta,doorCal};
+ return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,heldPhone,propMeta,doorCal};
 }

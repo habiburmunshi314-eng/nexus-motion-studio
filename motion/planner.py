@@ -5,7 +5,7 @@ import locations
 import scene_identity
 from three.windmill_selector import windmill_requested,windmill_claim,windmill_fields
 from three.fort_contract import fort_requested
-from three.rocketbox_contract import generic_gesture, fixed_door_claim, assign_story_assets
+from three.rocketbox_contract import generic_gesture, fixed_door_claim, held_phone_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
 'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
@@ -170,7 +170,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    # Preserve a complete, narrowly verified alias clause through an ordinary
    # comma after its time/location cue. Keep original splitting otherwise.
    for sentence in sentences:
-    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence)) else locations.split(sentence)
+    parts=[sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence) or held_phone_claim(sentence)) else locations.split(sentence)
     if len(parts)>1 and stationary and semantic_synonyms and not wet:
      from three.semantic_aliases import select_exact_alias
      if select_exact_alias(sentence,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat):parts=[sentence]
@@ -182,7 +182,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     # one immutable source clip timeline and the same pinned story actor.
     sex='female' if has(r'woman|mahila|aurat',sent) else 'male'
     words=sent.split();count=math.ceil(len(words)/10)
-    duration=95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
+    duration=71 if gesture=='phone_talk' else 95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='walk':duration=min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     group=frame;wet=False
     for i in range(count):
@@ -190,6 +190,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
      shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
      frame+=n
     continue
+   if stationary and held_phone_claim(sent):raise ValueError('Held phone route verifies only generic dry daylight woodland adult woman already holding a phone to her ear; no pickup/call/lip-sync')
    if stationary and fixed_door_claim(sent):raise ValueError('Fixed cabin door route verifies only generic dry daylight woodland adult woman knocking on a closed door; no opening')
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None

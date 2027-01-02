@@ -1,0 +1,14 @@
+name: NEXUS - Held phone native close framing smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-rocketbox-phone-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah sookhe jungle mein ek mahila phone kaan se lagakar khadi hai."
+      smoke_frames: 1

@@ -121,7 +121,8 @@
       "talk",
       "drink",
       "knock_door",
-      "walk"
+      "walk",
+      "phone_talk"
     ],
     "Female_Adult_08": [
       "wave",
@@ -175,6 +176,10 @@
       "knock_door": {
         "duration": 3.1666667461395264,
         "frames": 95
+      },
+      "phone_talk": {
+        "duration": 41.16666793823242,
+        "frames": 71
       }
     }
   },
