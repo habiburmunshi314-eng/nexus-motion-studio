@@ -1,0 +1,101 @@
+[
+  {
+    "asset": "aerial_grass_rock",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg",
+    "sha256": "57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d",
+    "file": "aerial_grass_rock_Diffuse.jpg",
+    "bytes": 666655
+  },
+  {
+    "asset": "aerial_grass_rock",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg",
+    "sha256": "1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78",
+    "file": "aerial_grass_rock_nor_gl.jpg",
+    "bytes": 904956
+  },
+  {
+    "asset": "aerial_grass_rock",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg",
+    "sha256": "b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a",
+    "file": "aerial_grass_rock_Rough.jpg",
+    "bytes": 362214
+  },
+  {
+    "asset": "rocky_trail",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_trail",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_diff_1k.jpg",
+    "sha256": "7f20d83cd4a67f9c38abf72f39f5a3749a962e90bdc156998be027b1227a5bd6",
+    "file": "rocky_trail_Diffuse.jpg",
+    "bytes": 1076180
+  },
+  {
+    "asset": "rocky_trail",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_trail",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_nor_gl_1k.jpg",
+    "sha256": "087b8912c8cf40a528965c4282a5b3e4be011da5790273ffcdb5bd2697bde7dd",
+    "file": "rocky_trail_nor_gl.jpg",
+    "bytes": 1398291
+  },
+  {
+    "asset": "rocky_trail",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rocky_trail",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_rough_1k.jpg",
+    "sha256": "aa17fcfe3be8fa4d79316d1c7e7a3e32e8522849fb4811e7009aec7762275caa",
+    "file": "rocky_trail_Rough.jpg",
+    "bytes": 747035
+  },
+  {
+    "lod": 1,
+    "path": "/models/european-beech/v1/lod1.glb",
+    "bytes": 1139112,
+    "sha256": "20be1b2801f72cebeb3d5b91a5b275e7645de54d160771e881ea9061b8e726c3",
+    "triangles": 17674,
+    "slug": "european-beech",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 16.656,
+      "y": 25.006,
+      "z": 18.308
+    },
+    "file": "tevy/european-beech-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/scots-pine/v1/lod2.glb",
+    "bytes": 317720,
+    "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+    "triangles": 1942,
+    "slug": "scots-pine",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.857,
+      "y": 20.901,
+      "z": 10.966
+    },
+    "file": "tevy/scots-pine-lod2.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/silver-birch/v1/lod1.glb",
+    "bytes": 1303800,
+    "sha256": "ba9ccd03ba2d0ad21f82eb6fd9934712822946b6c869069a17f3d5580b7ddedc",
+    "triangles": 11108,
+    "slug": "silver-birch",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.995,
+      "y": 18.204,
+      "z": 10.474
+    },
+    "file": "tevy/silver-birch-lod1.glb"
+  }
+]

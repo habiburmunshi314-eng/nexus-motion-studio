@@ -51,6 +51,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       needs_cast: ${{ steps.plan.outputs.needs_cast }}
       needs_vehicle: ${{ steps.plan.outputs.needs_vehicle }}
+      needs_rocketbox: ${{ steps.plan.outputs.needs_rocketbox }}
     defaults:
       run:
         working-directory: motion
@@ -118,6 +119,17 @@ jobs:
           retention-days: 7
           compression-level: 0
           if-no-files-found: error
+      - name: Prepare exact selected Rocketbox adult actors once
+        if: needs.plan.outputs.needs_rocketbox == 'true'
+        run: python three/prepare_rocketbox.py --plan output/plan.json --no-environment
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.needs_rocketbox == 'true'
+        with:
+          name: nexus-lab-rocketbox-${{ github.run_id }}
+          path: motion/three/assets/rocketbox/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
       - name: Build one immutable civilian sedan from exact audited source
         if: needs.plan.outputs.needs_vehicle == 'true'
         run: |
@@ -182,6 +194,11 @@ jobs:
         with:
           name: nexus-lab-road-vehicle-${{ github.run_id }}
           path: motion/three/assets/road/
+      - uses: actions/download-artifact@v4
+        if: matrix.route == 'rocketbox'
+        with:
+          name: nexus-lab-rocketbox-${{ github.run_id }}
+          path: motion/three/assets/rocketbox/
       - name: Verify the same prepared CC0 civilian asset
         if: matrix.route == 'road_vehicle'
         run: python three/prepare_road_vehicle.py
@@ -192,6 +209,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core
           python three/prepare_quality.py
+      - name: Verify exact prepared Rocketbox woodland environment
+        if: matrix.route == 'rocketbox'
+        run: python three/prepare_rocketbox.py --environment-only
       - name: Prepare one audited civilian fishing boat
         if: matrix.route == 'ocean'
         run: python three/prepare_ocean.py

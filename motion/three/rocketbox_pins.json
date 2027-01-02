@@ -1,0 +1,162 @@
+{
+  "version": "rocketbox-stationary-v1",
+  "source": {
+    "repo": "ch-bas/rocketbox-threejs",
+    "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "tag": "v0.3.1",
+    "upstream": "microsoft/Microsoft-Rocketbox",
+    "upstreamCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2020 Microsoft. Microsoft Rocketbox, MIT License",
+    "upstreamLicenseSha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+    "loaderLicenseSha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c"
+  },
+  "archives": {
+    "index.json": {
+      "bytes": 200577,
+      "sha256": "9fdc67d34f0f060ad925488cc46ad2ca328af8d0262d699569a3562f086daf47",
+      "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.3.1/index.json"
+    },
+    "rocketbox-threejs-animations.zip": {
+      "bytes": 1834129,
+      "sha256": "7a7393b4a99b693ed82b77b6f24e0bed4c73ed591253f4b87b5b5aaf144e1d63",
+      "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.3.1/rocketbox-threejs-animations.zip"
+    },
+    "rocketbox-threejs-mid.zip": {
+      "bytes": 107382884,
+      "sha256": "a245739cf1d5dc95334030339fe5ef8ff74d74a0e9cc50d68535192401607b34",
+      "url": "https://github.com/ch-bas/rocketbox-threejs/releases/download/v0.3.1/rocketbox-threejs-mid.zip"
+    }
+  },
+  "models": {
+    "Female_Adult_01": {
+      "file": "Female_Adult_01.mid.glb",
+      "bytes": 1284072,
+      "gzipBytes": 1021499,
+      "sha256": "7babb8654de360c819570a4e0ebf81484e23e81b00811f5ecd22917986fa83e7",
+      "triangles": 8732,
+      "vertices": 5563,
+      "morphTargets": 67,
+      "textures": 7,
+      "sex": "female",
+      "bones": 80,
+      "license": "MIT"
+    },
+    "Female_Adult_08": {
+      "file": "Female_Adult_08.mid.glb",
+      "bytes": 1357732,
+      "gzipBytes": 1031658,
+      "sha256": "aa224d151f61740dacb5b49c7c47b0eb7934ddb277a79c32b8030cdd99108d0f",
+      "triangles": 8276,
+      "vertices": 5387,
+      "morphTargets": 67,
+      "textures": 7,
+      "sex": "female",
+      "bones": 80,
+      "license": "MIT"
+    },
+    "Male_Adult_01": {
+      "file": "Male_Adult_01.mid.glb",
+      "bytes": 1169500,
+      "gzipBytes": 922803,
+      "sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+      "triangles": 7440,
+      "vertices": 4803,
+      "morphTargets": 67,
+      "textures": 7,
+      "sex": "male",
+      "bones": 80,
+      "license": "MIT"
+    },
+    "Male_Adult_04": {
+      "file": "Male_Adult_04.mid.glb",
+      "bytes": 1310556,
+      "gzipBytes": 1092512,
+      "sha256": "c72120a146114550aa5fe6fe601465c94e1da01cb23eb2c212ffedd46f59773f",
+      "triangles": 8684,
+      "vertices": 5669,
+      "morphTargets": 67,
+      "textures": 7,
+      "sex": "male",
+      "bones": 80,
+      "license": "MIT"
+    },
+    "Male_Adult_12": {
+      "file": "Male_Adult_12.mid.glb",
+      "bytes": 995996,
+      "gzipBytes": 789146,
+      "sha256": "4fe5f281d0f15e50760e149c2526778a5a6b8a5f1633a381adf212d6e5b82aab",
+      "triangles": 6722,
+      "vertices": 4043,
+      "morphTargets": 67,
+      "textures": 6,
+      "sex": "male",
+      "bones": 80,
+      "license": "MIT"
+    }
+  },
+  "animations": {
+    "female": {
+      "file": "rocketbox-anims-female.glb",
+      "skeleton": "female",
+      "rig": "Female_Adult_01",
+      "bytes": 1379596,
+      "gzipBytes": 852293,
+      "sha256": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76",
+      "license": "MIT"
+    },
+    "male": {
+      "file": "rocketbox-anims-male.glb",
+      "skeleton": "male",
+      "rig": "Male_Adult_01",
+      "bytes": 1532740,
+      "gzipBytes": 984416,
+      "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+      "license": "MIT"
+    }
+  },
+  "approvedPairs": {
+    "Female_Adult_01": [
+      "wave",
+      "talk"
+    ],
+    "Female_Adult_08": [
+      "wave",
+      "talk"
+    ],
+    "Male_Adult_01": [
+      "wave",
+      "talk"
+    ],
+    "Male_Adult_04": [
+      "wave",
+      "talk"
+    ],
+    "Male_Adult_12": [
+      "wave",
+      "talk"
+    ]
+  },
+  "clipsBySex": {
+    "male": {
+      "wave": {
+        "duration": 2.8333332538604736,
+        "frames": 86
+      },
+      "talk": {
+        "duration": 35.56666564941406,
+        "frames": 151
+      }
+    },
+    "female": {
+      "wave": {
+        "duration": 5.5333333015441895,
+        "frames": 166
+      },
+      "talk": {
+        "duration": 27.33333396911621,
+        "frames": 151
+      }
+    }
+  }
+}

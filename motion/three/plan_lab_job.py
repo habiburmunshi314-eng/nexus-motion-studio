@@ -8,7 +8,7 @@ from planner import plan
 from scene_route import validate_plan_routes, route_world_key, outdoor_eligible, adult
 from shard_contract import plan_id
 from scenic_mist_contract import select_scenic_mist
-LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'market_cloth':12}
+LIMITS={'grounded':60,'procedural':60,'interior':60,'planet':90,'crowd':15,'city':12,'dune':60,'historical':15,'stationary':30,'road_vehicle':15,'ocean':45,'waterfall':24,'steam_rail':12,'civilian_aircraft':15,'market_cloth':12,'rocketbox':12}
 def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if not isinstance(textured_lead,bool) or not isinstance(textured_forest,bool):raise ValueError('Invalid wardrobe mode')
     if not isinstance(raw,str) or not raw.strip() or len(raw)>30000:raise ValueError('Provide a bounded plain-text script')
@@ -21,13 +21,14 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
             if q.get('stationary_track'):q['tevy_forest']=True
     if textured_lead:
         for q in shots:
-            if q.get('actor_profile'):q['textured_lead']=True
+            if q.get('actor_profile') and not q.get('rocketbox_version'):q['textured_lead']=True
     if textured_forest:
         for q in shots:
-            if q.get('location')=='forest' and outdoor_eligible(q) and adult(q):q['tevy_forest']=True
+            if q.get('location')=='forest' and outdoor_eligible(q) and adult(q) and not q.get('rocketbox_version'):q['tevy_forest']=True
     if smoke_frames:
-        start=0
+        start=0;rb_groups={}
         for q in shots:
+            if q.get('rocketbox_version'):q['rocketbox_group']=rb_groups.setdefault(q['rocketbox_group'],start)
             q['frames']=min(q['frames'],smoke_frames);q['start']=start;start+=q['frames']
     # Each same-world gait timeline is immutable and copied to every shot,
     # including the first walk; seeking through a later shard replays it exactly.
@@ -69,7 +70,7 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False):
     if len(tasks)>128:raise ValueError('Too many public native shards; give a shorter script')
     assert tasks and tasks[0]['start']==0 and tasks[-1]['end']==sum(q['frames'] for q in shots)
     assert all(a['end']==b['start'] for a,b in zip(tasks,tasks[1:]))
-    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'needs_vehicle':'road_vehicle' in routes,'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
+    return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'needs_vehicle':'road_vehicle' in routes,'needs_rocketbox':'rocketbox' in routes,'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
 def main():
     raw=os.getenv('NEXUS_LAB_SCRIPT','').strip() or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
     smoke=int(os.getenv('NEXUS_SMOKE_FRAMES','0'))
@@ -86,5 +87,5 @@ def main():
     print('Full timeline frames:',meta['frames'],'routes:',meta['routes'],'shards:',len(tasks),'proof:',meta['proof'])
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
-            f.write('matrix='+json.dumps({'include':tasks},separators=(',',':'))+'\nneeds_cast='+str(meta['needs_cast']).lower()+'\nneeds_vehicle='+str(meta['needs_vehicle']).lower()+'\n')
+            f.write('matrix='+json.dumps({'include':tasks},separators=(',',':'))+'\nneeds_cast='+str(meta['needs_cast']).lower()+'\nneeds_vehicle='+str(meta['needs_vehicle']).lower()+'\nneeds_rocketbox='+str(meta['needs_rocketbox']).lower()+'\n')
 if __name__=='__main__':main()

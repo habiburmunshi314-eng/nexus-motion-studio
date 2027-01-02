@@ -1,5 +1,6 @@
 """Explicit lab-only routing; never replace an unsupported story with random visuals."""
 from scenic_mist_contract import validate_scenic_mist
+from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
 from market_cloth_selector import market_eligible
 def interior_eligible(q):
     return (q.get('scene')=='room' and q.get('location')=='room' and q.get('interior_kind') in ('kitchen','gallery','hall') and q.get('coastal_interior') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0)
@@ -34,6 +35,9 @@ def civilian_aircraft_eligible(q):
     return q.get('scene')=='plane' and q.get('location')=='mountain' and q.get('civilian_aircraft')=='regional-turboprop-v1' and isinstance(q.get('aircraft_group'),int) and not isinstance(q['aircraft_group'],bool) and q['aircraft_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def resolve_route(q,backend):
     validate_scenic_mist(q,backend)
+    if q.get('rocketbox_version') is not None:
+        if backend in ('rocketbox','mixed') and rocketbox_eligible(q):return 'rocketbox'
+        raise ValueError('Unsupported stationary Rocketbox gesture route')
     if any(q.get(k) is not None for k in ('market_cloth_route','market_cloth_roles','market_cloth_group')):
         if backend in ('mixed','market_cloth') and market_eligible(q):return 'market_cloth'
         raise ValueError('Unsupported fictional historical market cloth route')
@@ -86,6 +90,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('rocketbox_version') is not None:return rocketbox_world_key(q)
     if q.get('market_cloth_route') is not None:return ('market_cloth',q.get('layout'),q.get('market_cloth_group'),tuple(q.get('market_cloth_roles') or ()))
     if q.get('civilian_aircraft') is not None:return ('civilian_aircraft',q.get('layout'),q.get('aircraft_group'),q.get('civilian_aircraft'))
     if q.get('steam_rail') is not None:return ('steam_rail',q.get('layout'),q.get('rail_group'),q.get('steam_rail'))
@@ -99,6 +104,16 @@ def crowd_world_id(q):
     return '-'.join(map(str,(q['layout'],q['location'],q['light'],q['crowd_count'],(q.get('actor_profile') or {}).get('id','none'))))
 def validate_plan_routes(plan,backend):
     routes=[resolve_route(q,backend) for q in plan]
+    validate_story_identity(plan)
+    rocketbox_groups={}
+    for q,r in zip(plan,routes):
+        if r=='rocketbox':rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
+    for shots in rocketbox_groups.values():
+        start=shots[0]['rocketbox_group']
+        for q in shots:
+            if q['start']!=start:raise ValueError('Discontinuous Rocketbox story clip')
+            start+=q['frames']
+        if start>shots[0]['rocketbox_group']+shots[0]['rocketbox_frames']:raise ValueError('Excess gesture clock')
     action_groups={}
     for q,r in zip(plan,routes):
         if r=='stationary':action_groups.setdefault(route_world_key(q),[]).append(q)

@@ -11,10 +11,11 @@ from prepare_humans import GEN
 
 def prepare(raw,shots,*,textured_lead=False):
     routes=validate_plan_routes(shots,'mixed')
-    if any(bool(q.get('textured_lead'))!=textured_lead for q in shots if q.get('actor_profile')):raise ValueError('Wardrobe mode disagrees with immutable plan')
+    if any(bool(q.get('textured_lead'))!=textured_lead for q,route in zip(shots,routes) if q.get('actor_profile') and route!='rocketbox'):raise ValueError('Wardrobe mode disagrees with immutable plan')
     background=profiles(raw) if 'crowd' in routes else []
     ordered={}
-    for q in shots:
+    for q,route in zip(shots,routes):
+        if route=='rocketbox':continue
         p=q.get('actor_profile')
         if p:
             if p['id'] in ordered and ordered[p['id']]!=p:raise ValueError('Conflicting lead profile')

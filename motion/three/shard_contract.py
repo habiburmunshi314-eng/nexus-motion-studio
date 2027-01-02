@@ -4,6 +4,7 @@ import json,math
 from pathlib import Path
 from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
+from rocketbox_contract import validate_meta as rb_meta, validate_compact_row as rb_row, validate_story_identity
 from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
 from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
@@ -32,8 +33,9 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};stand_hashes={};rail_shots={};mist_counts={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};rocketbox_groups={};stand_hashes={};rail_shots={};mist_counts={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
+    validate_story_identity(plan)
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
             raise ValueError('Missing, duplicate, mismatched or invalid shard')
@@ -46,7 +48,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth') or any(q.get('scenic_mist') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox') or any(q.get('scenic_mist') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -78,7 +80,19 @@ def validate_manifests(plan,manifests):
                 if q.get('distant_relief'):
                     ev=r.get('relief',{});
                     if r.get('distant_relief')!=q['distant_relief'] or ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not isinstance(ev.get('reliefMassError'),(int,float)) or not 0<=ev['reliefMassError']<=.001 or not isinstance(ev.get('reliefMoved'),(int,float)) or ev['reliefMoved']<=0 or not isinstance(ev.get('reliefPeakDelta'),(int,float)) or ev['reliefPeakDelta']<=0:raise ValueError('Invalid distant relief report')
-                if route=='market_cloth':
+                if route=='rocketbox':
+                    meta=rb_meta(q,r.get('rocketbox_meta',{}));actor=q['actor_profile']['id'];digest=meta['modelSha256']
+                    if r.get('actor')!=actor or r.get('modelSha256')!=digest or cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Rocketbox shard actor changed')
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('rocketbox_rows')
+                    if not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing gesture per-frame evidence')
+                    g=rocketbox_groups.setdefault(route_world_key(q),{'last':None,'end':0,'meta':meta})
+                    if g['meta']!=meta or g['end']!=begin:raise ValueError('Changed gesture group clock or source')
+                    prev=r.get('rocketbox_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last']['pose'])):raise ValueError('Gesture rig discontinuity across shards')
+                    for row,i in zip(rows,range(seg['start'],seg['end'])):
+                        rb_row(q,i,seg['offset'],row,meta);g['last']=row
+                    g['end']=end
+                elif route=='market_cloth':
                     meta=r.get('market_meta',{});market_meta(q,meta)
                     begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('market_rows')
                     if r.get('actor') is not None or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing native market cloth evidence')
