@@ -2,6 +2,7 @@
  * approved CC0 Tevy trees and Poly Haven surfaces, exact-byte checked.
  * Original deterministic placement, mesh terrain, grass and sky. */
 import * as T from 'three';
+import {createRocketboxBackdrop} from './rocketbox_background_depth.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -49,9 +50,9 @@ function makeGrass(scene,seed){
  for(let j=0;j<n*3&&i<n;j++){const z=10-r()*40,x=center(z)+(j%2?1:-1)*(pathWidth(z)+.12+Math.pow(r(),1.7)*11),y=heightAt(x,z,seed);obj.position.set(x,y-.005,z);obj.rotation.y=r()*Math.PI*2;obj.scale.set(.5+r()*.8,.20+r()*.95,.60+r()*.6);obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix);c.setHSL(.21+r()*.065,.24+r()*.18,.26+r()*.20);mesh.setColorAt(i,c);i++;}
  mesh.count=i;mesh.receiveShadow=true;mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();scene.add(mesh);return i;
 }
-async function makeTrees(scene,renderer,seed,pins,root,basisRoot){
+async function makeTrees(scene,renderer,seed,pins,root,basisRoot,backgroundDepth,terrainMeshes,terrainMaterial){
  const wanted=['european-beech-lod1.glb','silver-birch-lod1.glb','scots-pine-lod2.glb'],ktx=new KTX2Loader().setTranscoderPath(basisRoot).detectSupport(renderer),loader=new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);await MeshoptDecoder.ready;
- const r=rng(seed^0x7b993),detailed=[];let trees=0,triangles=0;
+ const r=rng(seed^0x7b993),detailed=[];let trees=0,triangles=0,backdrop=null;
  for(let j=0;j<wanted.length;j++){
   const source=pins.find(x=>x.file==='tevy/'+wanted[j]);if(source?.license!=='CC0-1.0')throw Error('Missing exact tree source');
   const g=await loader.parseAsync(await exactBytes(root+'tevy/',{...source,file:wanted[j]}),root+'tevy/');if(g.animations.length)throw Error('Unexpected tree animation');g.scene.updateMatrixWorld(true);
@@ -73,19 +74,20 @@ async function makeTrees(scene,renderer,seed,pins,root,basisRoot){
    mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();mesh.castShadow=j<2;mesh.receiveShadow=true;scene.add(mesh);
   }
   trees+=places.length;triangles+=places.length*tri;
+  if(j===2&&backgroundDepth)backdrop=createRocketboxBackdrop({T,scene,seed,source,objects:list,places:detailed,terrainMeshes,terrainMaterial,heightAt:(x,z)=>heightAt(x,z,seed),center,pathWidth});
  }
- ktx.dispose();return{trees,treeTriangles:triangles};
+ ktx.dispose();return{trees,treeTriangles:triangles,backdrop};
 }
-export async function createRocketboxClearing({scene,renderer,seed,assetRoot='./assets/',basisRoot='./vendor/node_modules/three/examples/jsm/libs/basis/'}){
+export async function createRocketboxClearing({scene,renderer,seed,assetRoot='./assets/',basisRoot='./vendor/node_modules/three/examples/jsm/libs/basis/',backgroundDepth=false}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff)throw Error('Bad clearing seed');
  const pins=await fetch('./rocketbox_environment_pins.json').then(r=>{if(!r.ok)throw Error('Missing environment pins');return r.json();});
  scene.background=new T.Color(0xb7cad1);scene.fog=new T.FogExp2(0xd2dcd6,.008);makeSky(scene);
  const [trail,grass]=await Promise.all([loadSurface(pins,assetRoot,'rocky_trail',1),loadSurface(pins,assetRoot,'aerial_grass_rock',1)]);
  trail.color.setHex(0xc7bda7);grass.color.setHex(0x9db67b);
- const ground=pathStrip(seed,0,trail);scene.add(ground,pathStrip(seed,-1,grass),pathStrip(seed,1,grass));scene.updateMatrixWorld(true);
- const treeStats=await makeTrees(scene,renderer,seed,pins,assetRoot,basisRoot),grassClusters=makeGrass(scene,seed);
+ const ground=pathStrip(seed,0,trail),sideL=pathStrip(seed,-1,grass),sideR=pathStrip(seed,1,grass);scene.add(ground,sideL,sideR);scene.updateMatrixWorld(true);
+ const {backdrop,...treeStats}=await makeTrees(scene,renderer,seed,pins,assetRoot,basisRoot,backgroundDepth,[ground,sideL,sideR],grass),grassClusters=makeGrass(scene,seed);
  const hemi=new T.HemisphereLight(0xd9e8f5,0xaaa281,2.4);scene.add(hemi);const sun=new T.DirectionalLight(0xffebc8,3.7);sun.position.set(-8,13,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-9,right:9,bottom:-9,top:9,near:1,far:40});sun.shadow.normalBias=.018;sun.shadow.bias=-.00005;scene.add(sun);sun.target.position.set(0,0,0);scene.add(sun.target);
  const fill=new T.DirectionalLight(0xc6e2ee,.48);fill.position.set(5,2,4);scene.add(fill);
  scene.updateMatrixWorld(true);
- return{ground,counts:{...treeStats,grassClusters,environment:'woodland-clearing-v1',license:'CC0',terrainMeshes:3}};
+ return{ground,backdrop,counts:{...treeStats,grassClusters,environment:'woodland-clearing-v1',license:'CC0',terrainMeshes:3,...(backdrop?backdrop.stats:{})}};
 }

@@ -4,7 +4,7 @@ import {createRocketboxCast,validRocketboxPlan,identity,boneKey} from './rocketb
 import {createRocketboxClearing} from './rocketbox_environment.mjs';
 import {createDoorContext,doorCalibration} from './door_contact.mjs';
 const pins=await fetch('./rocketbox_pins.json').then(r=>{if(!r.ok)throw Error('Missing pinned cast manifest');return r.json();});
-let renderer,scene,camera,world,actor,key,seed,shotQ,meta,doorContext,doorMode;
+let renderer,scene,camera,world,actor,key,seed,shotQ,meta,doorContext,doorMode,backdropMode;
 function disposeModel(model){
  if(!model)return;scene.remove(model);const done=new Set();model.traverse(o=>{for(const m of [o.geometry,...(Array.isArray(o.material)?o.material:[o.material])])if(m&&!done.has(m)){for(const v of Object.values(m))if(v?.isTexture&&!done.has(v)){v.dispose();done.add(v);}m.dispose?.();done.add(m);}});
 }
@@ -14,11 +14,13 @@ function dispose(){
 }
 window.setup=async q=>{
  if(!validRocketboxPlan(q,pins))throw Error('Unsupported verified stationary Rocketbox scene');
+ const wantedBackdrop=q.rocketbox_background_depth==='woodland-backdrop-v1';
+ if(q.rocketbox_background_depth!=null&&(!wantedBackdrop||!['wave','phone_talk'].includes(q.rocketbox_clip)))throw Error('Unverified distant actor backdrop');
  const next=identity(q);
- if(key!==next){
-  if(!renderer||seed!==q.layout||doorMode!==(q.rocketbox_clip==='knock_door')){
+ if(key!==next||backdropMode!==wantedBackdrop){
+  if(!renderer||seed!==q.layout||doorMode!==(q.rocketbox_clip==='knock_door')||backdropMode!==wantedBackdrop){
    dispose();renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.appendChild(renderer.domElement);scene=new T.Scene();camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.04,260);
-   seed=q.layout;doorMode=q.rocketbox_clip==='knock_door';world=await createRocketboxClearing({scene,renderer,seed,basisRoot:window.__rocketboxBasisRoot||'./vendor/node_modules/three/examples/jsm/libs/basis/'});
+   seed=q.layout;doorMode=q.rocketbox_clip==='knock_door';backdropMode=wantedBackdrop;world=await createRocketboxClearing({scene,renderer,seed,backgroundDepth:backdropMode,basisRoot:window.__rocketboxBasisRoot||'./vendor/node_modules/three/examples/jsm/libs/basis/'});
    // Knock camera faces the opposite direction from the wave/talk camera.
    // Rotate all actual terrain/vegetation meshes to keep the wooded backdrop,
    // while preserving the level trail and the same pinned CC0 geometry.
@@ -67,9 +69,9 @@ function cameraAt(q,i,row){
  return{position:camera.position.toArray(),target,maxBoneX:maxX,maxBoneY:maxY,visibleBones:visible,...(propProjection?{propProjection}:{})};
 }
 window.drawFrame=(q,i,offset)=>{
- if(!shotQ||identity(q)!==key||!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset!==q.start-q.rocketbox_group)throw Error('Invalid immutable gesture frame or offset');
+ if(!shotQ||identity(q)!==key||backdropMode!==(q.rocketbox_background_depth==='woodland-backdrop-v1')||!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset!==q.start-q.rocketbox_group)throw Error('Invalid immutable gesture frame or offset');
  const row=actor.at(offset+i),cam=cameraAt(q,i,row);renderer.render(scene,camera);
- return{actor:actor.id,modelSha256:actor.modelSha256,animSha256:actor.animSha256,pos:{x:0,y:row.correction,z:0},rocketbox:row,pose:row.pose,cameraProof:cam,triangles:renderer.info.render.triangles,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]};
+ return{...(backdropMode?{backgroundDepth:'woodland-backdrop-v1'}:{}),actor:actor.id,modelSha256:actor.modelSha256,animSha256:actor.animSha256,pos:{x:0,y:row.correction,z:0},rocketbox:row,pose:row.pose,cameraProof:cam,triangles:renderer.info.render.triangles,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]};
 };
 window.previousRocketboxPose=n=>actor.at(n).pose;
 window.advanceRocketbox=n=>actor.at(n);

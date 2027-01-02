@@ -11,6 +11,10 @@ except ImportError:
 PINS=json.loads(Path(__file__).with_name('rocketbox_pins.json').read_text())
 VERSION='rocketbox-stationary-v1'
 try:
+    from .rocketbox_backdrop_contract import valid_tag as valid_backdrop,verify_meta as verify_backdrop_meta
+except ImportError:
+    from rocketbox_backdrop_contract import valid_tag as valid_backdrop,verify_meta as verify_backdrop_meta
+try:
     from .rocketbox_walk_contract import WALK_VERSION,eligible_walk,walking_world_key
 except ImportError:
     from rocketbox_walk_contract import WALK_VERSION,eligible_walk,walking_world_key
@@ -39,7 +43,7 @@ def actor_choices(*,story_key,actor_id,clip,sex=None,used_assets=()):
 def choose_actor(**kwargs):return actor_choices(**kwargs)[0]
 def eligible(q):
     a=q.get('actor_profile');r=PINS['models'].get(q.get('rocketbox_asset'));clip=q.get('rocketbox_clip');n=q.get('rocketbox_frames');start=q.get('start');group=q.get('rocketbox_group');count=q.get('frames')
-    return bool(eligible_prop(q) and q.get('rocketbox_version')==VERSION and q.get('scene')=='forest' and q.get('location')=='forest' and q.get('light')=='day' and q.get('wet') is False and q.get('parked') is True and integer(q.get('crowd_count')) and q['crowd_count']==0
+    return bool(valid_backdrop(q) and eligible_prop(q) and q.get('rocketbox_version')==VERSION and q.get('scene')=='forest' and q.get('location')=='forest' and q.get('light')=='day' and q.get('wet') is False and q.get('parked') is True and integer(q.get('crowd_count')) and q['crowd_count']==0
         and not any(q.get(k) for k in ('stationary_version','stationary_track','gait','gait_track','textured_lead','tevy_forest'))
         and q.get('action') in (None,'default') and isinstance(a,dict) and isinstance(a.get('id'),str) and re.fullmatch(r'[a-f0-9]{16}',a['id'])
         and integer(a.get('age')) and 18<=a['age']<=65 and a.get('wardrobe')=='modern_neutral'
@@ -77,7 +81,7 @@ def world_key(q):
     if q.get('rocketbox_version')==SEAT_VERSION:return seat_world_key(q)
     if q.get('rocketbox_version')==WALK_VERSION:return walking_world_key(q)
     if not eligible(q):raise ValueError('Invalid Rocketbox route')
-    return (VERSION,q['layout'],q['rocketbox_group'],q['rocketbox_frames'],q['rocketbox_asset'],q['rocketbox_clip'],q.get('rocketbox_prop'),q.get('rocketbox_source_start',0),json.dumps(q['actor_profile'],sort_keys=True,separators=(',',':')))
+    return (VERSION,q['layout'],q['rocketbox_group'],q['rocketbox_frames'],q['rocketbox_asset'],q['rocketbox_clip'],q.get('rocketbox_prop'),q.get('rocketbox_source_start',0),json.dumps(q['actor_profile'],sort_keys=True,separators=(',',':')),*([q['rocketbox_background_depth']] if q.get('rocketbox_background_depth') else []))
 def pose_digest(pose):
     if not isinstance(pose,list) or len(pose)!=567 or not all(integer(v) and abs(v)<=100000000 for v in pose):raise ValueError('Invalid actual Biped pose')
     return hashlib.sha256(json.dumps(pose,separators=(',',':')).encode()).hexdigest()
@@ -93,6 +97,7 @@ def validate_meta(q,m):
     soles=m.get('soleSamples',{})
     if set(soles)!=set(('left','right')) or not all(integer(v) and 12<=v<=3000 for v in soles.values()):raise ValueError('Missing actual source shoe support mesh')
     if m.get('environment')!='woodland-clearing-v1' or m.get('license')!='CC0' or m.get('trees')!=48 or m.get('treeTriangles')!=317298 or m.get('grassClusters')!=8500 or m.get('terrainMeshes')!=3:raise ValueError('Missing approved environmental evidence')
+    verify_backdrop_meta(q,m)
     verify_prop_meta(q,m)
     return m
 def vector(v,n):return isinstance(v,list) and len(v)==n and all(number(x) for x in v)
@@ -120,8 +125,9 @@ def validate_row(q,i,offset,res,m):
     close=q['rocketbox_clip']=='phone_talk'
     if not vector(cam.get('position'),3) or cam.get('target')!=([0,1.25,0] if close else [0,1.075,0]) or not bounded(cam.get('maxBoneX'),0,.90) or not bounded(cam.get('maxBoneY'),0,.91) or cam.get('visibleBones')!=(72 if close else 80) or not integer(res.get('triangles')) or res['triangles']<100000:
         raise ValueError('Rendered gesture camera or environment mismatch')
+    if res.get('backgroundDepth')!=q.get('rocketbox_background_depth'):raise ValueError('Rendered Rocketbox backdrop differs from plan')
     prop=verify_prop_row(q,n,row,cam)
-    return {'frame':n,'pose':digest,'position':row['position'],'time':row['time'],'minGap':min(gaps),'maxGap':max(gaps),'drift':row['drift'],'correction':row['correction'],'summary':p,'poseValues':row['pose'],'sole':soles,'camera':cam,'hip':row['hip'],'head':row['head'],'hands':row['hands'],'triangles':res['triangles'],**({'propEvidence':prop} if prop else {})}
+    return {'frame':n,'pose':digest,'position':row['position'],'time':row['time'],'minGap':min(gaps),'maxGap':max(gaps),'drift':row['drift'],'correction':row['correction'],'summary':p,'poseValues':row['pose'],'sole':soles,'camera':cam,'hip':row['hip'],'head':row['head'],'hands':row['hands'],'triangles':res['triangles'],**({'backgroundDepth':res['backgroundDepth']} if q.get('rocketbox_background_depth') else {}),**({'propEvidence':prop} if prop else {})}
 def continuity(previous_digest,rows,offset):
     """Call per report/shard in sorted continuous group order.
     A separately replayed previous_pose is required on any nonzero offset."""
@@ -259,7 +265,7 @@ def validate_compact_row(q,i,offset,row,m):
     if not isinstance(row,dict):raise ValueError('Missing persisted gesture evidence')
     r={'frame':row.get('frame'),'time':row.get('time'),'correction':row.get('correction'),'drift':row.get('drift'),'position':row.get('position'),'hip':row.get('hip'),'head':row.get('head'),'hands':row.get('hands'),'pose':row.get('poseValues'),'sole':row.get('sole'),'proofSummary':row.get('summary')}
     if 'propEvidence' in row:r['propEvidence']=row['propEvidence']
-    res={'actor':m.get('actor'),'modelSha256':m.get('modelSha256'),'animSha256':m.get('animSha256'),'rocketbox':r,'pose':r['pose'],'cameraProof':row.get('camera'),'pos':{'x':0,'y':r['correction'],'z':0},'triangles':row.get('triangles')}
+    res={'actor':m.get('actor'),'modelSha256':m.get('modelSha256'),'animSha256':m.get('animSha256'),'rocketbox':r,'pose':r['pose'],'cameraProof':row.get('camera'),'pos':{'x':0,'y':r['correction'],'z':0},'triangles':row.get('triangles'),**({'backgroundDepth':row.get('backgroundDepth')} if q.get('rocketbox_background_depth') else {})}
     result=validate_row(q,i,offset,res,m)
     if result!=row:raise ValueError('Persisted gesture evidence changed')
     return result

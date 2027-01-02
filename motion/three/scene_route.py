@@ -2,6 +2,7 @@
 from scenic_mist_contract import validate_scenic_mist
 from far_fir_contract import validate_far_fir
 from woodland_dressing_contract import validate_woodland_dressing
+from rocketbox_backdrop_contract import validate_tag as validate_backdrop_tag
 from fort_contract import eligible as fort_eligible, VERSION as FORT_VERSION
 from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
 from rocketbox_walk_contract import eligible_walk as rb_walk_eligible, WALK_VERSION
@@ -51,6 +52,7 @@ def resolve_route(q,backend):
     validate_scenic_mist(q,backend)
     validate_far_fir(q,backend)
     validate_woodland_dressing(q,backend)
+    validate_backdrop_tag(q)
     if q.get('fort_version') is not None or q.get('fort_fictional') is not None or q.get('fort_alias') is not None:
         if backend in ('mixed','historical_fort') and fort_eligible(q) and q.get('fort_version')==FORT_VERSION and q.get('fort_fictional') is True:return 'historical_fort'
         raise ValueError('Unsupported fictional historical fort')
