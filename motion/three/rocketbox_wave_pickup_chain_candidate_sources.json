@@ -1,0 +1,23 @@
+{
+  "files": {
+    "continuity_woodland_pins.json": "c08aff7a7486010949d6fd5fc0e2ebf1f4bf6c0fccc05ced233dbff0d2bdee04",
+    "door_contact.mjs": "d59e3f81c6a8f0cd5e1ea89239eb4e4bd0c8a03a8ea5230ba38bd4d0ee96d119",
+    "phone_hold.mjs": "dfeba4cca1b06d1ec4865918bf06349f404f3e5873584eec3e5314b0f706d126",
+    "phone_text_hold.mjs": "7d0a13de8ae1bcaf0fd2fe5659ef2b171c8db2571a9aaa81718a9be0bb508c91",
+    "prop_attach.mjs": "4236e788c27caec2b5870e3fa425117669faef463000bdc21300390dcbf7cbea",
+    "rocketbox_background_depth.mjs": "58ef4de814dc7691855542294dbe9a2688bb10c16b8b9adab2bda1d5752b5598",
+    "rocketbox_cast.mjs": "016e0adeff7c6d995065949f5e60a04829e96a335c278c4c4781908976232ec1",
+    "rocketbox_environment.mjs": "f58a5e942647b41f65892bf6222232330a1343840fd9c796b404d31e4bb8a978",
+    "rocketbox_environment_pins.json": "b46dafd9b4be0b90bd84bb3478746c7370e174b81b2a9409bb07116c897fec94",
+    "rocketbox_pickup_pins.json": "35f323e53a07df13e8ccb1f52fceee1d612725bcddf1ea313c6a06bd74ffe8d4",
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "rocketbox_wave_pickup_chain.html": "ecd700e6daaf897d4c95e1bb912e7551177cbedb52d899ae69268993268a3634",
+    "rocketbox_wave_pickup_chain_provenance.json": "ef872865e060e68e82889022104600b1043e9844884b4e193f9f285df93d6a20",
+    "rocketbox_wave_pickup_chain_scene.mjs": "e01c0b6aa4d29c0da4624f11a870cc631cb125f63206d7f058c384712a9f372b",
+    "vendor/package-lock.json": "4f5f2dbd33aad3e60d0a38ee371a2210fb615a248dd80797bae1aa75b9bc3f55",
+    "vendor/package.json": "36fc23dee1a3130ad289602912f8f6c2fb96d34ea8e2eb0474b1e800f9495269",
+    "woodland_continuity.mjs": "762178bada878f398ef70f30e9c40b828158998d908ae8acc5efd3d1bd1d1bfa"
+  },
+  "scope": "fixed exact proof source closure, no activation",
+  "version": "rocketbox-wave-pickup-chain-v1"
+}
