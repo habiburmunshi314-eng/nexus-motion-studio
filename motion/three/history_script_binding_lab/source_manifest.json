@@ -7,11 +7,14 @@
     "plannerSHA": "742e6e67824233597380eb740fb92dbde1b5f77bce889bf8dc64e67771afd239",
     "facadeSHA": "a0689655ea7130d1afa9e4f87dbd1a1ff5d823efff40a2979f1fcf33cf124461",
     "timberGraphSHA": "21a00bcda18c47f87b774f57c2cf72b0df7298a99a973e38f707bf6e66faa421",
-    "streetPropsSHA": "b44a867843de36628f6d2822138959fe6753f08bcf908fbf225fa24fce2d20bb"
+    "streetPropsSHA": "b44a867843de36628f6d2822138959fe6753f08bcf908fbf225fa24fce2d20bb",
+    "marketPairSHA": "83015f84a9d57ecc45ed1be8f85e6ff4a4dada0ccce3f5a821df8ce72cc78765"
   },
   "localFiles": {
-    "history_script_binding.py": "ea63734a3a963335ca9e40a22c53cdc0491e606d04cb55fff8b98b13416404e4",
-    "README.md": "e1117e560ce956f2855b0efcb588423de7f1ebc8de707a9b240bc4c5bad0ce02"
+    "history_script_binding.py": "483c4163f71fd4a99f426a0dee6f650e048369d2241192f65cf08c7d6870dbe8",
+    "README.md": "1c15372fffac1f13189a77ec1f5efebc3cb37a7089959d9979c8095bf1c76c61",
+    "test_market_binding.py": "ff9c08f0ee19aa486e0ce542520752237f70ad6f2c13db2faaee2fa53ab0791e",
+    "actual_market_script_pair_receipt.json.txt": "db8b6e08cedf10db802de83c46f4db744d0ff263494705182b3ce4ee25270108"
   },
   "proofs": {
     "proof-village.json": "73ca689ca87fb5f389b3d5277f0eeced824188592fd77396d19d48ec0558dad1",

@@ -1,0 +1,358 @@
+{
+  "schema": "historical-script-world-binding-v1",
+  "status": "PASS_DATA_SCRIPT_WORLD",
+  "intent": {
+    "originalScript": "Kalpanik medieval European bazaar.\nBazaar bheed bhara hai.\nEk dukandaar awning ke neeche khada hai.\nLog gali mein chalte hain.",
+    "scriptSHA256": "d8e04e15b966fecaedbb11269a8e87a6aa17f0206d27cd8871268722024dbfc5",
+    "requestedSeed": 3103,
+    "worldSeed": 3338370601,
+    "worldID": "history-826861c148bac71a",
+    "scale": "market",
+    "occupancy": "busy",
+    "roles": [
+      "merchant"
+    ],
+    "props": [
+      "awning"
+    ],
+    "captions": [
+      {
+        "caption": "Kalpanik medieval European bazaar.",
+        "semantic": "world-context",
+        "roles": [],
+        "actions": [],
+        "props": []
+      },
+      {
+        "caption": "Bazaar bheed bhara hai.",
+        "semantic": "crowd-beat",
+        "roles": [],
+        "actions": [],
+        "props": []
+      },
+      {
+        "caption": "Ek dukandaar awning ke neeche khada hai.",
+        "semantic": "actor-beat",
+        "roles": [
+          "merchant"
+        ],
+        "actions": [
+          "stand"
+        ],
+        "props": [
+          "awning"
+        ]
+      },
+      {
+        "caption": "Log gali mein chalte hain.",
+        "semantic": "crowd-beat",
+        "roles": [],
+        "actions": [
+          "walk"
+        ],
+        "props": []
+      }
+    ],
+    "fictionalDisclosure": "Fictional medieval European-inspired world; not a factual reconstruction."
+  },
+  "worldRosterSHA256": "8514a46228224f7ee02226dfc47d7b7b0134f6e32356e586d7bd29c9eea04f06",
+  "sourcePlanSHA256": "3321e8169ce7d7a08410923381db7b6fe5d33b42ade63090e11881366d1e46ca",
+  "sourceFacadeSHA256": "8145098fa6164c36acb468756f5691d4eeb02ff282f698a71fc29d7e098fc09c",
+  "sourceJoinerySHA256": "e1474e3529cf0b95bc416e6150f6f531b0e00204b24b57fe28854ddb0bd4e50e",
+  "sourceGeometryMetrics": {
+    "buildingCount": 20,
+    "sourceFacade": {
+      "building_count": 20,
+      "opening_sample_checks": 2943,
+      "trim_shape_count": 1889,
+      "minimum_entrance_alignment": 0.9028589299180563,
+      "frontage_length_m": 108.13167779670064,
+      "road_length_m": 379.0085288025509,
+      "frontage_ratio_all_roads_lower_bound": 0.142650718360263,
+      "uv_derivative_checks": 1278,
+      "uv_max_relative_error": 3.0988280144020786e-14,
+      "phase_checks": 784,
+      "pavement_triangle_count": 366,
+      "best_local_frontage": {
+        "road": 24,
+        "segment": 0,
+        "length_m": 20.2102489670989,
+        "frontage_coverage": 0.5883847581258791
+      },
+      "local_dense_candidate": false,
+      "visible_dense_route_acceptance": false,
+      "visual_route_hold": true
+    },
+    "sourceJoinery": {
+      "uniqueSourceRails": 140,
+      "nativeMeshSpecs": 572,
+      "meshTriangles": 6864,
+      "manifoldEdgeChecks": 10296,
+      "actualExtrusionJointChecks": 1144,
+      "minimumOpeningClearance_m": 0.124111921903077,
+      "minimumNonanchorTrimClearance_m": 0.012679889979891867,
+      "minimumBearingArea_m2": 0.009872689603142554
+    },
+    "boundsXZ": [
+      -39.736476556882884,
+      -38.73392348431685,
+      32.20257845643128,
+      35.82368906644253
+    ],
+    "plazaArea_m2": 154.10443984561024,
+    "density": {
+      "route_length_m": 25.808462831822702,
+      "covered_frontage_m": 32.18280490034057,
+      "frontage_ratio": 0.6234932531638051,
+      "qualifying_buildings": 7,
+      "segments": [
+        {
+          "length_m": 20.2102489670989,
+          "coverage": 0.5883847581258791
+        },
+        {
+          "length_m": 5.598213864723803,
+          "coverage": 0.7502392908683947
+        }
+      ]
+    }
+  },
+  "captionBindings": [
+    {
+      "caption": "Kalpanik medieval European bazaar.",
+      "semantic": "world-context",
+      "roleIDs": [],
+      "actions": [],
+      "propRoles": [],
+      "routeRef": null
+    },
+    {
+      "caption": "Bazaar bheed bhara hai.",
+      "semantic": "crowd-beat",
+      "roleIDs": [],
+      "actions": [],
+      "propRoles": [],
+      "routeRef": null
+    },
+    {
+      "caption": "Ek dukandaar awning ke neeche khada hai.",
+      "semantic": "actor-beat",
+      "roleIDs": [
+        "history-826861c148bac71a-merchant"
+      ],
+      "actions": [
+        "stand"
+      ],
+      "propRoles": [
+        "awning"
+      ],
+      "routeRef": null,
+      "sourcePropRef": "plot-12"
+    },
+    {
+      "caption": "Log gali mein chalte hain.",
+      "semantic": "crowd-beat",
+      "roleIDs": [],
+      "actions": [
+        "walk"
+      ],
+      "propRoles": [],
+      "routeRef": "history-826861c148bac71a-walk"
+    }
+  ],
+  "fullNativeVisual": "HOLD_NO_RENDER_OR_HISTORIC_RIG",
+  "worldRosterSummary": {
+    "actors": [
+      {
+        "id": "history-826861c148bac71a-merchant",
+        "role": "merchant",
+        "historicalRigWardrobe": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+      }
+    ],
+    "props": [
+      {
+        "role": "awning",
+        "building": "plot-12",
+        "xz": [
+          [
+            -19.9525154673991,
+            -24.43775135500132
+          ],
+          [
+            -21.287540893657358,
+            -23.846729264683233
+          ],
+          [
+            -21.072991778678873,
+            -23.36209674693195
+          ],
+          [
+            -19.737966352420614,
+            -23.953118837250038
+          ]
+        ],
+        "dimensions_m": [
+          1.46,
+          0.53,
+          0.25
+        ],
+        "bottom_y_m": 2.3600000000000003,
+        "min_road_clearance_m": 0.34999999999999504
+      }
+    ],
+    "crowd": {
+      "slots": [
+        {
+          "id": "history-826861c148bac71a-crowd-00",
+          "xz": [
+            -5.625,
+            0.625
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-01",
+          "xz": [
+            -25.625,
+            -16.875
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-02",
+          "xz": [
+            4.375,
+            1.875
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-03",
+          "xz": [
+            -6.875,
+            -21.875
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-04",
+          "xz": [
+            -8.125,
+            -24.375
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-05",
+          "xz": [
+            4.375,
+            -3.125
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-06",
+          "xz": [
+            0.625,
+            -0.625
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-07",
+          "xz": [
+            3.125,
+            -3.125
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-08",
+          "xz": [
+            -5.625,
+            1.875
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-09",
+          "xz": [
+            1.875,
+            -1.875
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-10",
+          "xz": [
+            -25.625,
+            -13.125
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        },
+        {
+          "id": "history-826861c148bac71a-crowd-11",
+          "xz": [
+            8.125,
+            8.125
+          ],
+          "role": "explicit market crowd reservation",
+          "bodyRadius_m": 0.3,
+          "nativeWardrobeRig": "HOLD_NO_VERIFIED_HISTORIC_RIG"
+        }
+      ],
+      "candidateCapacityLowerBound": 134,
+      "reservedBodySpacing_m": 1.2,
+      "throughCorridorPreserved_m": 1.5,
+      "allowedArea_m2": 217.31637303168657,
+      "nativeCrowd": "HOLD_NO_HISTORIC_RIG_OR_MOTION"
+    },
+    "walkRoute": {
+      "id": "history-826861c148bac71a-walk",
+      "points": [
+        [
+          -10.34646209846876,
+          -25.212710184596062
+        ],
+        [
+          -28.826733497158273,
+          -17.031406355566094
+        ],
+        [
+          -33.753447844814715,
+          -19.689880393765822
+        ]
+      ],
+      "roadIndices": [
+        24,
+        34
+      ],
+      "length_m": 25.808462831822702,
+      "clearCorridor_m": 1.5,
+      "nativeMotion": "HOLD_NOT_RENDERED"
+    }
+  },
+  "fullProofSHA256": "d066325f58e8510d3483ae5a71cd6b97e92e64db3ee00fa904f381987e44b6bd"
+}

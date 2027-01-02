@@ -3,7 +3,7 @@ import hashlib,json,sys,math,tempfile,unittest
 from shapely.geometry import Polygon,LineString,Point
 from shapely.ops import unary_union
 ROOT=Path(__file__).resolve().parent
-PIN='dfae02c01df33f194df9ec15fe24bcd9721a24143c0c0759a88aca713dde84e9'
+PIN='a73f4750d94ed42e17f45d6595003ffc78a759f21441072c2a885befbf483b9f'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def verify_manifest(path=ROOT/'source_manifest.json'):
  if path.is_symlink() or sha(path)!=PIN:raise ValueError('Source manifest tampered')
