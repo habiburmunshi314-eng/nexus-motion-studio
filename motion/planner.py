@@ -66,6 +66,14 @@ WATERFALL_WORDS=r'waterfall|water fall|jharna|jharne|jharnaa|jharno'
 STEAM_RAIL_WORDS=r'steam (?:train|locomotive|engine)|steam-powered (?:train|locomotive)|bhaap (?:ka engine|ki railgaadi|ki train|wali railgaadi|wali train)|bhap (?:ka engine|ki train)'
 CIVILIAN_AIRCRAFT_WORDS=r'regional turboprop(?: airliner)?|twin turboprop airliner'
 CITY_BUS_WORDS=r'city bus(?:es)?|urban bus(?:es)?|shehri bus(?:es)?|local bus(?:es)?'
+FERRY_WORDS=r'car ferr(?:y|ies)|civilian ferr(?:y|ies)|passenger ferr(?:y|ies)'
+def calm_coastal_ferry(sent):
+ # A deliberately bounded generic illustration, not a named vessel or event.
+ t=' '.join(sent.strip().rstrip('.!?').split()).lower()
+ english=r'(?:a|the|one) (?:generic |fictional )?(?:car|civilian|passenger) ferry (?:sails|sailing|cruises|travels|moves) (?:on|in|through|along) (?:the )?(?:calm|quiet) coastal waters (?:in daylight|in the morning|during daylight)'
+ hindi=r'(?:subah|din mein) (?:shaant|shant) (?:samundari|samudri|samundri) tat par (?:ek )?(?:car|civilian|passenger) ferry (?:chalti hai|chal rahi hai|guzarti hai)'
+ return bool(re.fullmatch(english,t) or re.fullmatch(hindi,t))
+
 def quiet_city_bus(sent):
  # Generic closed-door city bus on dry quiet paved urban daylight road.
  if not all(has(w,sent) for w in (CITY_BUS_WORDS,r'quiet|empty|calm|shaant|shant|sunsaan',r'road|street|sadak|avenue|gali',r'daylight|morning|subah|din',r'dry|sookh\w*|sukh\w*',r'drive\w*|roll\w*|travels?|chalt\w*|chal rah\w*|guzar\w*')):return False
@@ -200,9 +208,11 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
    civilian_aircraft=mountain_coastal_turboprop(sent) if stationary and forced in (None,'plane','mountain') else False
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
    city_bus=quiet_city_bus(sent) if stationary and forced in (None,'truck','city') else False
+   civilian_ferry=calm_coastal_ferry(sent) if stationary and forced in (None,'ship','sea') else False
+   if stationary and has(FERRY_WORDS,sent) and not civilian_ferry:raise ValueError('Ferry route verifies generic calm daylight coastal cruise only')
    # Opt-in exact aliases only for otherwise unmatched verified waterfall/ocean.
    # Preserve all prior route precedence, original clauses and captions.
-   if stationary and semantic_synonyms and not wet and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus)):
+   if stationary and semantic_synonyms and not wet and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -261,6 +271,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     if city_bus:
      if wet:raise ValueError('City bus route requires dry daylight')
      shot.update(forced='city',scene='truck',city_bus='non-step-city-bus-v1',bus_group=vehicle_group,parked=False)
+    if civilian_ferry:
+     if wet:raise ValueError('Ferry route requires clear calm daylight')
+     shot.update(forced='sea',scene='ship',civilian_ferry='car-ferry-v1',ferry_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

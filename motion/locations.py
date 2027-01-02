@@ -48,6 +48,7 @@ def arrange(raw,shots):
   if q.get('market_cloth_route'):place='city';light='day'
   if q.get('civilian_aircraft'):place='mountain';light='day'
   if q.get('city_bus'):place='city';light='day'
+  if q.get('civilian_ferry'):place='sea';light='day'
   if contains(s,'night|raat|andhera|midnight'):light='night'
   elif contains(s,'morning|subah|din|daylight|sunrise') or q.get('interior_day') or q.get('stationary_track'):light='day'
   elif contains(s,'shaam|sunset|evening') or q.get('quiet_city') or q.get('dune_illustration'):light='twilight'

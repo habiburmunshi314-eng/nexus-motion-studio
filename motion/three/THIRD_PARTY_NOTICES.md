@@ -613,3 +613,5 @@ SOFTWARE.
 - Textured woodland walking: exact existing MIT Microsoft Rocketbox source pins and authored root animation, bounded source-driven sole geometry correction; no new source model downloads, license and audit in `rocketbox_walk_provenance.json` and existing MIT Rocketbox notices.
 
 - Generic civilian city bus: six exact CC0 Tevy model pins in `city_bus_pins.json`; original deterministic curved road, contact and Ackermann/ideal wheel rolling plus illustrative suspension correction. No source audio, copyrighted vehicle media or real-city reconstruction.
+
+- Generic car ferry: Tevy CC0 1.0, model https://tevy.dev/models/car-ferry, exact v1/lod0 SHA-256 in ferry_pin.json; original visual adaptations, existing approved ocean spectrum and terrain texture. No imported audio.

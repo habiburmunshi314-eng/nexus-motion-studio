@@ -723,3 +723,6 @@ Explicit quiet dry daylight urban bus route, generic and actor-free. Exact CC0 T
 
 ### Explicit distinct-source cast batch planning
 Optional plan-only workflow `NEXUS - Explicit distinct five-script cast planning` accepts JSON object of up to five script IDs/texts. The actual eligible exact Rocketbox asset IDs and SHA-256 hashes are allocated across the batch, constrained clip sets first, no same-source duplicate, and each script keeps its original actor profile and compatible clip source. The entire batch is held if it cannot allocate distinct verified source assets (e.g. two male cup-only scripts); it never silently recasts. CLI `python -m three.distinct_cast_batch --input scripts.json --output new-dir` from motion/ writes immutable per-story plans and source ledger. This is a planning artifact, not five full video renders, and does not assert uniqueness across unrelated individual jobs with no shared ledger. 21 unit/real planning tests passed.
+
+### Generic civilian ferry candidate
+Explicit calm daylight coastal car ferry cruise selects civilian_ferry, e.g. Subah shaant samundari tat par car ferry chalti hai. 151-frame cap, 15-frame native shards, exact CC0 Tevy vessel and existing ocean spectrum; ideal cinematic wave support and authored propeller/radar pivots, not certified marine dynamics. No actual vessel, passengers, loading, docking or weather.
