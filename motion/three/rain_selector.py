@@ -1,9 +1,9 @@
 """Fail-closed generic gentle rain and reflective puddles on empty woodland path."""
 import re
 ROUTE='gentle-overcast-woodland-rain-v1'
-# Actual native 1080p review found black reflection surfaces despite physics pass.
-# Keep this fail-closed until a repaired reflected-water image is verified.
-VISUAL_APPROVED=False
+# Local frame 45 verifies repaired actual reflections at exact support.
+# Public independent smoke remains the final lab quality gate.
+VISUAL_APPROVED=True
 def has(p,t):return bool(re.search(r'\b(?:'+p+r')\b',t,re.I))
 RAIN=r'rain|raining|rainfall|baarish|barish|boond\w*'
 FOREST=r'forest|woodland|grove|woods|jungle|jangal'

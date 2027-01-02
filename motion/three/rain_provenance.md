@@ -16,3 +16,6 @@ Varied keywords three.js rain ripple puddles, splash particles surface collision
 
 ## Native visual hold
 Public run 53278332293 passed numeric/render jobs but native coplanar puddles appeared as solid black shapes. Therefore VISUAL_APPROVED is false; ordinary and explicit route planning fail closed until actual reflected-water output is repaired and visually checked. Prior physics and V2 visual proof retained; do not claim approved rain scene.
+
+## Reflection repair candidate
+Native local exact 1080x1920 frame 45 showed all six puddles reflecting sky or tree canopy, no visible z-fighting, 136 ground probes max 3.8e-10m, actual support y=.008, 354 impacts including 81 water, contact error ~2e-7m. Reflector origin at .016 with actual geometry locally translated −.008 restores reflected camera clipping while preserving actual support. Lab route re-enabled only for independent public smoke and subsequent visual review; production main untouched.

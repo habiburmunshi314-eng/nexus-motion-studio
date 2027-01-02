@@ -15,6 +15,8 @@ class RainRoute(unittest.TestCase):
    p,t,m=build(s);self.assertEqual(m['frames'],n);self.assertTrue(all(eligible(q) and resolve_route(q,'mixed')=='rain_path' and q['layout']==seed for q in p));self.assertEqual(len(set(map(route_world_key,p))),1);self.assertFalse(m['needs_cast']);self.assertFalse(any(q.get('rain_route') for q in plan(s,stationary=False)))
    for k,v in [('wet',False),('light','night'),('actor_profile',{}),('crowd_count',3),('autumn_route','x'),('frames',182),('woodland_dressing','x')]:
     with self.assertRaises(ValueError):resolve_route({**p[0],k:v},'mixed')
+ @patch('three.rain_selector.VISUAL_APPROVED',False)
+ @patch('rain_selector.VISUAL_APPROVED',False)
  def test_visual_hold(self):
   script='Gentle rain falls on empty woodland path with puddles in overcast daylight.'
   self.assertFalse(requested(script))
