@@ -289,3 +289,11 @@ Pinned StarKnightt/fjord-flight 25123a9493eaac2ad1c52c00621a700e7b6ce634.
 Only procedural plane geometry and flight spline helpers imported. Same MIT
 license and copyright notice by Prasenjit (StarKnightt) reproduced above.
 No original audio, pilot, media, TSL materials or full WebGPU scene.
+
+## Bay Ride source-film candidate (MIT)
+Copyright (c) 2026 Prasenjit. MIT License text reproduced above.
+Pinned source StarKnightt/bay-ride c4e8c601c2d1ccdae6486ddcf7f0f456b0e3016e.
+Source procedural model/world code, no downloaded media according to README.
+The original authored heroine model is loaded only by the isolated source
+world, hidden in the proof. No source audio or score scripts are provisioned
+or imported; the audio class is replaced by an inert stub before mounting.

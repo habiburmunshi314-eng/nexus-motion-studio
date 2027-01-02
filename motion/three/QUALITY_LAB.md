@@ -140,3 +140,18 @@ Seven actual distinct models were rerendered with this correction:
 max planted shoe gap 0.00890 m, min center spacing 1.797 m, minimum
 2.502 m of travel, five footsteps each, all four views passed.
 The 32-person exact public rerun must independently prove the same gate.
+
+Bay Ride is an explicitly stylized painted-coast candidate. Source WebGL
+original generated scenery (shore, pier, hillside buildings, lighthouse,
+day/night) was actually rendered. Original cinematic boat capture was too
+close in vertical aspect and timed out the first screenshot; direct fixed
+clock capture with wide three-angle framing corrected this. Clean sparse
+pinned source provision, no source score file, exact patched main source hash
+bb99ef94d67037d718af5f8ace41a940f7cf97fa641b02276cab717daea7d05d.
+Six actual WebGL samples over 2.5 s at 540x960, 19.893 m travel at 7.82–8.06
+m/s, source water height span 0.4185 m, pitch/roll and visible wake changed.
+No audio/score, no UI, no visible source rider. This is the source's scripted
+course and buoyancy response, not an arbitrary navigation/collision proof.
+The vessel is deliberately unoccupied in this geometry/environment test.
+Source fixed geography and painterly style are not photoreal or universal.
+Run prepare_bay.py then bay_proof.py; isolated lab component only.

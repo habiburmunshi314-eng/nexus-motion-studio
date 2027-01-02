@@ -75,5 +75,11 @@
     "commit": "25123a9493eaac2ad1c52c00621a700e7b6ce634",
     "license": "MIT",
     "approval": "Actual civilian seaplane geometry and fixed-step cinematic flight component passed six sample frames and repeat-state equality; 115.69m displacement, 35.49m minimum center clearance. No source audio; simplified own backdrop not premium; full upstream WebGPU world failed. Isolated lab only."
+  },
+  "bay_ride_candidate": {
+    "repository": "https://github.com/StarKnightt/bay-ride",
+    "commit": "c4e8c601c2d1ccdae6486ddcf7f0f456b0e3016e",
+    "license": "MIT",
+    "approval": "Six actual painted skiff/sea samples on clean pinned source passed, 19.893m travel, source water height span .4185m; scripted course/float springs, not arbitrary collision. No score module provisioned, audio disabled, original rider hidden. Fixed geography and painterly style; standalone lab only."
   }
 }
