@@ -637,3 +637,5 @@ SOFTWARE.
 - Tevy generic Articulated Dump Truck exact CC0 v1 source 47,410 submitted triangles; immutable model SHA and source in articulated_truck_pins.json. Original dynamic articulated steering and wheel distance/ram transform adaptation, existing verified CC0 forest/terrain and original road extension. No imported audio.
 
 - Tevy sailing yacht CC0 v1 exact SHA 67f96c2fafba81596b38d88f5d93fe7667ea6c0a2170f058b2b42df05f83705f, 2,848,940 bytes / 26,771 source triangles (https://tevy.dev/models/sailing-yacht/v1/lod0.glb). Existing MIT CPU ocean spectrum and CC0 surface textures, original illustrative fixed-trim wind-drive and wave-following, no imported audio.
+
+- Tevy civilian comms-satellite visual model CC0 v1 SHA be6f1968079d7a5ab3f1be4cee9e507c63663d6b994fd31c23d44e6d71dffc04, exact 1,850,808 bytes / 6,472 source triangles (https://tevy.dev/models/comms-satellite/v1/lod0.glb). Original fictional planet shader/starfield and illustrative object path. No imported media or audio. All source pivots remain rest.

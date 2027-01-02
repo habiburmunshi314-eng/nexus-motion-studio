@@ -151,6 +151,12 @@ def schwarzschild_disk(sent):
  if not all(has(w,sent) for w in (SCHWARZSCHILD_WORDS,r'accretion dis[ck]|glowing gas dis[ck]|garam gas ki dis[ck]|chamakti gas ki dis[ck]')):return False
  if has(r'kerr|spinning black hole|rotating black hole|m87|sagittarius|interstellar|gargantua|earth|prithvi|surya|real footage|real photo|asli photo|person|people|aadmi|insaan|ladki|ladka|astronaut|spaceship|spacecraft|rocket|satellite|crash|falling into|fall into|entering|inside|two|three|multiple|do|teen|kai|many|no|not|without|nahi|nahin|bina',re.sub(r'non[- ](?:rotating|spinning) black ?hole','static black hole',sent,flags=re.I)):return False
  return True
+ORBITAL_VIS_WORDS=r'civilian satellite|fictional satellite'
+def fictional_orbital_visual(sent):
+ t=' '.join(sent.strip().rstrip('.!?').split()).lower()
+ english=r'(?:a|one) civilian satellite orbits a fictional (?:blue|earthlike) planet'
+ hindi=r'ek civilian satellite (?:kalpanik|kalpnik) (?:neele|neela) grah ka chakkar lagata hai'
+ return bool(re.fullmatch(english,t) or re.fullmatch(hindi,t))
 def fictional_space(sent):
  # This source engine contains invented terrain, not real planet maps.
  if not has(r'fictional|imagined|imaginary|kalpanik|kalpnik',sent):return None
@@ -258,6 +264,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    ext_route=ext_alias.route if ext_alias else None
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None
+   orbital_visual=fictional_orbital_visual(sent) if stationary and forced in (None,'space','satellite') else False
+   if stationary and has(ORBITAL_VIS_WORDS,sent) and not orbital_visual:raise ValueError('Orbital route verifies only generic fictional educational civilian visual shell; no operational or named mission detail')
+   if orbital_visual:space=None
    schwarzschild=schwarzschild_disk(sent) if stationary and forced in (None,'space') else False
    if stationary and has(SCHWARZSCHILD_WORDS,sent) and not schwarzschild:raise ValueError('Schwarzschild route verifies generic nonrotating black hole with accretion disk only')
    city=quiet_city(sent) if forced in (None,'city') else False
@@ -303,11 +312,12 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    if medaka and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,horse_cart,rain_path,rbc,volcano))):raise ValueError('Medaka macro freshwater cannot overlap another explicit route')
    if horse_cart and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano))):raise ValueError('Standalone horse cart cannot overlap another explicit route')
    if sailing_yacht and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano,horse_cart,articulated_truck))):raise ValueError('Standalone sailing yacht cannot overlap another explicit route')
+   if orbital_visual and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano,horse_cart,articulated_truck,sailing_yacht))):raise ValueError('Standalone fictional satellite illustration cannot overlap another explicit route')
    if articulated_truck and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano,horse_cart))):raise ValueError('Standalone articulated truck cannot overlap another explicit route')
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,articulated_truck,sailing_yacht,autumn,windmill,rain_path,rbc,volcano,medaka)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,articulated_truck,sailing_yacht,orbital_visual,autumn,windmill,rain_path,rbc,volcano,medaka)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -344,6 +354,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
      shot['crowd_terrain_explicit']=True
     if space:
      shot.update(forced='space',scene='space',fictional_space=True,space_preset=space)
+    if orbital_visual:
+     shot.update(forced='satellite',scene='satellite',orbital_visual='fictional-civilian-satellite-v1',orbital_group=vehicle_group,wet=False,parked=False)
     if schwarzschild:
      shot.update(forced='space',scene='blackhole',schwarzschild_route='schwarzschild-disk-v1',blackhole_group=vehicle_group,blackhole_style=['push','arc','pull'][(locations.seed(raw,'blackhole-camera')+vehicle_group)%3],wet=False,parked=False)
     if city:

@@ -738,3 +738,6 @@ Exact standalone dry daylight graded dirt-road turning exterior, smoke: Subah sh
 
 ### Generic civilian fixed-trim sailing yacht
 Exact daylight calm coastal sailboat cruise, no crew, cloth simulation, tacking, motor, docking, named event, real navigation or CFD. Original linear wind-drive/heel and five wave supports, true source set-only sails, source waterline. Maximum 151 continuous frames; representative full-fit and ray surface evidence.
+
+### Fictional civilian orbital visual illustration
+Exact generic civilian satellite around fictional blue planet only. Exaggerated arbitrary scale and time, original visual orbit and decorative spin, fixed authored deployed source shell, fictional procedural planet and constant camera. No real orbital, mission, communication, navigation, targeting, guidance, named spacecraft or operational claim. Maximum151 continuous frames.

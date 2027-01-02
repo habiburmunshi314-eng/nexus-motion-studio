@@ -1,0 +1,14 @@
+name: NEXUS - Fictional civilian orbital illustration smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-orbital-visual-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Ek civilian satellite kalpanik neele grah ka chakkar lagata hai."
+      smoke_frames: 1

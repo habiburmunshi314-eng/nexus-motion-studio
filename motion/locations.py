@@ -55,6 +55,7 @@ def arrange(raw,shots):
   if q.get('city_bus'):place='city';light='day'
   if q.get('civilian_ferry'):place='sea';light='day'
   if q.get('sailing_yacht'):place='sea';light='day'
+  if q.get('orbital_visual'):place='space';light='day'
   if q.get('bicycle_route'):place='mountain';light='day'
   if q.get('carriage_route'):place='mountain';light='day'
   if q.get('articulated_truck_route'):place='mountain';light='day'
