@@ -1,0 +1,153 @@
+{
+  "source": {
+    "upstream": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT \u00a9 2020 Microsoft",
+    "converted": "https://github.com/ch-bas/rocketbox-threejs",
+    "converterCommit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "release": "v0.3.1",
+    "noticesRetained": true
+  },
+  "scope": "already seated exact generic adult on calibrated chair in dry daylight woodland; no sit/stand transitions, kneel, arbitrary furniture, perfect zero slide or full force simulation",
+  "maxFrameIndex": 120,
+  "renderedFrames": 12,
+  "resolution": [
+    432,
+    768
+  ],
+  "fixedTicks": 242,
+  "models": {
+    "Male_Adult_01": {
+      "sourceHashes": {
+        "model": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+        "animation": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887"
+      },
+      "chair": {
+        "cx": 2.36309062595641e-12,
+        "cz": -0.4854492187534236,
+        "w": 0.5,
+        "d": 0.4,
+        "top": 0.4460785816993832,
+        "backZ": -0.7754492187534235,
+        "hipZ": -0.4604492187534236,
+        "basis": "actual final pose underside"
+      },
+      "layout": 671492,
+      "bones": 80,
+      "fixedTicks": 121,
+      "uniquePoses": 121,
+      "minSeatContactVertices": 7,
+      "maxCushionOverlapM": 0.002219638668804813,
+      "maxGroundCorrectionM": 0.010086078812605814,
+      "maxGroundedShoeGapM": 6.661338147750939e-16,
+      "maxOtherShoeGapM": 0.011517528745551453,
+      "maxHardChairVertices": 0,
+      "minMovingPixels": 0.7767801167052469,
+      "frames": [
+        {
+          "n": 0,
+          "file": "Male_Adult_01_000.jpg",
+          "sha256": "3d980f2171a97940cd9b232bbc2779ec17fc7bb2e2e9a00259ead4a860661275"
+        },
+        {
+          "n": 24,
+          "file": "Male_Adult_01_024.jpg",
+          "sha256": "0e5d475e4dba6ba10df3022fed7e8f1210f3406dad170cbd3fee18c2feecfa37"
+        },
+        {
+          "n": 48,
+          "file": "Male_Adult_01_048.jpg",
+          "sha256": "bf175c42dc975f339d4f6445ceb5efef7ecb5b657703fea3cbff87817e590996"
+        },
+        {
+          "n": 72,
+          "file": "Male_Adult_01_072.jpg",
+          "sha256": "bf656b1941d2c20f2d0cb039fb59655663fcd3312bd3509786f1b26df054b79e"
+        },
+        {
+          "n": 96,
+          "file": "Male_Adult_01_096.jpg",
+          "sha256": "a2c559bcf86e3394308f6d195552135d51c91e089ba50eac41aca69870768334"
+        },
+        {
+          "n": 120,
+          "file": "Male_Adult_01_120.jpg",
+          "sha256": "39e95286a17490276dea60aa149edaa812cf2e5da73d6ef199a8bc2e83caec41"
+        }
+      ]
+    },
+    "Female_Adult_01": {
+      "sourceHashes": {
+        "model": "7babb8654de360c819570a4e0ebf81484e23e81b00811f5ecd22917986fa83e7",
+        "animation": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76"
+      },
+      "chair": {
+        "cx": -1.0813102800308338e-12,
+        "cz": -0.47861328125353103,
+        "w": 0.5,
+        "d": 0.4,
+        "top": 0.47708300517427615,
+        "backZ": -0.768613281253531,
+        "hipZ": -0.453613281253531,
+        "basis": "actual final pose underside"
+      },
+      "layout": 1732887418,
+      "bones": 80,
+      "fixedTicks": 121,
+      "uniquePoses": 121,
+      "minSeatContactVertices": 4,
+      "maxCushionOverlapM": 0.0023912889666996007,
+      "maxGroundCorrectionM": 0.020220518632608875,
+      "maxGroundedShoeGapM": 6.661338147750939e-16,
+      "maxOtherShoeGapM": 0.03042673556180188,
+      "maxHardChairVertices": 0,
+      "minMovingPixels": 0.6805133584104939,
+      "frames": [
+        {
+          "n": 0,
+          "file": "Female_Adult_01_000.jpg",
+          "sha256": "73eeebc5798d1fce374376499ed8d7e1d4c8640f299bdaf10908e26b9c093410"
+        },
+        {
+          "n": 24,
+          "file": "Female_Adult_01_024.jpg",
+          "sha256": "0a630c9a98ac74f2159c8be6e8f7bd6d73fbc9885f752a7750c50bbf9de6e11f"
+        },
+        {
+          "n": 48,
+          "file": "Female_Adult_01_048.jpg",
+          "sha256": "7b6152d5b84017796ce3f3dec753b04709ed006b49df50cf6a1b0b104285076a"
+        },
+        {
+          "n": 72,
+          "file": "Female_Adult_01_072.jpg",
+          "sha256": "0724f0884c10b44621c5dc821b4d727b7e6bcf08972fb97ae76a6555641e2194"
+        },
+        {
+          "n": 96,
+          "file": "Female_Adult_01_096.jpg",
+          "sha256": "56666291da62791a3f3e36b8088b2912dd7f00e130427ee5e6e66a66ae167c55"
+        },
+        {
+          "n": 120,
+          "file": "Female_Adult_01_120.jpg",
+          "sha256": "4b2526193c4e3dbf927943808ffbfedc8f12e0f1b03b6b32028073b63570c1a8"
+        }
+      ]
+    }
+  },
+  "continuity": {
+    "matches": true,
+    "prior": 59,
+    "current": 60,
+    "priorPose": "7499b0365e4b4ca19f853577190c443fbc0fd5d60fef5230ffc7fd0a1ef6c91a",
+    "pose": "7e80ee5adf1663faab1304fd8e166912417ce1a1b95a94f188b387af8c41fb3b"
+  },
+  "evidenceSha256": {
+    "proof/records.json": "56ff19e580a1c773881775ae883d6cdc015b3a494d239e9a2a3c3dfcb9116063",
+    "proof/continuity.json": "f050ef2a0a3f8d8d40b99393907e3faf6b317aba337d596d3f5c7d62c66e5666",
+    "proof/contact_sheet.jpg": "3dc2fac854a9f4ee74f14ee3f80aa0477a86ca5b1e74c1fe8a13fd6fd2e0167c",
+    "rocketbox_seat_scene.mjs": "8a7051f7ee81c3ac8ffec13b125030651b20069bb4bb8aef657d0425ddf270cd",
+    "rocketbox_seat_fixture.json": "fb65fc2e60882f038c984742d60b657aa9f666e9f32d3fd2564945dd4aa573b0"
+  }
+}

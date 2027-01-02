@@ -19,12 +19,13 @@ UNRELATED=(
  'Subah shaant samundar mein fishing boat chalti hai.',
 )
 class MetadataTests(unittest.TestCase):
- def test_nine_existing_descriptors(self):
+ def test_ten_existing_descriptors(self):
   rows={
    'steam_rail':UNRELATED[4], 'civilian_aircraft':UNRELATED[5],
    'market_cloth':UNRELATED[3], 'scenic_mist':UNRELATED[1],
    'far_fir':UNRELATED[2], 'rocketbox':UNRELATED[0],
    'rocketbox_walk':'In a dry forest in daylight, an adult man walks along the trail.',
+   'rocketbox_seat':'Subah sookhe jungle mein ek aadmi kursi par baitha hai.',
    'city_bus':'Subah sookhi shaant shehri sadak par city bus chalti hai.',
    'schwarzschild':'A non-rotating black hole with a glowing gas disk.',
   }

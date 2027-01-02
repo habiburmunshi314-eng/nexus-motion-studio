@@ -122,7 +122,8 @@
       "drink",
       "knock_door",
       "walk",
-      "phone_talk"
+      "phone_talk",
+      "seat_idle"
     ],
     "Female_Adult_08": [
       "wave",
@@ -133,7 +134,8 @@
       "wave",
       "talk",
       "drink",
-      "walk"
+      "walk",
+      "seat_idle"
     ],
     "Male_Adult_04": [
       "wave",

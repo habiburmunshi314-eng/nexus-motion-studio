@@ -184,6 +184,7 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     words=sent.split();count=math.ceil(len(words)/10)
     duration=71 if gesture=='phone_talk' else 95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
     if gesture=='walk':duration=min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
+    if gesture=='seat_idle':duration=min(120,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     group=frame;wet=False
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
