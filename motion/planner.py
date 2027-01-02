@@ -60,6 +60,14 @@ def quiet_dune(sent):
  if has(r'sahara|thar|gobi|namib|glamis|real|asli|person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|people|log|bheed|crowd|camel|oont|animals?|car|gaadi|gari|truck|vehicle|running|walk|chal\w*|rain|baarish|barish|storm|night|raat|morning|subah|snow|baraf|snow|nahi|nahin|no|without',sent):return False
  return True
 WATERFALL_WORDS=r'waterfall|water fall|jharna|jharne|jharnaa|jharno'
+STEAM_RAIL_WORDS=r'steam (?:train|locomotive|engine)|steam-powered (?:train|locomotive)|bhaap (?:ka engine|ki railgaadi|ki train|wali railgaadi|wali train)|bhap (?:ka engine|ki train)'
+def mountain_steam_rail(sent):
+ # Generic dry daytime steam consist on a straight temperate rail line.
+ # No passengers, named event, specific location or accident recreation.
+ if not has(r'train|railway|railgaadi|rail|rails|locomotive|tracks?',sent):return False
+ if not all(has(w,sent) for w in (STEAM_RAIL_WORDS,r'mountain\w*|pahad\w*|pahaad\w*|ghati|valley',r'daylight|morning|subah|din',r'move\w*|travel\w*|roll\w*|chalt\w*|chal rah\w*|guzar\w*')):return False
+ if has(r'person|people|aadmi|insaan|ladki|ladka|mahila|aurat|man|woman|child|passenger|driver|crew|bheed|crowd|log|station|bridge|tunnel|curve|curved|bend|tropical|amazon|snow|barf|rain|baarish|barish|storm|fog|kohra|night|raat|shaam|crash|collis\w*|derail\w*|wreck|accident|brak\w*|stop\w*|halt\w*|ruk\w*|parked|war|real|asli|darjeeling|himalaya\w*|flying scotsman|orient express|nahi|nahin|no|not|without|bina|two|three|multiple|do|teen|kai|many',sent):return False
+ return True
 def mountain_waterfall(sent):
  # Generic temperate mountain waterfall in daylight, no people or named site.
  if not all(has(w,sent) for w in (WATERFALL_WORDS,r'mountain\w*|pahad\w*|pahaad\w*|ghati|valley',r'daylight|morning|subah|din')):return False
@@ -135,6 +143,8 @@ def plan(raw,*,stationary=False):
    paved=paved_civilian_car(sent) if stationary and forced in (None,'truck','mountain') else False
    ocean=coastal_fishing_boat(sent) if stationary and forced in (None,'ship','sea') else False
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
+   steam_rail=mountain_steam_rail(sent) if stationary and forced in (None,'mountain','wheel') else False
+   if stationary and has(STEAM_RAIL_WORDS,sent) and not steam_rail:raise ValueError('Steam railway route verifies generic dry actor-free daylight mountain locomotive only')
    if stationary and has(WATERFALL_WORDS,sent) and not waterfall:raise ValueError('Waterfall route verifies generic actor-free dry daylight mountain waterfall only')
    vehicle_group=frame
    words=sent.split()
@@ -172,6 +182,9 @@ def plan(raw,*,stationary=False):
      shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
     if waterfall:
      shot.update(forced='mountain',scene='waterfall',waterfall_route='mountain-fall-v1',waterfall_group=vehicle_group,parked=False)
+    if steam_rail:
+     if wet:raise ValueError('Steam railway route requires dry terrain')
+     shot.update(forced='mountain',scene='wheel',steam_rail='mountain-steam-v1',rail_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

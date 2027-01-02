@@ -195,6 +195,9 @@ jobs:
       - name: Prepare one audited civilian fishing boat
         if: matrix.route == 'ocean'
         run: python three/prepare_ocean.py
+      - name: Prepare exact pinned civilian steam locomotive, tender and straight track
+        if: matrix.route == 'steam_rail'
+        run: python three/prepare_rail.py
       - name: Prepare exact pinned waterfall cliff textures
         if: matrix.route == 'waterfall'
         run: python three/prepare_waterfall.py

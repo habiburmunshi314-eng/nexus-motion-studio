@@ -591,3 +591,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+- Steam rail: Tevy v1 civilian steam locomotive, tender and straight track GLBs, CC0-1.0 individually pinned; original on-screen interpretation. The traction power and adhesion formulation is adapted from MIT deadronos/vibe-train-sim commit `14ac2848d6317f729cb61685e665d9d37970ce76`; included exact notice `licenses/vibe-train-sim-MIT.txt`. Details and SHA-256 pins: `rail_provenance.json`.

@@ -7,6 +7,7 @@ from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
 from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
 from waterfall_contract import verify_meta as waterfall_meta,verify_row as waterfall_row
+from rail_contract import verify_meta as steam_meta,validate_frame as steam_row,validate_step as steam_step
 from ocean_contract import verify_meta as ocean_meta,verify_row as ocean_row
 def plan_id(plan):
     return sha256(json.dumps(plan,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
@@ -28,7 +29,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};stand_hashes={};rail_shots={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};stand_hashes={};rail_shots={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     for m in ordered:
         if m.get('plan_id')!=target or m.get('start')!=next_frame or m.get('end',0)<=next_frame or m.get('end')>total or m.get('frames')!=m['end']-m['start'] or m.get('size')!=[1080,1920] or m.get('fps')!=30 or m.get('status')!='shard_rendered_lab':
@@ -42,7 +43,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall'):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail'):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -70,7 +71,19 @@ def validate_manifests(plan,manifests):
                 if q.get('distant_relief'):
                     ev=r.get('relief',{});
                     if r.get('distant_relief')!=q['distant_relief'] or ev.get('reliefGrid')!=[145,141] or ev.get('reliefCell')!=4 or ev.get('reliefIterations')!=12 or not isinstance(ev.get('reliefMassError'),(int,float)) or not 0<=ev['reliefMassError']<=.001 or not isinstance(ev.get('reliefMoved'),(int,float)) or ev['reliefMoved']<=0 or not isinstance(ev.get('reliefPeakDelta'),(int,float)) or ev['reliefPeakDelta']<=0:raise ValueError('Invalid distant relief report')
-                if route=='waterfall':
+                if route=='steam_rail':
+                    meta=r.get('steam_meta',{});sig=steam_meta(meta)
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('steam_rows')
+                    if r.get('actor') is not None or meta.get('seed')!=q['layout'] or meta.get('world')!='steam-rail-v1-'+str(q['layout'])+'-'+str(q['rail_group']) or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing native railway frame evidence')
+                    g=steam_groups.setdefault(route_world_key(q),{'sig':sig,'last':None})
+                    if g['sig']!=sig:raise ValueError('Steam railway asset/world changed across shards')
+                    prev=r.get('steam_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last']['pose'])):raise ValueError('Rail discontinuity across shards')
+                    for row,f in zip(rows,range(begin,end)):
+                        steam_row(row,f)
+                        if g['last'] is not None:steam_step(g['last']['steps'][-1],row['steps'][0])
+                        g['last']=row
+                elif route=='waterfall':
                     meta=r.get('waterfall_meta',{});sig=waterfall_meta(meta)
                     begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('waterfall_rows')
                     if r.get('actor') is not None or meta.get('seed')!=q['layout'] or meta.get('world')!='mountain-fall-v1-'+str(q['layout'])+'-'+str(q['waterfall_group']) or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing exact waterfall per-frame evidence')

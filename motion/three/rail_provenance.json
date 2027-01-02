@@ -1,0 +1,115 @@
+{
+  "scope": "Generic civilian historic steam locomotive with coal tender on a straight dry temperate mountain railway, no named train, no historic event reenactment; bounded illustrative traction and rolling proof, no certified railway dynamics.",
+  "source_code": {
+    "repository": "https://github.com/deadronos/vibe-train-sim",
+    "commit": "14ac2848d6317f729cb61685e665d9d37970ce76",
+    "license": "MIT",
+    "license_sha256": "dc3cf638fcc5a1ecef0734b6c687a517050ed102683d7b2756d13fbaeb06dd40",
+    "source_files": {
+      "src/rail/train.ts": "f497320712190a434e28233986cbaf7c1b094d18d33f62e8141e9f516ef1e482",
+      "src/render/trains.ts": "2495ac39d8f1a72f3c156e4a6965a708974978acf87a05565dc7a2cd869198ca"
+    },
+    "adapted": "speed/power tractive force and adhesion bound; original fixed-tick model, mesh-specific crank and geometry proof; no UI, audio, stock footage or game assets imported"
+  },
+  "models": [
+    {
+      "slug": "steam-locomotive",
+      "source": "https://tevy.dev/models/steam-locomotive",
+      "version": 1,
+      "license": "CC0-1.0",
+      "bytes": 2366492,
+      "triangles": 47990,
+      "sha256": "e28354896275f750d8bb7f40f4fbbd11ea5830e15867fa8e7e8db2c717cfd476",
+      "url": "https://tevy.dev/models/steam-locomotive/v1/lod0.glb"
+    },
+    {
+      "slug": "steam-tender",
+      "source": "https://tevy.dev/models/steam-tender",
+      "version": 1,
+      "license": "CC0-1.0",
+      "bytes": 2807604,
+      "triangles": 37924,
+      "sha256": "1788d781807643fd1ad50f7bca4352335ba5a662356d5d443dc4f5cdc1f5b8a8",
+      "url": "https://tevy.dev/models/steam-tender/v1/lod0.glb"
+    },
+    {
+      "slug": "rail-track-straight",
+      "source": "https://tevy.dev/models/rail-track-straight",
+      "version": 1,
+      "license": "CC0-1.0",
+      "bytes": 998460,
+      "triangles": 6120,
+      "sha256": "21f1a3025dc722c7463e67c0113cc7fbe1c2254606065e50de91d33d34e412ae",
+      "url": "https://tevy.dev/models/rail-track-straight/v1/lod0.glb"
+    }
+  ],
+  "environment": "Existing audited NEXUS Tevy CC0 vegetation and terrain textures; smoke original procedural particles, no music.",
+  "verification": {
+    "rendered_samples": [
+      {
+        "seed": 671492,
+        "frame": 0,
+        "sha256": "c339f6f829c80796bbc4867b5a7b636869ddad87897971222799ac339b2b52a4"
+      },
+      {
+        "seed": 671492,
+        "frame": 37,
+        "sha256": "7785a4a00edf476c0fd91bb555d601e8c7adc9e3d1f9f1f858f370da45464743"
+      },
+      {
+        "seed": 671492,
+        "frame": 75,
+        "sha256": "6cba1f20b47f1a79cde803a87fa446156da5174d09de14e007dfe2047b6d8757"
+      },
+      {
+        "seed": 671492,
+        "frame": 112,
+        "sha256": "0f9987901692ce9247a6c60f17ed559ed828a8222c0d14770018a77d5ed2b840"
+      },
+      {
+        "seed": 671492,
+        "frame": 150,
+        "sha256": "de5a680a3224f8597d62150205b43a76da3737fc92fc47b6bfd977745c28b8c6"
+      },
+      {
+        "seed": 1732887418,
+        "frame": 0,
+        "sha256": "44f8b098ccea90529c7ae81e6261b359b36d327b2d97ecf561a6a38954d02c37"
+      },
+      {
+        "seed": 1732887418,
+        "frame": 37,
+        "sha256": "f823edaaebafb9b783d8f85e542cc994a3bdf2dfd67fecef8e114ab14f74efed"
+      },
+      {
+        "seed": 1732887418,
+        "frame": 75,
+        "sha256": "d4d077a494ebad1b8fa1e59faf44d6beac571a02e6fe0f671606743b5069d606"
+      },
+      {
+        "seed": 1732887418,
+        "frame": 112,
+        "sha256": "2670178074f12eb65740b465def51f13638c008bdf1b3e9d6bf13568280dd5ec"
+      },
+      {
+        "seed": 1732887418,
+        "frame": 150,
+        "sha256": "fd655745605a4ba310b9bfcc93b5cd1b5ad763c2ccefaafdcd534812a1b649f5"
+      }
+    ],
+    "sample_size": [
+      540,
+      960
+    ],
+    "physics_ticks": 602,
+    "mesh_tread_rays": 240,
+    "actual_tread_gap_m": [
+      -0.00030789799516528493,
+      0.002148715280879898
+    ],
+    "rail_head_top_error_m": 2.8575342173597917e-06,
+    "max_wheel_center_gap_m": 5.340576170187461e-08,
+    "max_rod_length_error_m": 8.881784197001252e-16,
+    "scope_limit": "Straight daylight temperate route only. No derailment, braking, curves, full valve gear or historical reconstruction."
+  }
+}

@@ -1,0 +1,14 @@
+name: NEXUS - Generic mountain steam railway native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-steam-rail-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah pahaadi ghati mein bhaap ki train chalti hai."
+      smoke_frames: 1
