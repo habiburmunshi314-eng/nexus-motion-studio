@@ -1,0 +1,55 @@
+{
+  "status": "HOLD_actual_walk_pose",
+  "metrics": {
+    "maxRootXZError": 0,
+    "maxCutXZError": 0,
+    "maxPenetration": 2.842170943040401e-14,
+    "maxSupportGap": 2.842170943040401e-14,
+    "maxSwingGap": 0.05679829075552334,
+    "maxVerticalCorrectionFromRootGround": 0.020769616337034336,
+    "maxSlip": 0.16831115713688347,
+    "maxContactDrift": 0.16831115713688347,
+    "minStep": 0.037109360098838806,
+    "maxStep": 0.04492199420928955,
+    "commonContactSamples": 2315,
+    "doubleSupport": 39,
+    "singleSupport": 82,
+    "supportFrames": {
+      "left": 72,
+      "right": 88
+    },
+    "totalSoleSamples": 45980
+  },
+  "failures": [
+    {
+      "k": "maxSlip",
+      "value": 0.16831115713688347,
+      "limit": 0.022
+    },
+    {
+      "k": "maxContactDrift",
+      "value": 0.16831115713688347,
+      "limit": 0.055
+    }
+  ],
+  "source": {
+    "model": "aa224d151f61740dacb5b49c7c47b0eb7934ddb277a79c32b8030cdd99108d0f",
+    "anim": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76",
+    "tracks": 55,
+    "triangles": 8276,
+    "bones": 80,
+    "skinMeshes": 3,
+    "restMax": 0.0005232826098957327,
+    "clipDuration": 1.2000000476837158,
+    "stride": [
+      0,
+      0.00048828125,
+      1.4560546875
+    ],
+    "speed": 1.213378858034656,
+    "soleSamples": {
+      "left": 192,
+      "right": 188
+    }
+  }
+}
