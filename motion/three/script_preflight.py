@@ -44,10 +44,16 @@ def _summary(shots, tasks, meta):
         'quality_unknown': True,
     }
 
-def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False, strict_subject_coverage=False, semantic_route_hints=False, semantic_context=False):
+def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False, strict_subject_coverage=False, semantic_route_hints=False, semantic_context=False, reviewed_recipe=False):
+    if type(reviewed_recipe) is not bool:raise ValueError('Invalid reviewed recipe mode')
     if type(strict_subject_coverage) is not bool:raise ValueError('Invalid strict subject coverage mode')
     if type(semantic_route_hints) is not bool:raise ValueError('Invalid semantic route hints mode')
     def complete(report):
+        if reviewed_recipe and isinstance(raw,str) and raw.strip() and len(raw)<=30000:
+            from three.reviewed_scene_recipe_binding import propose_reviewed_recipe
+            # Private local diagnostics only. Keep generic routing and its hold
+            # unchanged; never rewrite or publish the caller's text.
+            report['reviewed_recipe']=propose_reviewed_recipe(raw)
         if semantic_route_hints:
             from three.semantic_route_hints import hint_manifest
             report['route_hints']=hint_manifest(raw,textured_lead=textured_lead,textured_forest=textured_forest)
@@ -137,10 +143,11 @@ def main():
     parser.add_argument('--strict-subject-coverage', action='store_true',help='Hold known unsupported subject/action requirements even if generic planning succeeds')
     parser.add_argument('--semantic-route-hints', action='store_true',help='Advisory local exact route/alias evidence; never changes captions, plan or status')
     parser.add_argument('--semantic-context', action='store_true',help='Opt-in immediately adjacent exact solo actor continuation; no caption rewriting')
+    parser.add_argument('--reviewed-recipe', action='store_true',help='Private local caption binding to an existing reviewed continuous source recipe; never live authorization')
     args = parser.parse_args()
     report = preflight(args.script.read_text(encoding='utf-8'),
                        textured_lead=args.textured_lead, textured_forest=args.textured_forest,
-                       semantic_synonyms=args.semantic_synonyms, strict_subject_coverage=args.strict_subject_coverage, semantic_route_hints=args.semantic_route_hints, semantic_context=args.semantic_context)
+                       semantic_synonyms=args.semantic_synonyms, strict_subject_coverage=args.strict_subject_coverage, semantic_route_hints=args.semantic_route_hints, semantic_context=args.semantic_context, reviewed_recipe=args.reviewed_recipe)
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report['status'] == 'plan_valid_not_rendered' else 2
 
