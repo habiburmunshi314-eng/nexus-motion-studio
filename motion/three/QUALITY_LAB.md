@@ -1,4 +1,16 @@
 # NEXUS quality lab (not main)
+
+## Read first — verified status as of 2027-01-02
+
+- NEXUS is a separate project from Content Factory. Main is not a testing workspace. Do not run historical diagnostic workflows for a new script or create one workflow per small test; use the existing bounded lab testing route/local tests. Never overwrite earlier verified source/pose receipts or approved outputs.
+- Goal: user supplies a new script; automatically plan distinct consistent characters, world, physically grounded action, and scene-specific camera. Full general-purpose premium script-to-video is **not** proven yet. Current evidence is two distinct exact script-driven native diagnostics, not a full video or all scene types.
+- Cedar M01 modern woodland technical proof: [source and receipts](script_native_combined_cedar_lab/README.md), commit `78ddaf5367e5dde1e9616c7061db79705dc2e435`. Verified actual 121 source pose ticks, 10 representative 1080x1920 native frames, exact actor/camera, physical sole/terrain and vegetation collision checks, native atlas and shader. Premium scenery HOLD. Density/far/LOD source is commit `7548be8d5ccf21959471840b13fba27db67c4ebd`.
+- Kapok F01 tropical technical proof: [source and receipts](script_native_combined_kapok_lab/README.md), commit `a8de5456f1fa1c5cd0434404445ada139294b1cd`. Distinct character, 121 corrected pose ticks, 721 rooted native understory plants, 10 actual native 1080x1920 frames, atlas/shader and skin/terrain/vegetation checks passed. Premium scenic composition and lighting remain HOLD. Tropical environment source commit `b535c7776c069b86bad7cb9ed1ab486c25a455f9`.
+- Do not rerender either prior diagnostic simply to prove it again. Existing actual frames have separate durable evidence; source-only lab commits do not include binary models, textures or PNGs. For new script use the exact reusable world/cast/terrain/physics gates, require genuine scene match and review 10–15 representative actual frames only. Unsupported actions/worlds/crowds stay HOLD instead of fake geometry. Keep user-facing NEXUS independent from MIND UNTIED/UNKNOWN DETECTIVE.
+- Next work: third distinct cast in a new scenic mountain script, better distant panorama and natural near/mid/far depth, historical script-world proof. Do not label technical visual checks as cinematic quality; full actual output is still pending.
+
+## Earlier technical lab details (historical context)
+# NEXUS quality lab (not main)
 This optional renderer consumes the existing story planner's output and
 produces a native 1080×1920 30fps H.264 MP4 with Hinglish captions and generated
 SFX only. The existing main workflow is untouched.
