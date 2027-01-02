@@ -1,0 +1,49 @@
+{
+  "files_sha256": {
+    "README.md": "e3559433ba37b268296e1285a38ee98b8281499cd81880cf18523053619205f9",
+    "proposal.json": "98fbd4399411a3029cc729d35ceb9cca0b3b37508b9046224da935927065990d",
+    "candidate.py": "42e1acea518b8c8aa2997ff199c16cd74f0d034a6d9e288e7e978aad83818573",
+    "test_candidate.py": "3b072bb2a4f7561b1e2ebfaff8b9ed8a6cce118adaa3b2be540addf0becec22d",
+    "gate.mjs": "2de74fcb05d70ceb6af3c554c5175dbfa57c6b3bede825c0e0c5d8ebc4e0462e",
+    "source_curve.mjs": "eb52e7f068dd621adc50a9535b1f36aaedb0e8bfe31ad1a788ef9c524530110d",
+    "run.py": "30855bae20189e95fb7cb5987bf18e7be121d7af88ff15209e22cdbc01354cb7",
+    "index.html": "96c47a2b19bfc1b1be7ff4b3e712d5db8a9f1c41ed46b4b08399d25bec382f0c",
+    "actual_mountain_pose_receipt.json.txt": "eec1aa34d121b51db25453baebfddc4faa9d18d940dd851a89aa560ff0c2b2b7",
+    "actual_mountain_boxes.json.txt": "07cb37b5ad88b5ae9abe6ea8223d35852933b0c37aae259424cfd63b73446da8",
+    "original_mountain_camera_hold.json.txt": "6bbb6df44a4165d12b0e45c2b66451e15bdc5dec8a7dd2ff47e5fe175032f0a3",
+    "scenic_camera.mjs": "833b941ce6679b84486907009461ca52852375ba1e3d7eda72ae81ae10290fa7",
+    "scenic_camera.test.mjs": "e644168d4b26639c41825ada907d11a765f4cd04c83b0b4febd2a88217a1f45e",
+    "camera_driver.mjs": "0c0cae513f81f20cd05105426c57b56ef8bd0244df22f2bcc100587f52877997",
+    "camera_index.html": "7545f54363bea6b95cb7c4afd1110334f91cda590a80e307c1722f7493316f9e"
+  },
+  "repo_source_sha256": {
+    "rocketbox_pins.json": "328457c9bfbe4199fa2bb58f097c493a45046442c2d34c3de865b08bc02e4642",
+    "rocketbox_walk_cast.mjs": "e3c64e381f9502d96d7dab58e3a75c437ac9396cdce980ce3a156be6fb926eb4",
+    "prepare_rocketbox.py": "8afc0d03caf3361f2cbb3ed578613844b461133ddf71ee5e9d9a825f9ad85751",
+    "notice/MICROSOFT-ROCKETBOX-MIT.md": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+    "notice/ROCKETBOX-THREEJS-MIT.md": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c",
+    "notice/ROCKETBOX-CREDITS.md": "05fc20126f73a3e03b963d53265854d0675213a65f02608d100cdcc1888f9d32",
+    "script_to_scene_intent.py": "342a9f97652aaf3663b81550a378693c83df6649deefc2c6b7eabee9ac05b2c7",
+    "script_cast_binding.py": "2a69a282cc8843c240bf8afb1566d277f0b66f938cd3f279c1119a6400c7f0d0",
+    "procedural_scene_intent.py": "442bb720d6ec3485c25ba960e629e6aee914c5e4ac06f52ac05ed33704102504",
+    "script_locomotion_lab/script_walk_speed_path.mjs": "b122af8f9156f8d4ebf83d4cb1be0330b587844becd3872bf3db34360d185e61",
+    "script_native_path_lab/path_gate.mjs": "f2a0640988555dfd3f333d8fe4644c668c47b48e26e9bbce9db1c075b34c36ef",
+    "procedural_world_terrain_lab/terrain.mjs": "91381fa6780884699e939a3df80bf11704541b8828dff7444b2c91456f451098",
+    "landscape.mjs": "8b63d1dc7684d066da85f4adf5a176991c839f3ff911e7c9287ab01fc5688118"
+  },
+  "assets": {
+    "rocketbox-anims-male.glb": {
+      "bytes": 1532740,
+      "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887"
+    },
+    "Male_Adult_12.mid.glb": {
+      "bytes": 995996,
+      "sha256": "4fe5f281d0f15e50760e149c2526778a5a6b8a5f1633a381adf212d6e5b82aab"
+    }
+  },
+  "model_range_bytes": 1923962,
+  "animation_reused": true,
+  "status": "actual_source_pose_pass_camera_pending",
+  "rasterCount": 0,
+  "renderAuthorized": false
+}
