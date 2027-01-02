@@ -19,7 +19,7 @@ _EN_ERA={"prehistoric":"prehistoric","ancient":"ancient","medieval":"medieval",
          "early modern":"early_modern","modern":"modern"}
 _HI_ERA={"aadim":"prehistoric","pracheen":"ancient","prachin":"ancient",
          "madhyakaleen":"medieval","aadhunik":"modern","adhunik":"modern"}
-_EN_BIOME={"dense tropical forest":"tropical_forest","tropical forest":"tropical_forest",
+_EN_BIOME={"tropical highland valley":"tropical_forest","dense tropical forest":"tropical_forest","tropical forest":"tropical_forest",
            "dense jungle":"tropical_forest","jungle":"tropical_forest",
            "dense woodland":"temperate_forest","woodland":"temperate_forest",
            "temperate forest":"temperate_forest","forest":"temperate_forest",
@@ -104,6 +104,8 @@ def _world_from(m,story_id,index,roman):
     extent,distance=_SCALE[scale]
     detail={"tropical_forest":(.89,36),"temperate_forest":(.72,22),"mountains":(.35,160),"grassland":(.12,12)}
     veg,relief=detail[biome]
+    # Explicit narrowly recognized highland forest profile; plain jungle unchanged.
+    if not roman and d["biome"]=="tropical highland valley":veg,relief=.83,260
     if "dense" in d["biome"] or "ghan" in d["biome"]:veg=min(.98,veg+.08)
     water={None:"none","stream":"stream","pond":"pond","dhaara":"stream","talab":"pond"}[d["water"]]
     sky={None:"day","in daylight":"day","under overcast skies":"overcast","at dusk":"dusk",

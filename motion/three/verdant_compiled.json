@@ -1,0 +1,308 @@
+{
+  "adapter_version": "script-to-procedural-intent-v1",
+  "source_sha256": "d11ebc39c7c59a0550ed8875f3536110c15c02f88dfb5035e9e62d87e63a4b03",
+  "intent": {
+    "version": "procedural-scene-intent-v1",
+    "story_id": "story-d11ebc39c7c59a0550ed8875",
+    "fps": 30,
+    "worlds": [
+      {
+        "id": "verdant",
+        "seed": 2098952104,
+        "biome": "tropical_forest",
+        "era": "modern",
+        "extent_m": 100,
+        "distance_m": 2600,
+        "relief_m": 260,
+        "vegetation_cover": 0.83,
+        "water": "none",
+        "sky": "day",
+        "objects": []
+      }
+    ],
+    "actors": [
+      {
+        "id": "actor-b89927c97f86d83e",
+        "style": "realistic",
+        "body": "average",
+        "height_m": 1.607,
+        "age_band": "young_adult",
+        "palette": "ochre",
+        "hair": "bald",
+        "face_detail": "fine",
+        "seed": 2214596
+      }
+    ],
+    "shots": [
+      {
+        "id": "shot-001",
+        "world_id": "verdant",
+        "transition": "cut",
+        "caption": "In a wide modern tropical highland valley called verdant, Soren walks forward for 2 seconds.",
+        "ticks": 60,
+        "cast": [
+          {
+            "actor_id": "actor-b89927c97f86d83e",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    0
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                }
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "dolly",
+          "focal_mm": 35,
+          "start_m": [
+            3.3,
+            2.0,
+            -3.35
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      },
+      {
+        "id": "shot-002",
+        "world_id": "verdant",
+        "transition": "continuous",
+        "caption": "Soren walks forward for 2 seconds.",
+        "ticks": 60,
+        "cast": [
+          {
+            "actor_id": "actor-b89927c97f86d83e",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    4.6
+                  ],
+                  "yaw_rad": 0
+                }
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "fixed",
+          "focal_mm": 35,
+          "start_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      }
+    ]
+  },
+  "compiled": {
+    "version": "procedural-scene-intent-v1",
+    "story_id": "story-d11ebc39c7c59a0550ed8875",
+    "fps": 30,
+    "total_ticks": 120,
+    "input_sha256": "291aa386a5e4d85657edf151f6b565480e0de4c19f2285941036b13b04ad1537",
+    "worlds": {
+      "verdant": {
+        "id": "verdant",
+        "seed": 2098952104,
+        "biome": "tropical_forest",
+        "era": "modern",
+        "extent_m": 100,
+        "distance_m": 2600,
+        "relief_m": 260,
+        "vegetation_cover": 0.83,
+        "water": "none",
+        "sky": "day",
+        "objects": []
+      }
+    },
+    "actors": {
+      "actor-b89927c97f86d83e": {
+        "id": "actor-b89927c97f86d83e",
+        "style": "realistic",
+        "body": "average",
+        "height_m": 1.607,
+        "age_band": "young_adult",
+        "palette": "ochre",
+        "hair": "bald",
+        "face_detail": "fine",
+        "seed": 2214596
+      }
+    },
+    "shots": [
+      {
+        "id": "shot-001",
+        "world_id": "verdant",
+        "world_sha256": "dedb5c41746dc21879580d287f70851bb98f9a584691a6851e7fa86fd799e194",
+        "transition": "cut",
+        "caption": "In a wide modern tropical highland valley called verdant, Soren walks forward for 2 seconds.",
+        "start_tick": 0,
+        "end_tick": 60,
+        "world_start_tick": 0,
+        "world_end_tick": 60,
+        "cast": [
+          {
+            "actor_id": "actor-b89927c97f86d83e",
+            "design_sha256": "783318c9e1585d51d230eecfb98a262d4de49c0babc1f0e7ad44036c0f0187f0",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    0
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                },
+                "start_tick": 0,
+                "end_tick": 60
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "dolly",
+          "focal_mm": 35,
+          "start_m": [
+            3.3,
+            2.0,
+            -3.35
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      },
+      {
+        "id": "shot-002",
+        "world_id": "verdant",
+        "world_sha256": "dedb5c41746dc21879580d287f70851bb98f9a584691a6851e7fa86fd799e194",
+        "transition": "continuous",
+        "caption": "Soren walks forward for 2 seconds.",
+        "start_tick": 60,
+        "end_tick": 120,
+        "world_start_tick": 60,
+        "world_end_tick": 120,
+        "cast": [
+          {
+            "actor_id": "actor-b89927c97f86d83e",
+            "design_sha256": "783318c9e1585d51d230eecfb98a262d4de49c0babc1f0e7ad44036c0f0187f0",
+            "actions": [
+              {
+                "kind": "walk",
+                "ticks": 60,
+                "start": {
+                  "xz_m": [
+                    0,
+                    2.3
+                  ],
+                  "yaw_rad": 0
+                },
+                "end": {
+                  "xz_m": [
+                    0,
+                    4.6
+                  ],
+                  "yaw_rad": 0
+                },
+                "start_tick": 0,
+                "end_tick": 60
+              }
+            ]
+          }
+        ],
+        "camera": {
+          "kind": "fixed",
+          "focal_mm": 35,
+          "start_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "end_m": [
+            2.9,
+            1.9,
+            -2.85
+          ],
+          "look_at_m": [
+            0,
+            1.05,
+            1.15
+          ]
+        }
+      }
+    ],
+    "status": "intent_compiled_native_review_required",
+    "render_authorized": false,
+    "required_native_evidence": [
+      "procedural_geometry_and_material_manifest",
+      "actual_terrain_surface_and_object_support",
+      "stable_actor_mesh_wardrobe_and_rig_hashes",
+      "actual_world_object_persistence",
+      "actor_motion_ground_contact_and_collision",
+      "native_pose_transition_and_no_teleport",
+      "camera_target_visibility_and_clearance",
+      "representative_frame_visual_review",
+      "source_and_asset_license_manifest"
+    ]
+  },
+  "native_render_authorized": false
+}
