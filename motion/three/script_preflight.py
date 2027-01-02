@@ -1,0 +1,86 @@
+"""Read-only planning diagnostics: no render, downloads, or script publication.
+
+Use the exact current NEXUS lab planner (full duration, not smoke caps).
+A successful plan is a routing/continuity check, not evidence that a video
+has been rendered or that the visual quality is acceptable.
+"""
+from __future__ import annotations
+import argparse
+from collections import Counter
+import json
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+from plan_lab_job import build
+
+MAX_DIAGNOSTICS = 32
+
+def _summary(shots, tasks, meta):
+    counts = Counter()
+    frames_by_route = Counter()
+    actors = {}
+    for q, route in zip(shots, meta['routes']):
+        counts[route] += 1
+        frames_by_route[route] += q['frames']
+        profile = q.get('actor_profile')
+        if profile:
+            entry = actors.setdefault(profile['id'], {'shots': 0, 'source_assets': set()})
+            entry['shots'] += 1
+            if q.get('rocketbox_asset'):
+                entry['source_assets'].add(q['rocketbox_asset'])
+    return {
+        'status': 'plan_valid_not_rendered',
+        'plan_id': meta['plan_id'],
+        'fps': 30,
+        'frames': meta['frames'],
+        'shots': len(shots),
+        'shards': len(tasks),
+        'largest_shard_frames': max(t['end'] - t['start'] for t in tasks),
+        'routes': {r: {'shots': counts[r], 'frames': frames_by_route[r]} for r in sorted(counts)},
+        'actors': {a: {'shots': v['shots'], 'source_assets': sorted(v['source_assets'])}
+                   for a, v in sorted(actors.items())},
+        'generic_routes': sorted(r for r in counts if r in ('procedural', 'grounded', 'crowd')),
+        'quality_unknown': True,
+    }
+
+def preflight(raw, *, textured_lead=False, textured_forest=False, semantic_synonyms=False):
+    flags = dict(textured_lead=textured_lead, textured_forest=textured_forest, semantic_synonyms=semantic_synonyms)
+    try:
+        return _summary(*build(raw, **flags))
+    except ValueError as error:
+        # Separate line diagnostics are explicitly non-authoritative. A
+        # multi-line story may fail identity/world continuity even if every
+        # line can plan by itself. Never silently drop those failed lines.
+        report = {'status': 'plan_rejected', 'reason': str(error), 'quality_unknown': True,
+                  'diagnostic_scope': 'independent lines; not a replacement full plan', 'lines': []}
+        if not isinstance(raw, str) or len(raw) > 30000:
+            return report
+        lines = [(i, line.strip()) for i, line in enumerate(raw.replace('|','\n').splitlines(), 1)
+                 if line.strip() and not line.lstrip().startswith('#')]
+        for index, line in lines[:MAX_DIAGNOSTICS]:
+            try:
+                info = _summary(*build(line, **flags))
+                row = {'line': index, 'status': 'isolated_plan_valid', 'routes': list(info['routes'])}
+            except ValueError as issue:
+                row = {'line': index, 'status': 'isolated_plan_rejected', 'reason': str(issue)}
+            report['lines'].append(row)
+        if len(lines) > MAX_DIAGNOSTICS:
+            report['omitted_line_diagnostics'] = len(lines)-MAX_DIAGNOSTICS
+        return report
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('script', type=Path, help='Local user-authorized UTF-8 script (not uploaded)')
+    parser.add_argument('--textured-lead', action='store_true')
+    parser.add_argument('--textured-forest', action='store_true')
+    parser.add_argument('--semantic-synonyms', action='store_true')
+    args = parser.parse_args()
+    report = preflight(args.script.read_text(encoding='utf-8'),
+                       textured_lead=args.textured_lead, textured_forest=args.textured_forest,
+                       semantic_synonyms=args.semantic_synonyms)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if report['status'] == 'plan_valid_not_rendered' else 2
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,16 @@
+name: NEXUS - Explicit ferry to fictional fort mixed world smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-cross-world-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: |-
+        Subah shaant samundari tat par car ferry chalti hai.
+        A fictional old stone fort courtyard in daylight.
+      smoke_frames: 1

@@ -5,6 +5,8 @@ import re,math
 VERSION='modular-fort-courtyard-v1'
 POS=re.compile(r'^(?:a |an )?(?:fictional|illustrative) (?:old |colonial )?stone (?:fort|fortress|castle) courtyard(?: with (?:an? )?(?:arched gate|ramparts))? in daylight[.!]?$',re.I)
 NEG=re.compile(r'\b(?:no|not|without|nahi|nahin|modern|ruined|destroyed|war|battle|snow|rain|wet|night|people|person|crowd|army|soldiers?|man|woman|child|children|walking|running)\b',re.I)
+def fort_requested(text):
+ return isinstance(text,str) and POS.fullmatch(text.strip()) is not None and not NEG.search(text)
 def eligible(q):
  return bool(q.get('scene')=='card' and q.get('location')=='card' and q.get('light')=='day' and q.get('actor_profile') is None and q.get('crowd_count')==0 and not q.get('wet') and not q.get('parked') and q.get('camera') in ('push','arc','pull') and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151 and POS.search(q.get('text','').strip()) and not NEG.search(q.get('text','')))
 def select_fort(shots):

@@ -4,6 +4,7 @@ from pathlib import Path
 import locations
 import scene_identity
 from three.windmill_selector import windmill_requested,windmill_claim,windmill_fields
+from three.fort_contract import fort_requested
 from three.rocketbox_contract import generic_gesture, fixed_door_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
@@ -236,6 +237,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False):
     parked=has(r'parked|khad[ia]|ruki|ruka|stationary|stopped|band|nahi chali|nahi chal',sent)
     if kind in ('disc','truck') and has(r'udne|udti|flying away|takeoff|take off',sent) and not forced:kind='card'
     shot=dict(clause=sent if count==1 else txt,forced=forced,text=txt,scene=kind,start=frame,frames=frames,wet=wet,parked=parked)
+    if stationary and forced in (None,'card') and fort_requested(sent) and count==1:
+     shot.update(forced='card',scene='card',_fort_request=True)
     if requested_run(sent):shot['gait']='run'
     if interior:
      # Whole-sentence visual meaning survives caption segmentation.
