@@ -696,3 +696,6 @@ Explicit misty forested mountain panorama wording, e.g. “Subah dhund bhara pah
 
 ### Civilian regional turboprop over a hilly coast (lab candidate)
 Explicit generic clear daylight regional turboprop flight above a hilly coast selects `civilian_aircraft`, e.g. "Subah pahaadi samundari tat par regional turboprop udta hai.". The exact CC0 Tevy v1 model has 64,325 triangles and animated authored propeller/control pivots, with original bounded 60 Hz cinematic motion, deterministic 151-frame limit and per-frame actual pose evidence. The three gear assemblies are visually omitted in cruise with source doors closed; no simulated gear folding, cabin, named aircraft, accident, or flight-performance certification. Source pin and license in `turboprop_provenance.json`.
+
+### Historical market fabric (lab)
+Explicit fictional empty medieval market in dry daylight with hanging banners or awnings selects contextual `market_cloth` instead of the generic street. Existing audited historical buildings, paving and distant hills plus original stalls and fabric; 12 actual previews across two script-derived seeds, 3,816 stall physics tick checks, 68 anchors and 32 contact feet verified. No crowds, garment, indoor curtain or actual named market claim. Exact scope and proof in `market_cloth_provenance.md`.

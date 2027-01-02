@@ -597,3 +597,5 @@ SOFTWARE.
 - Selective valley mist: original NEXUS WebGL density integral inspired by Aekasha's height fog (JarSeal/Kai Forsman, Apache-2.0, exact reviewed commit `14540e507422a3e15b6978f22eeadeb15bc0e405`). Source/license/NOTICE pins in `scenic_mist_provenance.md`; exact license and notice in `licenses/aekasha-*.txt`; no imported media.
 
 - Civilian regional turboprop: original Tevy v1 GLB, CC0 1.0; publisher and embedded rights verified; SHA-256 pin in `turboprop_provenance.json`. Source model only; original kinematic motion, procedural landscape and sky, no imported audio.
+
+- Contextual market cloth uses the already audited Roamwright historical environment and the original NEXUS fixed-tick cloth kernel; source context and exact limits in `market_cloth_provenance.md`. Original stalls, ornaments and fabric textures, no imported stock media or music.

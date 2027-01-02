@@ -225,7 +225,7 @@ jobs:
         if: matrix.route == 'dune'
         run: python three/prepare_dunes.py
       - name: Verify exact civilian historical town source
-        if: matrix.route == 'historical'
+        if: matrix.route == 'historical' || matrix.route == 'market_cloth'
         run: python three/prepare_roamwright_town.py
       - name: Prepare audited quiet city source
         if: matrix.route == 'city'

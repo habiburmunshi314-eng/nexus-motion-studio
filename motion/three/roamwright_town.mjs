@@ -69,3 +69,6 @@ window.drawFrame=(q,i,offset)=>{
  const v=q.camera==='arc'?1:q.camera==='pull'?2:0,r=window.frame(n,v);
  return {...r,actor:null,townSeed:seed,time:n/30,townHouses:list.length,townProps:goods.length};
 };
+// Reusable checked world for lab-only civilian market cloth composition.
+// Existing historical no-cast setup and frame functions stay unchanged.
+export const townContext={renderer,scene,camera,world,stuffs,seed,paving,meta:window.meta};

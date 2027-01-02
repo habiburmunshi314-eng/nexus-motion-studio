@@ -1,5 +1,6 @@
 """Explicit lab-only routing; never replace an unsupported story with random visuals."""
 from scenic_mist_contract import validate_scenic_mist
+from market_cloth_selector import market_eligible
 def interior_eligible(q):
     return (q.get('scene')=='room' and q.get('location')=='room' and q.get('interior_kind') in ('kitchen','gallery','hall') and q.get('coastal_interior') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0)
 def planet_eligible(q):
@@ -33,6 +34,9 @@ def civilian_aircraft_eligible(q):
     return q.get('scene')=='plane' and q.get('location')=='mountain' and q.get('civilian_aircraft')=='regional-turboprop-v1' and isinstance(q.get('aircraft_group'),int) and not isinstance(q['aircraft_group'],bool) and q['aircraft_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def resolve_route(q,backend):
     validate_scenic_mist(q,backend)
+    if any(q.get(k) is not None for k in ('market_cloth_route','market_cloth_roles','market_cloth_group')):
+        if backend in ('mixed','market_cloth') and market_eligible(q):return 'market_cloth'
+        raise ValueError('Unsupported fictional historical market cloth route')
     if q.get('civilian_aircraft') is not None or q.get('aircraft_group') is not None:
         if backend in ('mixed','civilian_aircraft') and civilian_aircraft_eligible(q):return 'civilian_aircraft'
         raise ValueError('Unsupported civilian regional turboprop flight route')
@@ -82,6 +86,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('market_cloth_route') is not None:return ('market_cloth',q.get('layout'),q.get('market_cloth_group'),tuple(q.get('market_cloth_roles') or ()))
     if q.get('civilian_aircraft') is not None:return ('civilian_aircraft',q.get('layout'),q.get('aircraft_group'),q.get('civilian_aircraft'))
     if q.get('steam_rail') is not None:return ('steam_rail',q.get('layout'),q.get('rail_group'),q.get('steam_rail'))
     if q.get('waterfall_route') is not None:return ('waterfall',q.get('layout'),q.get('waterfall_group'),q.get('waterfall_route'))
@@ -107,9 +112,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'market_cloth':120}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

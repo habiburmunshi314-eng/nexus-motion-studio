@@ -3,6 +3,7 @@ import re,math,json,os
 from pathlib import Path
 import locations
 import scene_identity
+from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
 'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
 'satellite':r'satellites?|upgrah|upagrah|orbiter',
@@ -149,6 +150,8 @@ def plan(raw,*,stationary=False):
    paved=paved_civilian_car(sent) if stationary and forced in (None,'truck','mountain') else False
    ocean=coastal_fishing_boat(sent) if stationary and forced in (None,'ship','sea') else False
    waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
+   cloth_roles=market_cloth_roles(sent) if stationary and forced in (None,'city') else ()
+   if stationary and market_cloth_claim(sent) and not cloth_roles:raise ValueError('Market cloth route verifies fictional empty daylight historical awnings/banners only')
    steam_rail=mountain_steam_rail(sent) if stationary and forced in (None,'mountain','wheel') else False
    civilian_aircraft=mountain_coastal_turboprop(sent) if stationary and forced in (None,'plane','mountain') else False
    if stationary and has(CIVILIAN_AIRCRAFT_WORDS,sent) and not civilian_aircraft:raise ValueError('Civilian turboprop route verifies generic dry daylight hilly coast flight only')
@@ -182,6 +185,8 @@ def plan(raw,*,stationary=False):
      shot.update(forced='city',scene='city',quiet_city=True)
     if historical:
      shot.update(forced='city',scene='city',historical_town=True)
+    if cloth_roles:
+     shot.update(market_fields(sent,wet=wet,group=vehicle_group))
     if dunes:
      shot.update(forced='desert',scene='desert',dune_illustration=True)
     if paved:
