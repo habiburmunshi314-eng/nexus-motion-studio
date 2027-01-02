@@ -326,3 +326,20 @@ physics. New proof rejects backwards motion, excessive sink, missing
 wheel contacts, and hull contact. No driver, decorative ruts, external
 models, proprietary footage or audio. This is a reusable technical
 component, not a premium cinematic vehicle shot or full vehicle route.
+
+### Public native textured cast, city and dunes proof passed
+Run 53237873402 completed plan, roster, all five shard renders and join.
+Downloaded artifact SHA256
+0e1d8a4f8141833a4a4c6c0699a87046f893db85b72c172f06e773c0676bbb78;
+MP4 SHA c252e260eaa30d90c772fb756746d5a0f48832d97cd72ec5df698bbdc4168044.
+Independent full decode: 1080x1920, H.264, 30fps, 15 frames, exact .5s AAC.
+Same high-detail lead model SHA 962ed5166e14ae8c08843aabd5e59a5889d18e6ba4bbfc23ca757f56e380b3e9
+across solo, 32-background-person crowd, and later solo. Same fitted
+male_casualsuit03 outfit; min crowd spacing 1.537m, max sole gap .002862m,
+no contacts. Actual city seed 3210947693, .1s world clock, zero contacts;
+dune seed 1379742504, 24.024m clearance. All five decoded images viewed.
+Enable high-detail civilian lead by default on lab script push and manually
+dispatched lab jobs; old known recovery proof retains the false workflow-call default
+for comparability. This is route/cast continuity proof, *not* a 40-second
+premium quality or performance approval. City native software render
+cost is still high (205.93s for three frames including setup).

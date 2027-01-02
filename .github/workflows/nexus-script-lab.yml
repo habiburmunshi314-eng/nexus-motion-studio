@@ -25,9 +25,9 @@ on:
         type: number
         default: 0
       textured_lead:
-        description: 'Opt-in high-detail fitted civilian lead (lab)'
+        description: 'High-detail fitted civilian lead (lab); disable for comparison only'
         type: boolean
-        default: false
+        default: true
   push:
     branches: [quality-cast-lab-20270102]
     paths: ['script.txt']
@@ -57,7 +57,7 @@ jobs:
         env:
           NEXUS_LAB_SCRIPT: ${{ inputs.script }}
           NEXUS_SMOKE_FRAMES: ${{ inputs.smoke_frames || 0 }}
-          NEXUS_TEXTURED_LEAD: ${{ inputs.textured_lead || false }}
+          NEXUS_TEXTURED_LEAD: ${{ (github.event_name == 'push' && github.workflow == 'NEXUS - Automatic native script lab') || inputs.textured_lead }}
         run: python three/plan_lab_job.py
       - uses: actions/upload-artifact@v4
         with:
@@ -99,7 +99,7 @@ jobs:
         run: python three/prepare_humans.py
       - name: Generate one unique immutable story roster
         env:
-          NEXUS_TEXTURED_LEAD: ${{ inputs.textured_lead || false }}
+          NEXUS_TEXTURED_LEAD: ${{ (github.event_name == 'push' && github.workflow == 'NEXUS - Automatic native script lab') || inputs.textured_lead }}
         run: python three/prepare_story_assets.py output/script.txt output/plan.json
       - uses: actions/upload-artifact@v4
         with:
