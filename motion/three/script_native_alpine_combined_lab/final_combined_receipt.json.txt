@@ -1,0 +1,224 @@
+{
+  "status": "actual_combined_skin_geometry_pass_quality_review_required",
+  "renderAuthorized": false,
+  "rasterCount": 0,
+  "worldId": "alpine",
+  "actorId": "actor-1956364835884165",
+  "sourceCurveSha256": "bb9a994ca3c531749d71a6c4ce0a4e34cace95501dcde6735b1ec73295d2c77e",
+  "metrics": {
+    "maxActorBoundsError": 0,
+    "totalActualSkinVertices": 489203,
+    "totalActualSkinTriangles": 813362,
+    "maxSkinTerrainPenetration": 3.3306690738754696e-16,
+    "minSkinTerrainGap": -3.3306690738754696e-16,
+    "maxCameraActualFrameError": 0,
+    "minActorFrameMargin": 0.3652999478036426,
+    "minCameraGround": 1.7999999999999998,
+    "groundProbes": 489324,
+    "maxGroundRayError": 4.96269692007445e-14,
+    "exactSkinGroundTriangles": 813362,
+    "exactSkinGroundOverlapPolygons": 5980,
+    "maxTriangleGroundPenetration": 3.3306690738754696e-16,
+    "triangleAboveTerrainFastReject": 807525,
+    "staticMeshes": 10,
+    "staticInstances": 2064,
+    "staticTriangles": 257496,
+    "candidateTriangles": 26185,
+    "skinAABBTests": 0,
+    "sightTests": 1502078,
+    "camTests": 0,
+    "skinCollisionCandidates": 0,
+    "sightOcclusionCandidates": 0,
+    "cameraCollisionCandidates": 0
+  },
+  "forestStats": {
+    "geometryPass": true,
+    "reasons": [],
+    "panorama": {
+      "geometryPass": true,
+      "changed": 23432,
+      "protectedVertices": 1849,
+      "protectedM": 30,
+      "maxProtectedError": 0,
+      "nearSamples": 121,
+      "maxNearSampleError": 0,
+      "rayError": 9.237055564881302e-14,
+      "actualRayCount": 121,
+      "actualRelief": 160,
+      "maxSlope": 1.3462055440529825,
+      "rootSourceUnchanged": true,
+      "worldSeed": 1001454887,
+      "triangles": 48672,
+      "vertices": 25281,
+      "seamVertices": 632
+    },
+    "scatter": {
+      "geometryPass": true,
+      "grass": 2039,
+      "rocks": 25,
+      "grassTris": 79896,
+      "rockTris": 177600,
+      "triangles": 257496,
+      "combinedTerrainTriangles": 306168,
+      "shadowTriangles": 177600,
+      "grassBands": [
+        218,
+        759,
+        1062
+      ],
+      "candidates": 2039,
+      "rootProbes": 32135,
+      "actualRays": 151,
+      "maxRayError": 1.3106182805699973e-13,
+      "maxRootFloat": 0,
+      "minRoute": 0.054195652986413156,
+      "minSight": 0.01841101761186792,
+      "rejected": {
+        "slope": 0,
+        "route": 62,
+        "sight": 83,
+        "seat": 8,
+        "rocks": 63,
+        "frustum": 6381
+      },
+      "actualViews": 121,
+      "proceduralSource": "cd8dfc89f6025c0b14b83dc206132b7f8542a41c",
+      "rockModels": [
+        {
+          "species": "Granite Boulder",
+          "triangles": 23232,
+          "texture": 128,
+          "rootVertices": 752
+        },
+        {
+          "species": "Banded Gneiss",
+          "triangles": 23232,
+          "texture": 128,
+          "rootVertices": 329
+        },
+        {
+          "species": "Slate Slab",
+          "triangles": 3072,
+          "texture": 128,
+          "rootVertices": 92
+        },
+        {
+          "species": "Granite Boulder",
+          "triangles": 3072,
+          "texture": 128,
+          "rootVertices": 47
+        },
+        {
+          "species": "Banded Gneiss",
+          "triangles": 3072,
+          "texture": 128,
+          "rootVertices": 72
+        }
+      ],
+      "staticNoWind": true
+    },
+    "qualityCaveats": [
+      "Static native grass and rocks, no wind deformation",
+      "No visual grade until representative review"
+    ]
+  },
+  "failures": [],
+  "environmentHolds": [],
+  "collisionExamples": [],
+  "occlusionExamples": [],
+  "cameraExamples": [],
+  "scope": "conservative actual source full skin AABB exclusion against static transformed forest triangles; convex hull of eye plus actual skin AABB protects all actor sight rays; whole skin triangle/terrain overlap clipping and vertex test; no wind shader deformation, no raster or production visual claim",
+  "actualCombinedFarRays": [
+    {
+      "tick": 0,
+      "count": 49,
+      "far100Ratio": 0.2857142857142857,
+      "far300Ratio": 0.14285714285714285,
+      "skyRatio": 0,
+      "maxDepth": 598.4715821517816,
+      "blocked": 0
+    },
+    {
+      "tick": 15,
+      "count": 49,
+      "far100Ratio": 0.2857142857142857,
+      "far300Ratio": 0.14285714285714285,
+      "skyRatio": 0,
+      "maxDepth": 597.52995448426,
+      "blocked": 0
+    },
+    {
+      "tick": 30,
+      "count": 49,
+      "far100Ratio": 0.2857142857142857,
+      "far300Ratio": 0.14285714285714285,
+      "skyRatio": 0,
+      "maxDepth": 596.6430842101503,
+      "blocked": 0
+    },
+    {
+      "tick": 45,
+      "count": 49,
+      "far100Ratio": 0.2857142857142857,
+      "far300Ratio": 0.14285714285714285,
+      "skyRatio": 0,
+      "maxDepth": 595.7345999235043,
+      "blocked": 0
+    },
+    {
+      "tick": 59,
+      "count": 49,
+      "far100Ratio": 0.2857142857142857,
+      "far300Ratio": 0.14285714285714285,
+      "skyRatio": 0,
+      "maxDepth": 594.9209140148295,
+      "blocked": 0
+    },
+    {
+      "tick": 60,
+      "count": 49,
+      "far100Ratio": 0.24489795918367346,
+      "far300Ratio": 0.04081632653061224,
+      "skyRatio": 0.1836734693877551,
+      "maxDepth": 352.7398211704003,
+      "blocked": 0
+    },
+    {
+      "tick": 75,
+      "count": 49,
+      "far100Ratio": 0.24489795918367346,
+      "far300Ratio": 0.04081632653061224,
+      "skyRatio": 0.1836734693877551,
+      "maxDepth": 355.71758972943644,
+      "blocked": 0
+    },
+    {
+      "tick": 90,
+      "count": 49,
+      "far100Ratio": 0.24489795918367346,
+      "far300Ratio": 0.04081632653061224,
+      "skyRatio": 0.1836734693877551,
+      "maxDepth": 356.7343194703768,
+      "blocked": 0
+    },
+    {
+      "tick": 105,
+      "count": 49,
+      "far100Ratio": 0.24489795918367346,
+      "far300Ratio": 0.04081632653061224,
+      "skyRatio": 0.1836734693877551,
+      "maxDepth": 356.8633921331816,
+      "blocked": 0
+    },
+    {
+      "tick": 120,
+      "count": 49,
+      "far100Ratio": 0.24489795918367346,
+      "far300Ratio": 0.04081632653061224,
+      "skyRatio": 0.1836734693877551,
+      "maxDepth": 357.41479724685536,
+      "blocked": 0
+    }
+  ],
+  "actualCombinedFarPass": true
+}

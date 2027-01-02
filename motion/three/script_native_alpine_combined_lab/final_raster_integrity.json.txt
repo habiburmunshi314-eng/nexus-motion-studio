@@ -1,0 +1,206 @@
+{
+  "frames": [
+    {
+      "name": "tick-000.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "9eba7b8cf4e4eafd7f127972eb74ec1eda1bef6ad0d3d82f293d3f2e4807dbcf",
+      "sampleColors": 7273
+    },
+    {
+      "name": "tick-012.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "840b5f116335cfe537103d5245fc036cbe5a20cc2f754a7faae4e65177af0a39",
+      "sampleColors": 7197
+    },
+    {
+      "name": "tick-024.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "eae01efda9f129f6e4e5468fd61c5dbba3051d3b0dba0efb7a9a429b60cdf316",
+      "sampleColors": 7213
+    },
+    {
+      "name": "tick-036.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "d21d916eb9a0da841b16d686a6c6591af2e66180d6ea66eaccc56c30b9f32506",
+      "sampleColors": 7262
+    },
+    {
+      "name": "tick-048.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "41a7efacdee5f3f6d8ffc9c2133d69cc8a588da1eeba2efe4019c40b806bff11",
+      "sampleColors": 7252
+    },
+    {
+      "name": "tick-059.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "77648f0432c7c4cf4fd952461ab1d364e863b7788caabd8a63723914398e4124",
+      "sampleColors": 7307
+    },
+    {
+      "name": "tick-060.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "287e14d2a72ae405d44a516abd4c372321e42c7015382e3911c648bb1e4353c5",
+      "sampleColors": 10059
+    },
+    {
+      "name": "tick-072.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "d1b8fb5bd8b4fc64c5510742d42850024296da82dbe4839fb1b44b3b69091676",
+      "sampleColors": 10180
+    },
+    {
+      "name": "tick-096.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "52d85f7bf235e264153b7517e6787669ffe95091be3a739de4247bc121802858",
+      "sampleColors": 10591
+    },
+    {
+      "name": "tick-119.png",
+      "width": 1080,
+      "height": 1920,
+      "sha256": "e35d04e6daf76fd3366fbadc25a0f3f8893f93ab13465d4bcb6f6efea925d1d4",
+      "sampleColors": 10754
+    }
+  ],
+  "all10Unique": true,
+  "nativeRenderStats": [
+    {
+      "tick": 0,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 493684,
+      "drawCalls": 27,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 1,
+      "sha256": "9eba7b8cf4e4eafd7f127972eb74ec1eda1bef6ad0d3d82f293d3f2e4807dbcf"
+    },
+    {
+      "tick": 12,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 493684,
+      "drawCalls": 27,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 2,
+      "sha256": "840b5f116335cfe537103d5245fc036cbe5a20cc2f754a7faae4e65177af0a39"
+    },
+    {
+      "tick": 24,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 470452,
+      "drawCalls": 26,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 3,
+      "sha256": "eae01efda9f129f6e4e5468fd61c5dbba3051d3b0dba0efb7a9a429b60cdf316"
+    },
+    {
+      "tick": 36,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 470452,
+      "drawCalls": 26,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 4,
+      "sha256": "d21d916eb9a0da841b16d686a6c6591af2e66180d6ea66eaccc56c30b9f32506"
+    },
+    {
+      "tick": 48,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 470452,
+      "drawCalls": 26,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 5,
+      "sha256": "41a7efacdee5f3f6d8ffc9c2133d69cc8a588da1eeba2efe4019c40b806bff11"
+    },
+    {
+      "tick": 59,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 470452,
+      "drawCalls": 26,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 6,
+      "sha256": "77648f0432c7c4cf4fd952461ab1d364e863b7788caabd8a63723914398e4124"
+    },
+    {
+      "tick": 60,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 455188,
+      "drawCalls": 24,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 7,
+      "sha256": "287e14d2a72ae405d44a516abd4c372321e42c7015382e3911c648bb1e4353c5"
+    },
+    {
+      "tick": 72,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 455188,
+      "drawCalls": 24,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 8,
+      "sha256": "d1b8fb5bd8b4fc64c5510742d42850024296da82dbe4839fb1b44b3b69091676"
+    },
+    {
+      "tick": 96,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 455188,
+      "drawCalls": 24,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 9,
+      "sha256": "52d85f7bf235e264153b7517e6787669ffe95091be3a739de4247bc121802858"
+    },
+    {
+      "tick": 119,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 455188,
+      "drawCalls": 24,
+      "glError": 0,
+      "actorId": "actor-1956364835884165",
+      "worldId": "alpine",
+      "renderedCount": 10,
+      "sha256": "e35d04e6daf76fd3366fbadc25a0f3f8893f93ab13465d4bcb6f6efea925d1d4"
+    }
+  ],
+  "contactSheetSHA256": "823e6586ac4bad28e324a5f1b12c4a1ed118d58d55e8d69b051de1ebc4862a7e",
+  "visualGrade": "HOLD premium; third distinct native combined diagnostic only",
+  "review": [
+    "Third distinct male actor, stable source motion and outfit, actual wide rear establishing then same-side side/front tracking at exact tick60.",
+    "Visible actual distant terrain with broad green meadow, native grass tufts and actual textured rocks.",
+    "Distant mountains are smooth rounded/polygonal green hills, not dramatic realistic ridges; apparent hard material patches and limited depth atmosphere.",
+    "Grass feels thin and sparse/repetitive near and mid ground; native rocks often isolated and low-profile.",
+    "No wind, full motion video or premium cinematic grade."
+  ]
+}
