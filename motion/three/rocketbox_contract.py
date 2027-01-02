@@ -10,6 +10,10 @@ except ImportError:
     from prop_contract import eligible_prop,apply_prop,verify_prop_meta,verify_prop_row
 PINS=json.loads(Path(__file__).with_name('rocketbox_pins.json').read_text())
 VERSION='rocketbox-stationary-v1'
+try:
+    from .rocketbox_walk_contract import WALK_VERSION,eligible_walk,walking_world_key
+except ImportError:
+    from rocketbox_walk_contract import WALK_VERSION,eligible_walk,walking_world_key
 def integer(x):return type(x) is int
 def number(x):return type(x) in (int,float) and math.isfinite(x)
 def bounded(x,lo,hi):return number(x) and lo<=x<=hi
@@ -18,7 +22,7 @@ def actor_choices(*,story_key,actor_id,clip,sex=None,used_assets=()):
     Pass prior role asset IDs for unique allocation across a batch. Exhaustion
     fails instead of silently changing identity. Separate video runs without
     a shared exclusion ledger may choose the same asset."""
-    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door') or sex not in (None,'male','female'):
+    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door','walk') or sex not in (None,'male','female'):
         raise ValueError('Unsupported generic adult selection')
     used=set(used_assets)
     candidates=[k for k,v in PINS['models'].items() if (sex is None or v['sex']==sex) and clip in PINS['approvedPairs'][k] and k not in used]
@@ -32,7 +36,7 @@ def eligible(q):
         and q.get('action') in (None,'default') and isinstance(a,dict) and isinstance(a.get('id'),str) and re.fullmatch(r'[a-f0-9]{16}',a['id'])
         and integer(a.get('age')) and 18<=a['age']<=65 and a.get('wardrobe')=='modern_neutral'
         and r and type(a.get('female')) is bool and ('female' if a['female'] else 'male')==r['sex']
-        and clip in PINS['approvedPairs'].get(q.get('rocketbox_asset'),[])
+        and clip in ('talk','wave','drink','knock_door') and clip in PINS['approvedPairs'].get(q.get('rocketbox_asset'),[])
         and integer(q.get('layout')) and 0<=q['layout']<=0xffffffff
         and integer(n) and 3<=n<=PINS['clipsBySex'][r['sex']][clip]['frames']
         and integer(group) and group>=0 and integer(start) and start>=group
@@ -47,11 +51,15 @@ def plan_gesture(q,*,story_key,clip,used_assets=(),asset=None):
     a=q.get('actor_profile')
     if not isinstance(a,dict) or type(a.get('female')) is not bool:raise ValueError('Generic adult sex profile required')
     if asset is None:asset=choose_actor(story_key=story_key,actor_id=a['id'],clip=clip,sex='female' if a['female'] else 'male',used_assets=used_assets)
-    out={**q,'rocketbox_version':VERSION,'rocketbox_asset':asset,'rocketbox_clip':clip,'rocketbox_group':q.get('rocketbox_group',q.get('start')),'rocketbox_frames':q.get('rocketbox_frames',q.get('frames'))}
+    out={**q,'rocketbox_version':WALK_VERSION if clip=='walk' else VERSION,'rocketbox_asset':asset,'rocketbox_clip':clip,'rocketbox_group':q.get('rocketbox_group',q.get('start')),'rocketbox_frames':q.get('rocketbox_frames',q.get('frames'))}
+    if clip=='walk':
+        if not eligible_walk(out):raise ValueError('Unsupported exact dry woodland walk')
+        return out
     out=apply_prop(out)
     if not eligible(out):raise ValueError('Unsupported stationary adult gesture plan')
     return out
 def world_key(q):
+    if q.get('rocketbox_version')==WALK_VERSION:return walking_world_key(q)
     if not eligible(q):raise ValueError('Invalid Rocketbox route')
     return (VERSION,q['layout'],q['rocketbox_group'],q['rocketbox_frames'],q['rocketbox_asset'],q['rocketbox_clip'],q.get('rocketbox_prop'),q.get('rocketbox_source_start',0),json.dumps(q['actor_profile'],sort_keys=True,separators=(',',':')))
 def pose_digest(pose):
@@ -109,6 +117,10 @@ def continuity(previous_digest,rows,offset):
 # Narrow lexical opt-in for generic staged gestures. The caller must parse
 # full clauses, not split at commas before matching these exact conditions.
 _PATTERNS={
+ 'walk':[
+  r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult )?(?:man|woman) walks(?: along (?:the|a) (?:trail|path))?',
+  r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aadmi (?:raaste par )?chalta hai|mahila (?:raaste par )?chalti hai|aurat (?:raaste par )?chalti hai)',
+ ],
  'knock_door':[
   r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult |a )?woman knocks on (?:a closed (?:wooden )?(?:cabin|cottage) door|the closed (?:wooden )?(?:cabin|cottage) door)',
   r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aurat|mahila) (?:lakdi ke )?(?:band darwaze par dastak deti hai|band darwaze ko khatkhatati hai)',
@@ -130,7 +142,7 @@ _PATTERNS={
 }
 def generic_gesture(text):
     """Return a narrow route clip, or None. 'waves' in ocean text, named
-    person, child, historical, weather, object, walking and multiple people
+    person, child, historical, weather, object, arbitrary terrain and multiple people
     do NOT match. Do not use a loose keyword alone to route real stories."""
     if not isinstance(text,str):return None
     t=' '.join(text.strip().rstrip('.!?').casefold().split())
@@ -156,7 +168,7 @@ def assign_story_assets(plan,story_key,used_assets=()):
         if a:by_id.setdefault(a['id'],[]).append(q)
     chosen={};seen=set(used_assets)
     for name,shots in sorted(by_id.items()):
-        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door') for q in shots]
+        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door','walk') for q in shots]
         if not any(flags):continue
         if not all(flags):raise ValueError('Mixed unsupported actor route: preserve same Ara actor throughout instead of recasting')
         profile=shots[0]['actor_profile']
@@ -184,9 +196,10 @@ def validate_story_identity(plan):
     for q in plan:
         a=q.get('actor_profile')
         if not a:continue
-        if q.get('rocketbox_version')==VERSION:
-            if not eligible(q):raise ValueError('Unsupported selected Rocketbox route')
-            k=(VERSION,q['rocketbox_asset'],PINS['models'][q['rocketbox_asset']]['sha256'])
+        if q.get('rocketbox_version') in (VERSION,WALK_VERSION):
+            valid=eligible_walk(q) if q.get('rocketbox_version')==WALK_VERSION else eligible(q)
+            if not valid:raise ValueError('Unsupported selected Rocketbox route')
+            k=('rocketbox-model-v1',q['rocketbox_asset'],PINS['models'][q['rocketbox_asset']]['sha256'])
         else:k=('existing',)
         if a['id'] in records and records[a['id']]!=k:raise ValueError('Recast actor within immutable story')
         records[a['id']]=k

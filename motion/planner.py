@@ -157,10 +157,11 @@ def plan(raw,*,stationary=False):
     sex='female' if has(r'woman|mahila|aurat',sent) else 'male'
     words=sent.split();count=math.ceil(len(words)/10)
     duration=95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
+    if gesture=='walk':duration=min(181,max(72,round(30*max(.36*len(words)+.35,len(sent)/16))))
     group=frame;wet=False
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
-     shots.append(dict(clause=sent,forced='forest',text=text,scene='forest',start=frame,frames=n,wet=False,parked=True,rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
+     shots.append(dict(clause=sent,forced='forest',text=text,scene='walk' if gesture=='walk' else 'forest',start=frame,frames=n,wet=False,parked=gesture!='walk',rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
      frame+=n
     continue
    if stationary and fixed_door_claim(sent):raise ValueError('Fixed cabin door route verifies only generic dry daylight woodland adult woman knocking on a closed door; no opening')

@@ -1,0 +1,238 @@
+{
+  "status": "verified candidate source-only",
+  "license": {
+    "repo": "ch-bas/rocketbox-threejs",
+    "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "tag": "v0.3.1",
+    "upstream": "microsoft/Microsoft-Rocketbox",
+    "upstreamCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2020 Microsoft. Microsoft Rocketbox, MIT License",
+    "upstreamLicenseSha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+    "loaderLicenseSha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c"
+  },
+  "models": {
+    "Male_Adult_01": {
+      "file": "Male_Adult_01.mid.glb",
+      "bytes": 1169500,
+      "gzipBytes": 922803,
+      "sha256": "3573078d5b3dbb76eb9f3ea17f702324b0df018bacf182680bde04884ea1c183",
+      "triangles": 7440,
+      "vertices": 4803,
+      "morphTargets": 67,
+      "textures": 7,
+      "sex": "male",
+      "bones": 80,
+      "license": "MIT"
+    },
+    "Male_Adult_12": {
+      "file": "Male_Adult_12.mid.glb",
+      "bytes": 995996,
+      "gzipBytes": 789146,
+      "sha256": "4fe5f281d0f15e50760e149c2526778a5a6b8a5f1633a381adf212d6e5b82aab",
+      "triangles": 6722,
+      "vertices": 4043,
+      "morphTargets": 67,
+      "textures": 6,
+      "sex": "male",
+      "bones": 80,
+      "license": "MIT"
+    },
+    "Female_Adult_01": {
+      "file": "Female_Adult_01.mid.glb",
+      "bytes": 1284072,
+      "gzipBytes": 1021499,
+      "sha256": "7babb8654de360c819570a4e0ebf81484e23e81b00811f5ecd22917986fa83e7",
+      "triangles": 8732,
+      "vertices": 5563,
+      "morphTargets": 67,
+      "textures": 7,
+      "sex": "female",
+      "bones": 80,
+      "license": "MIT"
+    }
+  },
+  "animationPins": {
+    "female": {
+      "file": "rocketbox-anims-female.glb",
+      "skeleton": "female",
+      "rig": "Female_Adult_01",
+      "bytes": 1379596,
+      "gzipBytes": 852293,
+      "sha256": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76",
+      "license": "MIT"
+    },
+    "male": {
+      "file": "rocketbox-anims-male.glb",
+      "skeleton": "male",
+      "rig": "Male_Adult_01",
+      "bytes": 1532740,
+      "gzipBytes": 984416,
+      "sha256": "a561be52345e83d78f624c2ddc633feffb0c569a84cb0c4675c9666564dca887",
+      "license": "MIT"
+    }
+  },
+  "sourceClip": {
+    "male": "m_walk_neutral_01",
+    "female": "f_walk_neutral_01",
+    "cycleFrames": 36,
+    "fps": 30,
+    "source": "exact prior Rocketbox animation GLB bytes; no new external asset",
+    "tracks": {
+      "male": 53,
+      "female": 55
+    }
+  },
+  "method": "Direct joint interpolants; actual x/z source pelvis cycle displacement, vertical correction to raycast actual skinned low sole; bounded horizontal median of consecutive same-contact vertices, no IK or fabricated walking speed. Original adaptation; converter MIT source inspiration src/lib/clips.ts SHA 03ffaabd8a30e381cea01764c7aadd16c113f956412612600e76b0211c278b4e. Existing CC0 woodland environment reused unchanged.",
+  "proof": {
+    "status": "PASS",
+    "mode": "authored root motion plus bounded contact-median correction; no zero-slip claim",
+    "actors": 3,
+    "actualFrames": 12,
+    "fixedTicks": 543,
+    "maxSlipMm": 16.68319201585021,
+    "worstP95SlipMm": 0.6095700866896517,
+    "maxContinuousContactDriftMm": 16.883764570973906,
+    "maxCorrectionMm": 14.742827505190848,
+    "maxHorizontalCorrectionM": 0.3334790629834494,
+    "commonContactSamples": 17595,
+    "noUnsupportedTicks": true,
+    "seekPoseMatches": true,
+    "seekPoseSha256": "dfd8eba1e63cf45b870b3e751b97f01c387cdee9c1db20d54c2d5d2e2c6e992c",
+    "priorPoseSha256": "659ef08e521daf6a4fac2dba7cd274e9f733fd13af4044d2b687eee45cbfe254",
+    "audits": [
+      {
+        "asset": "Male_Adult_01",
+        "sourceSpeed": 1.0115559493877113,
+        "stride": [
+          0,
+          -0.00048828125,
+          1.2138671875
+        ],
+        "actualTravel": 6.104048043143889,
+        "ticks": 181,
+        "maxSwingGap": 0.0593862498966764,
+        "minGap": -8.881784197001252e-16,
+        "maxCorrection": 0.0033527756786863234,
+        "maxRootHorizontalCorrection": 0.03626604545019303,
+        "maxSupportGap": 6.036837696399289e-16,
+        "contactFrames": {
+          "left": 106,
+          "right": 105
+        },
+        "swingFrames": {
+          "left": 75,
+          "right": 76
+        },
+        "doubleSupport": 30,
+        "singleSupport": 151,
+        "maxStep": 0.04166856200013884,
+        "maxSlip": 0.007736642935269184,
+        "maxContactDrift": 0.012494229108365807,
+        "commonContactSamples": 5990,
+        "contactDriftP95": 0.010539481868866487,
+        "slipP95": 0.0005754569167768415,
+        "slipMean": 0.0004031124325145208,
+        "hip": [
+          0.010502179505365208,
+          0.8950869891809385,
+          3.7040480431438896
+        ],
+        "stabilize": true
+      },
+      {
+        "asset": "Male_Adult_12",
+        "sourceSpeed": 1.0115559493877113,
+        "stride": [
+          0,
+          -0.00048828125,
+          1.2138671875
+        ],
+        "actualTravel": 6.10067517174234,
+        "ticks": 181,
+        "maxSwingGap": 0.05842909621757564,
+        "minGap": -7.771561172376096e-16,
+        "maxCorrection": 0.005181409980117291,
+        "maxRootHorizontalCorrection": 0.03511448472132699,
+        "maxSupportGap": 8.469787371456761e-16,
+        "contactFrames": {
+          "left": 106,
+          "right": 110
+        },
+        "swingFrames": {
+          "left": 75,
+          "right": 71
+        },
+        "doubleSupport": 35,
+        "singleSupport": 146,
+        "maxStep": 0.04164140952873911,
+        "maxSlip": 0.007472802179740456,
+        "maxContactDrift": 0.01234294599007708,
+        "commonContactSamples": 6120,
+        "contactDriftP95": 0.010326276833348363,
+        "slipP95": 0.0005312040518912692,
+        "slipMean": 0.0004207950510501235,
+        "hip": [
+          0.015839174042482175,
+          0.8951088828789822,
+          3.7006751717423403
+        ],
+        "stabilize": true
+      },
+      {
+        "asset": "Female_Adult_01",
+        "sourceSpeed": 1.213378858034656,
+        "stride": [
+          0,
+          0.00048828125,
+          1.4560546875
+        ],
+        "actualTravel": 7.601719347964508,
+        "ticks": 181,
+        "maxSwingGap": 0.057260823245515624,
+        "minGap": -6.661338147750939e-16,
+        "maxCorrection": 0.014742827505190848,
+        "maxRootHorizontalCorrection": 0.3334790629834494,
+        "maxSupportGap": 6.661338147750939e-16,
+        "contactFrames": {
+          "left": 95,
+          "right": 111
+        },
+        "swingFrames": {
+          "left": 86,
+          "right": 70
+        },
+        "doubleSupport": 25,
+        "singleSupport": 156,
+        "maxStep": 0.055509924853115844,
+        "maxSlip": 0.01668319201585021,
+        "maxContactDrift": 0.016883764570973906,
+        "commonContactSamples": 5485,
+        "contactDriftP95": 0.001804469223310292,
+        "slipP95": 0.0006095700866896517,
+        "slipMean": 0.000324707003084266,
+        "hip": [
+          0.04437166100950449,
+          0.9224010556292639,
+          5.201719347964508
+        ],
+        "stabilize": true
+      }
+    ],
+    "uniqueJpegSHA256": [
+      "04fe6e67ddc93d897686dfa18fd884051f6bb32916bb525a64f70053d2884f84",
+      "dee89a0116c510df99f910639f774478c0139680c1ac6bdd49a2567bc6f1620c",
+      "160f072fd5cd86cbc5737bbfbaf2deafe0501c426138c1311cc9569188119cf2",
+      "a4f05709bd87da53aace3eb74166e1eef8ca617d169695ed1eb068cd9b548d20",
+      "7806cf094fe10cfab25ac200c2502fcc1b2ee5578fb4ad52935b4cf8a4ea6e85",
+      "f66d9bc8552be056ea1aa1259defad09fb3d5d80ade9313cda31071a0cd98325",
+      "0dcd69365fe1f86f226f2b86b2fc3d6667d571e905e5fc158bae42d597a9bb05",
+      "f5dc237a3782232cf5910d87b9438822e001f903fbb29c08c6c93accada59d35",
+      "e36ff46185d19c5e7be434bfed3f11c858f416af0067fff0e555a9ffdbb72a59",
+      "b89ae0d5074252df7a6898bfecc15e27efb057c7131ad203810296e8ff94141b",
+      "108b3985109e895996b2418bc9b603704eb765c17b4c525752be94648b6ce4eb",
+      "bcec2179b9cfa42f201697bcfe84bf87675d0dde9f7e5f74ad3f07a7c1d1f117"
+    ]
+  },
+  "limits": "Dry flat daylight woodland walking only, solo generic modern adult; no running, starting/stopping blends, slope, stair, crowd, lip-sync, obstacle or arbitrary terrain; nonzero measured slip, no zero-slide guarantee. Hard cuts between stationary and walking scenes only, same exact asset identity across compatible scenes."
+}

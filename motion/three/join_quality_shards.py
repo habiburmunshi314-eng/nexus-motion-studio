@@ -2,7 +2,7 @@
 import json,subprocess,sys,hashlib
 from pathlib import Path
 from shard_contract import validate_manifests
-from quality_render import sfx,stationary_landings
+from quality_render import sfx,stationary_landings,rocketbox_steps
 def probe(p):
     return json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(p)]))['streams']
 def join(plan,dirs,out):
@@ -17,7 +17,8 @@ def join(plan,dirs,out):
     ordered=validate_manifests(plan,manifests)
     out=Path(out);out.mkdir(parents=True,exist_ok=True)
     lst=out/'concat.txt';lst.write_text(''.join("file '"+str(paths[m['directory']]).replace("'", "'\\''")+"'\n" for m in ordered))
-    sfx(plan,out/'fx.wav',stationary_landings(plan,[r for m in ordered for r in m.get('shots',[])]))
+    reports=[r for m in ordered for r in m.get('shots',[])]
+    sfx(plan,out/'fx.wav',stationary_landings(plan,reports),rocketbox_steps(plan,reports))
     dest=out/'Nexus_Quality_Lab.mp4'
     subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(lst),'-i',str(out/'fx.wav'),'-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',str(dest)],check=True)
     ss=probe(dest);v=next(s for s in ss if s['codec_type']=='video');a=next(s for s in ss if s['codec_type']=='audio')

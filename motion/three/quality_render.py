@@ -19,6 +19,7 @@ from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
 from far_fir_contract import verify_far_fir
 from rocketbox_contract import validate_meta as rb_meta, validate_row as rb_row, pose_digest as rb_pose
+from rocketbox_walk_contract import verify_walk_meta as rbw_meta,verify_walk_row as rbw_row,verify_walk_step as rbw_step,verify_audit as rbw_audit,walk_pose as rbw_pose
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
 from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
@@ -41,7 +42,7 @@ def world_key(q):
 def route_url(q,route):
  # Choose the route before evaluating its inputs. A dictionary of eagerly
  # evaluated f-strings would require market-only roles on every other route.
- static={'rocketbox':'rocketbox_route.html','stationary':'stationary_route.html','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html'}
+ static={'rocketbox_walk':'rocketbox_walk.html','rocketbox':'rocketbox_route.html','stationary':'stationary_route.html','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html'}
  if route in static:return static[route]
  if route=='crowd':return 'crowd_route_scene.html?world='+crowd_world_id(q)
  if route=='city':raise ValueError('City uses its dedicated session')
@@ -86,7 +87,17 @@ def stationary_landings(plan,reports):
     f=report['global_start']+row['frame']-report['world_frame_start']
     first[group]=min(first.get(group,f),f)
  return sorted(first.values())
-def sfx(plan,out,landings=()):
+def rocketbox_steps(plan,reports):
+ prev={};events=set()
+ for report in sorted(reports,key=lambda r:r['global_start']):
+  if report.get('route')!='rocketbox_walk':continue
+  q=plan[report['shot']];group=route_world_key(q)
+  for row in report['rocketbox_walk_rows']:
+   phases={k:v['phase'] for k,v in row['contact'].items()}
+   prior=prev.get(group);prev[group]=phases
+   if prior and any(prior[k]=='swing' and phases[k]=='contact' for k in phases):events.add(report['global_start']+row['frame']-report['world_frame_start'])
+ return sorted(events)
+def sfx(plan,out,landings=(),walk_steps=()):
  # Generated wind, brief ground steps and evidenced landings; no music.
  rate=48000;rng=np.random.default_rng(233)
  with wave.open(str(out),'wb') as wav:
@@ -99,7 +110,10 @@ def sfx(plan,out,landings=()):
     c=np.cumsum(np.r_[np.zeros(k),noise]);return (c[k:]-c[:-k])/np.sqrt(k)
    a=np.zeros_like(t) if q.get('fictional_space') or q.get('schwarzschild_route') else low(160)*(.022+.005*np.sin(t*4))
    if q.get('waterfall_route'):a+=low(16)*.075+low(75)*.025
-   if (q['scene']=='walk' or q.get('quiet_city') is True) and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
+   if (q['scene']=='walk' or q.get('quiet_city') is True) and not q.get('parked') and q.get('rocketbox_version')!='rocketbox-walk-v1':a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
+   for footfall in walk_steps:
+    dt=t+(frame_start-footfall)/FPS
+    a+=low(49)*.105*np.exp(-19*np.maximum(dt,0))*((dt>=0)&(dt<.18))
    for landing in landings:
     dt=t+(frame_start-landing)/FPS
     a+=low(75)*.21*np.exp(-24*np.maximum(dt,0))*((dt>=0)&(dt<.22))
@@ -108,7 +122,7 @@ def sfx(plan,out,landings=()):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','schwarzschild','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','rocketbox_walk','schwarzschild','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -136,13 +150,13 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','schwarzschild') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,route_world_key(q) if route in ('rocketbox','rocketbox_walk','schwarzschild') else crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else (q['layout'],q['rail_group']) if route=='steam_rail' else (q['layout'],q['aircraft_group']) if route=='civilian_aircraft' else (q['layout'],q['market_cloth_group'],tuple(q['market_cloth_roles'])) if route=='market_cloth' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
       href=route_url(q,route)
-      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.marketReady===true' if route=='market_cloth' else 'window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox') else 120000)
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.marketReady===true' if route=='market_cloth' else 'window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','rocketbox_walk') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
@@ -152,6 +166,7 @@ def render(plan,out,frame_range=None):
     if route=='schwarzschild':bh_meta(q,meta)
     if route=='steam_rail':steam_meta(meta)
     if route=='rocketbox':rb_meta(q,meta)
+    if route=='rocketbox_walk':rbw_meta(q,meta)
     if route=='market_cloth':market_meta(q,meta)
     if route=='civilian_aircraft':aircraft_meta(meta)
     if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
@@ -189,6 +204,9 @@ def render(plan,out,frame_range=None):
     vehicle_rows=[]
     rocketbox_previous_pose=rb_pose(page.evaluate('n=>window.previousRocketboxPose(n)',offset+lo-1)) if route=='rocketbox' and offset+lo>0 else None
     rocketbox_rows=[]
+    rbw_previous_state=page.evaluate('n=>window.advanceRocketboxWalk(n)',offset+lo-1) if route=='rocketbox_walk' and offset+lo>0 else None
+    rbw_previous_pose=rbw_pose(rbw_previous_state['pose']) if rbw_previous_state is not None else None
+    rbw_rows=[]
     stationary_previous_pose=None
     if route=='stationary' and offset+lo>0:stationary_previous_pose=pose_digest(page.evaluate('n=>window.previousPose(n)',offset+lo-1))
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
@@ -262,6 +280,12 @@ def render(plan,out,frame_range=None):
        if aircraft_rows:aircraft_step(aircraft_rows[-1]['steps'][-1],row['steps'][0])
        elif aircraft_previous_state:aircraft_step(aircraft_previous_state,row['steps'][0])
        aircraft_rows.append(row)
+      if route=='rocketbox_walk':
+       row=rbw_row(q,i,offset,res,meta)
+       if cast_hashes.setdefault(res['actor'],res['modelSha256'])!=res['modelSha256']:raise ValueError('Rocketbox actor recast during walking')
+       if rbw_rows:rbw_step(rbw_rows[-1],row)
+       elif rbw_previous_state is not None:rbw_step(rbw_previous_state,row)
+       rbw_rows.append(row)
       if route=='rocketbox':
        row=rb_row(q,i,offset,res,meta)
        if cast_hashes.setdefault(res['actor'],res['modelSha256'])!=res['modelSha256']:raise ValueError('Rocketbox actor recast')
@@ -280,7 +304,7 @@ def render(plan,out,frame_range=None):
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','schwarzschild') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','rocketbox_walk','schwarzschild') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -302,6 +326,9 @@ def render(plan,out,frame_range=None):
     if route=='market_cloth':report.update(market_meta=meta,market_rows=market_rows,market_previous_pose=market_previous_pose,fictional=True)
     if route=='steam_rail':report.update(steam_meta=meta,steam_rows=steam_rows,steam_previous_pose=steam_previous_pose)
     if route=='rocketbox':report.update(modelSha256=meta['modelSha256'],rocketbox_meta=meta,rocketbox_rows=rocketbox_rows,rocketbox_previous_pose=rocketbox_previous_pose)
+    if route=='rocketbox_walk':
+     audit=rbw_audit(page.evaluate('window.rocketboxWalkAudit()'),rbw_rows[-1],meta)
+     report.update(modelSha256=meta['modelSha256'],rocketbox_walk_meta=meta,rocketbox_walk_rows=rbw_rows,rocketbox_walk_previous_pose=rbw_previous_pose,rocketbox_walk_audit=audit)
     if route=='civilian_aircraft':report.update(aircraft_meta=meta,aircraft_rows=aircraft_rows,aircraft_previous_pose=aircraft_previous_pose)
     if route=='ocean':report.update(boatSha=meta['boatSha'],wave_count=meta['wave_count'],significantHeight=meta['significantHeight'],vertices=meta['vertices'],ocean_rows=ocean_rows,ocean_previous_pose=ocean_previous_pose)
     if route=='road_vehicle':report.update(vehicleSha=meta['vehicleSha'],vehicleSource=meta['vehicleSource'],roadProbes=meta['roadProbes'],continuationProbes=meta['continuationProbes'],vehicle_rows=vehicle_rows,vehicle_previous_pose=vehicle_previous_pose)
@@ -333,7 +360,7 @@ def render(plan,out,frame_range=None):
   command=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing)]
   if shard:command+=['-an','-c:v','copy']
   else:
-   sfx(plan,out/'fx.wav',stationary_landings(plan,reports))
+   sfx(plan,out/'fx.wav',stationary_landings(plan,reports),rocketbox_steps(plan,reports))
    command+=['-i',str(out/'fx.wav'),'-c:v','copy','-c:a','aac','-b:a','160k']
   subprocess.run(command+['-movflags','+faststart',str(result)],check=True)
   probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(result)]))

@@ -120,7 +120,8 @@
       "wave",
       "talk",
       "drink",
-      "knock_door"
+      "knock_door",
+      "walk"
     ],
     "Female_Adult_08": [
       "wave",
@@ -130,7 +131,8 @@
     "Male_Adult_01": [
       "wave",
       "talk",
-      "drink"
+      "drink",
+      "walk"
     ],
     "Male_Adult_04": [
       "wave",
@@ -138,7 +140,8 @@
     ],
     "Male_Adult_12": [
       "wave",
-      "talk"
+      "talk",
+      "walk"
     ]
   },
   "clipsBySex": {
@@ -173,6 +176,20 @@
         "duration": 3.1666667461395264,
         "frames": 95
       }
+    }
+  },
+  "walkBySex": {
+    "male": {
+      "duration": 1.2000000476837158,
+      "speed": 1.012,
+      "tracks": 53,
+      "frames": 181
+    },
+    "female": {
+      "duration": 1.2000000476837158,
+      "speed": 1.214,
+      "tracks": 55,
+      "frames": 181
     }
   }
 }

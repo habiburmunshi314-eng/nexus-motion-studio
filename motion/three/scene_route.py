@@ -2,6 +2,7 @@
 from scenic_mist_contract import validate_scenic_mist
 from far_fir_contract import validate_far_fir
 from rocketbox_contract import eligible as rocketbox_eligible, world_key as rocketbox_world_key, validate_story_identity
+from rocketbox_walk_contract import eligible_walk as rb_walk_eligible, WALK_VERSION
 from market_cloth_selector import market_eligible
 def interior_eligible(q):
     return (q.get('scene')=='room' and q.get('location')=='room' and q.get('interior_kind') in ('kitchen','gallery','hall') and q.get('coastal_interior') is True and q.get('light')=='day' and not q.get('wet') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0)
@@ -43,6 +44,9 @@ def resolve_route(q,backend):
         if backend in ('mixed','schwarzschild') and schwarzschild_eligible(q):return 'schwarzschild'
         raise ValueError('Unsupported generic Schwarzschild disk illustration')
     if q.get('rocketbox_version') is not None:
+        if q.get('rocketbox_version')==WALK_VERSION:
+            if backend in ('rocketbox_walk','mixed') and rb_walk_eligible(q):return 'rocketbox_walk'
+            raise ValueError('Unsupported exact dry woodland walking route')
         if backend in ('rocketbox','mixed') and rocketbox_eligible(q):return 'rocketbox'
         raise ValueError('Unsupported stationary Rocketbox gesture route')
     if any(q.get(k) is not None for k in ('market_cloth_route','market_cloth_roles','market_cloth_group')):
@@ -115,7 +119,7 @@ def validate_plan_routes(plan,backend):
     validate_story_identity(plan)
     rocketbox_groups={}
     for q,r in zip(plan,routes):
-        if r=='rocketbox':rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
+        if r in ('rocketbox','rocketbox_walk'):rocketbox_groups.setdefault(route_world_key(q),[]).append(q)
     for shots in rocketbox_groups.values():
         start=shots[0]['rocketbox_group']
         for q in shots:

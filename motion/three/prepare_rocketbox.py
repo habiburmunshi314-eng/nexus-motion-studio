@@ -140,6 +140,6 @@ if __name__=='__main__':
     if a.plan:
         plan=json.loads(a.plan.read_text());shots=plan if isinstance(plan,list) else plan.get('shots') or plan.get('plan')
         if not isinstance(shots,list):raise ValueError('Unrecognized plan shape')
-        selected=sorted({q['rocketbox_asset'] for q in shots if q.get('rocketbox_version')=='rocketbox-stationary-v1'})
+        selected=sorted({q['rocketbox_asset'] for q in shots if q.get('rocketbox_version') in ('rocketbox-stationary-v1','rocketbox-walk-v1')})
         if not selected:print('No Rocketbox route in plan; skipping');raise SystemExit(0)
     prepare(a.assets,a.cache,selected,not a.no_environment)

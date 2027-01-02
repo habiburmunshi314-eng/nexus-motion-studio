@@ -609,3 +609,5 @@ SOFTWARE.
 - Schwarzschild disk illustration: MIT Marco Pragliola 2026 exact mpragliola/black-hole-relativistic-simulator commit `3f11f729741bc62966dfbb029b9db633febb9b26`, adapted planar orbit RK4 shader and approximate disk emission; exact license `licenses/mpragliola-black-hole-MIT.txt`. Original procedural sky and cinematic clock, source files and pins in `schwarzschild_provenance.md`; source sky/glyph images and UI not imported.
 
 - Closed-door knock: exact MIT Rocketbox authored animation and model pins, original procedural cabin & door mesh, separate actual skinned joint/door panel contact checks. Source and proof details in `rocketbox_door_provenance.json`; existing Rocketbox MIT notices retained.
+
+- Textured woodland walking: exact existing MIT Microsoft Rocketbox source pins and authored root animation, bounded source-driven sole geometry correction; no new source model downloads, license and audit in `rocketbox_walk_provenance.json` and existing MIT Rocketbox notices.

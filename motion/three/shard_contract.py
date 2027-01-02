@@ -7,6 +7,7 @@ from shot_camera_contract import verify_camera
 from scenic_mist_contract import verify_scenic_mist
 from far_fir_contract import verify_far_fir
 from rocketbox_contract import validate_meta as rb_meta, validate_compact_row as rb_row, validate_story_identity
+from rocketbox_walk_contract import verify_walk_meta as rbw_meta,verify_compact_walk_row as rbw_row,verify_walk_step as rbw_step,verify_audit as rbw_audit
 from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
 from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as vehicle_row,digest as vehicle_digest
@@ -35,7 +36,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};rocketbox_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};rocketbox_groups={};rocketbox_walk_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     validate_story_identity(plan)
     for m in ordered:
@@ -50,7 +51,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','rocketbox_walk','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -93,6 +94,21 @@ def validate_manifests(plan,manifests):
                     prev=r.get('blackhole_previous_pose')
                     if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last'])):raise ValueError('Black hole camera discontinuity across shards')
                     for row,n in zip(rows,range(begin,end)):g['last']=bh_row(q,n,row)
+                    g['end']=end
+                elif route=='rocketbox_walk':
+                    meta=rbw_meta(q,r.get('rocketbox_walk_meta',{}));actor=q['actor_profile']['id'];digest=meta['modelSha256']
+                    if r.get('actor')!=actor or r.get('modelSha256')!=digest or cast_hashes.setdefault(actor,digest)!=digest:raise ValueError('Changed Rocketbox walking shard identity')
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('rocketbox_walk_rows')
+                    if not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing native walking frame evidence')
+                    g=rocketbox_walk_groups.setdefault(route_world_key(q),{'last':None,'end':0,'meta':meta})
+                    if g['meta']!=meta or g['end']!=begin:raise ValueError('Changed walk world/clock')
+                    prev=r.get('rocketbox_walk_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last']['pose'])):raise ValueError('Walking rig discontinuity across shards')
+                    for row,i in zip(rows,range(seg['start'],seg['end'])):
+                        rbw_row(q,i,seg['offset'],row,meta)
+                        if g['last'] is not None:rbw_step(g['last'],row)
+                        g['last']=row
+                    rbw_audit(r.get('rocketbox_walk_audit',{}),rows[-1],meta)
                     g['end']=end
                 elif route=='rocketbox':
                     meta=rb_meta(q,r.get('rocketbox_meta',{}));actor=q['actor_profile']['id'];digest=meta['modelSha256']
