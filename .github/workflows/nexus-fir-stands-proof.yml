@@ -12,3 +12,5 @@ jobs:
     with:
       script: "A forested conifer mountain panorama in daylight."
       smoke_frames: 1
+
+# Recheck after pinned local Three.js test import fix.

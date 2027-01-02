@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from './vendor/node_modules/three/build/three.module.js';
 import {bindProp,handMatrix,createCup,propTransformEvidence,reparentPreservingWorld} from './prop_attach.mjs';
 function rig(){
  const model=new T.Group(),bone=new T.Bone(),finger=new T.Bone();bone.name='Bip01 R Hand';finger.name='Bip01 R Finger2';finger.position.x=.0956;bone.add(finger);model.add(bone);

@@ -2,7 +2,7 @@
  * conventions adapted from ch-bas/rocketbox-threejs src/lib/hands.ts,
  * f0203b991d1ec3267fd05284efdf3f16c5f256f5 (MIT, included notice).
  * No source prop mesh, texture, audio or external services. */
-import * as T from 'three';
+import * as T from './vendor/node_modules/three/build/three.module.js';
 export const version='rocketbox-held-cup-v1';
 export const boneKey=n=>n.replace(/^.*[|:]/,'').trim().toLowerCase().replace(/[\s_-]+/g,' ');
 const M={male:{length:.0956,palm:[.0526,.029,-.0087]},female:{length:.0939,palm:[.0516,.025,-.0123]}};

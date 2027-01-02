@@ -12,3 +12,5 @@ jobs:
     with:
       script: "Subah sookhe jungle mein ek aadmi cup se peeta hai."
       smoke_frames: 1
+
+# Recheck after pinned local Three.js test import fix.
