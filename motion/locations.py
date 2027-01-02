@@ -56,6 +56,7 @@ def arrange(raw,shots):
   if q.get('civilian_ferry'):place='sea';light='day'
   if q.get('bicycle_route'):place='mountain';light='day'
   if q.get('carriage_route'):place='mountain';light='day'
+  if q.get('articulated_truck_route'):place='mountain';light='day'
   # Exact fictional fort starts a new geographic world, not the previous landscape.
   if q.pop('_fort_request',False) or q.pop('_library_request',False):place='card';light='day'
   if contains(s,'night|raat|andhera|midnight'):light='night'

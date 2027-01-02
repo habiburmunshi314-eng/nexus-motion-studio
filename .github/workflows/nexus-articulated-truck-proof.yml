@@ -1,0 +1,14 @@
+name: NEXUS - Generic articulated hauler native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-articulated-truck-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah shaant sookhi kacchi sadak par articulated dump truck mudta."
+      smoke_frames: 1

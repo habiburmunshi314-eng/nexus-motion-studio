@@ -249,6 +249,9 @@ jobs:
       - name: Prepare one audited civilian fishing boat
         if: matrix.route == 'ocean'
         run: python three/prepare_ocean.py
+      - name: Prepare exact pinned civilian articulated construction hauler
+        if: matrix.route == 'articulated_truck'
+        run: python three/prepare_articulated_truck.py
       - name: Prepare exact pinned historic generic civilian horse cart
         if: matrix.route == 'horse_cart'
         run: python three/prepare_carriage.py

@@ -732,3 +732,6 @@ Explicit quiet dry paved mountain road daylight generic female cyclist selects b
 
 ### Generic historic wooden horse cart (standalone illustration only)
 Exact generic dry daylight woodland dirt-road wooden horse cart selects horse_cart; smoke: Subah shaant sookhi jangli kacchi sadak par lakdi ki ghodagadi chalti. No driver/rider, named event or recurring cast; no collision/force or scientific animal biomechanics claim. Original four-beat source weighted hoof contact controller, separate authored cart X-axis wheel pivots, validated hitch geometry, weathered CC0 timber, curved actual terrain-following dirt road continuation, distal pinned tree/fern dressing, and full-fit swept-source-bound camera. Maximum 151 continuous frames, no mixed scenes.
+
+### Generic civilian articulated construction hauler
+Exact standalone dry daylight graded dirt-road turning exterior, smoke: Subah shaant sookhi kacchi sadak par articulated dump truck mudta. No operator, dumping, load, named event, recurring cast or force dynamics certification. Exact CC0 source hinge/wheel/ram parts, original bounded planar articulated steering with differential rolling and disclosed small rear tandem scrub. Actual terrain, road contact and representative full-fit visibility evidence only. Maximum151 continuous frames.

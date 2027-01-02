@@ -77,6 +77,13 @@ CITY_BUS_WORDS=r'city bus(?:es)?|urban bus(?:es)?|shehri bus(?:es)?|local bus(?:
 FERRY_WORDS=r'car ferr(?:y|ies)|civilian ferr(?:y|ies)|passenger ferr(?:y|ies)'
 CYCLIST_WORDS=r'female cyclist|woman cyclist|mahila cyclist|aurat cyclist'
 HORSE_CART_WORDS=r'horse[- ]drawn (?:cart|carriage)|horse cart|wooden carriage|ghodagadi|ghoda gaadi|ghode ki gaadi'
+ARTICULATED_HAULER_WORDS=r'articulated dump truck|articulated construction hauler'
+def generic_articulated_hauler(sent):
+ # Exact generic civilian steering exterior, no operator, payload or dumping.
+ t=' '.join(sent.strip().rstrip('.!?').split()).lower()
+ english=r'(?:daylight|morning):? (?:a )?articulated (?:dump truck|construction hauler) (?:turns|drives) (?:along|on) (?:a )?(?:quiet|calm) dry (?:graded )?dirt road'
+ hindi=r'(?:subah|din mein) (?:shaant|shant) (?:sookhi|sukhi) (?:kacchi|kachchi) sadak par (?:ek )?articulated (?:dump truck|construction hauler) (?:mudta|mudta hai|chalta hai|chal raha hai)'
+ return bool(re.fullmatch(english,t) or re.fullmatch(hindi,t))
 def generic_horse_cart(sent):
  # Exact generic standalone historic civilian wood-cart illustration; no named event/driver/rider.
  t=' '.join(sent.strip().rstrip('.!?').split()).lower()
@@ -266,6 +273,8 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    civilian_ferry=calm_coastal_ferry(sent) if stationary and forced in (None,'ship','sea') else False
    bicycle=standalone_cyclist(sent) if stationary and forced in (None,'road','mountain') else False
    horse_cart=generic_horse_cart(sent) if stationary and forced in (None,'road','mountain','forest') else False
+   articulated_truck=generic_articulated_hauler(sent) if stationary and forced in (None,'truck','road','mountain') else False
+   if stationary and has(ARTICULATED_HAULER_WORDS,sent) and not articulated_truck:raise ValueError('Articulated hauler verifies only generic civilian dry daylight graded dirt-road turn, no driver, load or dumping')
    if stationary and has(HORSE_CART_WORDS,sent) and not horse_cart:raise ValueError('Horse cart route verifies one generic wood cart moving on quiet dry daylight woodland dirt road only')
    if stationary and has(CYCLIST_WORDS,sent) and not bicycle:raise ValueError('Cyclist route verifies one standalone generic adult female cycling in quiet dry paved daylight mountain road only')
    if ext_route=='city_bus':city_bus=True
@@ -276,10 +285,11 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
    if bicycle and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry))):raise ValueError('Standalone cyclist cannot overlap another explicit route')
    if medaka and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,horse_cart,rain_path,rbc,volcano))):raise ValueError('Medaka macro freshwater cannot overlap another explicit route')
    if horse_cart and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano))):raise ValueError('Standalone horse cart cannot overlap another explicit route')
+   if articulated_truck and (ext_alias or any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,windmill,city_bus,civilian_ferry,bicycle,rain_path,rbc,volcano,horse_cart))):raise ValueError('Standalone articulated truck cannot overlap another explicit route')
    if ext_alias and any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,autumn,
                          windmill and ext_route!='windmill',city_bus and ext_route!='city_bus',civilian_ferry and ext_route!='civilian_ferry')):
     raise ValueError('Conflicting exact alias and existing primary route')
-   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,autumn,windmill,rain_path,rbc,volcano,medaka)):
+   if stationary and semantic_synonyms and not wet and not ext_alias and not any((interior,space,schwarzschild,city,historical,dunes,paved,ocean,waterfall,cloth_roles,steam_rail,civilian_aircraft,city_bus,civilian_ferry,bicycle,horse_cart,articulated_truck,autumn,windmill,rain_path,rbc,volcano,medaka)):
     from three.semantic_aliases import select_exact_alias
     alias=select_exact_alias(sent,forced,waterfall_guard=mountain_waterfall,ocean_guard=coastal_fishing_boat)
     waterfall=alias=='waterfall'
@@ -362,6 +372,9 @@ def plan(raw,*,stationary=False,semantic_synonyms=False,semantic_context=False):
     if horse_cart:
      if wet:raise ValueError('Horse cart route requires dry daylight')
      shot.update(forced='mountain',scene='road',carriage_route='generic-wooden-horse-cart-v1',carriage_group=vehicle_group,parked=False)
+    if articulated_truck:
+     if wet:raise ValueError('Articulated truck route requires dry daylight')
+     shot.update(forced='mountain',scene='truck',articulated_truck_route='generic-articulated-hauler-v1',articulated_truck_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')

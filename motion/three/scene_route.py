@@ -33,7 +33,7 @@ def historical_eligible(q):
 def crowd_eligible(q):
     return (q.get('gait')!='run' and not q.get('gait_track') and q.get('scene')=='walk' and q.get('crowd_terrain_explicit') is True and q.get('location') in ('forest','mountain') and q.get('light') in ('day','twilight') and not q.get('wet') and not q.get('parked') and isinstance(q.get('crowd_count'),int) and 2<=q['crowd_count']<=32 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and 1<=q['frames']<=150 and (q.get('actor_profile') is None or adult(q)))
 def outdoor_eligible(q):
-    if q.get('bicycle_route') or q.get('carriage_route'):return False
+    if q.get('bicycle_route') or q.get('carriage_route') or q.get('articulated_truck_route'):return False
     return ((q.get('gait')!='run' or (q.get('actor_profile') is not None and q.get('scene')=='walk' and not q.get('parked'))) and q.get('scene') in ('walk','forest','mountain','road') and q.get('location') in ('forest','mountain') and q.get('light') in ('day','twilight') and not q.get('wet') and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and isinstance(q.get('frames'),int) and q['frames']>0 and (q['scene']!='walk' or bool((q.get('actor_profile') or {}).get('id'))))
 def adult(q):
     a=q.get('actor_profile')
@@ -54,6 +54,8 @@ def bicycle_eligible(q):
     return q.get('scene')=='road' and q.get('location')=='mountain' and q.get('bicycle_route')=='generic-female-cyclist-v1' and type(q.get('bicycle_group')) is int and q['bicycle_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151
 def horse_cart_eligible(q):
     return q.get('scene')=='road' and q.get('location')=='mountain' and q.get('carriage_route')=='generic-wooden-horse-cart-v1' and type(q.get('carriage_group')) is int and q['carriage_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151
+def articulated_truck_eligible(q):
+    return q.get('scene')=='truck' and q.get('location')=='mountain' and q.get('articulated_truck_route')=='generic-articulated-hauler-v1' and type(q.get('articulated_truck_group')) is int and q['articulated_truck_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151
 def civilian_ferry_eligible(q):
     return q.get('scene')=='ship' and q.get('location')=='sea' and q.get('civilian_ferry')=='car-ferry-v1' and type(q.get('ferry_group')) is int and q['ferry_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151
 def city_bus_eligible(q):
@@ -125,6 +127,9 @@ def resolve_route(q,backend):
     if q.get('carriage_route') is not None or q.get('carriage_group') is not None:
         if backend in ('mixed','horse_cart') and horse_cart_eligible(q):return 'horse_cart'
         raise ValueError('Unsupported standalone generic horse cart route')
+    if q.get('articulated_truck_route') is not None or q.get('articulated_truck_group') is not None:
+        if backend in ('mixed','articulated_truck') and articulated_truck_eligible(q):return 'articulated_truck'
+        raise ValueError('Unsupported standalone generic articulated hauler route')
     if q.get('civilian_ferry') is not None or q.get('ferry_group') is not None:
         if backend in ('mixed','civilian_ferry') and civilian_ferry_eligible(q):return 'civilian_ferry'
         raise ValueError('Unsupported generic calm daylight ferry route')
@@ -197,6 +202,7 @@ def route_world_key(q):
     if q.get('civilian_ferry') is not None:return ('civilian_ferry',q.get('layout'),q.get('ferry_group'),q.get('civilian_ferry'))
     if q.get('bicycle_route') is not None:return ('bicycle',q.get('layout'),q.get('bicycle_group'),q.get('bicycle_route'))
     if q.get('carriage_route') is not None:return ('horse_cart',q.get('layout'),q.get('carriage_group'),q.get('carriage_route'))
+    if q.get('articulated_truck_route') is not None:return ('articulated_truck',q.get('layout'),q.get('articulated_truck_group'),q.get('articulated_truck_route'))
     if q.get('civilian_aircraft') is not None:return ('civilian_aircraft',q.get('layout'),q.get('aircraft_group'),q.get('civilian_aircraft'))
     if q.get('steam_rail') is not None:return ('steam_rail',q.get('layout'),q.get('rail_group'),q.get('steam_rail'))
     if q.get('waterfall_route') is not None:return ('waterfall',q.get('layout'),q.get('waterfall_group'),q.get('waterfall_route'))
@@ -214,6 +220,7 @@ def validate_plan_routes(plan,backend):
     routes=[resolve_route(q,backend) for q in plan]
     if 'bicycle' in routes and (set(routes)!={'bicycle'} or len({route_world_key(q)for q in plan})!=1):raise ValueError('The pinned illustrative cyclist is standalone only, not a reusable story cast')
     if 'horse_cart' in routes and (set(routes)!={'horse_cart'} or len({route_world_key(q)for q in plan})!=1):raise ValueError('The pinned illustrative horse cart is standalone only, not a reusable story cast')
+    if 'articulated_truck' in routes and (set(routes)!={'articulated_truck'} or len({route_world_key(q)for q in plan})!=1):raise ValueError('The pinned illustrative articulated truck is standalone only, not a reusable story cast')
     validate_story_identity(plan)
     rocketbox_groups={}
     for q,r in zip(plan,routes):
@@ -238,9 +245,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','horse_cart','market_cloth','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','tropical_valley','rbc','volcano','medaka'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','civilian_ferry','bicycle','horse_cart','articulated_truck','market_cloth','schwarzschild','windmill','historical_fort','historical_library','autumn','rain_path','alpine_snow','tropical_valley','rbc','volcano','medaka'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'civilian_ferry':151,'bicycle':151,'horse_cart':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151,'historical_library':151,'autumn':181,'rain_path':181,'alpine_snow':151,'tropical_valley':151,'rbc':181,'volcano':181,'medaka':181}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'civilian_ferry':151,'bicycle':151,'horse_cart':151,'articulated_truck':151,'market_cloth':120,'schwarzschild':180,'windmill':151,'historical_fort':151,'historical_library':151,'autumn':181,'rain_path':181,'alpine_snow':151,'tropical_valley':151,'rbc':181,'volcano':181,'medaka':181}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):
