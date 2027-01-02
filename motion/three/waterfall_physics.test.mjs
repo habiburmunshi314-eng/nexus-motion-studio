@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {G,fallTime,dropAt,curtainRows} from './waterfall_physics.mjs';
+test('gravity accelerates and intersects the water surface',()=>{const lip=[0,18.2,-3.9],height=18.18,rows=curtainRows(height,lip);assert.ok(Math.abs(rows.at(-1).y-.02)<1e-10);for(let i=1;i<rows.length;i++){assert.ok(rows[i].vy<rows[i-1].vy);assert.ok(Math.abs((rows[i].vy-rows[i-1].vy)/(rows[i].t-rows[i-1].t)+G)<1e-9);}assert.ok(Math.abs(rows.at(-1).vz-3.3)<1e-10);});
+test('invalid gravity path fails',()=>{assert.throws(()=>fallTime(-1));assert.throws(()=>dropAt({lip:[0,18.2,-3.9],height:18.18},9));});

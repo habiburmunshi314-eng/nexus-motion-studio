@@ -18,6 +18,7 @@ from shot_camera_contract import verify_camera
 from road_vehicle_contract import pose as vehicle_pose,render_row as vehicle_row,verify_meta as vehicle_meta
 from distant_stand_contract import verify_stands
 from mountain_rail_contract import verify_rail,rail_row,rail_step
+from waterfall_contract import pose as waterfall_pose,render_row as waterfall_row,verify_meta as waterfall_meta
 from ocean_contract import pose as ocean_pose,render_row as ocean_row,verify_meta as ocean_meta
 ROOT=Path(__file__).resolve().parent
 MOTION=ROOT.parent
@@ -77,6 +78,7 @@ def sfx(plan,out,landings=()):
    def low(k):
     c=np.cumsum(np.r_[np.zeros(k),noise]);return (c[k:]-c[:-k])/np.sqrt(k)
    a=np.zeros_like(t) if q.get('fictional_space') else low(160)*(.022+.005*np.sin(t*4))
+   if q.get('waterfall_route'):a+=low(16)*.075+low(75)*.025
    if (q['scene']=='walk' or q.get('quiet_city') is True) and not q.get('parked'):a+=low(49)*.12*np.exp(-17*((t*1.45)%1))
    for landing in landings:
     dt=t+(frame_start-landing)/FPS
@@ -86,7 +88,7 @@ def sfx(plan,out,landings=()):
    wav.writeframes((np.tanh(a*1.6)*30000).astype('<i2').tobytes())
 def render(plan,out,frame_range=None):
  backend=os.getenv('NEXUS_CAST_BACKEND','procedural')
- if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','mixed'):raise ValueError('Unknown explicit lab backend')
+ if backend not in ('procedural','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','mixed'):raise ValueError('Unknown explicit lab backend')
  if not plan:raise ValueError('Empty plan')
  routes=validate_plan_routes(plan,backend) # fail closed before any rendering
  if sum(q['frames'] for q in plan)>9000:raise ValueError('Quality lab limit 300 seconds')
@@ -114,18 +116,19 @@ def render(plan,out,frame_range=None):
    active_route=None;city_meta=None
    for segment in selected:
     j,q,lo,hi,offset=(segment[k] for k in ('shot','q','start','end','offset'))
-    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
+    route=routes[j];page_key=(route,crowd_world_id(q) if route=='crowd' else q['stationary_group'] if route=='stationary' else (q['layout'],q['road_vehicle_group']) if route=='road_vehicle' else (q['layout'],q['ocean_group']) if route=='ocean' else (q['layout'],q['waterfall_group']) if route=='waterfall' else q['layout'] if route in ('interior','planet','city','dune','historical') else None,q.get('space_preset') if route=='planet' else None)
     if page_key!=active_route:
      if route=='city':
       city_meta=setup_city(page,city_origin,q['layout'])
      else:
-      href={'ocean':f'ocean_scene.html?seed={q["layout"]}','road_vehicle':f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive','stationary' :'stationary_route.html','historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
-      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean') else 120000)
+      href={'waterfall':f'waterfall_scene.html?seed={q["layout"]}','ocean':f'ocean_scene.html?seed={q["layout"]}','road_vehicle':f'road_vehicle_scene.html?seed={q["layout"]}&mode=drive','stationary' :'stationary_route.html','historical':f'roamwright_town.html?seed={q["layout"]}','grounded':'grounded_cast.html','procedural':'quality.html','dune':'dune_scene.html','interior':f'interior_scene.html?seed={q["layout"]}','planet':f'planet_scene.html?seed={q["layout"]}&preset={q.get("space_preset","terran")}','crowd':f'crowd_route_scene.html?world={crowd_world_id(q)}' if route=='crowd' else ''}[route]
+      page.goto(origin+href,wait_until='domcontentloaded');page.wait_for_function('window.ready===true',timeout=360000 if route in ('interior','planet','crowd','dune','historical','stationary','road_vehicle','ocean','waterfall') else 120000)
      active_route=page_key
     if errors:raise RuntimeError(f'Browser errors: {errors[:3]}')
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
     if route=='road_vehicle':vehicle_meta(meta)
     if route=='ocean':ocean_meta(meta)
+    if route=='waterfall':waterfall_meta(meta)
     if q.get('scenic_forest'):verify_rail(q,meta.get('rail'),meta.get('scenic'))
     if q.get('distant_stands'):verify_stands(meta.get('stands'))
     if q.get('distant_relief'):
@@ -142,6 +145,8 @@ def render(plan,out,frame_range=None):
     vehicle_previous_pose=vehicle_pose(page.evaluate('n=>window.previousVehicleState(n)',offset+lo-1)) if route=='road_vehicle' and offset+lo>0 else None
     ocean_previous_pose=ocean_pose(page.evaluate('n=>window.previousOceanState(n)',offset+lo-1)) if route=='ocean' and offset+lo>0 else None
     rail_rows=[]
+    waterfall_previous_pose=waterfall_pose(page.evaluate('n=>window.previousWaterfallState(n)',offset+lo-1),meta['fallH']) if route=='waterfall' and offset+lo>0 else None
+    waterfall_rows=[]
     ocean_rows=[]
     vehicle_rows=[]
     stationary_previous_pose=None
@@ -207,6 +212,7 @@ def render(plan,out,frame_range=None):
         if cast_hashes.setdefault(res['actor'],sha)!=sha:raise ValueError('Recast lead in crowd')
        sole_gaps.append(res['crowdMaxSoleGap']);crowd_spacing.append(res['crowdMinSpacing'])
        contacts=res.get('crowdContacts',0)
+      if route=='waterfall':waterfall_rows.append(waterfall_row(q,offset+i,res,meta))
       if route=='ocean':ocean_rows.append(ocean_row(q,offset+i,res,meta))
       if route=='road_vehicle':vehicle_rows.append(vehicle_row(q,offset+i,res,meta))
       if route=='planet' and (res.get('preset')!=q['space_preset'] or res.get('stats',{}).get('pending')!=0 or res.get('stats',{}).get('planets')!=meta.get('bodies')):raise ValueError('Celestial view/preset mismatch')
@@ -216,7 +222,7 @@ def render(plan,out,frame_range=None):
 
       im=Image.open(io.BytesIO(jpeg)).convert('RGB')
       if im.size!=SIZE:raise ValueError(f'Not native 1080x1920: {im.size}')
-      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
+      if route in ('interior','planet','city','dune','historical','road_vehicle','ocean','waterfall') and np.asarray(im.resize((32,32))).std()<4:raise ValueError('Blank scene frame')
       small=np.asarray(im.resize((180,320)),dtype=np.int16)
       if last is not None:motion.append(float(np.mean(np.max(np.abs(small-last),axis=2)>7)))
       last=small
@@ -233,6 +239,7 @@ def render(plan,out,frame_range=None):
      if encoder.poll() is None:encoder.terminate()
      encoder.wait();raise
     report={'shot':j,'route':route,'frames':hi-lo,'original_frames':q['frames'],'shot_start':lo,'shot_end':hi,'global_start':segment['global_start'],'global_end':segment['global_end'],'world_offset':offset,'world_frame_start':offset+lo,'world_frame_end':offset+hi,'actor':meta.get('actor'),'world':meta['world'],'first_position':first,'last_position':res['pos'],'mean_moving_pixels_pct':round(100*np.mean(motion),3) if motion else None,'runtime_seconds':round(time.monotonic()-shot_started,2),'trees':meta.get('trees'),'grass':meta.get('grass'),'rocks':meta.get('rocks'),'rock_generation_retry_count':meta.get('rockFailures')}
+    if route=='waterfall':report.update(waterfall_meta=meta,waterfall_rows=waterfall_rows,waterfall_previous_pose=waterfall_previous_pose)
     if route=='ocean':report.update(boatSha=meta['boatSha'],wave_count=meta['wave_count'],significantHeight=meta['significantHeight'],vertices=meta['vertices'],ocean_rows=ocean_rows,ocean_previous_pose=ocean_previous_pose)
     if route=='road_vehicle':report.update(vehicleSha=meta['vehicleSha'],vehicleSource=meta['vehicleSource'],roadProbes=meta['roadProbes'],continuationProbes=meta['continuationProbes'],vehicle_rows=vehicle_rows,vehicle_previous_pose=vehicle_previous_pose)
     if route=='stationary':report.update(modelSha256=meta['modelSha256'],stationary_rows=stationary_rows,stationary_visibility_samples=camera_vis,stationary_previous_pose=stationary_previous_pose,correctionLimit=meta['correctionLimit'],**{k:meta[k] for k in ('stationaryBackdropTrees','stationaryBackdropGrass','backdropGroundSamples','backdropGroundError','tevyTrees','tevyFerns','tevyLODs','tevyTriangles','tevyWindVertices','tevyAnchorError','tevyExactTerrainDelta','tevySpecies')})

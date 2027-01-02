@@ -24,7 +24,12 @@ def paved_vehicle_eligible(q):
     return q.get('scene')=='truck' and q.get('location')=='mountain' and q.get('road_vehicle')=='evsedan24-v1' and q.get('road_vehicle_mode')=='drive' and isinstance(q.get('road_vehicle_group'),int) and q['road_vehicle_group']>=0 and q.get('light')=='day' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def coastal_ocean_eligible(q):
     return q.get('scene')=='ship' and q.get('location')=='sea' and q.get('ocean_route')=='fishing-boat-v1' and isinstance(q.get('ocean_group'),int) and q['ocean_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
+def waterfall_eligible(q):
+    return q.get('scene')=='waterfall' and q.get('location')=='mountain' and q.get('waterfall_route')=='mountain-fall-v1' and isinstance(q.get('waterfall_group'),int) and q['waterfall_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def resolve_route(q,backend):
+    if q.get('waterfall_route') is not None or q.get('waterfall_group') is not None:
+        if backend in ('mixed','waterfall') and waterfall_eligible(q):return 'waterfall'
+        raise ValueError('Unsupported generic mountain waterfall route')
     if q.get('landscape_camera') is not None or q.get('scenic_forest') is not None:
         if q.get('landscape_camera')!='arc-distance-v1' or q.get('scenic_forest')!='tevy-stands-v1' or q.get('distant_stands')!='temperate-stand-v1' or not relief_eligible(q) or backend not in ('mixed','procedural') or q.get('camera') not in ('push','arc','pull') or not 1<=q.get('frames',0)<=900:raise ValueError('Unverified scenic aerial forest route')
     if q.get('distant_stands') is not None and (q['distant_stands']!='temperate-stand-v1' or not relief_eligible(q) or backend not in ('mixed','procedural')):raise ValueError('Unverified temperate mountain stands')
@@ -65,6 +70,7 @@ def resolve_route(q,backend):
     raise ValueError('Unsupported lab shot: '+str(q.get('scene'))+'/'+str(q.get('location')))
 
 def route_world_key(q):
+    if q.get('waterfall_route') is not None:return ('waterfall',q.get('layout'),q.get('waterfall_group'),q.get('waterfall_route'))
     if q.get('ocean_route') is not None:return ('ocean',q.get('layout'),q.get('ocean_group'),q.get('ocean_route'))
     if q.get('road_vehicle') is not None:return ('road_vehicle',q.get('layout'),q.get('road_vehicle_group'),q.get('road_vehicle'),q.get('road_vehicle_mode'))
     if q.get('stationary_track') is not None:return ('stationary',q.get('stationary_group'),q.get('stationary_version'),q.get('ground_cover'),q.get('camera_version'),q.get('layout'),(q.get('actor_profile') or {}).get('id'))
@@ -87,9 +93,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

@@ -566,3 +566,28 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+### Mountain waterfall (adapted source and CC0 maps)
+MIT Water World (iamtechartist/water-world) exact commit `4be5224ef6499d76f15793216e5f34e3921a02bd`, LICENSE SHA-256 `b0e0e711c04aac69e316e9c79a3119b722dc7d65e129990cdbe7a35dea6fec8b`, `src/life.js` SHA-256 `44fe7d6e54edffd2b31d73c58577aee957fe3d336e6144c0de68b67e72350718`. Adapted the gravity-timed multi-curtain and independent drop idea into the original bounded mountain waterfall; analytic gravity, not CFD. No original demo geometry, logos, soundtrack or sound source. Continuous original cliff veneer uses already audited MIT landscaping-field noise. 
+Poly Haven [Rock 3](https://polyhaven.com/a/rock_3) (Rob Tuytel), CC0 1.0, exact 2K maps provisioned only from official URLs in `prepare_waterfall.py`. Diffuse SHA-256 `2e7d3905a272ac7a83b0011e8d453909a6a69bb020bfa99ea1e203c9f7d549df`, GL normal `018b06ff3c50f5bfca8619bd6807d20a35186fea8e02b18e85d0564932beade6`, roughness `6e99d48bd19758e3bc7d008165fa14804da6c7a2a5f654f42a5b277198873c3a`; validated byte size, HTTP asset MD5 and SHA-256. Existing exact CC0 Tevy Scots pine and European beech v1 LOD1 and LOD2 pins reused. All generated SFX are original procedural noise only.
+MIT License
+
+Copyright (c) 2026 Techartist
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

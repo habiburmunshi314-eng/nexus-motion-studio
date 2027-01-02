@@ -59,6 +59,12 @@ def quiet_dune(sent):
   r'shaam|sunset|evening|golden hour')):return False
  if has(r'sahara|thar|gobi|namib|glamis|real|asli|person|man|woman|girl|boy|aadmi|insaan|ladki|ladka|mahila|aurat|people|log|bheed|crowd|camel|oont|animals?|car|gaadi|gari|truck|vehicle|running|walk|chal\w*|rain|baarish|barish|storm|night|raat|morning|subah|snow|baraf|snow|nahi|nahin|no|without',sent):return False
  return True
+WATERFALL_WORDS=r'waterfall|water fall|jharna|jharne|jharnaa|jharno'
+def mountain_waterfall(sent):
+ # Generic temperate mountain waterfall in daylight, no people or named site.
+ if not all(has(w,sent) for w in (WATERFALL_WORDS,r'mountain\w*|pahad\w*|pahaad\w*|ghati|valley',r'daylight|morning|subah|din')):return False
+ if has(r'person|people|aadmi|insaan|ladki|ladka|mahila|man|woman|child|crew|bheed|crowd|log|swim\w*|jump\w*|falling man|rescue|death|storm|rain|baarish|barish|night|raat|shaam|tropical|amazon|rainforest|snow|barf|frozen|ice|niagara|victoria|iguazu|angel falls|jog falls|real|asli|nahi|nahin|no|not|without|bina|two|three|multiple|do|teen|kai|many',sent):return False
+ return True
 def coastal_fishing_boat(sent):
  # Original generic fishing vessel exterior, bounded daylight sea travel.
  if not all(has(w,sent) for w in (r'fishing boat|fishing vessel|machhli pakadne wali (?:naav|boat)|machli pakadne wali (?:naav|boat)',r'sea|ocean|coastal|samund[ae]r|samudra|sagar',r'daylight|morning|subah|din',r'calm|shant|shaant',r'move\w*|sail\w*|travel\w*|chal\w*|guzar\w*|tair\w*')):return False
@@ -128,6 +134,8 @@ def plan(raw,*,stationary=False):
    dunes=quiet_dune(sent) if forced in (None,'desert') else False
    paved=paved_civilian_car(sent) if stationary and forced in (None,'truck','mountain') else False
    ocean=coastal_fishing_boat(sent) if stationary and forced in (None,'ship','sea') else False
+   waterfall=mountain_waterfall(sent) if stationary and forced in (None,'mountain','forest') else False
+   if stationary and has(WATERFALL_WORDS,sent) and not waterfall:raise ValueError('Waterfall route verifies generic actor-free dry daylight mountain waterfall only')
    vehicle_group=frame
    words=sent.split()
    if not words:continue
@@ -162,6 +170,8 @@ def plan(raw,*,stationary=False):
      shot.update(forced='mountain',scene='truck',road_vehicle='evsedan24-v1',road_vehicle_group=vehicle_group,road_vehicle_mode='drive',parked=False)
     if ocean:
      shot.update(forced='sea',scene='ship',ocean_route='fishing-boat-v1',ocean_group=vehicle_group,parked=False)
+    if waterfall:
+     shot.update(forced='mountain',scene='waterfall',waterfall_route='mountain-fall-v1',waterfall_group=vehicle_group,parked=False)
     shots.append(shot)
     frame+=frames
  if not shots or frame>30*300:raise ValueError('Use 1 to 300 seconds per job')
