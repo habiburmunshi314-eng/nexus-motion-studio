@@ -1,0 +1,126 @@
+{
+  "status": "combined_native_representatives_visual_review_required",
+  "frames": [
+    {
+      "tick": 0,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 672236,
+      "drawCalls": 161,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 1,
+      "sha256": "3e21258d0f6b47a2c6c393df43835c4a83aee976e80ba2a2e5263534433ccfa5"
+    },
+    {
+      "tick": 12,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 677318,
+      "drawCalls": 163,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 2,
+      "sha256": "aad27735972178dbfb0248a9fb875d5b76171fd3d9cc261354681edbadac32f5"
+    },
+    {
+      "tick": 24,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 677318,
+      "drawCalls": 163,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 3,
+      "sha256": "458f47895996f3a342618f6e92a3b0f76f3bc34f3a0d861b749afe3d053f4c5f"
+    },
+    {
+      "tick": 36,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 674078,
+      "drawCalls": 163,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 4,
+      "sha256": "f7ffd2242c5256963e5435bb8a46ef5f5b752696ea07aaedce4154223275955c"
+    },
+    {
+      "tick": 48,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 674078,
+      "drawCalls": 163,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 5,
+      "sha256": "337c46896ff4130beeada5d7f2220f91d079e3a56992d5c4bb52e1e7de05e864"
+    },
+    {
+      "tick": 59,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 674078,
+      "drawCalls": 163,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 6,
+      "sha256": "c46bdfd89ddfc6dc91f6a94dd7b538899a2d00285d28be74fdc493307f84131b"
+    },
+    {
+      "tick": 60,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 674078,
+      "drawCalls": 163,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 7,
+      "sha256": "b74bd66aaf3426eb1376f10deeadb349d96421fd5724d9a2ca0c3a176c369c43"
+    },
+    {
+      "tick": 72,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 663298,
+      "drawCalls": 162,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 8,
+      "sha256": "cd8b7c9306b1f87fa84563ce89bb723363a0a467a1daef62b39633712afb03d0"
+    },
+    {
+      "tick": 96,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 671620,
+      "drawCalls": 164,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 9,
+      "sha256": "6aaa32764e7921374d067d0abc50e8eceab4e4751cfc8bab468a43a254cd5b01"
+    },
+    {
+      "tick": 119,
+      "width": 1080,
+      "height": 1920,
+      "triangles": 672806,
+      "drawCalls": 165,
+      "glError": 0,
+      "actorId": "actor-e774e6388d5ac893",
+      "worldId": "kapok",
+      "renderedCount": 10,
+      "sha256": "6959eec1b9d50635d5499c5540531ee074b668cfb6d9bb61379dd8cc5963b84b"
+    }
+  ],
+  "rasterCount": 10
+}

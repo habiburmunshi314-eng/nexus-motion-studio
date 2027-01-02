@@ -1,0 +1,29 @@
+{
+  "files_sha256": {
+    "README.md": "74270dc5a13eba49f4d366535d2087940c7a751b652d1f7f4d210f0d83cc7e26",
+    "proposal.json": "cf506ce6dc815dc70ef4f0ae00b4428a0b9c701ca65801012e6643a46857b51a",
+    "corrected_pose_receipt.json.txt": "87f5639200ce0e6be023ef518d80514bc27aa8fdfdba84030277a120a8e845a6",
+    "corrected_tracking_receipt.json.txt": "4c2392e6c8b83043f493edc5e2abccd23aab201419c91603168784aa610c4f99",
+    "original_pose_hold.json.txt": "0f812d2cf53e72d2151c5db92ebaffbc3e737c3078b0f92aa04077be37741bf3",
+    "source_curve.mjs": "076afd276203f1927d2b5f241b3ce711a429a1878200adb22f77111be942bf8c",
+    "gate.mjs": "7b260c802d5c2b873b4c9b5cc6258a77c6bd8963da8886908780ccf6dc49ee90",
+    "combined_contract.mjs": "6188eb958fb12c257575785832cd377d6af781f5bd9e82ba77530e256f1f358a",
+    "combined_contract.test.mjs": "b6987c1251e2150dedfbb84ace66199f580b1fd3582156a165ce658db907cd0a",
+    "combined_gate.mjs": "abe965e4ec34de1ae4425e4e942e81dc8d3be59aa5c2bf585580aba29cca2544",
+    "combined_gate.test.mjs": "474af358c0cf5fe3227a8e0a9ce969f255879d1b71af5366fac9257593060b91",
+    "run.py": "01b8dfeb7f32856b9f8a4fbfed5bc9e5ae26757b5ad35e4ce226ab6e9e9c7b72",
+    "index.html": "96c47a2b19bfc1b1be7ff4b3e712d5db8a9f1c41ed46b4b08399d25bec382f0c",
+    "TwoBoneIK.mjs": "0ea14e5fcba0e862dabf4f9594d843f23c09fd09b90ba4318d0f5e52aded088b",
+    "TwoBoneIK.ts": "138b2c828bbdfde068b2c036405086f07811d60f66ccff3672a00818cadb987b",
+    "pose.mjs": "4a72064e00bab6f62466a093fafb49d042041cd126059b4d758e6d1e2119626b",
+    "pose.ts": "b5f965fa4164faa43327ebdeb674ca4d75dda3235a9125eb760590c11bb34e30",
+    "LICENSE": "bd50c5c224350d10f66415aae40f62cadf80ee8006aac7ddea16869d6898d2af",
+    "diagnostic.json": "fb591f51f243b1c318126909641c7292310882ae02af7d0a6555a80635e815e5",
+    "source_contract.json": "63023b425df3d27613238b0055bba2d4fd2039eaa15e3882f0e01f195a64f66c"
+  },
+  "reproduced_corrected_pose_receipt_sha256": "87f5639200ce0e6be023ef518d80514bc27aa8fdfdba84030277a120a8e845a6",
+  "status": "exact_corrected_pose_reproduced_wait_forest_binding",
+  "rasterCount": 0,
+  "renderAuthorized": false,
+  "geometryGateTests": 7
+}

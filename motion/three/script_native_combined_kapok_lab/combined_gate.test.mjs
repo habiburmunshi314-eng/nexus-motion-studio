@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {geometryTestHooks as g,verifyCombinedSkinEnvironment}from'./combined_gate.mjs';
+const box={min:[-1,-1,-1],max:[1,1,1]};
+test('actual triangle clipped against actor box: crossing and tangent held, separated clear',()=>{assert.ok(g.clipTriangle([[-3,0,0],[3,0,0],[0,2,0]],g.boxPlanes(box)));assert.ok(g.clipTriangle([[1,0,0],[2,0,0],[1,1,0]],g.boxPlanes(box)));assert.equal(g.clipTriangle([[2,0,0],[3,0,0],[2,1,0]],g.boxPlanes(box)),false);});
+test('full sight hull captures potential occluder between eye and actor AABB',()=>{const pts=[[0,1,-3],...Array.from({length:8},(_,i)=>[0,1,2].map(k=>(i&(1<<k)?box.max:box.min)[k]))],planes=g.hullPlanes(pts);assert.ok(g.clipTriangle([[-.1,0,-1.8],[.1,0,-1.8],[0,1,-1.8]],planes));assert.equal(g.clipTriangle([[3,0,-1.8],[4,0,-1.8],[3,1,-1.8]],planes),false);assert.equal(g.clipTriangle([[0,0,-4],[1,0,-4],[0,1,-4]],planes),false);});
+test('combined route fails without explicit lab opt-in',async()=>{await assert.rejects(verifyCombinedSkinEnvironment({mode:'production'}),/Dormant exact/);});
