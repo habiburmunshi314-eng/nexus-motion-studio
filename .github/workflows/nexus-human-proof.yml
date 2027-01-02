@@ -1,0 +1,73 @@
+name: NEXUS - Lab clothed character and grounded gait proof
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-human-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nexus-human-proof-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  character-proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: motion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache verified character source data only
+        uses: actions/cache@v4
+        with:
+          path: |
+            motion/three/vendor/ara-human/vendor
+          key: nexus-human-cc0-a8bc2d54-b542127a-v1
+      - name: Install pinned browser and runtime
+        run: |
+          python -m pip install --disable-pip-version-check 'playwright==1.52.0' 'Pillow==11.2.1'
+          python -m playwright install --with-deps chromium
+          mkdir -p three/vendor
+          cd three/vendor
+          npm --cache .npm-cache install --ignore-scripts --no-audit --no-fund --save-exact three@0.187.0 cannon-es@0.20.0
+      - name: Build audited CC0 character source
+        run: python three/prepare_humans.py
+      - name: Build pinned terrain gait library
+        run: |
+          cd three
+          python - <<'PY'
+          from prepare_humans import checkout, ROOT
+          checkout(ROOT/'vendor'/'human-locomotion','https://github.com/PabloMesquida/three-procedural-locomotion.git','55513e46e0998af456953eefc95942ba53b1b90c',['src','scripts','docs'])
+          PY
+          cd vendor/human-locomotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run build
+      - name: Regression and five grounded character proofs
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test three/*.test.mjs
+          python -u three/human_proof.py
+      - name: Upload candidate proof and license evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-human-${{ github.run_id }}
+          path: |
+            motion/output/human_lab/
+            motion/three/vendor/ara-human/profile_tests/*.json
+            motion/three/vendor/ara-human/profile_tests/*.glb
+            motion/three/vendor/ara-human/public/assets/nexus_provenance.json
+            motion/three/vendor/ara-human/LICENSE
+            motion/three/vendor/ara-human/scripts/ASSETS_LICENSE.txt
+            motion/three/vendor/human-locomotion/LICENSE
+          if-no-files-found: warn
+          retention-days: 7

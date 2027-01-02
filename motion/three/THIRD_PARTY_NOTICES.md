@@ -207,3 +207,50 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 The render-only lab patch removes the upstream audio engine import and disables all source sound generation. Only the procedural world, visual character and locomotion are evaluated; no score is used or included in our renders.
+
+## Candidate procedural human geometry (lab proof only)
+
+MIT License
+
+Copyright (c) 2026 Josh Ola and Ara 3D Gen contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+The MIT license above covers the source code in this repository. The character
+data it downloads and builds (MakeHuman base mesh, targets, skins, proxies) is
+CC0 1.0 (public domain); see scripts/ASSETS_LICENSE.txt. Characters you export
+are yours to use, commercially or otherwise, without attribution.
+
+
+The character assets in this folder (base mesh, morph targets, skeleton, skins,
+eyes, eyebrows, eyelashes, hair, clothes and proxy meshes) are derived from
+MakeHuman (http://www.makehumancommunity.org) and were explicitly released
+under CC0 1.0 Universal (public domain dedication) in September 2020 by:
+
+  Data Collection AB, https://www.datacollection.se
+  Joel Palmius
+  Jonas Hauquier
+
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Characters exported by Ara 3D Gen may be used in commercial and non-commercial
+projects without attribution.
+
+Pinned source: olatunde85/3d-gen 3d78dcad462feeeb64db7fe667a7c34105a10a45; MakeHuman source a8bc2d54ff0ac92e78ff71431b1023eda42bf482; CC0 system ZIP SHA-256 b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107. Proof only: fully clothed adult fictional cast with explicit outfits, no props or embedded animation.

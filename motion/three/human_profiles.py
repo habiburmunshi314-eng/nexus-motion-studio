@@ -1,0 +1,47 @@
+"""Convert the same immutable story actor profile into explicit clothed asset parameters.
+Only adults and civilian walking are approved by this candidate. No random clothing,
+weapons, accessories, or identity changes between shots. Actual visual QA is separate.
+"""
+import json, re
+from pathlib import Path
+TOPS=('techwear_jacket','fatigue_shirt','uniform_shirt_long')
+BOTTOMS=('techwear_pants','uniform_trousers','fatigue_pants')
+def bounded(n,lo=0.0,hi=1.0): return max(lo,min(hi,float(n)))
+def rgb(number): return f'#{int(number)&0xffffff:06x}'
+def from_profile(p):
+    if not isinstance(p,dict) or not p.get('id') or int(p['age'])<18:
+        raise ValueError('Adult immutable profile required for this lab')
+    if p.get('wardrobe')!='modern_neutral':
+        raise ValueError('Historical costumes require separate visual proof')
+    seed=int(p['seed'])
+    if not re.fullmatch('[0-9a-f]{16}',p['id']):raise ValueError('Invalid identity ID')
+    ancestry=((.8,.1,.1),(.1,.8,.1),(.1,.1,.8))[(seed//11)%3]
+    female=bool(p['female'])
+    age=int(p['age'])
+    # Existing generator's MakeHuman macro continuum: age 25 ~= 0.5, 90 ~= 1.
+    # Tune requested height on actual exported bounds in the renderer, not this slider.
+    age_slider=bounded(.1875+(age-11)*.3125/14 if age < 25 else .5+(age-25)/130,.34,1)
+    height=bounded(.5+(float(p['height_m'])-1.7)/1.5,.28,.68)
+    top=TOPS[seed%len(TOPS)]; bottom=BOTTOMS[(seed//3)%len(BOTTOMS)]
+    hair='ponytail01' if female and p['hair_style']=='long' else ('bob02' if female else ('short01' if p['hair_style']=='cropped' else 'short02'))
+    return {'seed':seed,'name':p['id'],'gender':0 if female else 1,'age':age_slider,
+            'muscle':bounded(.5+(float(p['build'])-1)*1.5,.25,.7),'weight':bounded(.5+(float(p['build'])-1)*2,.2,.8),'height':height,
+            'african':ancestry[0],'asian':ancestry[1],'caucasian':ancestry[2],'hair':hair,'hairTint':rgb(p['hair']),
+            'outfit':'none','top':top,'bottom':bottom,'shoes':'shoes01' if not female else 'shoes03',
+            'garmentStyles':{top:{'pattern':'solid','color':rgb(p['shirt']),'color2':rgb(p['shirt'])},bottom:{'pattern':'solid','color':rgb(p['trousers']),'color2':rgb(p['trousers'])}},
+            'rig':'game','restPose':'A','animations':False,'weapon':'none','tattoos':[],'accessories':[],'underwear':True,'detail':'medium'}
+def write_profiles(plans,out):
+    out=Path(out);out.mkdir(parents=True,exist_ok=True)
+    seen={}
+    for plan in plans:
+        for shot in plan:
+            p=shot.get('actor_profile')
+            if p is None:continue
+            params=from_profile(p)
+            key=p['id']
+            if key in seen and seen[key]!=params:raise ValueError('Identity conflict')
+            seen[key]=params
+    for key,value in seen.items():
+        path=out/(key+'.json')
+        path.write_text(json.dumps(value,indent=2))
+    return seen

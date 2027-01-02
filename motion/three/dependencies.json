@@ -32,7 +32,7 @@
   },
   "landscape_lab": {
     "renderer": "Three.js 0.187.0 classic WebGL2; own seeded terrain, path blending, rocks/grass and sky; pinned WeedsJS trees + audited CC0 textures",
-    "status": "native frame proof passed; script-to-MP4 and final quality acceptance pending",
+    "status": "Two native 1080p script-to-MP4 lab proofs passed, exact run 53215363306; final quality and throughput acceptance pending",
     "limitations": "dry forest/mountain only; procedural illustration, not photoreal; no production replacement or terrain IK verification"
   },
   "rock_geometry": {
@@ -54,5 +54,14 @@
     "license": "MIT",
     "renderer": "Three.js 0.170.0 classic WebGL; pinned render-only patch",
     "approval": "detailed jungle environment and seeded third-person medium/wide locomotion proof; independent character profiles, planted anchor errors near zero at sampled frames; source audio replaced with no-op; face and speed still insufficient for production; no waterfall actor route claim"
+  },
+  "ara_human_candidate": {
+    "repository": "https://github.com/olatunde85/3d-gen",
+    "commit": "3d78dcad462feeeb64db7fe667a7c34105a10a45",
+    "code_license": "MIT",
+    "asset_license": "CC0-1.0",
+    "makehuman_commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+    "system_asset_sha256": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107",
+    "approval": "candidate only; adult clothed profiles, rig validation and visual QA required"
   }
 }

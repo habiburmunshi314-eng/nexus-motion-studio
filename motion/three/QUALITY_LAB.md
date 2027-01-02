@@ -21,3 +21,20 @@ See surface_provenance.json and THIRD_PARTY_NOTICES.md for provenance.
 The proof workflow is public, branch-only and deliberately runs two unrelated
 stories. quality_manifest.json records shot identity, scene keys, frames,
 duration, runtime and pixel motion. The proof remains lab-only even if tests pass.
+
+## Public native proof (2027-01-02)
+
+Run 53215363306, commit 13929a82cf750c41200f4a6a229acc1d4e552d81, both
+jobs completed. Independently downloaded artifact SHA-256 verified, decoded all
+150 + 139 frames, native 1080x1920 H.264 30 fps, SFX-only AAC matching duration,
+different actor IDs across stories, constant within each story. Render cost
+~1750s for ~5s footage per job. Contact sheets show stylized trees, walking and
+grass, not photoreal cinema, so neither speed nor quality is production-approved.
+The later 25.1% triangle reduction grass-tile benchmark retained identical pixels
+at 540x960; it was not part of that exact run.
+
+The independent human proof workflow evaluates actual generated, fully clothed
+adult rigs with an immutable per-script profile, no external animation clips,
+and real terrain locomotion. It does not alter the main renderer or imply
+production approval. Inspect warnings, contact measurements, clothing and facial
+quality from the output before any renderer integration.
