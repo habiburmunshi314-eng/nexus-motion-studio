@@ -14,6 +14,7 @@ from road_vehicle_contract import verify_meta as vehicle_meta,validate_row as ve
 from waterfall_contract import verify_meta as waterfall_meta,verify_row as waterfall_row
 from rail_contract import verify_meta as steam_meta,validate_frame as steam_row,validate_step as steam_step
 from turboprop_contract import verify_meta as aircraft_meta,validate_frame as aircraft_row,verify_step as aircraft_step
+from city_bus_contract import verify_meta as city_bus_meta,validate_frame as city_bus_row,verify_step as city_bus_step
 from ocean_contract import verify_meta as ocean_meta,verify_row as ocean_row
 from market_cloth_contract import verify_meta as market_meta,verify_pose as market_pose,step as market_step
 def plan_id(plan):
@@ -36,7 +37,7 @@ def segments(plan,start,end,key_fn):
         global_start+=n
 def validate_manifests(plan,manifests):
     target=plan_id(plan);total=sum(q['frames'] for q in plan);next_frame=0
-    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};market_groups={};rocketbox_groups={};rocketbox_walk_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
+    ordered=sorted(manifests,key=lambda m:m['start']);cast_hashes={};crowd_hashes={};stationary_groups={};camera_groups={};vehicle_groups={};ocean_groups={};waterfall_groups={};steam_groups={};aircraft_groups={};city_bus_groups={};market_groups={};rocketbox_groups={};rocketbox_walk_groups={};blackhole_groups={};stand_hashes={};rail_shots={};mist_counts={};fir_signatures={};vehicle_sha=None;mode=None
     if not ordered:raise ValueError('No shard manifests')
     validate_story_identity(plan)
     for m in ordered:
@@ -51,7 +52,7 @@ def validate_manifests(plan,manifests):
                 from scene_route import validate_plan_routes
                 validate_plan_routes(plan,backend)
         if mode!=backend:raise ValueError('Shard backend mismatch')
-        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','rocketbox','rocketbox_walk','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
+        if backend in ('mixed','grounded','interior','planet','crowd','city','dune','historical','stationary','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','rocketbox','rocketbox_walk','schwarzschild') or any(q.get('scenic_mist') or q.get('far_fir') for q in plan):
             from scene_route import resolve_route, route_world_key, crowd_world_id
             reports=m.get('shots',[])
             key=route_world_key
@@ -134,6 +135,18 @@ def validate_manifests(plan,manifests):
                     for row,f in zip(rows,range(begin,end)):
                         market_pose(q,f,row)
                         if g['last'] is not None:market_step(g['last'],row)
+                        g['last']=row
+                elif route=='city_bus':
+                    meta=r.get('city_bus_meta',{});sig=city_bus_meta(meta)
+                    begin=seg['offset']+seg['start'];end=seg['offset']+seg['end'];rows=r.get('city_bus_rows')
+                    if r.get('actor') is not None or meta.get('seed')!=q['layout'] or meta.get('world')!='quiet-city-bus-v1-'+str(q['layout'])+'-'+str(q['bus_group']) or not isinstance(rows,list) or len(rows)!=end-begin:raise ValueError('Missing actual city bus frame evidence')
+                    g=city_bus_groups.setdefault(route_world_key(q),{'sig':sig,'last':None})
+                    if g['sig']!=sig:raise ValueError('City bus scenery or pinned assets changed between shards')
+                    prev=r.get('city_bus_previous_pose')
+                    if (begin==0 and prev is not None) or (begin>0 and (g['last'] is None or prev!=g['last']['pose'])):raise ValueError('City bus discontinuity across shards')
+                    for row,f in zip(rows,range(begin,end)):
+                        city_bus_row(row,f)
+                        if g['last'] is not None:city_bus_step(g['last']['steps'][-1],row['steps'][0])
                         g['last']=row
                 elif route=='civilian_aircraft':
                     meta=r.get('aircraft_meta',{});sig=aircraft_meta(meta)

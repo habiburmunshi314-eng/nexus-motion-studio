@@ -33,6 +33,8 @@ def waterfall_eligible(q):
     return q.get('scene')=='waterfall' and q.get('location')=='mountain' and q.get('waterfall_route')=='mountain-fall-v1' and isinstance(q.get('waterfall_group'),int) and q['waterfall_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def steam_rail_eligible(q):
     return q.get('scene')=='wheel' and q.get('location')=='mountain' and q.get('steam_rail')=='mountain-steam-v1' and isinstance(q.get('rail_group'),int) and not isinstance(q['rail_group'],bool) and q['rail_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
+def city_bus_eligible(q):
+    return q.get('scene')=='truck' and q.get('location')=='city' and q.get('city_bus')=='non-step-city-bus-v1' and type(q.get('bus_group')) is int and q['bus_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and type(q.get('layout')) is int and 0<=q['layout']<=0xffffffff and type(q.get('frames')) is int and 1<=q['frames']<=151
 def civilian_aircraft_eligible(q):
     return q.get('scene')=='plane' and q.get('location')=='mountain' and q.get('civilian_aircraft')=='regional-turboprop-v1' and isinstance(q.get('aircraft_group'),int) and not isinstance(q['aircraft_group'],bool) and q['aircraft_group']>=0 and q.get('light')=='day' and q.get('action')=='default' and q.get('camera') in ('push','arc','pull') and not q.get('wet') and not q.get('parked') and q.get('actor_profile') is None and q.get('crowd_count')==0 and isinstance(q.get('layout'),int) and 0<=q['layout']<=0xffffffff and isinstance(q.get('frames'),int) and 1<=q['frames']<=151
 def schwarzschild_eligible(q):
@@ -52,6 +54,9 @@ def resolve_route(q,backend):
     if any(q.get(k) is not None for k in ('market_cloth_route','market_cloth_roles','market_cloth_group')):
         if backend in ('mixed','market_cloth') and market_eligible(q):return 'market_cloth'
         raise ValueError('Unsupported fictional historical market cloth route')
+    if q.get('city_bus') is not None or q.get('bus_group') is not None:
+        if backend in ('mixed','city_bus') and city_bus_eligible(q):return 'city_bus'
+        raise ValueError('Unsupported generic city bus route')
     if q.get('civilian_aircraft') is not None or q.get('aircraft_group') is not None:
         if backend in ('mixed','civilian_aircraft') and civilian_aircraft_eligible(q):return 'civilian_aircraft'
         raise ValueError('Unsupported civilian regional turboprop flight route')
@@ -104,6 +109,7 @@ def route_world_key(q):
     if q.get('schwarzschild_route') is not None:return ('schwarzschild',q.get('layout'),q.get('blackhole_group'),q.get('blackhole_style'))
     if q.get('rocketbox_version') is not None:return rocketbox_world_key(q)
     if q.get('market_cloth_route') is not None:return ('market_cloth',q.get('layout'),q.get('market_cloth_group'),tuple(q.get('market_cloth_roles') or ()))
+    if q.get('city_bus') is not None:return ('city_bus',q.get('layout'),q.get('bus_group'),q.get('city_bus'))
     if q.get('civilian_aircraft') is not None:return ('civilian_aircraft',q.get('layout'),q.get('aircraft_group'),q.get('civilian_aircraft'))
     if q.get('steam_rail') is not None:return ('steam_rail',q.get('layout'),q.get('rail_group'),q.get('steam_rail'))
     if q.get('waterfall_route') is not None:return ('waterfall',q.get('layout'),q.get('waterfall_group'),q.get('waterfall_route'))
@@ -139,9 +145,9 @@ def validate_plan_routes(plan,backend):
         if q.get('gait_track'):
             track=q['gait_track']
             if not isinstance(track,list) or not track or track[0].get('start')!=0 or not any(t.get('gait')=='run' for t in track) or any(not isinstance(t.get('start'),int) or not isinstance(t.get('end'),int) or t['end']<=t['start'] or t.get('gait') not in ('walk','run') or (i and t['start']!=track[i-1]['end']) for i,t in enumerate(track)) or track[-1]['end']>240:raise ValueError('Invalid immutable gait track')
-        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','market_cloth','schwarzschild'):
+        if r in ('crowd','city','dune','historical','road_vehicle','ocean','waterfall','steam_rail','civilian_aircraft','city_bus','market_cloth','schwarzschild'):
             k=(r,crowd_world_id(q) if r=='crowd' else route_world_key(q));totals[k]=totals.get(k,0)+q['frames']
-            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'market_cloth':120,'schwarzschild':180}[r]
+            limit={'crowd':150,'city':120,'dune':180,'historical':120,'road_vehicle':151,'ocean':151,'waterfall':151,'steam_rail':151,'civilian_aircraft':151,'city_bus':151,'market_cloth':120,'schwarzschild':180}[r]
             if totals[k]>limit:raise ValueError(f'{r} route supports at most {limit} continuous world frames')
     groups={}
     for q,r in zip(plan,routes):

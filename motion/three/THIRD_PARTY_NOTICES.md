@@ -611,3 +611,5 @@ SOFTWARE.
 - Closed-door knock: exact MIT Rocketbox authored animation and model pins, original procedural cabin & door mesh, separate actual skinned joint/door panel contact checks. Source and proof details in `rocketbox_door_provenance.json`; existing Rocketbox MIT notices retained.
 
 - Textured woodland walking: exact existing MIT Microsoft Rocketbox source pins and authored root animation, bounded source-driven sole geometry correction; no new source model downloads, license and audit in `rocketbox_walk_provenance.json` and existing MIT Rocketbox notices.
+
+- Generic civilian city bus: six exact CC0 Tevy model pins in `city_bus_pins.json`; original deterministic curved road, contact and Ackermann/ideal wheel rolling plus illustrative suspension correction. No source audio, copyrighted vehicle media or real-city reconstruction.

@@ -216,6 +216,9 @@ jobs:
       - name: Prepare one audited civilian fishing boat
         if: matrix.route == 'ocean'
         run: python three/prepare_ocean.py
+      - name: Prepare exact pinned city bus and urban scenery
+        if: matrix.route == 'city_bus'
+        run: python three/prepare_city_bus.py
       - name: Prepare exact pinned civilian regional turboprop
         if: matrix.route == 'civilian_aircraft'
         run: python three/prepare_turboprop.py

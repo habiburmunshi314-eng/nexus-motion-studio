@@ -1,0 +1,14 @@
+name: NEXUS - Generic civilian city bus native smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-city-bus-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      script: "Subah sookhi shaant shehri sadak par city bus chalti hai."
+      smoke_frames: 1

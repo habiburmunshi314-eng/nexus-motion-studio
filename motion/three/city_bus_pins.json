@@ -1,0 +1,8 @@
+{
+  "non-step-city-bus":{"version":1,"lod":0,"bytes":646224,"sha256":"7d18b7f8a87c3e451456ba117fd8bd84ad2d702fc5f76c4ef9def7b898978fad","triangles":36395,"license":"CC0-1.0"},
+  "apartment-block":{"version":2,"lod":1,"bytes":462080,"sha256":"39f989204a049eb42f8bb4b4e7dae26cea49068d97d0a961028276a57a0478ac","triangles":20050,"license":"CC0-1.0"},
+  "corner-shop-block":{"version":2,"lod":0,"bytes":588512,"sha256":"75fa8c125d40ef7d6a0bbe29ae76683025f02213518af9a006486c34e52bae7f","triangles":13121,"license":"CC0-1.0"},
+  "city-street-lamp":{"version":1,"lod":1,"bytes":284788,"sha256":"d4777d7cca6ca6e3c58434fa45d4fc7dc6b5cae035513ab15cb5a3178d0548f2","triangles":1858,"license":"CC0-1.0"},
+  "glass-bus-shelter":{"version":1,"lod":1,"bytes":1089776,"sha256":"bbfcabc02df73ca5ed528fde1e3da22fc472c1a23dc8e52219e6c6de85c1f67b","triangles":12688,"license":"CC0-1.0"},
+  "european-beech":{"version":1,"lod":2,"bytes":450368,"sha256":"f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00","triangles":5708,"license":"CC0-1.0"}
+}
