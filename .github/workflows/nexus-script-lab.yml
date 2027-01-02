@@ -22,6 +22,14 @@ on:
         type: boolean
         required: false
         default: false
+      synthetic_batch_json:
+        type: string
+        required: false
+        default: ''
+      synthetic_batch_story:
+        type: string
+        required: false
+        default: ''
   workflow_dispatch:
     inputs:
       script:
@@ -75,6 +83,8 @@ jobs:
         id: plan
         env:
           NEXUS_LAB_SCRIPT: ${{ inputs.script }}
+          NEXUS_SYNTHETIC_BATCH_JSON: ${{ inputs.synthetic_batch_json }}
+          NEXUS_SYNTHETIC_BATCH_STORY: ${{ inputs.synthetic_batch_story }}
           NEXUS_TEXTURED_FOREST: ${{ inputs.textured_forest || false }}
           NEXUS_SEMANTIC_SYNONYMS: ${{ inputs.semantic_synonyms || false }}
           NEXUS_SMOKE_FRAMES: ${{ inputs.smoke_frames || 0 }}
@@ -88,6 +98,12 @@ jobs:
             motion/output/plan.json
             motion/output/shards.json
             motion/output/lab_plan_manifest.json
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: inputs.synthetic_batch_json != ''
+        with:
+          name: nexus-lab-batch-handoff-${{ github.run_id }}
+          path: motion/output/batch_handoff.json
           retention-days: 7
   cast:
     needs: plan

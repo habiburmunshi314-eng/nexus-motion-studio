@@ -1,0 +1,16 @@
+name: NEXUS - Explicit synthetic distinct batch worker smoke
+on:
+  push:
+    branches: [quality-cast-lab-20270102]
+    paths: ['.github/workflows/nexus-synthetic-batch-proof.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    uses: ./.github/workflows/nexus-script-lab.yml
+    with:
+      synthetic_batch_json: >-
+        {"male-cup":"In a dry forest in daylight, an adult man sips from a cup.","male-walk":"In a dry forest in daylight, an adult man walks along the trail.","female-cup":"In a dry forest in daylight, an adult woman sips from a cup.","female-door":"In a dry forest in daylight, an adult woman knocks on a closed wooden cabin door.","male-wave":"In a dry forest in daylight, an adult man waves."}
+      synthetic_batch_story: male-wave
+      smoke_frames: 1

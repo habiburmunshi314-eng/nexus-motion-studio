@@ -76,7 +76,10 @@ def build(raw,smoke_frames=0,*,textured_lead=False,textured_forest=False,semanti
     assert all(a['end']==b['start'] for a,b in zip(tasks,tasks[1:]))
     return shots,tasks,{'plan_id':plan_id(shots),'frames':start,'routes':routes,'needs_cast':any(r in ('grounded','crowd','stationary') for r in routes),'needs_vehicle':'road_vehicle' in routes,'needs_rocketbox':any(r in ('rocketbox','rocketbox_walk') for r in routes),'proof':bool(smoke_frames),**({'textured_lead':True} if textured_lead else {}),**({'textured_forest':True} if textured_forest else {})}
 def main():
-    raw=os.getenv('NEXUS_LAB_SCRIPT','').strip() or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
+    batch=os.getenv('NEXUS_SYNTHETIC_BATCH_JSON','')
+    selected=os.getenv('NEXUS_SYNTHETIC_BATCH_STORY','')
+    raw=os.getenv('NEXUS_LAB_SCRIPT','').strip()
+    if not (batch or selected):raw=raw or (ROOT.parent.parent/'script.txt').read_text(encoding='utf-8')
     smoke=int(os.getenv('NEXUS_SMOKE_FRAMES','0'))
     mode=os.getenv('NEXUS_TEXTURED_LEAD','false').lower()
     if mode not in ('true','false'):raise ValueError('Invalid wardrobe mode')
@@ -84,12 +87,20 @@ def main():
     if forest_mode not in ('true','false'):raise ValueError('Invalid textured forest mode')
     synonym_mode=os.getenv('NEXUS_SEMANTIC_SYNONYMS','false').lower()
     if synonym_mode not in ('true','false'):raise ValueError('Invalid semantic synonym mode')
-    shots,tasks,meta=build(raw,smoke,textured_lead=mode=='true',textured_forest=forest_mode=='true',semantic_synonyms=synonym_mode=='true')
+    handoff=None
+    if batch or selected:
+        if not batch or not selected or os.getenv('NEXUS_LAB_SCRIPT','').strip() or any(x!='false' for x in (mode,forest_mode,synonym_mode)):
+            raise ValueError('Synthetic batch proof cannot combine ordinary script or optional planning modes')
+        from three.synthetic_batch_worker import build_synthetic_worker
+        raw,shots,tasks,meta,handoff=build_synthetic_worker(batch,selected,smoke)
+    else:
+        shots,tasks,meta=build(raw,smoke,textured_lead=mode=='true',textured_forest=forest_mode=='true',semantic_synonyms=synonym_mode=='true')
     dest=ROOT.parent/'output';dest.mkdir(exist_ok=True)
     (dest/'script.txt').write_text(raw,encoding='utf-8')
     (dest/'plan.json').write_text(json.dumps(shots,ensure_ascii=False,indent=2))
     (dest/'lab_plan_manifest.json').write_text(json.dumps(meta,indent=2))
     (dest/'shards.json').write_text(json.dumps(tasks,indent=2))
+    if handoff is not None:(dest/'batch_handoff.json').write_text(json.dumps(handoff,indent=2))
     print('Full timeline frames:',meta['frames'],'routes:',meta['routes'],'shards:',len(tasks),'proof:',meta['proof'])
     if os.getenv('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
