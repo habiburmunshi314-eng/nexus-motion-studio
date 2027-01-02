@@ -2,6 +2,7 @@
 import hashlib,json,math
 PIN='337f2f348ffccd008956ba8f200e70c9c92c542d'
 ASSET_SHA='0f8b30a486b6885db3a75877b82201471c5306be255e1a7484456ccc5165293b'
+ASSET_SHAS=frozenset((ASSET_SHA,'92d5e1b8768f5c36b2d72daf867ca59656b71b9cce8e8b1aedf6f8c5ec877a7e'))
 def num(v):return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
 def vector(v,n):return isinstance(v,list) and len(v)==n and all(num(x) for x in v)
 def digest(v):return isinstance(v,str) and len(v)==64 and all(c in '0123456789abcdef' for c in v)
@@ -15,7 +16,7 @@ def pose(s):
         values.extend([*w['position'],*w['quaternion'],w['rotation'],w['steering'],w['suspension'],w['terrainGap']])
     return hashlib.sha256(json.dumps([round(v*10**6) for v in values],separators=(',',':')).encode()).hexdigest()
 def verify_meta(meta):
-    if meta.get('vehicleSha')!=ASSET_SHA or meta.get('vehicleSource')!=PIN or meta.get('roadProbes')!=25 or not vector(meta.get('continuationProbes'),10) or any(not .04<=v<=.05 for v in meta['continuationProbes']):raise ValueError('Missing validated road/civilian asset evidence')
+    if meta.get('vehicleSha') not in ASSET_SHAS or meta.get('vehicleSource')!=PIN or meta.get('roadProbes')!=25 or not vector(meta.get('continuationProbes'),10) or any(not .04<=v<=.05 for v in meta['continuationProbes']):raise ValueError('Missing validated road/civilian asset evidence')
 def render_row(q,frame,res,meta):
     verify_meta(meta)
     if res.get('frame')!=frame or res.get('seed')!=q['layout'] or res.get('sha')!=meta['vehicleSha'] or res.get('world')!=meta['world'] or res.get('roadProbes')!=25 or res.get('continuationProbes')!=meta['continuationProbes'] or res.get('contacts')!=4 or not vector(res.get('position'),3) or res.get('triangles',0)<1000:raise ValueError('Road vehicle clock/identity mismatch')

@@ -514,3 +514,5 @@ documented _WIND attribute semantics. CC0 statement: https://creativecommons.org
   as a generic 12m illustrative fishing vessel, no person or actual
   hydrodynamic thrust claim. Trimaran and Innerscene blocked stub rejected;
   no source file bytes from either imported.
+
+- Official Blender 4.3.2 generated sedan variant (same pinned standalone source and CC0 output metadata): SHA-256 92d5e1b8768f5c36b2d72daf867ca59656b71b9cce8e8b1aedf6f8c5ec877a7e; validated independently from public runner artifact 18451473668 with exact rendered pixel parity and physical contact checks. No third-party binary is committed.

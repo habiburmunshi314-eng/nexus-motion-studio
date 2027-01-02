@@ -25,7 +25,7 @@ const sun=scene.children.find(o=>o.isDirectionalLight);sun.position.set(-20,38,2
 const record=await fetch('./assets/road/evsedan24.json').then(r=>{if(!r.ok)throw Error('Missing immutable car record');return r.json()});
 const source=await fetch('./assets/road/evsedan24.glb').then(r=>{if(!r.ok)throw Error('Missing audited car');return r.arrayBuffer()});
 const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',source)),x=>x.toString(16).padStart(2,'0')).join('');
-if(sha!==record.sha256||sha!=='0f8b30a486b6885db3a75877b82201471c5306be255e1a7484456ccc5165293b')throw Error('Changed vehicle bytes');
+if(sha!==record.sha256||!['0f8b30a486b6885db3a75877b82201471c5306be255e1a7484456ccc5165293b','92d5e1b8768f5c36b2d72daf867ca59656b71b9cce8e8b1aedf6f8c5ec877a7e'].includes(sha))throw Error('Changed vehicle bytes');
 const metadata=parseGLBMetadata(source);
 const {scene:model}=await new GLTFLoader().parseAsync(source,'./assets/road/');
 // The exact source glass uses full-scene transmission, which doubles CPU

@@ -4,7 +4,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'three'))
 from plan_lab_job import build
 from scene_route import resolve_route,route_world_key
 from shard_contract import validate_manifests
-from road_vehicle_contract import pose,render_row,validate_row,PIN,ASSET_SHA
+from road_vehicle_contract import pose,render_row,validate_row,PIN,ASSET_SHA,ASSET_SHAS,verify_meta
 class RoadVehicleTests(unittest.TestCase):
     def test_plain_script_drives_and_preserves_cut_clock(self):
         p,t,m=build('In daylight a modern car drives along a dry paved mountain road.')
@@ -26,6 +26,12 @@ class RoadVehicleTests(unittest.TestCase):
         broken={**row,'tire_gaps':[0,0,0,.10]}
         with self.assertRaises(ValueError):validate_row(broken,7)
         with self.assertRaises(ValueError):render_row({'layout':1},7,{**res,'position':[0,0,0]},meta)
+    def test_exact_two_builds_only(self):
+        from prepare_road_vehicle import VERIFIED_SHAS
+        self.assertEqual(VERIFIED_SHAS,ASSET_SHAS)
+        self.assertEqual(ASSET_SHAS,frozenset((ASSET_SHA,'92d5e1b8768f5c36b2d72daf867ca59656b71b9cce8e8b1aedf6f8c5ec877a7e')))
+        for sha in ASSET_SHAS:verify_meta({'vehicleSha':sha,'vehicleSource':PIN,'roadProbes':25,'continuationProbes':[.045]*10})
+        with self.assertRaises(ValueError):verify_meta({'vehicleSha':'f'*64,'vehicleSource':PIN,'roadProbes':25,'continuationProbes':[.045]*10})
     def test_two_tiny_shards_reject_discontinuous_state(self):
         p,_,m=build('Subah sookhi pakki pahadi sadak par modern car chalti hai.',smoke_frames=2)
         first={'frame':0,'position':[-2.05,.63,9.01],'speed':.12,'contacts':4,'tire_gaps':[0]*4,'rotations':[0]*4,'pose':'f'*64}

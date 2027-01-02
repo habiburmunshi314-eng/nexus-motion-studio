@@ -667,3 +667,7 @@ tests pass; no-run and no-opt-in prior plans retain identical hash.
 - 47 Python and 49 JS tests passed. Script-only narrow routes,
   immutable preparation, per-frame native evidence & cross-shard
   continuity validation. No full-length public video rerender.
+
+### Official Blender vehicle build parity (2027-01-02)
+
+The public-runner generated CC0 sedan SHA-256 92d5e1b8768f5c36b2d72daf867ca59656b71b9cce8e8b1aedf6f8c5ec877a7e differs from the independently verified Debian build only in nine floating-point buffer views and one accessor bound (maximum normal difference < 0.0001; position differences <= 1.2e-7), identical nodes, meshes, materials and texture bytes. Exact artifact from public run 53263195909 re-rendered at ten representative frames and all 151 physics ticks; all ten decoded JPEGs pixel-identical to the prior proof, four contacts every tick, travel 10.47133396 m and max rendered tire gap 0.00064481 m. Only the two exact verified hashes are allowed; a single immutable per-job asset hash must agree across every shard. Unknown output bytes remain rejected. Public native smoke is a separate gate.
