@@ -1,0 +1,179 @@
+{
+  "scope": "Generic adult woman knocking on a fixed closed wooden cabin/cottage door in dry daylight woodland. Two exact MIT models, one authored source clip. No door opening, male clip, walking, named likeness, lip sync, or general dynamic collision solver.",
+  "source": {
+    "repo": "ch-bas/rocketbox-threejs",
+    "commit": "f0203b991d1ec3267fd05284efdf3f16c5f256f5",
+    "tag": "v0.3.1",
+    "upstream": "microsoft/Microsoft-Rocketbox",
+    "upstreamCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2020 Microsoft. Microsoft Rocketbox, MIT License",
+    "upstreamLicenseSha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+    "loaderLicenseSha256": "5d7e8299f1815672b173d74b78bee2798a5a6d4ea553a873c786590b3268b43c"
+  },
+  "animation": {
+    "file": "rocketbox-anims-female.glb",
+    "skeleton": "female",
+    "rig": "Female_Adult_01",
+    "bytes": 1379596,
+    "gzipBytes": 852293,
+    "sha256": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76",
+    "license": "MIT"
+  },
+  "sourceClip": "knock_door",
+  "sourceDuration": {
+    "duration": 3.1666667461395264,
+    "frames": 95
+  },
+  "environment": "Existing pinned CC0 woodland-clearing-v1 forest surfaces and Tevy foliage, actual ground rotated -90deg for door front view; original cabin structure, timber/plaster/wood textures, panel and knob all generated locally. No added downloaded assets, source media or music.",
+  "proof": "Each 95-tick source checked actual deformed hand/body vertices, projected plane clearance, actual panel ray for every near-contact frame, knob sphere vertex distance and grounded soles; 12 actual 320x544 WebGL sample renders across two real planner stories/2 caption shots each. Plane/vertex/ray checks are not triangle-triangle collision proof.",
+  "minimum_clearance_m": 0.049,
+  "proofRecords": [
+    {
+      "asset": "Female_Adult_01",
+      "model": "7babb8654de360c819570a4e0ebf81484e23e81b00811f5ecd22917986fa83e7",
+      "animation": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76",
+      "sourceFrames": 95,
+      "planner": {
+        "plan_id": "22ca7f8c553a3e91845346ab73d70f0a8dbb7e317fec9c4503d1909228b8f286",
+        "frames": 95,
+        "routes": [
+          "rocketbox",
+          "rocketbox"
+        ],
+        "needs_cast": false,
+        "needs_vehicle": false,
+        "needs_rocketbox": true,
+        "proof": false
+      },
+      "story": "Subah sookhe jungle mein ek mahila lakdi ke band darwaze par dastak deti hai.",
+      "layout": 3124981220,
+      "doorGeometry": {
+        "frontZ": 0.536284456537271,
+        "centerX": -0.27616584414481327,
+        "width": 0.8799999952316284,
+        "height": 2.059999942779541,
+        "depth": 0.06499999761581421
+      },
+      "meshSamples": {
+        "rightHand": 522,
+        "leftHand": 522,
+        "body": 4519
+      },
+      "doorSummary": {
+        "ticks": 95,
+        "minRightGap": 0.0010000011920928698,
+        "minBodyGap": 0.050681407961526315,
+        "minLeftGap": 0.4759589739111264,
+        "minKnobClearance": 0.29786881208305066,
+        "contactTicks": 8
+      },
+      "soleSummary": {
+        "ticks": 95,
+        "maxPositiveSoleGap": 0.0075298696920037544,
+        "minSoleGap": -3.3306690738754696e-16,
+        "maxAbsCorrection": 0.006094240088096892,
+        "maxToeDrift": 0.008111832491257026
+      },
+      "images": [
+        {
+          "frame": 0,
+          "sha256": "38af6288b9f7880887deecccf624142f8159168dca3a86e1a32fb3f48f809f5c"
+        },
+        {
+          "frame": 19,
+          "sha256": "073f428df353b099f627b6860aba37318a39fca0492b2590fda144dc8265a93f"
+        },
+        {
+          "frame": 30,
+          "sha256": "672d1325c72acec9d73bf7d69398b4ddeb7b9ed88c92042c2b70cc690d5d8c41"
+        },
+        {
+          "frame": 38,
+          "sha256": "2bf3687a11cb3e384c79bf6f9681ca2de0462c95b3492488b67f1057c821d1b7"
+        },
+        {
+          "frame": 57,
+          "sha256": "490f640c425d568e0ff830cb2305445542d263c5f386bef7b17feea6a9070b41"
+        },
+        {
+          "frame": 94,
+          "sha256": "715b8fc91ee92f345d1f511b40251999a0430ab604cd1184cf6925aca1cd083b"
+        }
+      ]
+    },
+    {
+      "asset": "Female_Adult_08",
+      "model": "aa224d151f61740dacb5b49c7c47b0eb7934ddb277a79c32b8030cdd99108d0f",
+      "animation": "325d452b39c233d428043fa6ba1b9a17338217e5a92532fdf411c66e390c2a76",
+      "sourceFrames": 95,
+      "planner": {
+        "plan_id": "1f76f9b052115bb9020cdb4c35eadd4c9a69c9a4320cbd0a48eff258b473222a",
+        "frames": 95,
+        "routes": [
+          "rocketbox",
+          "rocketbox"
+        ],
+        "needs_cast": false,
+        "needs_vehicle": false,
+        "needs_rocketbox": true,
+        "proof": false
+      },
+      "story": "In a dry forest in daylight, an adult woman knocks on a closed cabin door.",
+      "layout": 1774408090,
+      "doorGeometry": {
+        "frontZ": 0.536313618105133,
+        "centerX": -0.2761443600546033,
+        "width": 0.8799999952316284,
+        "height": 2.059999942779541,
+        "depth": 0.06499999761581421
+      },
+      "meshSamples": {
+        "rightHand": 505,
+        "leftHand": 505,
+        "body": 4377
+      },
+      "doorSummary": {
+        "ticks": 95,
+        "minRightGap": 0.0010000011920928698,
+        "minBodyGap": 0.050725554530897,
+        "minLeftGap": 0.4760103726475864,
+        "minKnobClearance": 0.2965054491039698,
+        "contactTicks": 8
+      },
+      "soleSummary": {
+        "ticks": 95,
+        "maxPositiveSoleGap": 0.007573188994437402,
+        "minSoleGap": -3.3306690738754696e-16,
+        "maxAbsCorrection": 0.0022876075946460794,
+        "maxToeDrift": 0.008111826726438972
+      },
+      "images": [
+        {
+          "frame": 0,
+          "sha256": "abc3a2f393a821e5a249851e54f5db9bab8d999932cb0c81ab019205f8d5f3fb"
+        },
+        {
+          "frame": 19,
+          "sha256": "dbe4057e4ae37e07bdcad30464aec393e26827981f576f380f6e4679e58a5524"
+        },
+        {
+          "frame": 30,
+          "sha256": "ea450aaf006e3b251d0801ed08a78fe153ac06850bd6f5e5e62ecb199605f0a1"
+        },
+        {
+          "frame": 38,
+          "sha256": "850e49520f14fc2e1a10532eb3f93e85029f0590f4d0f214a820512daf9c943e"
+        },
+        {
+          "frame": 57,
+          "sha256": "131775678c89ca3023b2b0cb750fb04807434ce79fef0351e12c9779e74f09d0"
+        },
+        {
+          "frame": 94,
+          "sha256": "b854c025aa60bfb26875a270083f81cf483dc005d1d99b73f58216a50736c32d"
+        }
+      ]
+    }
+  ]
+}

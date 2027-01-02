@@ -607,3 +607,5 @@ SOFTWARE.
 - Distant alternate fir: yomotsu/vegetation MIT © 2026 Akihiro Oyamada exact commit `aade61cb2eec00aa8297df683ebe2cd10d085504`, mechanically transpiled minimal source modules with exact SHA manifest and MIT notice under `vendor/vegetation-fir/`; no imported media, deterministic original placement and existing terrain.
 
 - Schwarzschild disk illustration: MIT Marco Pragliola 2026 exact mpragliola/black-hole-relativistic-simulator commit `3f11f729741bc62966dfbb029b9db633febb9b26`, adapted planar orbit RK4 shader and approximate disk emission; exact license `licenses/mpragliola-black-hole-MIT.txt`. Original procedural sky and cinematic clock, source files and pins in `schwarzschild_provenance.md`; source sky/glyph images and UI not imported.
+
+- Closed-door knock: exact MIT Rocketbox authored animation and model pins, original procedural cabin & door mesh, separate actual skinned joint/door panel contact checks. Source and proof details in `rocketbox_door_provenance.json`; existing Rocketbox MIT notices retained.

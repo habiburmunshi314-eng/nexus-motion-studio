@@ -18,7 +18,7 @@ def actor_choices(*,story_key,actor_id,clip,sex=None,used_assets=()):
     Pass prior role asset IDs for unique allocation across a batch. Exhaustion
     fails instead of silently changing identity. Separate video runs without
     a shared exclusion ledger may choose the same asset."""
-    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink') or sex not in (None,'male','female'):
+    if not isinstance(story_key,str) or not story_key or not isinstance(actor_id,str) or not re.fullmatch(r'[a-f0-9]{16}',actor_id) or clip not in ('talk','wave','drink','knock_door') or sex not in (None,'male','female'):
         raise ValueError('Unsupported generic adult selection')
     used=set(used_assets)
     candidates=[k for k,v in PINS['models'].items() if (sex is None or v['sex']==sex) and clip in PINS['approvedPairs'][k] and k not in used]
@@ -61,7 +61,7 @@ def validate_meta(q,m):
     if not eligible(q) or not isinstance(m,dict):raise ValueError('Invalid Rocketbox route/setup')
     r=PINS['models'][q['rocketbox_asset']];a=PINS['animations'][r['sex']]
     duration=PINS['clipsBySex'][r['sex']][q['rocketbox_clip']]['duration']
-    expected={'wave':57,'talk':59,'drink':58}[q['rocketbox_clip']]
+    expected={'wave':57,'talk':59,'drink':58,'knock_door':56}[q['rocketbox_clip']]
     if m.get('actor')!=q['actor_profile']['id'] or not isinstance(m.get('world'),str) or m.get('asset')!=q['rocketbox_asset'] or m.get('clip')!=q['rocketbox_clip'] or m.get('modelSha256')!=r['sha256'] or m.get('animSha256')!=a['sha256']:
         raise ValueError('Rocketbox actor/model/clip identity changed')
     if m.get('triangles')!=r['triangles'] or m.get('bones')!=80 or not integer(m.get('skinned')) or m['skinned']<2 or m.get('matches')!=expected or m.get('rotMatches')!=expected-1 or not bounded(m.get('maxRestAngle'),0,.025) or not bounded(m.get('baseHeight'),1.5,1.95) or not number(m.get('clipDuration')) or abs(m['clipDuration']-duration)>1e-5:
@@ -109,6 +109,11 @@ def continuity(previous_digest,rows,offset):
 # Narrow lexical opt-in for generic staged gestures. The caller must parse
 # full clauses, not split at commas before matching these exact conditions.
 _PATTERNS={
+ 'knock_door':[
+  r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult |a )?woman knocks on (?:a closed (?:wooden )?(?:cabin|cottage) door|the closed (?:wooden )?(?:cabin|cottage) door)',
+  r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aurat|mahila) (?:lakdi ke )?(?:band darwaze par dastak deti hai|band darwaze ko khatkhatati hai)',
+ ],
+ 
  'drink':[
   r'in a dry (?:forest|woodland)(?: clearing)? in daylight,? (?:an adult )?(?:man|woman) (?:sips from a cup|drinks from a cup|raises a cup and sips)',
   r'(?:subah|din mein) (?:sookhe|sukhe) (?:jungle|jangal) mein ek (?:aadmi cup se peeta hai|mahila cup se peeti hai|aurat cup se peeti hai)',
@@ -130,6 +135,16 @@ def generic_gesture(text):
     if not isinstance(text,str):return None
     t=' '.join(text.strip().rstrip('.!?').casefold().split())
     return next((k for k,patterns in _PATTERNS.items() if any(re.fullmatch(p,t,re.I) for p in patterns)),None)
+def fixed_door_claim(text):
+    """Reject unsupported explicit woodland door action instead of claiming
+    the existing generic actor route performed it. Unrelated narration is
+    outside this narrow claim."""
+    if not isinstance(text,str):return False
+    t=' '.join(text.casefold().split())
+    context=re.search(r'\b(?:forest|woodland|jungle|jangal)\b',t)
+    english=re.search(r'\b(?:knock(?:s|ing)?|open(?:s|ing)?)\b.{0,45}\bdoor\b',t)
+    roman=re.search(r'\bdarwaz[ae]\b.{0,30}\b(?:dastak|khatkhat\w*|khol\w*)\b',t)
+    return bool(context and (english or roman))
 def assign_story_assets(plan,story_key,used_assets=()):
     """Pass plan after semantic classification with rocketbox_clip candidate
     field on each generic stationary gesture clause. All visible shots of a
@@ -141,7 +156,7 @@ def assign_story_assets(plan,story_key,used_assets=()):
         if a:by_id.setdefault(a['id'],[]).append(q)
     chosen={};seen=set(used_assets)
     for name,shots in sorted(by_id.items()):
-        flags=[q.get('rocketbox_clip') in ('wave','talk','drink') for q in shots]
+        flags=[q.get('rocketbox_clip') in ('wave','talk','drink','knock_door') for q in shots]
         if not any(flags):continue
         if not all(flags):raise ValueError('Mixed unsupported actor route: preserve same Ara actor throughout instead of recasting')
         profile=shots[0]['actor_profile']

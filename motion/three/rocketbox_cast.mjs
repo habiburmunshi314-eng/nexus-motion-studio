@@ -5,6 +5,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {calibratedCups,createCup,bindProp,collectContactMesh,cupContactEvidence} from './prop_attach.mjs';
+import {doorCalibration,validDoorPlan,collectDoorSamples,doorEvidence,doorGeometry} from './door_contact.mjs';
 export const fps=30,version='rocketbox-stationary-v1';
 export const boneKey=n=>n.replace(/^.*[|:]/,'').trim().toLowerCase().replace(/[\s_-]+/g,' ');
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
@@ -15,6 +16,7 @@ export async function exactBytes(root,r){
  const data=await response.arrayBuffer();if(data.byteLength!==r.bytes||await sha256(data)!==r.sha256)throw Error('Changed exact asset '+r.file);return data;
 }
 export function validCupPlan(q){
+ if(q?.rocketbox_clip==='knock_door')return validDoorPlan(q);
  if(q?.rocketbox_clip!=='drink')return q?.rocketbox_prop===undefined&&q?.rocketbox_source_start===undefined;
  const c=calibratedCups[q.rocketbox_asset],start=q.rocketbox_source_start;
  return !!c&&q.rocketbox_prop==='held-cup-v1'&&Number.isInteger(q.rocketbox_frames)&&q.rocketbox_frames>=70&&q.rocketbox_frames<=c.frames&&start===c.frames-q.rocketbox_frames;
@@ -63,7 +65,7 @@ function measureSoles(sole,ground){
  }
  return result;
 }
-export async function createRocketboxCast({scene,ground,pins,q,assetRoot='./assets/rocketbox/'}){
+export async function createRocketboxCast({scene,ground,pins,q,doorMesh=null,assetRoot='./assets/rocketbox/'}){
  if(!validRocketboxPlan(q,pins)||!ground?.isMesh)throw Error('Unsupported stationary civilian route');
  const source=pins.models[q.rocketbox_asset],animPin=pins.animations[source.sex],loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  await MeshoptDecoder.ready;
@@ -110,6 +112,12 @@ export async function createRocketboxCast({scene,ground,pins,q,assetRoot='./asse
   propMeta={version:'held-cup-v1',radius:cal.radius,height:cal.height,delta:cal.delta,sourceStart:q.rocketbox_source_start,verifiedSourceFrames:cal.frames,hand:'right'};
  }
 
+ const doorCal=q.rocketbox_clip==='knock_door'?doorCalibration[q.rocketbox_asset]:null,doorSamples=doorCal?collectDoorSamples(model):null;
+ const doorSummary={ticks:0,minRightGap:Infinity,minBodyGap:Infinity,minLeftGap:Infinity,minKnobClearance:Infinity,contactTicks:0};
+ if(doorCal){
+  if(doorCal.sha256!==source.sha256)throw Error('Changed door actor');
+  propMeta={version:'fixed-door-v1',x:doorCal.x,z:doorCal.z,hand:'right',samples:doorSamples.counts,closed:true,geometry:doorGeometry(doorMesh,doorCal)};
+ }
  const firstToes={},proofSummary={ticks:0,maxPositiveSoleGap:0,minSoleGap:0,maxAbsCorrection:0,maxToeDrift:0};
  function poseFingerprint(){const v=[];for(const b of bones)for(const x of [...b.position.toArray(),...b.quaternion.toArray()]){if(!finite(x))throw Error('Invalid actual bone pose');v.push(Math.round(x*10000)||0);}v.push(0,Math.round(model.position.y*10000)||0,0,0,0,0,10000);return v;}
  const at=frame=>{
@@ -137,9 +145,15 @@ export async function createRocketboxCast({scene,ground,pins,q,assetRoot='./asse
     propSummary.minRim=Math.min(propSummary.minRim,e.minRim);propSummary.maxMatrixError=Math.max(propSummary.maxMatrixError,e.matrixError);
     propEvidence={sourceFrame,...e,summary:{...propSummary}};
    }
+   if(doorCal){
+    const e=doorEvidence(doorSamples,doorCal,doorMesh);
+    doorSummary.ticks++;doorSummary.minRightGap=Math.min(doorSummary.minRightGap,e.rightGap);doorSummary.minBodyGap=Math.min(doorSummary.minBodyGap,e.bodyGap);doorSummary.minLeftGap=Math.min(doorSummary.minLeftGap,e.leftGap);doorSummary.contactTicks+=Number(e.rightGap<=.015);doorSummary.minKnobClearance=Math.min(doorSummary.minKnobClearance,e.knobClearance);
+    if(tick===94&&(doorSummary.minRightGap>.005||doorSummary.contactTicks<5))throw Error('No actual closed door knock contact');
+    propEvidence={...e,summary:{...doorSummary}};
+   }
    last={frame:tick,time,correction,sole:grounded,drift,position:[0,correction,0],hip,head,hands,pose,proofSummary:{...proofSummary},...(propEvidence?{propEvidence}:{})};
   }
   return last;
  };
- return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,propMeta};
+ return {id:q.actor_profile.id,model,modelSha256:source.sha256,animSha256:animPin.sha256,stats:{triangles:tris,bones:bones.length,skinned,baseHeight,clipDuration:clip.duration,matches,rotMatches,maxRestAngle,soleSamples:Object.fromEntries(Object.entries(sole).map(([k,v])=>[k,v.reduce((s,x)=>s+x.indices.length,0)]))},at,poseFingerprint,held,propMeta,doorCal};
 }

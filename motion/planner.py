@@ -3,7 +3,7 @@ import re,math,json,os
 from pathlib import Path
 import locations
 import scene_identity
-from three.rocketbox_contract import generic_gesture, assign_story_assets
+from three.rocketbox_contract import generic_gesture, fixed_door_claim, assign_story_assets
 from three.market_cloth_selector import market_cloth_roles,market_cloth_claim,market_fields
 rules={
 'disc':r'saucer|satellite dishes|grounded spaceship|zameen par rakhi spaceship|spaceship zameen par|satellite dish|dish antenna|zameen par spaceship|spaceship jais\w*|tashtari',
@@ -149,20 +149,21 @@ def plan(raw,*,stationary=False):
    if forced not in (*rules,*locations.PLACES,*locations.ACTIONS,'card'):raise ValueError('Unknown scene tag')
    line=line[m.end():]
   sentences=re.split(r'(?<=[.!?])\s+',line)
-  for sent in [part for sentence in sentences for part in ([sentence] if stationary and forced in (None,'forest') and generic_gesture(sentence) else locations.split(sentence))]:
+  for sent in [part for sentence in sentences for part in ([sentence] if stationary and forced in (None,'forest') and (generic_gesture(sentence) or fixed_door_claim(sentence)) else locations.split(sentence))]:
    gesture=generic_gesture(sent) if stationary and forced in (None,'forest') else None
    if gesture:
     # Explicit generic adult and daylight dry forest only. Caption cuts share
     # one immutable source clip timeline and the same pinned story actor.
     sex='female' if has(r'woman|mahila|aurat',sent) else 'male'
     words=sent.split();count=math.ceil(len(words)/10)
-    duration=(166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
+    duration=95 if gesture=='knock_door' else (166 if sex=='female' else 86) if gesture=='wave' else min(151,max(90,round(30*max(.36*len(words)+.35,len(sent)/16))))
     group=frame;wet=False
     for i in range(count):
      text=' '.join(words[i*len(words)//count:(i+1)*len(words)//count]);n=(i+1)*duration//count-i*duration//count
      shots.append(dict(clause=sent,forced='forest',text=text,scene='forest',start=frame,frames=n,wet=False,parked=True,rocketbox_clip=gesture,rocketbox_requested_sex=sex,rocketbox_group=group,rocketbox_frames=duration))
      frame+=n
     continue
+   if stationary and fixed_door_claim(sent):raise ValueError('Fixed cabin door route verifies only generic dry daylight woodland adult woman knocking on a closed door; no opening')
    interior=coastal_room(sent) if forced in (None,'room') else None
    space=fictional_space(sent) if forced in (None,'space') else None
    schwarzschild=schwarzschild_disk(sent) if stationary and forced in (None,'space') else False

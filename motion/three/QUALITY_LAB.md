@@ -711,3 +711,6 @@ Explicit generic conifer/fir daylight mountain panorama selects the textured lay
 
 ### Nonrotating Schwarzschild disk (lab)
 Explicit generic nonrotating black hole and accretion disk wording selects actual normalized ray-integrated light bending, rather than a painted flat ring or unrelated space clip. 10 actual low-res preview frames, 110 GPU ray probes vs independent CPU reference incl critical capture/escape. Source MIT exact source and notice in schwarzschild_provenance.md; generated starfield and original camera, no external media. Science illustration label, no named black hole imagery or guaranteed astrophysical observation. Space route intentionally silent.
+
+### Closed cabin door knock (lab)
+Explicit generic adult woman knocking on a closed woodland cabin door in dry daylight selects the verified stationary Rocketbox action. Two exact female models only, shared identity across all eligible shots and clip capability intersection; 12 actual contextual frames, 190 ticks, actual panel ray contact ≈1mm, door knob clearance >296mm, body clearance >50mm, opposite hand clear >475mm. Original woodland facade/roof/textured wood door; no door opening mechanics, male action, general collision guarantee or lip-sync. Exact source pins and evidence in rocketbox_door_provenance.json.

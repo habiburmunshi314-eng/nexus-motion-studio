@@ -119,11 +119,13 @@
     "Female_Adult_01": [
       "wave",
       "talk",
-      "drink"
+      "drink",
+      "knock_door"
     ],
     "Female_Adult_08": [
       "wave",
-      "talk"
+      "talk",
+      "knock_door"
     ],
     "Male_Adult_01": [
       "wave",
@@ -166,6 +168,10 @@
       "drink": {
         "duration": 11.899999618530273,
         "frames": 151
+      },
+      "knock_door": {
+        "duration": 3.1666667461395264,
+        "frames": 95
       }
     }
   }
