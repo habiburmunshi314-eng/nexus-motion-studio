@@ -383,3 +383,47 @@ actual gait, speeds, ground, trail and identity. Earlier no-run public
 plan inputs remain bit-for-bit unchanged. 26 Python and 27 JS tests pass.
 A separate full public female-lead 236-frame script proof is required
 to verify end-to-end native output and shard joins before wider use.
+
+### Higher detail CC0 tree and fern kit (isolated quality proof)
+Tevy public catalog has many assets but only the 13 exact pinned v1
+vegetation GLBs are approved here. All bytes, source model triangle counts,
+wind vertex attributes and model axes were independently checked. KTX2 and
+Meshopt decode locally; no web assets requested during render. Three tree
+species and two fern species with fixed mesh LODs, actual textured bark,
+opaque/cutout leaf clusters, shadow and wind motion. Actual rooted terrain
+raycasts corrected the far analytic mesh error (up to .512m); roots are
+placed .025m into the displayed surface, not hovering. 228 trees (28/54/146
+LOD0/1/2) and 34 ferns, 2,841,934 vegetation triangles, 3,515,586 actual
+wind vertices. Four genuine 540x960 frames, two fixed-camera frames
+48.62% changing pixels >10 levels, no browser errors. Compared with the
+older low-poly foliage, the near canopy, trunk texture and undergrowth
+improved materially; distant terrain still not photoreal. The more
+expensive renderer remains a candidate until native character integration
+is verified. No automatic selection yet.
+
+Historical environment candidate check: the MIT Cheoma village source at
+53b7f56b9c62cc8ff21bb87d680c22714f35ac73 was rendered at two seeds, then
+retested with detailed vegetation, CC0 ground/wood/plaster maps and
+camera framing. Its roofs are structurally detailed, but flat walls,
+weak near/far terrain art and stylized vegetation remained visibly below
+the requested quality. HELD, no source code or art imported into NEXUS.
+The newer CC0 Tevy Adobe House, Medieval Tavern and Jungle Stepped Temple
+assets are shortlisted only, not yet approved or used as historical facts.
+
+The strengthened side-valley forest proof renders 287 actual trees and 35
+ferns (27/114/146 tree LODs), 3,644,934 vegetation triangles and
+4,542,877 wind vertices; fixed-camera moving pixels 48.951%, no errors.
+Native late 1080×1920 30fps range [118,121) on a separately generated
+female lead a3ba3205c8a3e774068aa3a1addab9e8e576fdb2b658d32c0fb3a65ddcb7b93e:
+282 trees, 38 ferns, 3,521,336 vegetation triangles, exact root placement
+2.5cm below the actual terrain, max planted shoe gap .008512m, all-phase
+minimum -.008891m, run speed 3.209–3.310m/s and one visible flight tick.
+Three native frames independently decoded; MP4 SHA256
+5660a244c418088ef6b656588dc93753fa6b2bcc1fee13411e720fc091d17515.
+Actual source-only textured forest selectable as an opt-in lab setting for
+solo adult forest routes; original light renderer remains default. Dense
+canopy and textured individual plants pass; side-valley distant density,
+faces/hair and overall premium visual quality still need further work.
+A later front camera experiment showed a sparse valley and was rejected;
+retained the tested side-quarter composition above. 27 Python/27 JS
+tests pass; no-run and no-opt-in prior plans retain identical hash.

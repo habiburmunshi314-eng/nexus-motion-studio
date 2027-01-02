@@ -404,3 +404,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Tevy — CC0 browser-ready vegetation files only
+https://github.com/iruizsalinas/tevy at 59a4fbd3d7ff137a75b0bba9cf10ed65acc877cd;
+the upstream repository license and each official tevy.dev model metadata
+explicitly release the 3D models under CC0 1.0. Individual immutable v1 GLBs,
+sizes and SHA256s in tevy_tree_pins.json: European Beech, Scots Pine,
+Silver Birch LOD0/1/2, Male Fern and Bracken Fern LOD0/1. The actual embedded
+geometry, wind attribute and PBR textures are used, not source previews.
+No website code, names/logos, model catalog bulk import, unrelated assets
+or original audio. Wind shader/instancing written for this lab from publicly
+documented _WIND attribute semantics. CC0 statement: https://creativecommons.org/publicdomain/zero/1.0/.

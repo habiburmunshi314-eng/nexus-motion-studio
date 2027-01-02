@@ -1,0 +1,197 @@
+[
+  {
+    "lod": 0,
+    "path": "/models/european-beech/v1/lod0.glb",
+    "bytes": 3477372,
+    "sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+    "triangles": 38648,
+    "slug": "european-beech",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 16.656,
+      "y": 25.006,
+      "z": 18.308
+    },
+    "file": "european-beech-lod0.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/european-beech/v1/lod1.glb",
+    "bytes": 1139112,
+    "sha256": "20be1b2801f72cebeb3d5b91a5b275e7645de54d160771e881ea9061b8e726c3",
+    "triangles": 17674,
+    "slug": "european-beech",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 16.656,
+      "y": 25.006,
+      "z": 18.308
+    },
+    "file": "european-beech-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/european-beech/v1/lod2.glb",
+    "bytes": 450368,
+    "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+    "triangles": 5708,
+    "slug": "european-beech",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 16.656,
+      "y": 25.006,
+      "z": 18.308
+    },
+    "file": "european-beech-lod2.glb"
+  },
+  {
+    "lod": 0,
+    "path": "/models/scots-pine/v1/lod0.glb",
+    "bytes": 4342348,
+    "sha256": "937d65ec30f47b72800e684d9cb1c1b4524bcfbb1bcd65bd4532c1e28dd47f7b",
+    "triangles": 46910,
+    "slug": "scots-pine",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.857,
+      "y": 20.901,
+      "z": 10.966
+    },
+    "file": "scots-pine-lod0.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/scots-pine/v1/lod1.glb",
+    "bytes": 1901988,
+    "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+    "triangles": 11450,
+    "slug": "scots-pine",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.857,
+      "y": 20.901,
+      "z": 10.966
+    },
+    "file": "scots-pine-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/scots-pine/v1/lod2.glb",
+    "bytes": 317720,
+    "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+    "triangles": 1942,
+    "slug": "scots-pine",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.857,
+      "y": 20.901,
+      "z": 10.966
+    },
+    "file": "scots-pine-lod2.glb"
+  },
+  {
+    "lod": 0,
+    "path": "/models/silver-birch/v1/lod0.glb",
+    "bytes": 4651496,
+    "sha256": "e12466d3c07083acdbb248b252b8129fb72808d4d2bf9d08580ff646ab34e44b",
+    "triangles": 34726,
+    "slug": "silver-birch",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.995,
+      "y": 18.204,
+      "z": 10.474
+    },
+    "file": "silver-birch-lod0.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/silver-birch/v1/lod1.glb",
+    "bytes": 1303800,
+    "sha256": "ba9ccd03ba2d0ad21f82eb6fd9934712822946b6c869069a17f3d5580b7ddedc",
+    "triangles": 11108,
+    "slug": "silver-birch",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.995,
+      "y": 18.204,
+      "z": 10.474
+    },
+    "file": "silver-birch-lod1.glb"
+  },
+  {
+    "lod": 2,
+    "path": "/models/silver-birch/v1/lod2.glb",
+    "bytes": 567360,
+    "sha256": "a6ae6b4384feeb955fdd5e23d21fa5d1feb821ddda1dd1d95892b82a1728bb92",
+    "triangles": 5446,
+    "slug": "silver-birch",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 10.995,
+      "y": 18.204,
+      "z": 10.474
+    },
+    "file": "silver-birch-lod2.glb"
+  },
+  {
+    "lod": 0,
+    "path": "/models/male-fern/v1/lod0.glb",
+    "bytes": 1809676,
+    "sha256": "d9937a4412d7afa6f670e70a92e73a83538ccade6c02107dda6ca04617c65eb9",
+    "triangles": 27772,
+    "slug": "male-fern",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 1.415,
+      "y": 0.982,
+      "z": 1.483
+    },
+    "file": "male-fern-lod0.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/male-fern/v1/lod1.glb",
+    "bytes": 482056,
+    "sha256": "b1324edf216cf27d05a46c170497898e0f9c7d43e29d03e57f51ef420400353c",
+    "triangles": 8824,
+    "slug": "male-fern",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 1.415,
+      "y": 0.982,
+      "z": 1.483
+    },
+    "file": "male-fern-lod1.glb"
+  },
+  {
+    "lod": 0,
+    "path": "/models/bracken-fern/v1/lod0.glb",
+    "bytes": 1123100,
+    "sha256": "d186758b992d591cada89a0ff92bcab9de869127d1c64eb5f3fc7a90c4df5721",
+    "triangles": 13968,
+    "slug": "bracken-fern",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 2.352,
+      "y": 0.968,
+      "z": 2.127
+    },
+    "file": "bracken-fern-lod0.glb"
+  },
+  {
+    "lod": 1,
+    "path": "/models/bracken-fern/v1/lod1.glb",
+    "bytes": 350768,
+    "sha256": "497f322c0f6f2eb661646a94a6043aa9af17723b73a0b783faadcc85b5266a8e",
+    "triangles": 4170,
+    "slug": "bracken-fern",
+    "license": "CC0-1.0",
+    "dimensions": {
+      "x": 2.352,
+      "y": 0.968,
+      "z": 2.127
+    },
+    "file": "bracken-fern-lod1.glb"
+  }
+]

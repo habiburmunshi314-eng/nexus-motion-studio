@@ -102,6 +102,7 @@ def render(plan,out,frame_range=None):
     key=world_key(q);meta=city_meta if route=='city' else page.evaluate('q=>window.setup(q)',q)
     if q.get('textured_lead'):
      if meta.get('wardrobeMode')!='textured_full_v1' or meta.get('modelDetail')!='high' or meta.get('outfit') not in ('male_casualsuit01','male_casualsuit03','male_casualsuit05'):raise ValueError('Missing planned textured lead evidence')
+    if q.get('tevy_forest') and (meta.get('tevyTrees',0)<100 or meta.get('tevyFerns',0)<25 or meta.get('tevyAnchorError',1)>.026 or meta.get('tevyWindVertices',0)<10000 or len(meta.get('tevyLODs',[]))!=3 or not all(meta['tevyLODs'])):raise ValueError('Missing exact textured forest evidence')
     print(f"Shot {j+1}/{len(plan)}: {q['location']} {q['camera']} original_frames={q['frames']} slice={lo}:{hi} world={meta['world']}",flush=True)
     cap=caption_overlay(q['text'],fictional=route=='planet');clip=out/f'clip{j:03d}.mp4';clips.append(clip)
     encoder=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1080x1920','-framerate','30','-i','-','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','18','-bf','0','-video_track_timescale','30000','-pix_fmt','yuv420p',str(clip)],stdin=subprocess.PIPE)
@@ -171,6 +172,7 @@ def render(plan,out,frame_range=None):
     if route=='interior':report.update(room=q['interior_kind'],camera_clearance_m=res['clearance'])
     if route=='grounded':
      report.update(modelSha256=meta['modelSha256'],planted_sole_samples=len(sole_gaps),max_planted_sole_abs_m=max(sole_gaps) if sole_gaps else None,contact_count=contacts)
+     if q.get('tevy_forest'):report.update(**{k:meta[k] for k in ('tevyTrees','tevyFerns','tevyLODs','tevyTriangles','tevyWindVertices','tevyAnchorError','tevyExactTerrainDelta','tevySpecies')})
      if q.get('gait_track'):report.update(gait=q.get('gait','walk'),gait_speed_start=gait_speeds[0],gait_speed_end=gait_speeds[-1],gait_speed_max=max(gait_speeds),gait_min_sole_gap=min(gait_min_gaps),gait_max_trail_offset=max(gait_offsets),gait_flight_frames=flight_frames)
     if q.get('textured_lead'):report.update(wardrobeMode=meta['wardrobeMode'],modelDetail=meta['modelDetail'],outfit=meta['outfit'])
     reports.append(report);print(report,flush=True)

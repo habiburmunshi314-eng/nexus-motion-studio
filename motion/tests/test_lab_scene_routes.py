@@ -149,3 +149,15 @@ class SceneRoutes(unittest.TestCase):
         with self.assertRaises(ValueError):validate_manifests(q,[a])
         a['shots'][0]['gait_min_sole_gap']=-.009;a['shots'][0]['gait']='walk'
         with self.assertRaises(ValueError):validate_manifests(q,[a])
+
+    def test_textured_forest_is_only_opted_in_on_solo_forest(self):
+        from plan_lab_job import build
+        from scene_route import validate_plan_routes
+        s='Subah aadmi jungle mein chalta hai. | Aadmi jungle ki bheed mein paidal chalta hai. | Shaam ka khaali registan aur ret ke teele.'
+        q,t,m=build(s,3,textured_lead=True,textured_forest=True)
+        self.assertEqual(m['routes'],['grounded','crowd','dune'])
+        self.assertTrue(q[0]['tevy_forest'] and t[0]['tevy'])
+        self.assertNotIn('tevy_forest',q[1]);self.assertNotIn('tevy_forest',q[2])
+        self.assertNotIn('tevy_forest',build(s,3)[0][0])
+        q[1]['tevy_forest']=True
+        with self.assertRaises(ValueError):validate_plan_routes(q,'mixed')

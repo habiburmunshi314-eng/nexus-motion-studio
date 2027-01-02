@@ -11,6 +11,7 @@ import {growTree} from './vendor/WeedsJS/src/trees.js';
 import {createLandscape} from './landscape.mjs';
 import {eligibleShot,worldKey,cameraPosition} from './shot_contract.mjs';
 import {createGroundedCast} from './grounded_cast.mjs';
+import {createTevyForest} from './tevy_tree_kit.mjs';
 let renderer,scene,camera,world,actor,activeKey,record,fill;
 const inventory=await fetch('./vendor/ara-human/profile_tests/cast_manifest.json').then(r=>{if(!r.ok)throw Error('Missing cast manifest');return r.json();});
 window.setup=async(q)=>{
@@ -20,7 +21,7 @@ window.setup=async(q)=>{
  record=inventory.actors.find(a=>a.id===q.actor_profile.id);if(!record||JSON.stringify(record.profile)!==JSON.stringify(q.actor_profile))throw Error('No verified exact cast profile');
  renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
  scene=new T.Scene();camera=new T.PerspectiveCamera(47,innerWidth/innerHeight,.04,1400);
- world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed:q.layout,biome:q.location,light:q.light,assetRoot:'./assets/',quality:'preview',wrap:true,...(q.gait_track?{trailHalfWidth:2.5}:{})});
+ world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed:q.layout,biome:q.location,light:q.light,assetRoot:'./assets/',quality:'preview',wrap:true,...(q.gait_track?{trailHalfWidth:2.5}:{}),...(q.tevy_forest?{forestKit:o=>createTevyForest({...o,renderer})}:{})});
  // Soft local fill simulates sky bounce into faces under shaded foliage.
  fill=new T.PointLight(0xe5efff,24,7,2);scene.add(fill);
  actor=await createGroundedCast({scene,world,profile:q.actor_profile,modelRecord:record,T,dependency:locomotion,GLTFLoader,walk:q.scene==='walk'&&!q.parked,gaitTrack:q.gait_track??null});activeKey=key;

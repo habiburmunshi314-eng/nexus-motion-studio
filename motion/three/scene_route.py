@@ -15,6 +15,7 @@ def adult(q):
     a=q.get('actor_profile')
     return bool(a and a.get('age',0)>=18 and a.get('wardrobe')=='modern_neutral')
 def resolve_route(q,backend):
+    if q.get('tevy_forest') and (backend not in ('mixed','grounded') or q.get('location')!='forest' or not outdoor_eligible(q) or not adult(q)):raise ValueError('Textured forest kit is verified only with solo adult forest route')
     if q.get('gait')=='run' and (backend not in ('mixed','grounded') or not outdoor_eligible(q) or not adult(q) or not q.get('gait_track')):raise ValueError('Running is only verified for a solo adult on a bounded dry trail')
     if q.get('gait_track') and (not outdoor_eligible(q) or not adult(q) or q.get('scene')!='walk' or q.get('parked')):raise ValueError('Unexpected gait-track route')
     if backend=='dune' and dune_eligible(q):return 'dune'

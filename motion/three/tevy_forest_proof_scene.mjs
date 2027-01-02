@@ -1,0 +1,20 @@
+import * as T from 'three';
+import {planLandscaping} from './vendor/rocks/src/landscaping-planner.js';
+import {compileLandscapingV10} from './vendor/rocks/src/landscaping-compiler.js';
+import {addTriplanarProjection} from './vendor/rocks/src/landscaping-materials.js';
+import {createRockFeature} from './rocks.mjs';
+import {createGrove,growLevels,createMatureGrove} from './vendor/WeedsJS/src/grove.js';
+import {growTree} from './vendor/WeedsJS/src/trees.js';
+import {createLandscape} from './landscape.mjs';
+import {createTevyForest} from './tevy_tree_kit.mjs';
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(50,innerWidth/innerHeight,.04,1400);
+const seed=Number(new URLSearchParams(location.search).get('seed')||3074300917);
+const world=await createLandscape({scene,THREE:T,dependency:{growLevels,createGrove,growTree,createMatureGrove,planLandscaping,compileLandscapingV10,addTriplanarProjection,createRockFeature},seed,biome:'forest',light:'day',assetRoot:'./assets/',quality:'preview',wrap:true,trailHalfWidth:1.5,forestKit:o=>createTevyForest({...o,renderer})});
+window.meta=world.counts;let last=-1;
+window.frame=(n,view)=>{
+ if(!Number.isInteger(n)||n<=last||n>180)throw Error('Invalid scene clock');last=n;const t=n/30;
+ const z=view===0?5:view===1?5-t*.8:-5-t*.8,x=world.trail(z)+(view===0?.0:view===1?.25:-.4);
+ camera.position.set(x,world.heightAt(x,z)+1.85,z);camera.lookAt(world.trail(z-16),world.heightAt(world.trail(z-16),z-16)+(view===2?2.3:1.8),z-16);world.update(camera,t);renderer.render(scene,camera);
+ return {frame:n,time:t,pos:camera.position.toArray(),clearance:camera.position.y-world.heightAt(x,z),triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]};
+};window.ready=true;
