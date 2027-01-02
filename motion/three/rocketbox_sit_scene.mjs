@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {createCameraVisibility} from './camera_visibility.mjs';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {exactBytes,boneKey} from './rocketbox_cast.mjs';
@@ -72,12 +73,20 @@ function sample(name,t){
 };
 
 function cameraAt(q,i,hip){const u=q.frames<2?0:i/(q.frames-1),v=u*u*(3-2*u),specs={push:[14,6,4.3,3.7],arc:[-16,14,4.05,4.05],pull:[6,-12,3.7,4.3]},[a,b,c,d]=specs[q.camera],az=T.MathUtils.degToRad(a+(b-a)*v),dist=c+(d-c)*v;camera.position.set(Math.sin(az)*dist,1.34+.08*v,hip[2]+Math.cos(az)*dist);camera.lookAt(0,.92,hip[2]+.17);camera.updateMatrixWorld(true);let maxX=0,maxY=0;for(const b of bones){const p=b.getWorldPosition(new T.Vector3()).project(camera);if(!Number.isFinite(p.x)||p.z<-1||p.z>1)throw Error('Seated subject outside camera depth');maxX=Math.max(maxX,Math.abs(p.x));maxY=Math.max(maxY,Math.abs(p.y));}if(maxX>.83||maxY>.9)throw Error('Seated subject outside safe framing');return{position:camera.position.toArray(),target:[0,.92,hip[2]+.17],maxBoneX:maxX,maxBoneY:maxY,visibleBones:bones.length};}
-window.setup=async q=>{if(!valid(q))throw Error('Unsupported qualified seated script route');const next=identity(q);if(key!==next){const stats=await loadActor(q.rocketbox_asset,q.layout),chair=fitChair();key=next;meta={...stats,...world.counts,chair,world:key,actor:q.actor_profile.id,clip:'sit_down_chair+sit_chair_idle',maxFrames:118,transitionFrame:87};
+let visibilityProbe=null,lastVisibleDraw=null;
+function resetVisibility(){visibilityProbe?.dispose();visibilityProbe=null;lastVisibleDraw=null;}
+window.setup=async q=>{lastVisibleDraw=null;if(!valid(q))throw Error('Unsupported qualified seated script route');const next=identity(q);if(key!==next){resetVisibility();const stats=await loadActor(q.rocketbox_asset,q.layout),chair=fitChair();key=next;meta={...stats,...world.counts,chair,world:key,actor:q.actor_profile.id,clip:'sit_down_chair+sit_chair_idle',maxFrames:118,transitionFrame:87};
  const a=sample('sit_down_chair',meta.spec.sit_down_chair.duration),b=sample('sit_chair_idle',0);let maxAngle=0;for(let j=0;j<80;j++){const x=a.pose.slice(j*7+3,j*7+7),y=b.pose.slice(j*7+3,j*7+7),dot=x.reduce((n,v,i)=>n+v*y[i],0)/(Math.hypot(...x)*Math.hypot(...y));maxAngle=Math.max(maxAngle,2*Math.acos(Math.min(1,Math.abs(dot))))}
  const hipDelta=Math.hypot(...a.hip.map((x,i)=>x-b.hip[i]));if(!Number.isFinite(maxAngle)||maxAngle>.01||hipDelta>.00001)throw Error('Authored sit-to-idle source seam changed');meta.seam={hipDelta,maxAngle,end:a.pose.map(x=>x||0),idle:b.pose.map(x=>x||0)};}return meta;};
 function rowAt(n){if(!Number.isInteger(n)||n<0||n>=meta.maxFrames)throw Error('Outside certified sitting sequence');const phase=n<=87?'sit_down_chair':'sit_chair_idle',t=n<=87?Math.min(n/30,meta.spec.sit_down_chair.duration):(n-87)/30,row=sample(phase,t),s=row.seat,gap=Math.min(row.foot.left.gap,row.foot.right.gap);
  if(Math.abs(row.dy)>.026||Math.abs(gap)>.001||Math.max(row.foot.left.gap,row.foot.right.gap)>.035||s.compression>.020||s.penetration>.006||s.backHits!==0||s.hardHits.length!==7||s.hardHits.some(v=>v!==0)||n>=38&&(s.gap===null||Math.abs(s.gap)>.006||s.contact<3))throw Error('Sitting transition chair/sole support failed: '+JSON.stringify({n,seat:s,foot:row.foot,correction:row.dy}));row.frame=n;row.pose.push(...[...model.position.toArray(),...model.quaternion.toArray()].map(x=>Math.round(x*10000)||0));return row;}
-window.sittingSeam=()=>({end:sample('sit_down_chair',meta.spec.sit_down_chair.duration),idle:sample('sit_chair_idle',0)});
-window.drawFrame=(q,i,offset)=>{if(identity(q)!==key||!Number.isInteger(i)||i<0||i>=q.frames||offset!==q.start-q.rocketbox_group)throw Error('Seated frame/clock mismatch');const row=rowAt(offset+i),cam=cameraAt(q,i,row.hip);renderer.render(scene,camera);return {actor:meta.actor,modelSha256:meta.modelSha256,animSha256:meta.animSha256,pos:{x:row.hip[0],y:row.hip[1],z:row.hip[2]},sit:row,pose:row.pose,cameraProof:cam,triangles:renderer.info.render.triangles,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]};};
-window.advanceRocketboxSit=n=>rowAt(n);
+window.sittingSeam=()=>{lastVisibleDraw=null;return {end:sample('sit_down_chair',meta.spec.sit_down_chair.duration),idle:sample('sit_chair_idle',0)};};
+window.drawFrame=(q,i,offset)=>{if(identity(q)!==key||!Number.isInteger(i)||i<0||i>=q.frames||offset!==q.start-q.rocketbox_group)throw Error('Seated frame/clock mismatch');const row=rowAt(offset+i),cam=cameraAt(q,i,row.hip);renderer.render(scene,camera);lastVisibleDraw={world:key,frame:offset+i,actor:meta.actor};return {actor:meta.actor,modelSha256:meta.modelSha256,animSha256:meta.animSha256,pos:{x:row.hip[0],y:row.hip[1],z:row.hip[2]},sit:row,pose:row.pose,cameraProof:cam,triangles:renderer.info.render.triangles,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]};};
+window.advanceRocketboxSit=n=>{lastVisibleDraw=null;return rowAt(n);};
+// Explicit diagnostic; normal export never invokes the extra low-res depth masks.
+window.measureRocketboxVisibility=()=>{
+ if(!lastVisibleDraw||lastVisibleDraw.world!==key)throw Error('Visibility requires a current native raster before any seek/setup');
+ visibilityProbe??=createCameraVisibility(T,renderer,scene,camera,model);
+ return {...lastVisibleDraw,...visibilityProbe.measure()};
+};
 window.ready=true;

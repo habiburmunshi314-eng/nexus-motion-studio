@@ -1,6 +1,7 @@
 /** Native fixed-tick authored walk for exact existing textured Rocketbox
  * actor: real trail mesh, continuity, same immutable cast as other routes. */
 import * as T from 'three';
+import {createCameraVisibility} from './camera_visibility.mjs';
 import {createRocketboxClearing} from './rocketbox_environment.mjs';
 import {createRocketboxWalk,validWalkPlan} from './rocketbox_walk_cast.mjs';
 const pins=await fetch('./rocketbox_pins.json').then(r=>{if(!r.ok)throw Error('Missing exact walking cast pins');return r.json();});
@@ -8,9 +9,12 @@ let renderer,scene,camera,world,actor,key,seed,meta;
 const identity=q=>JSON.stringify([q.rocketbox_version,q.layout,q.rocketbox_group,q.rocketbox_frames,q.rocketbox_asset,q.rocketbox_clip,q.actor_profile]);
 function disposeModel(model){if(!model)return;scene.remove(model);const seen=new Set();model.traverse(o=>{for(const x of [o.geometry,...(Array.isArray(o.material)?o.material:[o.material])])if(x&&!seen.has(x)){for(const v of Object.values(x))if(v?.isTexture&&!seen.has(v)){v.dispose();seen.add(v)}x.dispose?.();seen.add(x)}})}
 function disposeAll(){actor=null;const seen=new Set();scene?.traverse(o=>{for(const x of [o.geometry,...(Array.isArray(o.material)?o.material:[o.material])])if(x&&!seen.has(x)){for(const v of Object.values(x))if(v?.isTexture&&!seen.has(v)){v.dispose();seen.add(v)}x.dispose?.();seen.add(x)}});renderer?.dispose();renderer?.domElement.remove();renderer=null;scene=null;world=null;key=null;}
-window.setup=async q=>{
+let visibilityProbe=null,lastVisibleDraw=null;
+function resetVisibility(){visibilityProbe?.dispose();visibilityProbe=null;lastVisibleDraw=null;}
+window.setup=async q=>{lastVisibleDraw=null;
  if(!validWalkPlan(q,pins))throw Error('Unsupported exact walking route');const next=identity(q);
  if(key!==next){
+  resetVisibility();
   if(!renderer||seed!==q.layout){
    disposeAll();renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.06;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;document.body.appendChild(renderer.domElement);scene=new T.Scene();camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.04,260);seed=q.layout;
    world=await createRocketboxClearing({scene,renderer,seed,basisRoot:window.__rocketboxBasisRoot||'./vendor/node_modules/three/examples/jsm/libs/basis/'});
@@ -31,10 +35,16 @@ function cameraAt(q,i,row){
 }
 window.drawFrame=(q,i,offset)=>{
  if(identity(q)!==key||!Number.isInteger(i)||i<0||i>=q.frames||!Number.isInteger(offset)||offset!==q.start-q.rocketbox_group)throw Error('Invalid walking frame/offset');
- const row=actor.at(offset+i),cam=cameraAt(q,i,row);renderer.render(scene,camera);
+ const row=actor.at(offset+i),cam=cameraAt(q,i,row);renderer.render(scene,camera);lastVisibleDraw={world:key,frame:offset+i,actor:meta.actor};
  return{actor:actor.id,modelSha256:actor.modelSha256,animSha256:actor.animSha256,pos:{x:row.hip[0],y:row.correction,z:row.hip[2]},walk:row,pose:row.pose,cameraProof:cam,triangles:renderer.info.render.triangles,jpeg:renderer.domElement.toDataURL('image/jpeg',.95).split(',')[1]};
 };
-window.previousRocketboxWalkPose=n=>actor.at(n).pose;
-window.advanceRocketboxWalk=n=>actor.at(n);
+window.previousRocketboxWalkPose=n=>{lastVisibleDraw=null;return actor.at(n).pose;};
+window.advanceRocketboxWalk=n=>{lastVisibleDraw=null;return actor.at(n);};
 window.rocketboxWalkAudit=()=>actor.audit();
+// Explicit diagnostic; normal export never invokes the extra low-res depth masks.
+window.measureRocketboxVisibility=()=>{
+ if(!lastVisibleDraw||lastVisibleDraw.world!==key)throw Error('Visibility requires a current native raster before any seek/setup');
+ visibilityProbe??=createCameraVisibility(T,renderer,scene,camera,actor.model);
+ return {...lastVisibleDraw,...visibilityProbe.measure()};
+};
 window.ready=true;
